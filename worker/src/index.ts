@@ -13,6 +13,7 @@ import { authRoutes } from "./routes/auth";
 import { cardRoutes } from "./routes/cards";
 import { desktopRoutes } from "./routes/desktop";
 import { mapRoutes } from "./routes/map";
+import { projectRoutes } from "./routes/projects";
 import { quizRoutes } from "./routes/quiz";
 import { rewardRoutes } from "./routes/rewards";
 import { studentRoutes } from "./routes/student";
@@ -36,6 +37,7 @@ app.route("/api", mapRoutes);
 app.route("/api", aiRoutes);
 app.route("/api", rewardRoutes);
 app.route("/api", cardRoutes);
+app.route("/api", projectRoutes);
 
 // Unknown API routes return JSON, never the SPA shell.
 app.all("/api/*", (c) => c.json({ error: "not_found" }, 404));
