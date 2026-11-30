@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { app } from "../index";
 import type { Bindings } from "../env";
-import { localDayStart, localWeekStart, togetherFor } from "../lib/quest";
+import { localDayStart, chooseByLevel, localWeekStart, togetherFor } from "../lib/quest";
 import { createTestEnv } from "../../test/db";
 import { lessonFixture } from "../../test/fixtures";
 
@@ -78,5 +78,17 @@ describe("team goal", () => {
   it("needs at least two children in classes", async () => {
     await env.DB.prepare("DELETE FROM class_members").run();
     expect(await togetherFor(env.DB, new Date(), "UTC")).toBeNull();
+  });
+});
+
+describe("practice level", () => {
+  const qs = [{ id: "a", depth: "recall" }, { id: "b", depth: "reason" }, { id: "c", depth: "apply" }];
+  it("keeps order in the sweet spot or with no history", () => {
+    expect(chooseByLevel(qs, null).map((q) => q.id)).toEqual(["a", "b", "c"]);
+    expect(chooseByLevel(qs, 0.7).map((q) => q.id)).toEqual(["a", "b", "c"]);
+  });
+  it("moves up after a strong run and back down after a shaky one", () => {
+    expect(chooseByLevel(qs, 0.9).map((q) => q.id)).toEqual(["b", "c", "a"]);
+    expect(chooseByLevel(qs, 0.4).map((q) => q.id)).toEqual(["a", "c", "b"]);
   });
 });
