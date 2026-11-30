@@ -227,3 +227,9 @@
 .answer-on { background: var(--tile) !important; color: #fff; }
 .answer-on .tile-badge { background: #fff; color: var(--tile); }
 .answer-on .tile-badge { color: var(--tile) !important; }
+/* Picked = a thick outline on the tile's own colour. After "Check": right = green with a tick, wrong = soft red with a cross. */
+.answer-on { outline: 5px solid #fff; outline-offset: -9px; }
+.answer-correct { background: #16a34a !important; border-color: #16a34a !important; color: #fff; }
+.answer-correct .tile-badge { color: #16a34a !important; }
+.answer-wrong { background: #e0556a !important; border-color: #e0556a !important; color: #fff; }
+.answer-wrong .tile-badge { color: #c2304a !important; }

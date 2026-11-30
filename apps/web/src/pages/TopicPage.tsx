@@ -59,7 +59,7 @@ type BodyProps = { lesson: TopicLesson["lesson"]; topic: NonNullable<TopicLesson
 /** A topic as a swipeable row of cards: one per part, then the big quiz. */
 function TopicBody({ lesson, topic, quiz, look, doneCount, total, allDone, nextId, hasGoals, stars }: BodyProps) {
   const navigate = useNavigate();
-  const [panel, setPanel] = useState<null | "goals" | "remember">(null);
+  const [panel, setPanel] = useState<null | "goals" | "remember">(doneCount === 0 && hasGoals ? "goals" : null);
   const [at, setAt] = useState(0);
   const rail = useRef<HTMLDivElement>(null);
   const items = total + 1;
@@ -132,7 +132,7 @@ function TopicBody({ lesson, topic, quiz, look, doneCount, total, allDone, nextI
           </div>
           <p className="text-sm font-extrabold uppercase tracking-wide text-muted">Big quiz{topic.lastQuiz ? (topic.lastQuiz.passed ? " · Passed" : " · Try again") : allDone ? " · Ready" : " · Locked"}</p>
           <h2 className="font-display text-2xl font-bold leading-tight">Show what you know</h2>
-          <p className="text-sm font-bold text-muted">{quiz.questionCount} questions. You need {quiz.passPercent}% to open the next topic.{!allDone && " Finish all the parts first."}</p>
+          <p className="text-sm font-bold text-muted">{quiz.questionCount} questions. You need {quiz.passPercent}% to open the next topic.{!allDone && ` Finish ${total - doneCount} more ${total - doneCount === 1 ? "part" : "parts"} first.`}</p>
           {topic.lastQuiz && <span aria-label={`${stars} of 3 stars`} className="text-xl" style={{ color: "#ffd166" }}>{"★".repeat(stars)}<span style={{ opacity: 0.3 }}>{"★".repeat(3 - stars)}</span></span>}
           {allDone && carry && <p className="text-base font-extrabold" style={{ color: "var(--accent)" }}>Carry on: round {carry.round} of {carry.rounds}</p>}
           {allDone ? <Link className="btn btn-primary m-shine mt-auto !min-h-12 text-lg" to={`/lesson/${lesson.id}/quiz`}>▶ {carry ? "Carry on" : topic.lastQuiz ? "Try again" : "Start the big quiz"}</Link> : <span className="btn mt-auto !min-h-12 opacity-60" aria-disabled="true">🔒 Locked</span>}

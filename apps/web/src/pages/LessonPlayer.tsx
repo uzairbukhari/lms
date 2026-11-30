@@ -164,6 +164,7 @@ function Deck({ data, mode, lessonId, back, assetUrl, save, partOf }: {
   const [dir, setDir] = useState<"next" | "back">("next");
   const [theme] = useTheme();
   const [calm, setCalmOn] = useState(getCalm);
+  const [moreOpen, setMoreOpen] = useState(false);
   useEffect(() => { applyCalm(calm); }, [calm]);
   /** Each stop's heading, in order (stop 1 first). */
   const stopTitles = useMemo(() => {
@@ -377,12 +378,19 @@ function Deck({ data, mode, lessonId, back, assetUrl, save, partOf }: {
                 {speaking ? "⏸" : "🔊"}<span className="hidden min-[1100px]:inline"> {speaking ? "Stop" : "Listen"}</span>
               </button>
               <button type="button" className="btn !min-h-14 !px-4" onClick={() => { interacted.current = true; sfx("tap"); listen(); }} aria-label="Read this slide again">🔁<span className="hidden min-[1100px]:inline"> Again</span></button>
-              <button type="button" className="btn !min-h-14 !px-4" onClick={cycleSpeed} aria-label={`Voice speed: ${speedLabel}. Tap to change`}>{speedLabel === "Slow" ? "🐢" : speedLabel === "Fast" ? "🐇" : "🚶"}<span className="hidden min-[1100px]:inline"> {speedLabel}</span></button>
             </>
           )}
           {mode === "student" && <StuckButton lessonId={lessonId} slide={index} compact />}
-          <button type="button" className="btn !min-h-14 !px-4" onClick={toggleSound} aria-pressed={!soundOn} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>{soundOn ? "🔔" : "🔕"}</button>
-          <button type="button" className="btn !min-h-14 !px-4" onClick={() => { sfx("tap"); setCalm(!calm); setCalmOn(!calm); }} aria-pressed={calm} aria-label={calm ? "Calm mode is on: turn bouncy animation back on" : "Calm mode: gentler animation"} title="Calm mode">{calm ? "🍃" : "✨"}</button>
+          <div className="relative">
+            <button type="button" className="btn !min-h-14 !px-4" aria-haspopup="true" aria-expanded={moreOpen} onClick={() => { sfx("tap"); setMoreOpen((v) => !v); }} aria-label="Settings: voice speed, sound and calm mode">⚙<span className="hidden min-[1100px]:inline"> Settings</span></button>
+            {moreOpen && (
+              <div role="group" aria-label="Settings" className="card absolute bottom-full left-1/2 z-20 mb-2 flex -translate-x-1/2 gap-2 p-3">
+                <button type="button" className="btn !min-h-14 !px-4" onClick={cycleSpeed} aria-label={`Voice speed: ${speedLabel}. Tap to change`}>{speedLabel === "Slow" ? "🐢" : speedLabel === "Fast" ? "🐇" : "🚶"}<span className="hidden min-[1100px]:inline"> {speedLabel}</span></button>
+                <button type="button" className="btn !min-h-14 !px-4" onClick={toggleSound} aria-pressed={!soundOn} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>{soundOn ? "🔔" : "🔕"}</button>
+                <button type="button" className="btn !min-h-14 !px-4" onClick={() => { sfx("tap"); setCalm(!calm); setCalmOn(!calm); }} aria-pressed={calm} aria-label={calm ? "Calm mode is on: turn bouncy animation back on" : "Calm mode: gentler animation"} title="Calm mode">{calm ? "🍃" : "✨"}</button>
+              </div>
+            )}
+          </div>
         </div>
         <button type="button" className="btn btn-primary !min-h-16 shrink-0 !px-6 text-xl" onClick={() => go(index + 1)} disabled={index === last || (paced && index >= furthest && !ready)} aria-label={ready ? "Next slide" : "Next slide, available after listening"}>{ready ? <><span className="hidden sm:inline">Next </span>→</> : "⏳"}</button>
       </footer>
@@ -712,7 +720,7 @@ function CheckSlide({ slide }: { slide: Slide }) {
       <p className="text-[clamp(1.2rem,2vw,1.6rem)] font-bold text-muted">✋ Your turn!{slide.eyebrow ? ` · ${slide.eyebrow}` : ""}</p>
       <div className={`card relative flex flex-col gap-4 p-5 sm:p-8 ${state === "wrong" ? "shake" : ""} ${state === "correct" ? "card-win" : ""} ${bodyCls}`}>
         <button type="button" className="btn !min-h-14 self-start !px-5 text-lg" onClick={() => { sfx("tap"); speak(plain(q.prompt)); }}>🔊 Read it to me</button>
-        <QuestionView q={q} value={value} onChange={(v) => { setValue(v); setState("idle"); }} />
+        <QuestionView q={q} value={value} status={state} onChange={(v) => { setValue(v); setState("idle"); }} />
         <div className="flex flex-wrap items-center gap-3">
           <button ref={checkBtn} type="button" className={`btn btn-primary !min-h-20 !px-10 !text-2xl ${value !== undefined && state === "idle" ? "ready-wiggle" : ""}`} onClick={submit}>Check my answer ✔</button>
           {q.hint && state !== "correct" && <button type="button" className="btn !min-h-20 !px-8 !text-2xl" onClick={() => { sfx("tap"); setShowHint(true); }}>💡 Hint</button>}

@@ -2,22 +2,23 @@ import { SubjectPathPage } from "./pages/SubjectPath";
 import { TopicPage } from "./pages/TopicPage";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { AuthProvider, useAuth } from "./auth";
-import { AdminApp } from "./admin/AdminApp";
 import { Loader } from "./components/Loader";
 import { Splash, SCENES, DRAWN_SCENES, type SplashScene } from "./anim/Splash";
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { LessonPlayer } from "./pages/LessonPlayer";
 import { Login } from "./pages/Login";
-import { Cards } from "./pages/Cards";
-import { GamePlay } from "./pages/GamePlay";
-import { Growth } from "./pages/Growth";
-import { Revision } from "./pages/Revision";
-import { Rewards } from "./pages/Rewards";
-import { Teaser } from "./pages/Teaser";
-import { WordBook } from "./pages/WordBook";
-import { QuizPlayer } from "./pages/QuizPlayer";
-import { SemesterMap } from "./pages/SemesterMap";
 import { StudentHome } from "./pages/StudentHome";
+
+const AdminApp = lazy(() => import("./admin/AdminApp").then((m) => ({ default: m.AdminApp })));
+const SemesterMap = lazy(() => import("./pages/SemesterMap").then((m) => ({ default: m.SemesterMap })));
+const GamePlay = lazy(() => import("./pages/GamePlay").then((m) => ({ default: m.GamePlay })));
+const Cards = lazy(() => import("./pages/Cards").then((m) => ({ default: m.Cards })));
+const Growth = lazy(() => import("./pages/Growth").then((m) => ({ default: m.Growth })));
+const Revision = lazy(() => import("./pages/Revision").then((m) => ({ default: m.Revision })));
+const Rewards = lazy(() => import("./pages/Rewards").then((m) => ({ default: m.Rewards })));
+const Teaser = lazy(() => import("./pages/Teaser").then((m) => ({ default: m.Teaser })));
+const WordBook = lazy(() => import("./pages/WordBook").then((m) => ({ default: m.WordBook })));
+const QuizPlayer = lazy(() => import("./pages/QuizPlayer").then((m) => ({ default: m.QuizPlayer })));
 
 /** The splash plays once each time the app opens (a fresh page load), before the login screen. */
 let splashShown = false;
@@ -43,6 +44,7 @@ function StudentRoutes() {
   if (user === undefined) return <Loader label="Getting ready…" fullScreen />;
   if (user === null) return <Login />;
   return (
+    <Suspense fallback={<Loader label="Opening…" fullScreen />}>
     <Routes>
       <Route path="/lesson/:id" element={<LessonPlayer mode="student" />} />
       <Route path="/path/:courseId/:subject" element={<SubjectPathPage />} />
@@ -60,6 +62,7 @@ function StudentRoutes() {
       <Route path="/teaser" element={<Teaser />} />
       <Route path="*" element={<StudentHome />} />
     </Routes>
+    </Suspense>
   );
 }
 
@@ -67,10 +70,12 @@ export function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <Suspense fallback={<Loader label="Opening…" fullScreen />}>
         <Routes>
           <Route path="/admin/*" element={<AdminApp />} />
           <Route path="*" element={<StudentApp />} />
         </Routes>
+        </Suspense>
       </AuthProvider>
     </BrowserRouter>
   );
