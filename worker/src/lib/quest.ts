@@ -55,6 +55,19 @@ export async function learnedToday(db: D1Database, userId: string, since: string
   return !!p;
 }
 
+const DEPTH_ORDER: Record<string, number> = { recall: 0, apply: 1, reason: 2 };
+
+/**
+ * Keep practice in her sweet spot (roughly 75-85% right): a strong run on a part moves her to apply/reason questions,
+ * a shaky run goes back to recall, and anything in between keeps the authored order. Stable, so ties keep their order.
+ */
+export function chooseByLevel<T extends { depth?: string | null }>(questions: T[], accuracy: number | null): T[] {
+  if (accuracy === null || (accuracy >= 0.6 && accuracy < 0.85)) return questions;
+  const rank = (q: T) => DEPTH_ORDER[q.depth ?? "apply"] ?? 1;
+  const dir = accuracy >= 0.85 ? -1 : 1;
+  return questions.map((q, i) => ({ q, i })).sort((a, b) => dir * (rank(a.q) - rank(b.q)) || a.i - b.i).map((x) => x.q);
+}
+
 export type RememberStart = { ok: true; attempt: AttemptRow; quiz: QuizRow; resumed: boolean } | { ok: false; reason: "no_questions" };
 
 /** Begin (or resume) the Remember round for one part: up to three of its questions, rotating to a variant each time. */
@@ -67,7 +80,9 @@ export async function startRemember(db: D1Database, userId: string, lessonId: st
   const last = await db.prepare("SELECT COALESCE(MAX(attempt_number), 0) AS n FROM quiz_attempts WHERE user_id = ? AND scope_key = ?").bind(userId, scope).first<{ n: number }>();
   const number = (last?.n ?? 0) + 1;
   const bank = (await loadQuestions(db, quiz.id)).filter((q) => q.sub_lesson === subId);
-  const picked = pickForAttempt(bank, number + 1).slice(0, REMEMBER_SIZE);
+  const recent = await db.prepare("SELECT aa.is_correct AS ok FROM attempt_answers aa JOIN quiz_attempts a ON a.id = aa.attempt_id JOIN questions q ON q.id = aa.question_id WHERE a.user_id = ? AND a.lesson_id = ? AND q.sub_lesson = ? ORDER BY a.started_at DESC LIMIT 12").bind(userId, lessonId, subId).all<{ ok: number }>();
+  const accuracy = recent.results.length >= 4 ? recent.results.filter((r) => r.ok === 1).length / recent.results.length : null;
+  const picked = chooseByLevel(pickForAttempt(bank, number + 1), accuracy).slice(0, REMEMBER_SIZE);
   if (picked.length === 0) return { ok: false, reason: "no_questions" };
   const order = picked.map((q) => q.id);
   const id = crypto.randomUUID();

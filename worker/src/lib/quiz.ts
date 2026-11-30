@@ -6,7 +6,7 @@ import { gradeQuestion, type Response } from "@lms/schema";
 export type QuestionRow = {
   id: string; ref: string; position: number; type: string; prompt: string; media_json: string | null;
   options_json: string | null; answer_json: string; hint: string | null; explanation: string | null;
-  points: number; skill_tag: string | null; variant_of?: string | null; sub_lesson?: string | null;
+  points: number; skill_tag: string | null; variant_of?: string | null; sub_lesson?: string | null; depth?: string | null;
 };
 
 export type QuizRow = { id: string; kind: string; pass_percent: number; shuffle_questions: number; shuffle_options: number; max_attempts: number | null };
