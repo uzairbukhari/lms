@@ -29,4 +29,12 @@ describe("parent progress routes", () => {
     await env.DB.prepare("INSERT INTO class_members (class_id, user_id) VALUES ('c-prog', ?)").bind(id).run();
     expect(await names()).toContain("Loose Leaf");
   });
+
+  it("shows today's activity per student, only for students in a class", async () => {
+    const t = (await (await app.request("/api/admin/today", {}, env)).json()) as any;
+    const mine = t.students.find((x: any) => x.name === "Loose Leaf");
+    expect(mine).toBeTruthy();
+    expect(mine).toMatchObject({ partsToday: [], quizzesToday: [], rememberDone: false, nextLocked: null });
+    expect(t.students.map((x: any) => x.name)).not.toContain("Mia");
+  });
 });
