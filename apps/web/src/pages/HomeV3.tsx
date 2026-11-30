@@ -11,7 +11,7 @@ import { TEXT_SIZE_LABEL, getEasyFont, getTextSize, nextTextSize, setEasyFont, s
 import "./home-v3.css";
 
 export type UpNext = { kind: "carry" | "balance"; courseId: string; subject: string; lessonId: string } | null;
-export type Quest = { remember: { lessonId: string; subId: string; topic: string; part: string; daysAway: number } | null; dueCount: number; rememberDone: boolean; learnedToday: boolean; complete: boolean };
+export type Quest = { remember: { lessonId: string; subId: string; topic: string; part: string; daysAway: number } | null; dueCount: number; rememberDone: boolean; learnedToday: boolean; complete: boolean; together?: { done: number; target: number; reached: boolean; children: number } | null };
 type ExamRow = { id: string; title: string; maxAttempts: number | null; attemptsUsed: number; passed: boolean };
 
 const ICONS = {
@@ -120,6 +120,14 @@ export function HomeV3(p: {
           <DailyTile to="/teaser" icon="puzzle" bg="data-ai" title="Brain teaser" sub={p.teaser?.done ? "Done today" : "A new one today"} badge={p.teaser && !p.teaser.done ? 1 : undefined} />
           {openExam ? <DailyTile to={`/exam/${openExam.id}`} icon="exam" bg="maths" title="Exam" sub={openExam.title} badge={1} /> : <DailyTile to="/map" icon="map" bg="science" title="Journey map" sub="See your adventure" />}
         </div>
+
+        {p.quest?.together && (
+          <div className="hv3-together hv3-card" role="img" aria-label={`Team goal: ${Math.min(p.quest.together.done, p.quest.together.target)} of ${p.quest.together.target} this week`}>
+            <b>{p.quest.together.reached ? "Team goal reached! 🎉" : "Team goal this week"}</b>
+            <span className="hv3-tbar"><i style={{ width: `${Math.min(100, Math.round((100 * p.quest.together.done) / p.quest.together.target))}%` }} /></span>
+            <small>{Math.min(p.quest.together.done, p.quest.together.target)} / {p.quest.together.target} together</small>
+          </div>
+        )}
 
         <section className="hv3-subjects hv3-card" aria-labelledby="hv3-subj">
           <h2 id="hv3-subj">My subjects</h2>

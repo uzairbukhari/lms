@@ -3,7 +3,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import type { AppEnv } from "../env";
 import { assignedCourseIds, examsForCourses, openExamSemesters } from "../lib/exams";
-import { dueSkills, learnedToday, localDayStart, rememberDoneToday, startRemember } from "../lib/quest";
+import { dueSkills, learnedToday, localDayStart, rememberDoneToday, startRemember, togetherFor } from "../lib/quest";
 import { allTopicsPassed, blueprintIsCourse, grandScopeKey } from "../lib/grand";
 import { fail, parseBody } from "../lib/http";
 import { attemptDraft, attemptQuestions, attemptReview, saveDraft, startAttempt, submitAttempt, type AttemptRow, type QuizRow } from "../lib/quiz";
@@ -207,14 +207,15 @@ quizRoutes.get("/quest", async (c) => {
   const now = new Date();
   const since = localDayStart(now, c.env.TIMEZONE ?? "UTC");
   const vis = await visibleLessonsFor(c.env.DB, user.id, todayIn(c.env.TIMEZONE));
-  const [due, remembered, learned] = await Promise.all([
+  const [due, remembered, learned, together] = await Promise.all([
     dueSkills(c.env.DB, user.id, now, vis.lessons.map((l) => l.lessonId)),
     rememberDoneToday(c.env.DB, user.id, since),
     learnedToday(c.env.DB, user.id, since),
+    togetherFor(c.env.DB, now, c.env.TIMEZONE ?? "UTC"),
   ]);
   const remember = due[0] ?? null;
   const rememberOpen = !!remember && !remembered;
-  return c.json({ remember: rememberOpen ? remember : null, dueCount: due.length, rememberDone: remembered, learnedToday: learned, complete: !rememberOpen && learned });
+  return c.json({ remember: rememberOpen ? remember : null, dueCount: due.length, rememberDone: remembered, learnedToday: learned, complete: !rememberOpen && learned, together });
 });
 
 const rememberSchema = z.object({ lessonId: z.string().min(1).max(120), subId: z.string().min(1).max(120) });

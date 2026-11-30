@@ -1,3 +1,4 @@
+import { activeStudents } from "./digest";
 import { DAY_MS, REVIEW_GAP_DAYS, skillsFor, type SkillKey } from "./mastery";
 import { loadQuestions, pickForAttempt, type AttemptRow, type QuizRow } from "./quiz";
 
@@ -73,4 +74,31 @@ export async function startRemember(db: D1Database, userId: string, lessonId: st
   await db.prepare("INSERT INTO quiz_attempts (id, user_id, quiz_id, lesson_id, scope_key, attempt_number, mode, question_order) VALUES (?, ?, ?, ?, ?, ?, 'practice', ?)").bind(id, userId, quiz.id, lessonId, scope, number, JSON.stringify(order)).run();
   const attempt = await db.prepare("SELECT * FROM quiz_attempts WHERE id = ?").bind(id).first<AttemptRow>();
   return { ok: true, attempt: attempt as AttemptRow, quiz, resumed: false };
+}
+
+// Together challenge: one weekly goal that every child in the family adds to. It is a single shared bar, never a ranking.
+export const TOGETHER_PER_CHILD = 10;
+export type Together = { done: number; target: number; reached: boolean; children: number };
+
+/** UTC instant of local Monday 00:00 this week, as a D1 timestamp. */
+export function localWeekStart(now: Date, timeZone: string): string {
+  const day = new Intl.DateTimeFormat("en-US", { timeZone, weekday: "short" }).format(now);
+  const back = ({ Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 } as Record<string, number>)[day] ?? 0;
+  return localDayStart(new Date(now.getTime() - back * DAY_MS), timeZone);
+}
+
+/** Parts learned plus quizzes finished this week by all children in a class. Null when there is only one child (nobody to team up with). */
+export async function togetherFor(db: D1Database, now: Date, timeZone: string): Promise<Together | null> {
+  const kids = await activeStudents(db);
+  if (kids.length < 2) return null;
+  const since = localWeekStart(now, timeZone);
+  const marks = kids.map(() => "?").join(",");
+  const ids = kids.map((k) => k.id);
+  const [parts, quizzes] = await Promise.all([
+    db.prepare(`SELECT COUNT(*) AS n FROM sub_lesson_progress WHERE viewed = 1 AND updated_at >= ? AND user_id IN (${marks})`).bind(since, ...ids).first<{ n: number }>(),
+    db.prepare(`SELECT COUNT(*) AS n FROM quiz_attempts WHERE status = 'submitted' AND submitted_at >= ? AND user_id IN (${marks})`).bind(since, ...ids).first<{ n: number }>(),
+  ]);
+  const done = (parts?.n ?? 0) + (quizzes?.n ?? 0);
+  const target = TOGETHER_PER_CHILD * kids.length;
+  return { done, target, reached: done >= target, children: kids.length };
 }

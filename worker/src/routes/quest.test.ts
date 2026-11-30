@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { app } from "../index";
 import type { Bindings } from "../env";
-import { localDayStart } from "../lib/quest";
+import { localDayStart, localWeekStart, togetherFor } from "../lib/quest";
 import { createTestEnv } from "../../test/db";
 import { lessonFixture } from "../../test/fixtures";
 
@@ -66,5 +66,17 @@ describe("daily quest", () => {
     expect(after.remember).toBeNull();
     expect(after.rememberDone).toBe(true);
     expect(after.complete).toBe(true);
+  });
+});
+
+describe("team goal", () => {
+  it("starts the week on Monday in local time", () => {
+    // Wednesday 2 Dec 2026 in Karachi -> Monday 30 Nov 00:00 local = 29 Nov 19:00 UTC
+    expect(localWeekStart(new Date("2026-12-02T10:00:00Z"), "Asia/Karachi")).toBe("2026-11-29 19:00:00");
+    expect(localWeekStart(new Date("2026-12-06T10:00:00Z"), "UTC")).toBe("2026-11-30 00:00:00");
+  });
+  it("needs at least two children in classes", async () => {
+    await env.DB.prepare("DELETE FROM class_members").run();
+    expect(await togetherFor(env.DB, new Date(), "UTC")).toBeNull();
   });
 });
