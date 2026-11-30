@@ -13,9 +13,13 @@ export const TOKEN_MODEL_DEFAULT = "@cf/meta/llama-3.1-8b-instruct";
 const DEFAULT_TOKEN_RATE = TOKEN_RATES[TOKEN_MODEL_DEFAULT] as { inPerM: number; outPerM: number };
 const SPEECH_NEURONS_PER_1K_CHARS: Record<string, number> = { "@cf/deepgram/aura-2-en": 2_727, "@cf/deepgram/aura-1": 1_364 };
 
-export type UsageKind = "hint" | "explain" | "narration" | "define";
+export type UsageKind = "hint" | "explain" | "narration" | "define" | "listen";
+/** Speech to text is billed per second of audio (`characters` holds the seconds for these models). */
+const LISTEN_NEURONS_PER_SEC: Record<string, number> = { "@cf/openai/whisper-tiny-en": 8.2 / 60 };
 
 export function neuronsFor(model: string, u: { inputTokens?: number; outputTokens?: number; characters?: number }): number {
+  const listen = LISTEN_NEURONS_PER_SEC[model];
+  if (listen !== undefined) return (u.characters ?? 0) * listen;
   const speech = SPEECH_NEURONS_PER_1K_CHARS[model];
   if (speech !== undefined) return ((u.characters ?? 0) / 1000) * speech;
   const r = TOKEN_RATES[model] ?? DEFAULT_TOKEN_RATE;

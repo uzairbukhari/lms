@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { AppEnv } from "../env";
 import { AI_MODEL, DEFAULT_DAILY_CAP, definePrompt, explainPrompt, hintPrompt, leaksAnswer, runModel, sha, takeDailyAllowance } from "../lib/ai";
 import { canSpend, TEXT_CALL_ESTIMATE } from "../lib/budget";
+import { recordUsage } from "../lib/usage";
 import { fail, parseBody } from "../lib/http";
 import type { AttemptRow, QuestionRow } from "../lib/quiz";
 import { narrate } from "../lib/tts";
@@ -169,4 +170,31 @@ aiRoutes.post("/ai/define", async (c) => {
   await c.env.SESSIONS.put(key, text, { expirationTtl: 30 * 24 * 3600 });
   await log(c.env.DB, user.id, null, "define", AI_MODEL, text, false, { cacheKey: key, detail });
   return c.json({ word, meaning: text, source: "ai" });
+});
+
+// Speak an answer: a short recording is turned into text she can check and edit before she submits. Fixed use, no chat.
+export const LISTEN_MODEL = "@cf/openai/whisper-tiny-en";
+const MAX_AUDIO_BYTES = 1_500_000;
+const LISTEN_PER_DAY = 40;
+
+aiRoutes.post("/ai/listen", async (c) => {
+  const user = c.get("user");
+  if (!c.env.AI) return fail(c, 503, "voice_off", "Speaking is not available right now. Type your answer instead.");
+  const audio = new Uint8Array(await c.req.arrayBuffer());
+  if (audio.byteLength < 1000) return fail(c, 400, "too_short", "I did not hear anything. Try again.");
+  if (audio.byteLength > MAX_AUDIO_BYTES) return fail(c, 400, "too_long", "That was too long. Try a shorter answer.");
+  if (!(await canSpend(c.env.DB, 5)) || !(await takeDailyAllowance(c.env.SESSIONS, `listen:${user.id}`, todayIn(c.env.TIMEZONE), LISTEN_PER_DAY))) {
+    return fail(c, 429, "voice_limit", "No more speaking for today. Type your answer instead.");
+  }
+  try {
+    const out = (await c.env.AI.run(LISTEN_MODEL as never, { audio: [...audio] } as never)) as { text?: unknown };
+    const seconds = Math.max(1, Math.round(audio.byteLength / 6000));
+    await recordUsage(c.env.DB, { kind: "listen", model: LISTEN_MODEL, userId: user.id, characters: seconds });
+    const text = typeof out?.text === "string" ? out.text.replace(/\s+/g, " ").trim().slice(0, 300) : "";
+    if (!text) return fail(c, 422, "nothing_heard", "I did not catch that. Try again, a little louder.");
+    return c.json({ text });
+  } catch (e) {
+    console.error("whisper failed", e);
+    return fail(c, 502, "voice_failed", "I could not listen just now. Type your answer instead.");
+  }
 });
