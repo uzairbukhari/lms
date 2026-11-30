@@ -126,7 +126,7 @@
     },
     {
      "type": "text",
-     "markdown": "A robot does exactly what we tell it. These are **instructions**.\n\n**Forward** moves one square. **Turn** changes the way it faces.",
+     "markdown": "A robot does exactly what we tell it: **instructions**. **Forward** moves one square. **Turn** changes direction.",
      "say": "Meet our robot. It cannot think for itself. It only does exactly what we tell it, one instruction at a time. The robot wants to reach the star in the corner. We can say forward, to move one square. Or turn, to face a new way. Watch the robot walk along the top row."
     },
     {
@@ -263,7 +263,7 @@
     },
     {
      "type": "text",
-     "markdown": "An **algorithm** is a list of clear steps in the right **order**.\n\nMuddle the order and it does not work!",
+     "markdown": "An **algorithm** is clear steps in the right **order**. Muddle it and it fails!",
      "say": "A list of clear steps, in the right order, is called an algorithm. You use algorithms every day without noticing. Think about making a sandwich. First the bread, then the cheese, then the top slice. If we muddle the order, we get a very silly sandwich!"
     },
     {
@@ -1237,11 +1237,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Turn"
+      "text": "Turn",
+      "feedback": "Turn changes the way it faces, not its place."
      },
      {
       "id": "b",
-      "text": "Loop"
+      "text": "Loop",
+      "feedback": "A loop repeats steps. Forward moves one square."
      },
      {
       "id": "c",
@@ -1449,11 +1451,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, any order works"
+      "text": "Yes, any order works",
+      "feedback": "Order matters in an algorithm."
      },
      {
       "id": "b",
-      "text": "Only when it is sunny"
+      "text": "Only when it is sunny",
+      "feedback": "Weather does not change the order."
      },
      {
       "id": "c",
@@ -1537,7 +1541,8 @@
     "options": [
      {
       "id": "a",
-      "text": "A crayon"
+      "text": "A crayon",
+      "feedback": "A crayon does not repeat steps."
      },
      {
       "id": "b",
@@ -1545,7 +1550,8 @@
      },
      {
       "id": "c",
-      "text": "A bug"
+      "text": "A bug",
+      "feedback": "A bug is a mistake, not a helper."
      }
     ],
     "answer": [
@@ -1564,7 +1570,8 @@
     "options": [
      {
       "id": "a",
-      "text": "The star is blue"
+      "text": "The star is blue",
+      "feedback": "The colour of the star is not the bug."
      },
      {
       "id": "b",
@@ -1572,7 +1579,8 @@
      },
      {
       "id": "c",
-      "text": "The robot is happy"
+      "text": "The robot is happy",
+      "feedback": "The robot's mood is not the bug."
      }
     ],
     "answer": [
@@ -1604,7 +1612,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Nothing was wrong"
+      "text": "Nothing was wrong",
+      "feedback": "Something was wrong. A step was missing."
      },
      {
       "id": "b",
@@ -1612,7 +1621,8 @@
      },
      {
       "id": "c",
-      "text": "The toaster was too cold"
+      "text": "The toaster was too cold",
+      "feedback": "The toaster was fine. A step was missing."
      }
     ],
     "answer": [
@@ -1675,7 +1685,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, there is only one way"
+      "text": "Yes, there is only one way",
+      "feedback": "There is more than one way."
      },
      {
       "id": "b",
@@ -1683,7 +1694,8 @@
      },
      {
       "id": "c",
-      "text": "No, robots cannot reach stars"
+      "text": "No, robots cannot reach stars",
+      "feedback": "Robots can take different routes."
      }
     ],
     "answer": [
@@ -1702,7 +1714,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Nothing goes wrong"
+      "text": "Nothing goes wrong",
+      "feedback": "Something goes wrong. The order is wrong."
      },
      {
       "id": "b",
@@ -1710,7 +1723,8 @@
      },
      {
       "id": "c",
-      "text": "The toaster gets hungry"
+      "text": "The toaster gets hungry",
+      "feedback": "The toast will not work. The order is wrong."
      }
     ],
     "answer": [
@@ -1729,11 +1743,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Robots hate stars"
+      "text": "Robots hate stars",
+      "feedback": "Robots do not hate stars."
      },
      {
       "id": "b",
-      "text": "Robots only need one word"
+      "text": "Robots only need one word",
+      "feedback": "One word is not enough. A robot needs exact steps."
      },
      {
       "id": "c",
@@ -1756,7 +1772,8 @@
     "options": [
      {
       "id": "a",
-      "text": "It is too short"
+      "text": "It is too short",
+      "feedback": "It is not too short. It is too vague."
      },
      {
       "id": "b",
@@ -1764,7 +1781,8 @@
      },
      {
       "id": "c",
-      "text": "Robots do not like talking"
+      "text": "Robots do not like talking",
+      "feedback": "The robot needs clear steps, not talking."
      }
     ],
     "answer": [
@@ -2028,11 +2046,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Up"
+      "text": "Up",
+      "feedback": "Turning right from right faces down, not up."
      },
      {
       "id": "b",
-      "text": "Left"
+      "text": "Left",
+      "feedback": "Turning right from right does not face left."
      },
      {
       "id": "c",
@@ -2055,7 +2075,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Wash the plate"
+      "text": "Wash the plate",
+      "feedback": "Washing the plate does not make a sandwich."
      },
      {
       "id": "b",
@@ -2063,7 +2084,8 @@
      },
      {
       "id": "c",
-      "text": "Sing a song"
+      "text": "Sing a song",
+      "feedback": "Singing is not a sandwich step."
      }
     ],
     "answer": [
@@ -2082,11 +2104,13 @@
     "options": [
      {
       "id": "a",
-      "text": "A star"
+      "text": "A star",
+      "feedback": "A star is the goal, not an instruction."
      },
      {
       "id": "b",
-      "text": "A loop"
+      "text": "A loop",
+      "feedback": "A loop repeats steps."
      },
      {
       "id": "c",
@@ -2110,7 +2134,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Falls asleep"
+      "text": "Falls asleep",
+      "feedback": "Forward does not make a robot sleep."
      },
      {
       "id": "b",
@@ -2118,7 +2143,8 @@
      },
      {
       "id": "c",
-      "text": "Sings a song"
+      "text": "Sings a song",
+      "feedback": "Forward does not make a robot sing."
      }
     ],
     "answer": [
@@ -2502,11 +2528,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, any order works"
+      "text": "Yes, any order works",
+      "feedback": "Order matters in an algorithm."
      },
      {
       "id": "b",
-      "text": "Only for robots"
+      "text": "Only for robots",
+      "feedback": "Order matters for everything, not only robots."
      },
      {
       "id": "c",
@@ -2530,7 +2558,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Only on Fridays"
+      "text": "Only on Fridays",
+      "feedback": "The top slice does not go on first on any day."
      },
      {
       "id": "b",
@@ -2538,7 +2567,8 @@
      },
      {
       "id": "c",
-      "text": "Yes, it makes no difference"
+      "text": "Yes, it makes no difference",
+      "feedback": "Order makes a difference."
      }
     ],
     "answer": [
@@ -2684,7 +2714,8 @@
     "options": [
      {
       "id": "a",
-      "text": "A star"
+      "text": "A star",
+      "feedback": "A star is the goal."
      },
      {
       "id": "b",
@@ -2692,7 +2723,8 @@
      },
      {
       "id": "c",
-      "text": "A bug"
+      "text": "A bug",
+      "feedback": "A bug is a mistake."
      }
     ],
     "answer": [
@@ -2712,7 +2744,8 @@
     "options": [
      {
       "id": "a",
-      "text": "A bug"
+      "text": "A bug",
+      "feedback": "A bug is a mistake."
      },
      {
       "id": "b",
@@ -2720,7 +2753,8 @@
      },
      {
       "id": "c",
-      "text": "A crayon"
+      "text": "A crayon",
+      "feedback": "A crayon does not repeat steps."
      }
     ],
     "answer": [
@@ -2740,7 +2774,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Turn the robot off"
+      "text": "Turn the robot off",
+      "feedback": "Turning it off does not fix it."
      },
      {
       "id": "b",
@@ -2748,7 +2783,8 @@
      },
      {
       "id": "c",
-      "text": "Take away the star"
+      "text": "Take away the star",
+      "feedback": "Do not take away the star. Fix the steps."
      }
     ],
     "answer": [
@@ -2768,7 +2804,8 @@
     "options": [
      {
       "id": "a",
-      "text": "There is one forward missing"
+      "text": "There is one forward missing",
+      "feedback": "One forward is not missing. There is one too many."
      },
      {
       "id": "b",
@@ -2776,7 +2813,8 @@
      },
      {
       "id": "c",
-      "text": "The star is blue"
+      "text": "The star is blue",
+      "feedback": "The star is not the problem. There is one forward too many."
      }
     ],
     "answer": [
@@ -2824,7 +2862,8 @@
     "options": [
      {
       "id": "a",
-      "text": "The toast was perfect"
+      "text": "The toast was perfect",
+      "feedback": "The toast was not perfect. A step was missing."
      },
      {
       "id": "b",
@@ -2832,7 +2871,8 @@
      },
      {
       "id": "c",
-      "text": "The toaster flew"
+      "text": "The toaster flew",
+      "feedback": "The toast was not about the toaster."
      }
     ],
     "answer": [
@@ -2852,11 +2892,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Nothing is wrong"
+      "text": "Nothing is wrong",
+      "feedback": "Something is wrong. A step is missing."
      },
      {
       "id": "b",
-      "text": "The cup is too big"
+      "text": "The cup is too big",
+      "feedback": "The cup size is not the problem."
      },
      {
       "id": "c",
@@ -2957,11 +2999,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, only one route works"
+      "text": "Yes, only one route works",
+      "feedback": "There is more than one route."
      },
      {
       "id": "b",
-      "text": "No, robots cannot move"
+      "text": "No, robots cannot move",
+      "feedback": "Robots can move."
      },
      {
       "id": "c",
@@ -2985,7 +3029,8 @@
     "options": [
      {
       "id": "a",
-      "text": "The socks get happy"
+      "text": "The socks get happy",
+      "feedback": "The socks do not get happy. The order is wrong."
      },
      {
       "id": "b",
@@ -2993,7 +3038,8 @@
      },
      {
       "id": "c",
-      "text": "Nothing goes wrong"
+      "text": "Nothing goes wrong",
+      "feedback": "Something goes wrong. The order is wrong."
      }
     ],
     "answer": [
@@ -3013,11 +3059,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Robots guess very well"
+      "text": "Robots guess very well",
+      "feedback": "Robots do not guess."
      },
      {
       "id": "b",
-      "text": "Robots read minds"
+      "text": "Robots read minds",
+      "feedback": "Robots cannot read minds."
      },
      {
       "id": "c",
@@ -3041,7 +3089,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Robots only move at night"
+      "text": "Robots only move at night",
+      "feedback": "Time of day is not the reason."
      },
      {
       "id": "b",
@@ -3049,7 +3098,8 @@
      },
      {
       "id": "c",
-      "text": "It has too many words"
+      "text": "It has too many words",
+      "feedback": "The problem is it is vague."
      }
     ],
     "answer": [
@@ -3322,7 +3372,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Down"
+      "text": "Down",
+      "feedback": "Turning left from right faces up."
      },
      {
       "id": "b",
@@ -3330,7 +3381,8 @@
      },
      {
       "id": "c",
-      "text": "Right"
+      "text": "Right",
+      "feedback": "Turning left changes the direction."
      }
     ],
     "answer": [
@@ -3350,7 +3402,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Open the window"
+      "text": "Open the window",
+      "feedback": "Opening a window is not for brushing teeth."
      },
      {
       "id": "b",
@@ -3358,7 +3411,8 @@
      },
      {
       "id": "c",
-      "text": "Play a game"
+      "text": "Play a game",
+      "feedback": "Playing a game is not a step."
      }
     ],
     "answer": [
