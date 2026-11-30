@@ -165,6 +165,16 @@ function Deck({ data, mode, lessonId, back, assetUrl, save, partOf }: {
   const [theme] = useTheme();
   const [calm, setCalmOn] = useState(getCalm);
   const [moreOpen, setMoreOpen] = useState(false);
+  // "Show me another way": the slide's own text, explained again in different words (cached on the server, never a chat).
+  const [another, setAnother] = useState<{ index: number; text: string | null } | null>(null);
+  const askAnother = () => {
+    sfx("tap");
+    const at = index;
+    setAnother({ index: at, text: null });
+    api<{ text: string }>("/api/ai/another-way", { method: "POST", body: { lessonId, text: slide.narration } })
+      .then((r) => { setAnother((cur) => (cur?.index === at ? { index: at, text: r.text } : cur)); })
+      .catch(() => setAnother((cur) => (cur?.index === at ? { index: at, text: "Let's go slowly. Press Listen to hear it again, then read one line at a time." } : cur)));
+  };
   useEffect(() => { applyCalm(calm); }, [calm]);
   /** Each stop's heading, in order (stop 1 first). */
   const stopTitles = useMemo(() => {
@@ -369,6 +379,14 @@ function Deck({ data, mode, lessonId, back, assetUrl, save, partOf }: {
 
       {bubble && <WordBubble pressed={bubble.pressed} state={bubble.state} canSpeak={speechSupported()} onSpeak={() => speak(`${bubble.pressed.word}. ${bubble.state.status === "ready" ? bubble.state.meaning : ""}`)} onClose={closeBubble} />}
 
+      {another && another.index === index && (
+        <section role="status" aria-live="polite" className="card mb-2 ml-28 mr-3 flex flex-wrap items-center gap-3 p-4 text-[clamp(1.2rem,2vw,1.6rem)] font-bold sm:mr-6">
+          <span aria-hidden="true" className="text-3xl">💬</span>
+          <span className="min-w-0 flex-1">{another.text ?? "Thinking of another way…"}</span>
+          {another.text && speechSupported() && <button type="button" className="btn !min-h-12 !px-4" onClick={() => { sfx("tap"); speak(another.text ?? ""); }}>🔊 Listen</button>}
+          <button type="button" className="btn !min-h-12 !px-4" onClick={() => setAnother(null)} aria-label="Close">✕</button>
+        </section>
+      )}
       <footer className="flex items-center gap-2 overflow-hidden border-t-2 border-line bg-surface px-3 py-3 sm:gap-4 sm:px-6">
         <button type="button" className="btn !min-h-16 shrink-0 !px-5 text-xl" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide">← <span className="hidden sm:inline">Back</span></button>
         <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-2 [&>.btn]:shrink-0">
@@ -381,6 +399,9 @@ function Deck({ data, mode, lessonId, back, assetUrl, save, partOf }: {
             </>
           )}
           {mode === "student" && <StuckButton lessonId={lessonId} slide={index} compact />}
+          {mode === "student" && (slide.kind === "content" || slide.kind === "explain") && slide.narration.length >= 12 && (
+            <button type="button" className="btn !min-h-14 !px-4" onClick={askAnother} aria-label="Show me another way to understand this slide">💬<span className="hidden min-[1100px]:inline"> Another way</span></button>
+          )}
           <div className="relative">
             <button type="button" className="btn !min-h-14 !px-4" aria-haspopup="true" aria-expanded={moreOpen} onClick={() => { sfx("tap"); setMoreOpen((v) => !v); }} aria-label="Settings: voice speed, sound and calm mode">⚙<span className="hidden min-[1100px]:inline"> Settings</span></button>
             {moreOpen && (
@@ -696,8 +717,22 @@ function CheckSlide({ slide }: { slide: Slide }) {
   const [value, setValue] = useState<Response>(undefined);
   const [state, setState] = useState<"idle" | "correct" | "wrong">("idle");
   const [showHint, setShowHint] = useState(false);
+  // Hint ladder: 1 a nudge, 2 cross out two wrong answers, 3 show me how (the worked explanation). Each step is a button she chooses.
+  const [crossed, setCrossed] = useState<string[]>([]);
+  const [shown, setShown] = useState(false);
   const checkBtn = useRef<HTMLButtonElement>(null);
   const [party, setParty] = useState(0);
+  const mcq = q.type === "multiple_choice" ? q : null;
+  const canCross = !!mcq && mcq.options.length >= 3;
+  const crossTwo = () => {
+    // Keep the right answer and one wrong one; cross out the others (at most two), so it stays a real choice.
+    if (!mcq) return;
+    const right = new Set(mcq.answer);
+    const picked = Array.isArray(value) ? value[0] : undefined;
+    const wrong = mcq.options.filter((o) => !right.has(o.id) && o.id !== picked);
+    setCrossed(wrong.slice(0, Math.min(2, Math.max(0, mcq.options.length - 2))).map((o) => o.id));
+  };
+  const pickedFeedback = state === "wrong" && mcq && Array.isArray(value) ? mcq.options.find((o) => o.id === value[0])?.feedback : undefined;
   const submit = () => {
     const ok = gradeQuestion(q, value).correct;
     partCtx?.record(q.prompt, ok);
@@ -720,16 +755,19 @@ function CheckSlide({ slide }: { slide: Slide }) {
       <p className="text-[clamp(1.2rem,2vw,1.6rem)] font-bold text-muted">✋ Your turn!{slide.eyebrow ? ` · ${slide.eyebrow}` : ""}</p>
       <div className={`card relative flex flex-col gap-4 p-5 sm:p-8 ${state === "wrong" ? "shake" : ""} ${state === "correct" ? "card-win" : ""} ${bodyCls}`}>
         <button type="button" className="btn !min-h-14 self-start !px-5 text-lg" onClick={() => { sfx("tap"); speak(plain(q.prompt)); }}>🔊 Read it to me</button>
-        <QuestionView q={q} value={value} status={state} onChange={(v) => { setValue(v); setState("idle"); }} />
+        <QuestionView q={q} value={value} status={state} crossed={crossed} onChange={(v) => { setValue(v); setState("idle"); }} />
         <div className="flex flex-wrap items-center gap-3">
           <button ref={checkBtn} type="button" className={`btn btn-primary !min-h-20 !px-10 !text-2xl ${value !== undefined && state === "idle" ? "ready-wiggle" : ""}`} onClick={submit}>Check my answer ✔</button>
-          {q.hint && state !== "correct" && <button type="button" className="btn !min-h-20 !px-8 !text-2xl" onClick={() => { sfx("tap"); setShowHint(true); }}>💡 Hint</button>}
+          {q.hint && !showHint && state !== "correct" && <button type="button" className="btn !min-h-20 !px-8 !text-2xl" onClick={() => { sfx("tap"); setShowHint(true); }}>💡 Hint</button>}
+          {canCross && (showHint || !q.hint) && crossed.length === 0 && state !== "correct" && <button type="button" className="btn !min-h-20 !px-8 !text-2xl" onClick={() => { sfx("tap"); crossTwo(); }}>✂️ Cross out two</button>}
+          {q.explanation && !shown && state !== "correct" && (showHint || !q.hint) && (crossed.length > 0 || !canCross) && <button type="button" className="btn !min-h-20 !px-8 !text-2xl" onClick={() => { sfx("tap"); setShown(true); speak(plain(q.explanation ?? "")); }}>👀 Show me how</button>}
         </div>
         {showHint && q.hint && <p role="note" className={`text-xl ${state === "wrong" ? "hint-glow" : ""}`}>💡 {q.hint}</p>}
+        {shown && q.explanation && <p role="note" className="text-xl">👀 Here is how it works: {q.explanation} Now try it yourself!</p>}
         {party > 0 && <Burst key={party} />}
         <p role="status" aria-live="polite" className="text-[clamp(1.5rem,2.6vw,2.2rem)] font-extrabold">
           {state === "correct" && <span className="pop-in inline-block">🎉 Yes! {q.explanation}</span>}
-          {state === "wrong" && <span className="pop-in inline-block">🤔 Nearly! Have another go, you can do it!</span>}
+          {state === "wrong" && <span className="pop-in inline-block">🤔 {pickedFeedback ? `${pickedFeedback} Have another go!` : "Nearly! Have another go, you can do it!"}</span>}
         </p>
       </div>
     </>

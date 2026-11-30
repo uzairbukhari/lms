@@ -8,6 +8,7 @@ import { fail, parseBody } from "../lib/http";
 import type { AttemptRow, QuestionRow } from "../lib/quiz";
 import { narrate } from "../lib/tts";
 import { todayIn, visibleLessonsFor } from "../lib/visibility";
+import { ANOTHER_WAY_FALLBACK, anotherWayPrompt, squash, textIsFromLesson } from "../lib/anotherWay";
 import { requireStudent } from "../middleware/auth";
 
 /** Optional AI help inside a quiz. Fixed prompts only: there is no free-form chat. Always falls back to the stored text. */
@@ -96,6 +97,36 @@ aiRoutes.post("/ai/explain", async (c) => {
   await c.env.SESSIONS.put(key, text, { expirationTtl: 7 * 24 * 3600 });
   await log(c.env.DB, user.id, question.id, "explain", AI_MODEL, text, false, { cacheKey: key });
   return c.json({ explanation: text, source: "ai" });
+});
+
+// --- Show me another way -------------------------------------------------------------------------
+
+const ANOTHER_WAY_DAILY_CAP = 20;
+
+aiRoutes.post("/ai/another-way", async (c) => {
+  const user = c.get("user");
+  const { lessonId, text } = await parseBody(c, z.object({ lessonId: z.string().max(80), text: z.string().min(12).max(700) }));
+  const vis = await visibleLessonsFor(c.env.DB, user.id, todayIn(c.env.TIMEZONE));
+  if (!vis.lessons.some((l) => l.lessonId === lessonId)) return fail(c, 404, "not_found");
+  const row = await c.env.DB.prepare("SELECT subject_id AS subject, source_json FROM lessons WHERE id = ?").bind(lessonId).first<{ subject: string; source_json: string }>();
+  if (!row || !textIsFromLesson(row.source_json, text)) return fail(c, 404, "not_found");
+
+  const stat = (why: string) => c.json({ text: ANOTHER_WAY_FALLBACK, source: "static", why });
+  if (user.isTest) return stat("test");
+  const key = `ai:another:v1:${lessonId}:${(await sha(squash(text))).slice(0, 24)}`;
+  const detail = `Another way: ${text.slice(0, 80)}`;
+  if (await isBlocked(c.env.SESSIONS, key)) return stat("blocked");
+  const cached = await c.env.SESSIONS.get(key);
+  if (cached) {
+    await log(c.env.DB, user.id, null, "define", AI_MODEL, cached, true, { cacheKey: key, detail });
+    return c.json({ text: cached, source: "ai" });
+  }
+  if (!c.env.AI || !(await canSpend(c.env.DB, TEXT_CALL_ESTIMATE)) || !(await takeDailyAllowance(c.env.SESSIONS, `another:${user.id}`, todayIn(c.env.TIMEZONE), ANOTHER_WAY_DAILY_CAP))) return stat("limit");
+  const out = await runModel(c.env.AI, anotherWayPrompt(text, row.subject), { db: c.env.DB, userId: user.id, kind: "define" });
+  if (!out) return stat("failed");
+  await c.env.SESSIONS.put(key, out, { expirationTtl: 30 * 24 * 3600 });
+  await log(c.env.DB, user.id, null, "define", AI_MODEL, out, false, { cacheKey: key, detail });
+  return c.json({ text: out, source: "ai" });
 });
 
 // --- Long-press word help ------------------------------------------------------------------------

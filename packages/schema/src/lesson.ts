@@ -11,7 +11,8 @@ export const SCHEMA_VERSION_V3 = "3.0" as const;
 const shortId = z.string().regex(/^[A-Za-z0-9_-]{1,24}$/, "Use letters, numbers, - or _ (max 24 characters)");
 const line = (max: number) => z.string().trim().min(1, "Cannot be empty").max(max, `Keep this under ${max} characters`);
 const longText = (max: number) => z.string().trim().min(1, "Cannot be empty").max(max);
-const optionSchema = z.object({ id: shortId, text: line(200) });
+/** `feedback` (optional) is shown to the child only after she picks this option and it is wrong: why it is not right. */
+const optionSchema = z.object({ id: shortId, text: line(200), feedback: line(200).optional() });
 
 // --- Questions ------------------------------------------------------------------------------------
 

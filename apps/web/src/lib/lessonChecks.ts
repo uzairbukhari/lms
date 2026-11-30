@@ -20,6 +20,14 @@ export function lessonChecks(file: Record<string, any>): Check[] {
   const noVariant = mains.filter((q) => q.ref && !all.some((v) => v.variant_of === q.ref)).length;
   add(noVariant === 0, "Every question has a retake variant", `${noVariant} question${noVariant === 1 ? " has" : "s have"} no retake variant, so a retake repeats it`);
   if (parts.length) add(parts.length >= 3, `${parts.length} parts to explore`, `Only ${parts.length} part${parts.length === 1 ? "" : "s"}`);
+  // Young learners get overwhelmed by walls of text: flag text blocks over 15 words for the 6-8 and 7-8 bands.
+  const band = String(file.lesson?.age_band ?? "");
+  const top = Number(band.split("-")[1] ?? 99);
+  if (top <= 8) {
+    const blocks: { markdown?: string }[] = [...(file.blocks ?? []), ...(file.sub_lessons ?? []).flatMap((p: any) => p.blocks ?? [])].filter((b: any) => b?.type === "text");
+    const long = blocks.filter((b) => (b.markdown ?? "").split(/\s+/).filter(Boolean).length > 15).length;
+    add(long === 0, "Text blocks are short enough for this age", `${long} text block${long === 1 ? " has" : "s have"} more than 15 words (young learners get overwhelmed; split or narrate)`);
+  }
   add(!!file.lesson?.success_criteria?.length, "Has “I can” success criteria", "No “I can” success criteria yet");
   return out;
 }
