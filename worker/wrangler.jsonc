@@ -31,8 +31,11 @@
   "kv_namespaces": [{ "binding": "SESSIONS", "id": "22d48e3293d2496d881ef662ad96200e" }],
 
   // Weekly backup of the database to R2 (Sundays 03:00 UTC). See src/lib/backup.ts.
-  "triggers": { "crons": ["0 3 * * SUN", "0 14 * * SUN"] },
+  "triggers": { "crons": ["0 3 * * SUN", "0 6 * * SAT"] },
 
   // Workers AI for hints and explanations (docs/PLAN.md section 4b).
-  "ai": { "binding": "AI" }
+  "ai": { "binding": "AI" },
+  // Weekly summary email (docs/DIGEST_EMAIL.md)
+  "send_email": [{ "name": "DIGEST_EMAIL", "destination_address": "suzairbukhari@gmail.com" }],
+  "vars": { "DIGEST_TO": "suzairbukhari@gmail.com", "DIGEST_FROM": "learning@sipwise.trade" }
 }
