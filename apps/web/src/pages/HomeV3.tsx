@@ -77,6 +77,7 @@ export function HomeV3(p: {
             </button>
             {menu && (
               <nav className="hv3-menu hv3-card" aria-label="Me" onClick={(e) => { if (!(e.target as HTMLElement).closest("[data-keep-open]")) setMenu(false); }}>
+                <Link to="/collection"><Ico n="star" size={24} /> My collection</Link>
                 <Link to="/growth"><Ico n="grow" size={24} /> My growth</Link>
                 <Link to="/rewards"><Ico n="bag" size={24} /> Stickers and shop{p.rewards ? ` · ${p.rewards.points.balance}` : ""}</Link>
                 {p.cards && p.cards.words > 0 && <Link to="/words"><Ico n="book" size={24} /> My word book ({p.cards.words})</Link>}

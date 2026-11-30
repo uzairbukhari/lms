@@ -8,6 +8,7 @@ import { useCrumb } from "../Shell";
 import { Avatar, Badge, Button, Card, EmptyState, ErrorNote, PageHeader, pct, Skeleton, StatTile, Tabs, ago, useFeedback, useLoad } from "../ui";
 
 type Tab = "overview" | "lessons" | "card" | "skills" | "signins";
+type MasteryRow = { lessonId: string; topicTitle: string; subject: string; subId: string; title: string; level: number; label: string; answered: number; correct: number; lastSeen: string | null };
 type Logins = { logins: { id: string; ok: boolean; country: string | null; device: string | null; createdAt: string }[]; failed24h: number };
 
 export function StudentDetail() {
@@ -16,6 +17,7 @@ export function StudentDetail() {
   const report = useLoad<Report>(`/api/admin/reports/students/${id}${practice ? "?includePractice=1" : ""}`);
   const students = useLoad<{ students: StudentSummary[] }>("/api/admin/students");
   const logins = useLoad<Logins>(`/api/admin/students/${id}/logins`);
+  const mastery = useLoad<{ skills: MasteryRow[] }>(`/api/admin/students/${id}/mastery`);
   const { toast } = useFeedback();
   const [tab, setTab] = useState<Tab>("overview");
   const [attempt, setAttempt] = useState("");
@@ -133,11 +135,20 @@ export function StudentDetail() {
       )}
 
       {tab === "skills" && (
-        <Card flush>
-          {r.weakestSkills.length === 0 ? <EmptyState title="No skill data yet" /> : (
-            <ul className="a-list">{r.weakestSkills.map((s) => (
-              <li key={s.skill}><span><code>{s.skill}</code></span><span className="a-row"><span className="a-muted">{s.correct}/{s.total} right</span><Badge tone={s.percent >= 70 ? "green" : s.percent >= 40 ? "amber" : "red"}>{pct(s.percent)}</Badge></span></li>
-            ))}</ul>
+        <Card flush title="How well each part is known" actions={<span className="a-muted">New, Trying, Getting there, Got it, Mastered</span>}>
+          {!mastery.data ? <Skeleton rows={4} /> : mastery.data.skills.length === 0 ? <EmptyState title="No skill data yet">Parts appear here after the first quiz on them.</EmptyState> : (
+            <div className="a-table-wrap"><table className="a-table">
+              <thead><tr><th>Part</th><th>Topic</th><th>Level</th><th>Right</th><th>Last answered</th></tr></thead>
+              <tbody>{mastery.data.skills.map((m) => (
+                <tr key={`${m.lessonId}:${m.subId}`}>
+                  <td>{m.title}</td>
+                  <td className="a-muted">{subjectName(m.subject)} · {m.topicTitle}</td>
+                  <td><Badge tone={m.level >= 3 ? "green" : m.level === 2 ? "blue" : "amber"}>{m.label}</Badge></td>
+                  <td className="a-muted">{m.correct}/{m.answered}</td>
+                  <td className="a-muted">{m.lastSeen ? ago(m.lastSeen) : "—"}</td>
+                </tr>
+              ))}</tbody>
+            </table></div>
           )}
         </Card>
       )}

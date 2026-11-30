@@ -12,6 +12,7 @@ import { StudentHome } from "./pages/StudentHome";
 const AdminApp = lazy(() => import("./admin/AdminApp").then((m) => ({ default: m.AdminApp })));
 const SemesterMap = lazy(() => import("./pages/SemesterMap").then((m) => ({ default: m.SemesterMap })));
 const GamePlay = lazy(() => import("./pages/GamePlay").then((m) => ({ default: m.GamePlay })));
+const Collection = lazy(() => import("./pages/Collection").then((m) => ({ default: m.Collection })));
 const Cards = lazy(() => import("./pages/Cards").then((m) => ({ default: m.Cards })));
 const Growth = lazy(() => import("./pages/Growth").then((m) => ({ default: m.Growth })));
 const Revision = lazy(() => import("./pages/Revision").then((m) => ({ default: m.Revision })));
@@ -55,6 +56,7 @@ function StudentRoutes() {
       <Route path="/map" element={<SemesterMap />} />
       <Route path="/map/play/:semester/:week" element={<GamePlay />} />
       <Route path="/cards/:kind?" element={<Cards />} />
+      <Route path="/collection" element={<Collection />} />
       <Route path="/words" element={<WordBook />} />
       <Route path="/revision" element={<Revision />} />
       <Route path="/rewards" element={<Rewards />} />

@@ -5,7 +5,7 @@ import { api, ApiError } from "../api";
 import { Loader } from "../components/Loader";
 import { QuestionView } from "../components/QuestionView";
 import { readActive } from "../lib/rounds";
-import { KIND, pastel, starsFor, type TopicLesson } from "../lib/topic";
+import { KIND, pastel, starsFor, type CollectionBook, type TopicLesson } from "../lib/topic";
 import { SUBJECT_LOOK, shortTitle } from "./StudentHome";
 
 /** A 3-question "Remember" warm-up on earlier learning. Marked on screen; never saved. */
@@ -28,6 +28,16 @@ function Remember({ questions }: { questions: CheckQuestion[] }) {
         <p role="status" aria-live="polite" className="text-lg font-bold">{result === true ? `🎉 Yes! ${q.explanation ?? ""}` : result === false ? `🤔 Not quite. ${q.explanation ?? ""}` : ""}</p>
       </div>
     </section>
+  );
+}
+
+/** Five small dots: how well she knows this part (New, Trying, Getting there, Got it, Mastered). Words as well as dots, so colour is never the only clue. */
+function SkillDots({ level, label }: { level: number; label: string }) {
+  return (
+    <p className="flex items-center gap-2 text-sm font-bold text-muted" aria-label={`Skill: ${label}`}>
+      <span aria-hidden="true" className="flex gap-1">{[1, 2, 3, 4].map((n) => <i key={n} className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: n <= level ? "#ffd166" : "var(--done-bg)" }} />)}</span>
+      {label}
+    </p>
   );
 }
 
@@ -74,6 +84,8 @@ function TopicBody({ lesson, topic, quiz, look, doneCount, total, allDone, nextI
   const active = readActive(lesson.id);
   const carry = quiz.inProgress ?? (active ? { round: active.round, rounds: active.rounds } : null);
   const toggle = (k: "goals" | "remember") => setPanel(panel === k ? null : k);
+  const [fresh, setFresh] = useState<CollectionBook["collected"]>([]);
+  useEffect(() => { api<CollectionBook>("/api/collection").then((b) => setFresh(b.collected.filter((c) => c.lessonId === lesson.id && c.isNew))).catch(() => undefined); }, [lesson.id]);
   return (
     <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-3 px-4 py-5 sm:px-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
@@ -101,6 +113,11 @@ function TopicBody({ lesson, topic, quiz, look, doneCount, total, allDone, nextI
           {topic.realLife && <div><h2 className="font-display text-xl font-bold">Where you will use it</h2><p className="mt-1 text-lg">{topic.realLife}</p></div>}
         </section>
       )}
+      {fresh.length > 0 && (
+        <Link to="/collection" role="status" className="card flex items-center gap-3 p-3 text-lg font-bold" style={{ borderColor: "#ffd166" }}>
+          <span aria-hidden="true" className="text-3xl">{fresh[0]!.emoji}</span> New for your collection: {fresh.map((c) => c.title).join(" and ")}! See it →
+        </Link>
+      )}
       {panel === "remember" && <Remember questions={topic.warmUp as CheckQuestion[]} />}
       {topic.practise.length > 0 && (
         <p role="status" className="card p-3 text-lg font-bold" style={{ borderColor: "var(--accent)" }}>💪 Practise again: {topic.practise.map((p) => p.title).join(" and ")}. Then try the big quiz again.</p>
@@ -118,6 +135,7 @@ function TopicBody({ lesson, topic, quiz, look, doneCount, total, allDone, nextI
               </div>
               <p className="text-sm font-extrabold uppercase tracking-wide text-muted">Part {i + 1} · {k.label}{s.viewed ? " · Done" : here ? " · Your quest" : ""}</p>
               <h2 className="font-display text-[26px] font-bold leading-tight">{s.title}</h2>
+              <SkillDots level={s.skill.level} label={s.skill.label} />
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-bold text-muted">{s.weak ? "💪 Practise again" : s.miniBest !== null ? `Mini quiz best ${s.miniBest}%` : `${s.miniCount} question mini quiz`}</p>
                 <span aria-label={`${starsFor(s.miniBest)} of 3 stars`} className="text-xl tracking-wide" style={{ color: "#ffd166" }}>{"★".repeat(starsFor(s.miniBest))}<span style={{ opacity: 0.3 }}>{"★".repeat(3 - starsFor(s.miniBest))}</span></span>

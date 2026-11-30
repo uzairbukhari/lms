@@ -2,6 +2,8 @@ import { buildSlides } from "@lms/schema";
 import { Hono } from "hono";
 import { z } from "zod";
 import type { AppEnv } from "../env";
+import { collectionFor } from "../lib/collection";
+import { skillsFor, skillKey } from "../lib/mastery";
 import { pathsFor } from "../lib/path";
 import { activityFor, chooseUpNext } from "../lib/upnext";
 import { fail, parseBody } from "../lib/http";
@@ -11,7 +13,7 @@ import { requireStudent } from "../middleware/auth";
 /** What a signed-in child can see and do. Every lesson request goes through visibleLessonsFor. */
 export const studentRoutes = new Hono<AppEnv>();
 // Scoped paths (not "*") so unknown /api routes still fall through to the JSON 404.
-for (const path of ["/home", "/paths", "/lessons/:id", "/lessons/:id/progress", "/lessons/:id/parts/:subId", "/lessons/:id/ratings"]) studentRoutes.use(path, requireStudent);
+for (const path of ["/home", "/paths", "/collection", "/lessons/:id", "/lessons/:id/progress", "/lessons/:id/parts/:subId", "/lessons/:id/ratings"]) studentRoutes.use(path, requireStudent);
 
 type LessonRow = {
   id: string; slug: string; title: string; subject: string; summary: string; minutes: number;
@@ -127,6 +129,7 @@ type TopicFile = {
 /** The topic screen: each sub-lesson with the child's progress, "I can" ratings, and what to practise again after a short big quiz. */
 async function topicFor(db: D1Database, userId: string, lessonId: string, file: TopicFile) {
   const subs = file.sub_lessons ?? [];
+  const skills = await skillsFor(db, userId, new Date().toISOString(), [lessonId]);
   const [progress, ratings, last] = await Promise.all([
     db.prepare("SELECT sub_id AS subId, viewed, mini_best AS miniBest FROM sub_lesson_progress WHERE user_id = ? AND lesson_id = ?").bind(userId, lessonId).all<{ subId: string; viewed: number; miniBest: number | null }>(),
     db.prepare("SELECT criterion_index AS i, rating FROM self_ratings WHERE user_id = ? AND lesson_id = ?").bind(userId, lessonId).all<{ i: number; rating: number }>(),
@@ -160,10 +163,14 @@ async function topicFor(db: D1Database, userId: string, lessonId: string, file: 
     practise,
     subLessons: subs.map((sub) => {
       const p = progress.results.find((x) => x.subId === sub.id);
-      return { id: sub.id, kind: sub.kind, title: sub.title, viewed: p?.viewed === 1, miniBest: p?.miniBest ?? null, miniCount: sub.mini_quiz.length, weak: practise.some((x) => x.subId === sub.id) };
+      const k = skills.get(skillKey(lessonId, sub.id));
+      return { id: sub.id, kind: sub.kind, title: sub.title, viewed: p?.viewed === 1, miniBest: p?.miniBest ?? null, miniCount: sub.mini_quiz.length, weak: practise.some((x) => x.subId === sub.id), skill: { level: k?.level ?? 0, label: k?.label ?? "New" } };
     }),
   };
 }
+
+/** The Collection book: a collectible for every topic part the child has Mastered, and the ones that are nearly there. */
+studentRoutes.get("/collection", async (c) => c.json(await collectionFor(c.env.DB, c.get("user").id, new Date().toISOString())));
 
 /** One sub-lesson: its slides and mini quiz. Mini quizzes are marked on screen like in-lesson checks. */
 studentRoutes.get("/lessons/:id/parts/:subId", async (c) => {
