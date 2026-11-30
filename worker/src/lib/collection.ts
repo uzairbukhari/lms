@@ -33,6 +33,22 @@ const addDays = (iso: string, n: number) => new Date(Date.parse(iso.includes("T"
 
 type PartRow = { lesson_id: string; topic_title: string; subject: string; sub_id: string; title: string; idx: number };
 
+/** Title, topic, subject and position of every part of the given lessons, keyed "lessonId::subId". */
+export async function partInfo(db: D1Database, lessonIds: string[]): Promise<Map<string, PartRow>> {
+  if (lessonIds.length === 0) return new Map();
+  const parts = (
+    await db
+      .prepare(
+        `SELECT l.id AS lesson_id, l.title AS topic_title, l.subject_id AS subject, json_extract(j.value, '$.id') AS sub_id, json_extract(j.value, '$.title') AS title, CAST(j.key AS INTEGER) AS idx
+           FROM lessons l, json_each(l.source_json, '$.sub_lessons') j
+          WHERE l.id IN (${lessonIds.map(() => "?").join(",")})`,
+      )
+      .bind(...lessonIds)
+      .all<PartRow>()
+  ).results;
+  return new Map(parts.map((p) => [`${p.lesson_id}::${p.sub_id}`, p]));
+}
+
 export async function collectionFor(db: D1Database, userId: string, now: string): Promise<CollectionBook> {
   const skills = await skillsFor(db, userId, now);
   const lessonIds = [...new Set([...skills.keys()].map((k) => k.split("::")[0]!))];
@@ -77,17 +93,7 @@ export async function masteryRows(db: D1Database, userId: string, now: string): 
   const skills = await skillsFor(db, userId, now);
   const lessonIds = [...new Set([...skills.keys()].map((k) => k.split("::")[0]!))];
   if (lessonIds.length === 0) return [];
-  const parts = (
-    await db
-      .prepare(
-        `SELECT l.id AS lesson_id, l.title AS topic_title, l.subject_id AS subject, json_extract(j.value, '$.id') AS sub_id, json_extract(j.value, '$.title') AS title, CAST(j.key AS INTEGER) AS idx
-           FROM lessons l, json_each(l.source_json, '$.sub_lessons') j
-          WHERE l.id IN (${lessonIds.map(() => "?").join(",")})`,
-      )
-      .bind(...lessonIds)
-      .all<PartRow>()
-  ).results;
-  const info = new Map(parts.map((p) => [`${p.lesson_id}::${p.sub_id}`, p]));
+  const info = await partInfo(db, lessonIds);
   const rows: MasteryRow[] = [];
   for (const [key, k] of skills) {
     const p = info.get(key);

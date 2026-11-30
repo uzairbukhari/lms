@@ -25,6 +25,7 @@ import { adminExamRoutes } from "./admin-exams";
 import { adminAiLogRoutes } from "./admin-ai-log";
 import { adminAiUsageRoutes } from "./admin-ai-usage";
 import { adminInsightRoutes } from "./admin-insight";
+import { adminProgressRoutes } from "./admin-progress";
 import { adminOverviewRoutes } from "./admin-overview";
 import { adminReportRoutes } from "./admin-reports";
 import { adminV3Routes } from "./admin-v3";
@@ -47,6 +48,7 @@ adminRoutes.route("/", adminReportRoutes);
 adminRoutes.route("/", adminOverviewRoutes);
 adminRoutes.route("/", adminAiLogRoutes);
 adminRoutes.route("/", adminInsightRoutes);
+adminRoutes.route("/", adminProgressRoutes);
 adminRoutes.route("/", adminWeekRoutes);
 adminRoutes.route("/", adminCardRoutes);
 /** Generate and store lesson narration ahead of time (also open to the automation service token). */
