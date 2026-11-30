@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { api } from "../../api";
 import { Badge, Card, EmptyState, ErrorNote, PageHeader, Skeleton, SUBJECT_NAMES, SortTh, compare, pct, useLoad, useSort } from "../ui";
 
 type LessonRow = { id: string; title: string; subject: string; children: number };
@@ -17,6 +18,19 @@ export function Insights() {
   const list = lessons.data?.lessons ?? [];
   const lessonId = picked || list.find((l) => l.children > 0)?.id || list[0]?.id || "";
   const detail = useLoad<Insights>(lessonId ? `/api/admin/insights/lessons/${lessonId}${practice ? "?includePractice=1" : ""}` : null);
+  const queue = useLoad<{ rewrites: { id: string; oldPrompt: string; newPrompt: string; lesson: string | null }[] }>("/api/admin/insights/rewrites");
+  const [busy, setBusy] = useState("");
+  const [note, setNote] = useState("");
+  const suggest = async (id: string) => {
+    setBusy(id); setNote("");
+    try { await api(`/api/admin/insights/questions/${id}/rewrite`, { method: "POST" }); void queue.reload(); setNote("Suggestion added to the list below."); } catch (e) { setNote(e instanceof Error ? e.message : "Could not get a suggestion."); }
+    setBusy("");
+  };
+  const decide = async (id: string, approve: boolean) => {
+    setBusy(id);
+    try { await api(`/api/admin/insights/rewrites/${id}/decide`, { method: "POST", body: { approve } }); void queue.reload(); } catch { /* shown on reload */ }
+    setBusy("");
+  };
   const sort = useSort<"pos" | "first" | "time" | "hint">("pos");
 
   const rows = useMemo(() => {
@@ -28,6 +42,20 @@ export function Insights() {
     <>
       <PageHeader title="Question insights" description="Which questions the girls find hard, what they pick when they are wrong, and which ones may be badly worded." />
       <ErrorNote error={lessons.error || detail.error} />
+      {note && <p className="a-faint">{note}</p>}
+      {(queue.data?.rewrites.length ?? 0) > 0 && (
+        <Card>
+          <h3>Wording suggestions waiting for you</h3>
+          {queue.data?.rewrites.map((r) => (
+            <div key={r.id} className="a-cell-sub" style={{ margin: "12px 0" }}>
+              <div><b>{r.lesson ?? "Lesson"}</b></div>
+              <div>Now: {r.oldPrompt}</div><div>Suggested: <b>{r.newPrompt}</b></div>
+              <button type="button" className="a-btn" disabled={busy === r.id} onClick={() => decide(r.id, true)}>Use this wording</button>{" "}
+              <button type="button" className="a-btn" disabled={busy === r.id} onClick={() => decide(r.id, false)}>No thanks</button>
+            </div>
+          ))}
+        </Card>
+      )}
       <Card flush>
         <div className="a-toolbar">
           <select className="a-select" aria-label="Lesson" value={lessonId} onChange={(e) => setPicked(e.target.value)}>
@@ -49,7 +77,7 @@ export function Insights() {
                 <td>{q.commonWrong ? <>{q.commonWrong.answer} <span className="a-faint">×{q.commonWrong.count}</span></> : "–"}</td>
                 <td className="num">{q.avgSeconds === null ? "–" : `${q.avgSeconds}s`}</td>
                 <td className="num">{pct(q.hintPercent)}</td>
-                <td>{q.flag === "unclear" ? <Badge tone="amber">Same wrong answer: check wording or key</Badge> : q.flag === "hard" ? <Badge tone="red">Hard</Badge> : ""}</td>
+                <td>{q.flag === "unclear" ? <Badge tone="amber">Same wrong answer: check wording or key</Badge> : q.flag === "hard" ? <Badge tone="red">Hard</Badge> : ""}{q.flag && <div><button type="button" className="a-btn" disabled={busy === q.id} onClick={() => suggest(q.id)}>Suggest clearer wording</button></div>}</td>
               </tr>
             ))}</tbody>
           </table></div>

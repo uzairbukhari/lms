@@ -38,3 +38,13 @@ describe("parent progress routes", () => {
     expect(t.students.map((x: any) => x.name)).not.toContain("Mia");
   });
 });
+
+describe("rewrite queue", () => {
+  it("lists nothing pending, and decide returns 404 for an unknown id", async () => {
+    const list = await app.request("/api/admin/insights/rewrites", {}, env);
+    expect(list.status).toBe(200);
+    expect(((await list.json()) as { rewrites: unknown[] }).rewrites).toEqual([]);
+    const res = await app.request("/api/admin/insights/rewrites/nope/decide", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ approve: true }) }, env);
+    expect(res.status).toBe(404);
+  });
+});
