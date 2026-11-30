@@ -34,5 +34,8 @@
   "triggers": { "crons": ["0 3 * * SUN", "0 14 * * SUN"] },
 
   // Workers AI for hints and explanations (docs/PLAN.md section 4b).
-  "ai": { "binding": "AI" }
+  "ai": { "binding": "AI" },
+  // Sunday summary email (docs/DIGEST_EMAIL.md)
+  "send_email": [{ "name": "DIGEST_EMAIL", "destination_address": "suzairbukhari@gmail.com" }],
+  "vars": { "DIGEST_TO": "suzairbukhari@gmail.com", "DIGEST_FROM": "learning@sipwise.trade" }
 }
