@@ -3,6 +3,8 @@ import { HTTPException } from "hono/http-exception";
 import type { HealthResponse } from "@lms/schema";
 import type { AppEnv, Bindings } from "./env";
 import { runBackup } from "./lib/backup";
+import { weeklyDigest } from "./lib/digest";
+import { sendDigest } from "./lib/digestEmail";
 import { adminRoutes } from "./routes/admin";
 import { serveAsset } from "./lib/assets";
 import { requireStudent } from "./middleware/auth";
@@ -44,10 +46,16 @@ app.onError((err, c) => {
   return c.json({ error: "internal_error" }, 500);
 });
 
+const DIGEST_CRON = "0 14 * * SUN";
+
 export default {
   fetch: app.fetch,
   // Weekly cron (see wrangler.jsonc): copy the database to R2.
-  scheduled(_event: ScheduledController, env: Bindings, ctx: ExecutionContext) {
-    ctx.waitUntil(runBackup(env));
+  scheduled(event: ScheduledController, env: Bindings, ctx: ExecutionContext) {
+    // Sunday 14:00 UTC (19:00 in Pakistan): the parent's weekly summary email. Any other trigger is the backup.
+    if (event.cron === DIGEST_CRON) {
+      const now = new Date();
+      ctx.waitUntil(weeklyDigest(env.DB, now.toISOString()).then((d) => sendDigest(env, d.students, now)));
+    } else ctx.waitUntil(runBackup(env));
   },
 };

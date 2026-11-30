@@ -28,6 +28,10 @@ export type Bindings = {
   TURNSTILE_SECRET?: string;
   /** IANA timezone that decides when a school week starts, e.g. "Asia/Karachi". Defaults to UTC. */
   TIMEZONE?: string;
+  /** Sunday summary email (optional, see docs/DIGEST_EMAIL.md): a `send_email` binding plus the two addresses. Without all three nothing is sent. */
+  DIGEST_EMAIL?: { send(message: unknown): Promise<unknown> };
+  DIGEST_TO?: string;
+  DIGEST_FROM?: string;
   /** Parent PIN that closes the Windows app's focus mode (Worker secret). */
   DESKTOP_EXIT_PIN?: string;
 };
