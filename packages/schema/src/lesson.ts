@@ -385,7 +385,7 @@ export const blockSchema = z.discriminatedUnion("type", [
     count: z.number().int().min(1).max(20),
     zones: z.array(line(30)).min(1).max(4),
     /** Instead of the drag area, show a tool she can work: a number line, ten frame, fraction bar, balance or clock. */
-    tool: z.enum(["number_line", "ten_frame", "fraction", "balance", "clock"]).optional(),
+    tool: z.enum(["number_line", "ten_frame", "fraction", "balance", "clock", "circuit", "ramp", "robot"]).optional(),
     /** Number line only: the highest number (default 20). */
     max: z.number().int().min(5).max(100).optional(),
   }),
