@@ -19,4 +19,14 @@ describe("parent progress routes", () => {
     const s = (await (await app.request("/api/admin/digest/send", { method: "POST" }, env)).json()) as any;
     expect(s).toEqual({ sent: false, reason: "not_configured" });
   });
+
+  it("only lists students who are assigned to a class", async () => {
+    const id = "unassigned-1";
+    await env.DB.prepare("INSERT INTO users (id, role, username, display_name, is_active) VALUES (?, 'student', 'unassigned1', 'Loose Leaf', 1)").bind(id).run();
+    const names = async () => ((await (await app.request("/api/admin/digest", {}, env)).json()) as any).students.map((x: any) => x.name);
+    expect(await names()).not.toContain("Loose Leaf");
+    await env.DB.prepare("INSERT INTO classes (id, name) VALUES ('c-prog', 'Prog class')").run();
+    await env.DB.prepare("INSERT INTO class_members (class_id, user_id) VALUES ('c-prog', ?)").bind(id).run();
+    expect(await names()).toContain("Loose Leaf");
+  });
 });
