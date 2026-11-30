@@ -25,7 +25,7 @@ export function lessonChecks(file: Record<string, any>): Check[] {
   const top = Number(band.split("-")[1] ?? 99);
   if (top <= 8) {
     const blocks: { markdown?: string }[] = [...(file.blocks ?? []), ...(file.sub_lessons ?? []).flatMap((p: any) => p.blocks ?? [])].filter((b: any) => b?.type === "text");
-    const long = blocks.filter((b) => (b.markdown ?? "").split(/\s+/).filter(Boolean).length > 15).length;
+    const long = blocks.filter((b) => (b.markdown ?? "").split(/\s+/).filter((w) => /\p{L}{2}/u.test(w)).length > 15).length; // sums like 7 + 3 = 10 are not reading load
     add(long === 0, "Text blocks are short enough for this age", `${long} text block${long === 1 ? " has" : "s have"} more than 15 words (young learners get overwhelmed; split or narrate)`);
   }
   add(!!file.lesson?.success_criteria?.length, "Has “I can” success criteria", "No “I can” success criteria yet");
