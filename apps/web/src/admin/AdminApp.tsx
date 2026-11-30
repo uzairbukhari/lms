@@ -20,6 +20,7 @@ import { PromptBuilder } from "./pages/Prompt";
 import { ReportCard } from "./pages/ReportCard";
 import { Insights } from "./pages/Insights";
 import { Progress } from "./pages/Progress";
+import { Projects } from "./pages/Projects";
 import { Today } from "./pages/Today";
 import { LessonImport } from "./pages/LessonImport";
 import { LessonVideos } from "./pages/LessonVideos";
@@ -79,6 +80,7 @@ export function AdminApp() {
                 <Route path="reports" element={<Reports />} />
                 <Route path="insights" element={<Insights />} />
                 <Route path="today" element={<Today />} />
+                <Route path="projects" element={<Projects />} />
                 <Route path="progress" element={<Progress />} />
                 <Route path="stuck" element={<Stuck />} />
                 <Route path="decks" element={<Decks />} />

@@ -17,6 +17,7 @@ const Cards = lazy(() => import("./pages/Cards").then((m) => ({ default: m.Cards
 const Growth = lazy(() => import("./pages/Growth").then((m) => ({ default: m.Growth })));
 const Revision = lazy(() => import("./pages/Revision").then((m) => ({ default: m.Revision })));
 const Rewards = lazy(() => import("./pages/Rewards").then((m) => ({ default: m.Rewards })));
+const Projects = lazy(() => import("./pages/Projects").then((m) => ({ default: m.Projects })));
 const Teaser = lazy(() => import("./pages/Teaser").then((m) => ({ default: m.Teaser })));
 const WordBook = lazy(() => import("./pages/WordBook").then((m) => ({ default: m.WordBook })));
 const QuizPlayer = lazy(() => import("./pages/QuizPlayer").then((m) => ({ default: m.QuizPlayer })));
@@ -63,6 +64,7 @@ function StudentRoutes() {
       <Route path="/rewards" element={<Rewards />} />
       <Route path="/growth" element={<Growth />} />
       <Route path="/teaser" element={<Teaser />} />
+      <Route path="/projects" element={<Projects />} />
       <Route path="*" element={<StudentHome />} />
     </Routes>
     </Suspense>

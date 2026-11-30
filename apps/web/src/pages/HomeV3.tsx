@@ -83,6 +83,7 @@ export function HomeV3(p: {
                 <Link to="/rewards"><Ico n="bag" size={24} /> Stickers and shop{p.rewards ? ` · ${p.rewards.points.balance}` : ""}</Link>
                 {p.cards && p.cards.words > 0 && <Link to="/words"><Ico n="book" size={24} /> My word book ({p.cards.words})</Link>}
                 {p.cards && p.cards.boost > 0 && <Link to="/cards/boost"><Ico n="cards" size={24} /> Boost round</Link>}
+                <Link to="/projects"><Ico n="star" size={24} /> My projects</Link>
                 <Link to="/map"><Ico n="map" size={24} /> Journey map</Link>
                 {streak > 0 && <Link to="/rewards"><Ico n="flame" size={24} /> {streak} week streak</Link>}
                 <button type="button" data-keep-open onClick={() => { const n = nextTextSize(size); setSize(n); setTextSize(n); }}>Aa Text size: {TEXT_SIZE_LABEL[size]}</button>
