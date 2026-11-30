@@ -12,6 +12,7 @@ import { ClipPlayer } from "../components/ClipPlayer";
 import { VideoClip } from "../components/VideoClip";
 import { Explainer } from "../components/Explainer";
 import { Manipulative } from "../components/Manipulative";
+import { MathTool } from "../components/MathTool";
 import { QuestionView } from "../components/QuestionView";
 import { WordBubble, type BubbleState } from "../components/WordBubble";
 import { blockNarration, buildSlides, plain, splitSentences, type Block, type Slide } from "../lib/slides";
@@ -545,7 +546,7 @@ function SlideView(p: ViewProps) {
           <p className="text-[clamp(1.2rem,2vw,1.6rem)] font-bold text-muted">🧩 Play with it</p>
           <h2 className={titleCls}>{b.title}</h2>
           {b.goal && <p className={`${bodyCls} card px-5 py-3`}>{b.goal}</p>}
-          <Manipulative emoji={b.emoji} count={b.count} zones={b.zones} />
+          {b.tool ? <MathTool tool={b.tool} max={b.max} /> : <Manipulative emoji={b.emoji} count={b.count} zones={b.zones} />}
         </>
       );
     }

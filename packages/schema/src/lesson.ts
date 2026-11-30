@@ -384,6 +384,10 @@ export const blockSchema = z.discriminatedUnion("type", [
     emoji: z.string().trim().min(1).max(16),
     count: z.number().int().min(1).max(20),
     zones: z.array(line(30)).min(1).max(4),
+    /** Instead of the drag area, show a tool she can work: a number line, ten frame, fraction bar, balance or clock. */
+    tool: z.enum(["number_line", "ten_frame", "fraction", "balance", "clock"]).optional(),
+    /** Number line only: the highest number (default 20). */
+    max: z.number().int().min(5).max(100).optional(),
   }),
   // An animated, step-by-step picture: each scene places emoji on a stage; things sharing an `id` glide to their new spot between steps.
   z.object({
