@@ -7,7 +7,7 @@ import type { CardSummary } from "../lib/cards";
 import type { Rewards, TeaserState } from "../lib/rewards";
 import { Loader } from "../components/Loader";
 import type { SubjectPath } from "../lib/topic";
-import { HomeV3, type UpNext } from "./HomeV3";
+import { HomeV3, type Quest, type UpNext } from "./HomeV3";
 
 type Card = {
   id: string; title: string; subject: string; summary: string; minutes: number; semester: number | null; week: number | null; phase: string;
@@ -225,6 +225,7 @@ export function StudentHome() {
   const [calOpen, setCalOpen] = useState(false);
   const [paths, setPaths] = useState<SubjectPath[]>([]);
   const [upNext, setUpNext] = useState<UpNext>(null);
+  const [quest, setQuest] = useState<Quest | null>(null);
 
   useEffect(() => {
     api<Home>("/api/home").then(setHome).catch(() => setFailed(true));
@@ -232,6 +233,7 @@ export function StudentHome() {
     api<{ exams: Exam[] }>("/api/exams").then((r) => setExams(r.exams)).catch(() => undefined);
     api<Rewards>("/api/rewards").then(setRewards).catch(() => undefined);
     api<TeaserState>("/api/teaser").then(setTeaser).catch(() => undefined);
+    api<Quest>("/api/quest").then(setQuest).catch(() => undefined);
     api<CardSummary>("/api/cards/summary").then(setCards).catch(() => undefined);
     api<{ paths: SubjectPath[]; upNext?: UpNext }>("/api/paths").then((r) => { setPaths(r.paths); setUpNext(r.upNext ?? null); }).catch(() => undefined);
   }, []);
@@ -267,7 +269,7 @@ export function StudentHome() {
 
   // Children on mastery paths get the new one-screen home; weekly-calendar classes keep the old quest trail until they are moved.
   if (paths.length > 0) {
-    return <HomeV3 user={user} logout={logout} paths={paths} upNext={upNext} stars={lessonsDone} points={points?.total ?? null} rewards={rewards} cards={cards} teaser={teaser} exams={exams} />;
+    return <HomeV3 user={user} logout={logout} paths={paths} upNext={upNext} stars={lessonsDone} points={points?.total ?? null} rewards={rewards} cards={cards} teaser={teaser} exams={exams} quest={quest} />;
   }
 
   return (
