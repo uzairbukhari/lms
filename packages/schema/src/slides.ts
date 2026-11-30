@@ -19,7 +19,7 @@ export type Block =
   | { type: "steps"; items: string[] }
   | { type: "vocab"; word: string; meaning: string; example?: string }
   | { type: "activity"; title: string; materials?: string[]; instructions: string[] }
-  | { type: "manipulative"; title: string; goal?: string; emoji: string; count: number; zones: string[]; tool?: "number_line" | "ten_frame" | "fraction" | "balance" | "clock"; max?: number }
+  | { type: "manipulative"; title: string; goal?: string; emoji: string; count: number; zones: string[]; tool?: "number_line" | "ten_frame" | "fraction" | "balance" | "clock" | "circuit" | "ramp" | "robot"; max?: number }
   | { type: "chart"; kind: "pictogram" | "bar_chart" | "tally" | "table" | "number_line" | "fraction"; title: string; caption?: string; rows?: { label: string; value: number; emoji?: string }[]; each?: number; from?: number; to?: number; step?: number; marks?: number[]; parts?: number; shaded?: number }
   | { type: "video"; title: string; youtube: string; start: number; end: number; caption?: string }
   | { type: "clip"; title: string; asset: string; poster: string; seconds: number; transcript: string; caption?: string }

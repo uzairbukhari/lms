@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { sfx } from "../lib/sound";
+import { Circuit, Ramp, Robot } from "./SimTool";
 
-type Tool = "number_line" | "ten_frame" | "fraction" | "balance" | "clock";
+type Tool = "number_line" | "ten_frame" | "fraction" | "balance" | "clock" | "circuit" | "ramp" | "robot";
 
 const Step = ({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) => (
   <button type="button" aria-label={label} className="btn !min-h-14 !min-w-14 !px-4 text-2xl" onClick={() => { sfx("tap"); onClick(); }}>{children}</button>
@@ -21,6 +22,9 @@ export function MathTool({ tool, max = 20 }: { tool: Tool; max?: number }) {
       {tool === "fraction" && <FractionBar />}
       {tool === "balance" && <Balance />}
       {tool === "clock" && <Clock />}
+      {tool === "circuit" && <Circuit />}
+      {tool === "ramp" && <Ramp />}
+      {tool === "robot" && <Robot />}
     </div>
   );
 }
