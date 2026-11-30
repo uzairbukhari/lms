@@ -53,10 +53,10 @@ const daysBack = (now: string, n: number) => stamp(new Date(ms(now) - n * DAY).t
 
 export type StudentRef = { id: string; name: string };
 
-/** Everyone who is learning right now: not the test student, not an archived record, still active. */
+/** Everyone who is learning right now: not the test student, not an archived record, still active, and assigned to a class. */
 export async function activeStudents(db: D1Database): Promise<StudentRef[]> {
   const { results } = await db
-    .prepare("SELECT id, display_name AS name FROM users WHERE role = 'student' AND is_test = 0 AND is_active = 1 AND archive_class_id IS NULL ORDER BY display_name")
+    .prepare("SELECT id, display_name AS name FROM users WHERE role = 'student' AND is_test = 0 AND is_active = 1 AND archive_class_id IS NULL AND EXISTS (SELECT 1 FROM class_members m WHERE m.user_id = users.id) ORDER BY display_name")
     .all<StudentRef>();
   return results;
 }
