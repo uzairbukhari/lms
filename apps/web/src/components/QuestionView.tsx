@@ -27,6 +27,8 @@ type Props = {
   disabled?: boolean;
   /** After "Check": the picked tile turns green with a tick (right) or soft red with a cross (wrong). */
   status?: "idle" | "correct" | "wrong";
+  /** Option ids crossed out by the "Cross out two" hint: shown struck through and cannot be picked. */
+  crossed?: string[];
 };
 
 // Right and wrong are shown with words and icons by the caller, never by colour alone.
@@ -54,7 +56,7 @@ const HELP: Record<ViewQuestion["type"], string | null> = {
   slider: "Slide the dot, or tap the + and − buttons.",
 };
 
-export function QuestionView({ q, value, onChange, disabled, status = "idle" }: Props) {
+export function QuestionView({ q, value, onChange, disabled, status = "idle", crossed = [] }: Props) {
   const name = `q-${q.prompt.length}-${q.type}`;
   const pick = (v: Response) => { sfx("tap"); onChange(v); };
   return (
@@ -73,12 +75,13 @@ export function QuestionView({ q, value, onChange, disabled, status = "idle" }: 
           const single = q.type === "multiple_choice";
           const short = (q.options ?? []).every((x) => x.text.length < 18);
           return (
-            <label key={o.id} className={choice(on) + (short ? " answer-tall" : "") + (on && status !== "idle" ? ` answer-${status}` : "")} style={tileStyle(i)}>
+            <label key={o.id} className={choice(on) + (short ? " answer-tall" : "") + (on && status !== "idle" ? ` answer-${status}` : "") + (crossed.includes(o.id) ? " answer-crossed" : "")} style={tileStyle(i)} aria-disabled={crossed.includes(o.id) || undefined}>
               <input
                 type={single ? "radio" : "checkbox"}
                 name={name}
                 className="sr-only"
                 checked={on}
+                disabled={crossed.includes(o.id)}
                 onChange={() => pick(single ? [o.id] : on ? picked.filter((x) => x !== o.id) : [...picked, o.id])}
               />
               <span aria-hidden="true" className={`tile-badge grid size-12 shrink-0 place-items-center text-2xl font-extrabold text-white ${single ? "rounded-full" : "rounded-xl"}`}>

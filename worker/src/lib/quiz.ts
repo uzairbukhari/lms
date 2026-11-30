@@ -47,11 +47,25 @@ function gradable(q: QuestionRow) {
 }
 
 /** What the child sees: the prompt and choices, without the answer, hint text or explanation. */
+function withoutFeedback<T>(o: T): T {
+  if (o && typeof o === "object" && "feedback" in o) { const { feedback: _drop, ...rest } = o as Record<string, unknown>; return rest as T; }
+  return o;
+}
+
+/** For a wrong pick on a choose-one question: the reason the author wrote for that option, if any. */
+export function pickedFeedback(optionsJson: string | null, response: unknown, correct: boolean): string | null {
+  if (correct || !Array.isArray(response) || response.length !== 1) return null;
+  const opts = parse<{ options?: { id: string; feedback?: string }[] }>(optionsJson)?.options;
+  return opts?.find((o) => o.id === response[0])?.feedback ?? null;
+}
+
 export function publicQuestion(q: QuestionRow, attemptId: string, shuffleOptions: boolean) {
   const opts = parse<{ options?: unknown[]; items?: unknown[]; left?: unknown[]; right?: unknown[]; blanks?: unknown[]; text?: string; scene?: unknown; range?: unknown }>(q.options_json) ?? {};
   const rand = seeded(`${attemptId}:${q.id}`);
   const out: Record<string, unknown> = { id: q.id, type: q.type, prompt: q.prompt, points: q.points, hasHint: q.hint !== null, ...(parse<{ emoji?: string }>(q.media_json) ?? {}) };
-  if (opts.options) out.options = shuffleOptions ? shuffled(opts.options, rand) : opts.options;
+  // Per-option feedback is for after the answer: serving it now would give the right option away (it has none).
+  const visible = opts.options ? opts.options.map((o) => withoutFeedback(o)) : undefined;
+  if (visible) out.options = shuffleOptions ? shuffled(visible, rand) : visible;
   // Items to put in order must not start in the right order, so they are always shuffled.
   if (opts.items) out.items = shuffled(opts.items, rand);
   if (opts.left) out.left = opts.left;
@@ -149,6 +163,8 @@ export type ReviewItem = {
   questionId: string; correct: boolean; points: number; maxPoints: number; response: unknown;
   /** Shown only after submitting: the right answer and why. */
   answer: unknown; explanation: string | null;
+  /** Why the option she picked is not right (only when the author wrote one for it). */
+  feedback?: string | null;
 };
 
 export type SubmitResult = { score: number; maxScore: number; percent: number; passed: boolean; review: ReviewItem[] };
@@ -180,7 +196,7 @@ export async function submitAttempt(
         .prepare("INSERT INTO attempt_answers (attempt_id, question_id, response_json, is_correct, points_awarded, used_hint) VALUES (?, ?, ?, ?, ?, ?)")
         .bind(attempt.id, q.id, stored.length > 2000 ? "null" : stored, g.correct ? 1 : 0, g.points, hinted.has(q.id) ? 1 : 0),
     );
-    review.push({ questionId: q.id, correct: g.correct, points: g.points, maxPoints: q.points, response, answer: JSON.parse(q.answer_json), explanation: q.explanation });
+    review.push({ questionId: q.id, correct: g.correct, points: g.points, maxPoints: q.points, response, answer: JSON.parse(q.answer_json), explanation: q.explanation, feedback: pickedFeedback(q.options_json, response, g.correct) });
   }
   const percent = maxScore === 0 ? 0 : Math.round((score / maxScore) * 1000) / 10;
   const passed = percent >= quiz.pass_percent;
@@ -198,16 +214,16 @@ export async function submitAttempt(
 export async function attemptReview(db: D1Database, attempt: AttemptRow): Promise<SubmitResult> {
   const { results } = await db
     .prepare(
-      `SELECT a.question_id AS questionId, a.response_json, a.is_correct, a.points_awarded, q.points AS maxPoints, q.answer_json, q.explanation
+      `SELECT a.question_id AS questionId, a.response_json, a.is_correct, a.points_awarded, q.points AS maxPoints, q.answer_json, q.explanation, q.options_json
          FROM attempt_answers a JOIN questions q ON q.id = a.question_id WHERE a.attempt_id = ?`,
     )
     .bind(attempt.id)
-    .all<{ questionId: string; response_json: string; is_correct: number; points_awarded: number; maxPoints: number; answer_json: string; explanation: string | null }>();
+    .all<{ questionId: string; response_json: string; is_correct: number; points_awarded: number; maxPoints: number; answer_json: string; explanation: string | null; options_json: string | null }>();
   const order = JSON.parse(attempt.question_order ?? "[]") as string[];
   const byId = new Map(results.map((r) => [r.questionId, r]));
   const review = order
     .map((id) => byId.get(id))
     .filter((r): r is NonNullable<typeof r> => r !== undefined)
-    .map((r): ReviewItem => ({ questionId: r.questionId, correct: r.is_correct === 1, points: r.points_awarded, maxPoints: r.maxPoints, response: JSON.parse(r.response_json), answer: JSON.parse(r.answer_json), explanation: r.explanation }));
+    .map((r): ReviewItem => ({ questionId: r.questionId, correct: r.is_correct === 1, points: r.points_awarded, maxPoints: r.maxPoints, response: JSON.parse(r.response_json), answer: JSON.parse(r.answer_json), explanation: r.explanation, feedback: pickedFeedback(r.options_json, JSON.parse(r.response_json), r.is_correct === 1) }));
   return { score: attempt.score ?? 0, maxScore: attempt.max_score ?? 0, percent: attempt.percent ?? 0, passed: attempt.passed === 1, review };
 }

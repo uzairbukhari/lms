@@ -233,3 +233,6 @@
 .answer-correct .tile-badge { color: #16a34a !important; }
 .answer-wrong { background: #e0556a !important; border-color: #e0556a !important; color: #fff; }
 .answer-wrong .tile-badge { color: #c2304a !important; }
+
+/* "Cross out two" hint: the option stays in place (so the layout does not jump) but is struck through and faded. */
+.answer-crossed { opacity: 0.4; text-decoration: line-through; pointer-events: none; transform: none !important; }

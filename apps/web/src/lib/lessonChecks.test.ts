@@ -15,4 +15,15 @@ describe("lessonChecks", () => {
     const file = { lesson: { success_criteria: ["I can"] }, sub_lessons: [1, 2, 3], quiz: { questions: qs } };
     expect(lessonChecks(file).every((c) => c.level === "ok")).toBe(true);
   });
+
+  it("flags long text blocks for young learners only", () => {
+    const long = { type: "text", markdown: "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen" };
+    const short = { type: "text", markdown: "Tens are groups of ten." };
+    const young = lessonChecks({ lesson: { age_band: "7-8" }, sub_lessons: [{ blocks: [long, short] }], quiz: { questions: [] } });
+    expect(young.some((c) => c.level === "warn" && c.text.includes("1 text block has more than 15 words"))).toBe(true);
+    const older = lessonChecks({ lesson: { age_band: "9-10" }, sub_lessons: [{ blocks: [long] }], quiz: { questions: [] } });
+    expect(older.some((c) => c.text.includes("text block"))).toBe(false);
+    const fine = lessonChecks({ lesson: { age_band: "7-8" }, sub_lessons: [{ blocks: [short] }], quiz: { questions: [] } });
+    expect(fine.some((c) => c.level === "ok" && c.text.includes("short enough"))).toBe(true);
+  });
 });

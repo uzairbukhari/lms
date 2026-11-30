@@ -15,7 +15,7 @@ import { RewardBurst } from "../anim/rewards/RewardBurst";
 type Question = ViewQuestion & { id: string; hasHint: boolean };
 type Started = { attemptId: string; attemptNumber: number; mode: "graded" | "practice"; resumed: boolean; passPercent: number; questions: Question[]; draft?: Draft | null; ageBand?: string | null };
 type Draft = { answers: Record<string, Response>; hintsUsed: string[]; index: number };
-type ReviewItem = { questionId: string; correct: boolean; points: number; maxPoints: number; response: unknown; answer: unknown; explanation: string | null };
+type ReviewItem = { questionId: string; correct: boolean; points: number; maxPoints: number; response: unknown; answer: unknown; explanation: string | null; feedback?: string | null };
 type Result = { attemptId: string; mode: "graded" | "practice"; attemptNumber: number; score: number; maxScore: number; percent: number; passed: boolean; review: ReviewItem[] };
 
 /** Shows an answer in words, from the ids the server stores. */
@@ -319,6 +319,7 @@ function Results({ result, quiz, again, kind, lessonId }: { result: Result; quiz
               <p className="font-bold">{r.correct ? "✅" : "❌"} {i + 1}. {q.prompt}</p>
               <p>Your answer: {words(q, r.response)}</p>
               {!r.correct && <p>Right answer: <strong>{words(q, r.answer)}</strong></p>}
+              {r.feedback && <p className="font-bold">🤔 {r.feedback}</p>}
               {r.explanation && <p className="text-muted">{r.explanation}</p>}
               {!r.correct && !why[r.questionId] && <button type="button" className="btn self-start" onClick={() => void explain(r.questionId)}>🤔 Why?</button>}
               {why[r.questionId] && <p role="note">🤔 {why[r.questionId]}</p>}
