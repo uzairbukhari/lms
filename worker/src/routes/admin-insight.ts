@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import type { AppEnv } from "../env";
+import { masteryRows } from "../lib/collection";
 import { fail, parseBody } from "../lib/http";
 import { lessonInsights } from "../lib/insights";
 import { aiBudget, DEFAULT_AI_CAP_NEURONS } from "../lib/budget";
@@ -44,6 +45,9 @@ adminInsightRoutes.put("/settings/ai-alert", async (c) => {
   await setSetting(c.env.DB, AI_ALERT_KEY, String(neurons));
   return c.json({ neurons });
 });
+
+/** How well a child knows each topic part she has worked on, in plain words (see lib/mastery.ts). */
+adminInsightRoutes.get("/students/:id/mastery", async (c) => c.json({ skills: await masteryRows(c.env.DB, c.req.param("id"), new Date().toISOString()) }));
 
 adminInsightRoutes.get("/students/:id/logins", async (c) => {
   const id = c.req.param("id");

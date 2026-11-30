@@ -1,6 +1,6 @@
 import { quizStars } from "@lms/schema";
 
-export type SubLessonCard = { id: string; kind: "learn" | "try" | "play" | "use"; title: string; viewed: boolean; miniBest: number | null; miniCount: number; weak: boolean };
+export type SubLessonCard = { id: string; kind: "learn" | "try" | "play" | "use"; title: string; viewed: boolean; miniBest: number | null; miniCount: number; weak: boolean; skill: { level: 0 | 1 | 2 | 3 | 4; label: string } };
 export type TopicData = {
   successCriteria: string[];
   realLife: string | null;
@@ -38,3 +38,7 @@ export function tileGlyph(title: string, fallback: string): string {
 /** Pastel tile colours shared by the trail, card views and topic parts (dark ink on top). */
 export const PASTELS = ["#ffb3c7", "#a0e8c8", "#ffd166", "#a5d8ff", "#d0bfff", "#ffc9a0", "#9fe3e0", "#f7a8e0"];
 export const pastel = (i: number): string => PASTELS[i % PASTELS.length]!;
+
+export type CollectedItem = { lessonId: string; subId: string; title: string; topicTitle: string; subject: string; emoji: string; masteredAt: string; isNew: boolean };
+export type AlmostItem = { lessonId: string; subId: string; title: string; topicTitle: string; subject: string; emoji: string; readyOn: string };
+export type CollectionBook = { collected: CollectedItem[]; almost: AlmostItem[]; counts: { mastered: number; gotIt: number; gettingThere: number; trying: number } };
