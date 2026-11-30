@@ -7,6 +7,7 @@ import type { CardSummary } from "../lib/cards";
 import type { Rewards, TeaserState } from "../lib/rewards";
 import type { SubjectPath } from "../lib/topic";
 import { SubjectIcon, TINT, SUBJECT_LOOK, shortTitle } from "./StudentHome";
+import { TEXT_SIZE_LABEL, getEasyFont, getTextSize, nextTextSize, setEasyFont, setTextSize } from "../lib/display";
 import "./home-v3.css";
 
 export type UpNext = { kind: "carry" | "balance"; courseId: string; subject: string; lessonId: string } | null;
@@ -41,6 +42,8 @@ export function HomeV3(p: {
 }) {
   const { user, paths, upNext } = p;
   const [menu, setMenu] = useState(false);
+  const [size, setSize] = useState(getTextSize);
+  const [easy, setEasy] = useState(getEasyFont);
   const wrap = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!menu) return;
@@ -68,19 +71,20 @@ export function HomeV3(p: {
         </div>
         <div className="hv3-pills">
           <span className="hv3-pill" aria-label={`${p.stars} stars`}><span style={{ color: "var(--star)", display: "inline-flex" }}><Ico n="star" /></span>{p.stars}</span>
-          {p.points !== null && <span className="hv3-pill hide-portrait" aria-label={`${p.points} coins`}><span style={{ color: "#f5b301", display: "inline-flex" }}><Ico n="coin" /></span>{p.points}</span>}
-          {streak > 0 && <Link to="/rewards" className="hv3-pill hide-portrait" aria-label={`${streak} week streak`}><span style={{ color: "#ff8a4c", display: "inline-flex" }}><Ico n="flame" /></span>{streak}</Link>}
           <div className="hv3-menu-wrap" ref={wrap}>
             <button type="button" className="hv3-pill hv3-me" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
               <Ico n="me" /> Me {newSticker && <span className="hv3-dot" role="img" aria-label="New sticker" />}
             </button>
             {menu && (
-              <nav className="hv3-menu hv3-card" aria-label="Me" onClick={() => setMenu(false)}>
+              <nav className="hv3-menu hv3-card" aria-label="Me" onClick={(e) => { if (!(e.target as HTMLElement).closest("[data-keep-open]")) setMenu(false); }}>
                 <Link to="/growth"><Ico n="grow" size={24} /> My growth</Link>
                 <Link to="/rewards"><Ico n="bag" size={24} /> Stickers and shop{p.rewards ? ` · ${p.rewards.points.balance}` : ""}</Link>
                 {p.cards && p.cards.words > 0 && <Link to="/words"><Ico n="book" size={24} /> My word book ({p.cards.words})</Link>}
                 {p.cards && p.cards.boost > 0 && <Link to="/cards/boost"><Ico n="cards" size={24} /> Boost round</Link>}
                 <Link to="/map"><Ico n="map" size={24} /> Journey map</Link>
+                {streak > 0 && <Link to="/rewards"><Ico n="flame" size={24} /> {streak} week streak</Link>}
+                <button type="button" data-keep-open onClick={() => { const n = nextTextSize(size); setSize(n); setTextSize(n); }}>Aa Text size: {TEXT_SIZE_LABEL[size]}</button>
+                <button type="button" data-keep-open aria-pressed={easy} onClick={() => { setEasy(!easy); setEasyFont(!easy); }}>Easy-read letters: {easy ? "On" : "Off"}</button>
                 <button type="button" onClick={() => void p.logout()}><Ico n="out" size={24} /> Log out</button>
               </nav>
             )}

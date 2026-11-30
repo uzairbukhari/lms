@@ -3,8 +3,10 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { App } from "./App";
 import { applyTheme, getStoredTheme } from "./theme";
+import { applyDisplay } from "./lib/display";
 
 applyTheme(getStoredTheme());
+applyDisplay();
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root element");

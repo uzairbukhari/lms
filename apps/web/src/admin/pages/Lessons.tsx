@@ -22,8 +22,6 @@ export function Lessons() {
   const [subject, setSubject] = useState("");
   const [status, setStatus] = useState("");
   const [cls, setCls] = useState("");
-  const [semester, setSemester] = useState("");
-  const [week, setWeek] = useState("");
   const [tag, setTag] = useState("");
   const [age, setAge] = useState("");
   const [sheet, setSheet] = useState("");
@@ -35,10 +33,10 @@ export function Lessons() {
   const rows = useMemo(() => {
     const list = (lessons.data?.lessons ?? []).filter((l) =>
       (!q || `${l.title} ${l.unit ?? ""}`.toLowerCase().includes(q.toLowerCase())) && (!subject || l.subject === subject) && (status ? l.status === status : l.status !== "archived") && (!tag || l.tags.some((t) => t.id === tag)) && (!sheet || l.worksheet.state === sheet) && (!age || (l.ageMin !== null && l.ageMax !== null && Number(age) >= l.ageMin && Number(age) <= l.ageMax)) &&
-      (!cls && !semester && !week ? true : l.slots.some((s) => (!cls || s.classIds.includes(cls)) && (!semester || String(s.semester) === semester) && (!week || String(s.week) === week))));
+      (!cls ? true : l.slots.some((s) => s.classIds.includes(cls))));
     const val = (l: LessonRow) => (sort.key === "title" ? l.title : sort.key === "subject" ? `${SUBJECT_NAMES[l.subject] ?? l.subject}${l.title}` : l.updatedAt);
     return list.sort((a, b) => compare(val(a), val(b)) * sort.dir);
-  }, [lessons.data, q, subject, status, tag, sheet, age, cls, semester, week, sort.key, sort.dir]);
+  }, [lessons.data, q, subject, status, tag, sheet, age, cls, sort.key, sort.dir]);
 
   async function setLessonStatus(l: LessonRow, next: LessonRow["status"]) {
     if (next === "archived" && l.slots.length > 0 && !(await confirm({ title: `Archive “${l.title}”?`, message: `It is in ${l.slots.length} course${l.slots.length === 1 ? "" : "s"}. Children will stop seeing it, but their scores are kept and you can restore it any time.`, confirmLabel: "Archive", danger: true }))) return;
@@ -83,12 +81,6 @@ export function Lessons() {
           <select className="a-select" aria-label="Class" value={cls} onChange={(e) => setCls(e.target.value)}>
             <option value="">All classes</option>{(lessons.data?.classes ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
-          <select className="a-select" aria-label="Semester" value={semester} onChange={(e) => setSemester(e.target.value)}>
-            <option value="">Any semester</option>{[1, 2, 3, 4].map((n) => <option key={n} value={n}>Semester {n}</option>)}
-          </select>
-          <select className="a-select" aria-label="Week" value={week} onChange={(e) => setWeek(e.target.value)}>
-            <option value="">Any week</option>{Array.from({ length: 13 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n === 13 ? "Week 13 (exam)" : `Week ${n}`}</option>)}
-          </select>
           <span className="a-spacer" /><span className="a-faint">{rows.length} of {all.length} · worksheets: {sheetCounts.ready} ready, {sheetCounts.stale} out of date, {sheetCounts.none} not made yet</span>
         </div>
         {lessons.loading && !lessons.data ? <Skeleton /> : rows.length === 0 ? (
@@ -104,7 +96,7 @@ export function Lessons() {
                 <td>{SUBJECT_NAMES[l.subject] ?? l.subject}</td>
                 <td><StatusBadge status={l.status} /></td>
                 <td className="num">{l.questionCount}</td>
-                <td>{l.slots.length === 0 ? <span className="a-faint">Not in a course</span> : l.slots.map((s, i) => <div key={i}>{s.courseTitle} {s.semester ? <Badge tone="blue" plain>S{s.semester} W{s.week}</Badge> : <Badge tone="amber" plain>Not placed</Badge>}</div>)}</td>
+                <td>{l.slots.length === 0 ? <span className="a-faint">Not in a course</span> : l.slots.map((s, i) => <div key={i}>{s.courseTitle} </div>)}</td>
                 <td className="a-muted">{ago(l.updatedAt)}</td>
                 <td className="actions"><div className="a-row" style={{ flexWrap: "nowrap", justifyContent: "flex-end" }}>
                   <LinkButton to={`/admin/lessons/${l.id}/preview`} size="sm" newWindow>Preview</LinkButton>

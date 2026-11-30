@@ -293,3 +293,8 @@ body {
   .qc { width: clamp(96px, 15vh, 150px); height: clamp(96px, 15vh, 150px); }
   .kh-quest .qgrid h3 { font-size: clamp(1.4rem, 3.2vh, 2rem); }
 }
+
+/* Reading comfort (Me menu): text size steps scale every rem-based size; "easy-read" uses wide, open letter shapes. */
+html[data-text-size="s"] { font-size: 90%; }
+html[data-text-size="l"] { font-size: 115%; }
+html[data-easy-font="1"] body, html[data-easy-font="1"] button, html[data-easy-font="1"] input { font-family: Verdana, Tahoma, "Trebuchet MS", sans-serif; letter-spacing: 0.02em; }
