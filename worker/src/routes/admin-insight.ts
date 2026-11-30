@@ -4,6 +4,7 @@ import type { AppEnv } from "../env";
 import { masteryRows } from "../lib/collection";
 import { fail, parseBody } from "../lib/http";
 import { lessonInsights } from "../lib/insights";
+import { runModel } from "../lib/ai";
 import { aiBudget, DEFAULT_AI_CAP_NEURONS } from "../lib/budget";
 import { aiAlertThreshold, AI_ALERT_KEY, AI_CAP_KEY, setSetting } from "../lib/settings";
 import { turnstileEnabled } from "../lib/turnstile";
@@ -72,4 +73,36 @@ adminInsightRoutes.put("/settings/ai-cap", async (c) => {
   const { neurons } = await parseBody(c, z.object({ neurons: z.number().int().min(0).max(1_000_000) }));
   await setSetting(c.env.DB, AI_CAP_KEY, String(neurons));
   return c.json({ neurons });
+});
+
+// Rewrite queue: ask the model for a clearer wording of a flagged question; nothing changes until approved.
+adminInsightRoutes.post("/insights/questions/:id/rewrite", async (c) => {
+  const q = await c.env.DB.prepare("SELECT q.id, q.prompt, q.options_json AS options, q.answer_json AS answer, z.lesson_id AS lessonId FROM questions q JOIN quizzes z ON z.id = q.quiz_id WHERE q.id = ? AND z.is_current = 1").bind(c.req.param("id")).first<{ id: string; prompt: string; options: string | null; answer: string; lessonId: string }>();
+  if (!q) return fail(c, 404, "not_found");
+  const pending = await c.env.DB.prepare("SELECT id FROM question_rewrites WHERE question_id = ? AND status = 'pending'").bind(q.id).first();
+  if (pending) return fail(c, 409, "already_pending", "A rewrite is already waiting for approval.");
+  const user = c.get("user");
+  const text = await runModel(c.env.AI, {
+    system: "You rewrite quiz questions for primary school children (age 6 to 10). Keep the meaning and the correct answer exactly the same. Use short, simple words and British spelling. Reply with only the rewritten question, nothing else.",
+    user: `Question: ${q.prompt}\nOptions: ${q.options ?? "none"}\nRewrite the question so it is clearer.`,
+  }, { db: c.env.DB, userId: user.id, kind: "explain" });
+  if (!text || text === q.prompt) return fail(c, 502, "no_suggestion", "No better wording came back. Try again later.");
+  const id = crypto.randomUUID();
+  await c.env.DB.prepare("INSERT INTO question_rewrites (id, question_id, lesson_id, old_prompt, new_prompt) VALUES (?, ?, ?, ?, ?)").bind(id, q.id, q.lessonId, q.prompt, text).run();
+  return c.json({ id, newPrompt: text });
+});
+
+adminInsightRoutes.get("/insights/rewrites", async (c) => {
+  const { results } = await c.env.DB.prepare("SELECT r.id, r.old_prompt AS oldPrompt, r.new_prompt AS newPrompt, r.lesson_id AS lessonId, l.title AS lesson FROM question_rewrites r LEFT JOIN lessons l ON l.id = r.lesson_id WHERE r.status = 'pending' ORDER BY r.created_at").all();
+  return c.json({ rewrites: results });
+});
+
+adminInsightRoutes.post("/insights/rewrites/:id/decide", async (c) => {
+  const { approve, newPrompt } = await parseBody(c, z.object({ approve: z.boolean(), newPrompt: z.string().trim().min(5).max(400).optional() }));
+  const r = await c.env.DB.prepare("SELECT id, question_id AS questionId, new_prompt AS newPrompt FROM question_rewrites WHERE id = ? AND status = 'pending'").bind(c.req.param("id")).first<{ id: string; questionId: string; newPrompt: string }>();
+  if (!r) return fail(c, 404, "not_found");
+  const final = newPrompt ?? r.newPrompt;
+  if (approve) await c.env.DB.prepare("UPDATE questions SET prompt = ? WHERE id = ?").bind(final, r.questionId).run();
+  await c.env.DB.prepare("UPDATE question_rewrites SET status = ?, new_prompt = ?, decided_at = datetime('now') WHERE id = ?").bind(approve ? "approved" : "rejected", final, r.id).run();
+  return c.json({ ok: true });
 });
