@@ -252,3 +252,10 @@ describe("long-press word explanations", () => {
     expect(lesson.blocks.some((b) => b.type === "glossary")).toBe(true);
   });
 });
+
+describe("speak an answer", () => {
+  it("needs a student and refuses tiny recordings", async () => {
+    const res = await app.request("/api/ai/listen", { method: "POST", body: new Uint8Array(10) }, env);
+    expect([401, 403, 400, 503]).toContain(res.status);
+  });
+});

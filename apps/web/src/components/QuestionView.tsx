@@ -1,3 +1,4 @@
+import { SpeakButton } from "./SpeakButton";
 import type { Response } from "@lms/schema";
 import { useRef, useState, type ReactNode } from "react";
 import { sfx } from "../lib/sound";
@@ -117,6 +118,7 @@ export function QuestionView({ q, value, onChange, disabled, status = "idle", cr
       )}
 
       {q.type === "short_text" && (
+        <div className="flex flex-col gap-3">
         <input
           className="input max-w-md text-xl"
           aria-label="Your answer"
@@ -127,6 +129,8 @@ export function QuestionView({ q, value, onChange, disabled, status = "idle", cr
           value={typeof value === "string" ? value : ""}
           onChange={(e) => onChange(e.target.value)}
         />
+        <SpeakButton onText={(t) => onChange(t.replace(/[.!?]+$/, ""))} />
+        </div>
       )}
 
       {q.type === "order" && <OrderInput items={q.items ?? []} value={Array.isArray(value) ? value : null} onChange={onChange} />}
