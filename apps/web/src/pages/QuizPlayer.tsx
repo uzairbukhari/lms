@@ -55,8 +55,8 @@ const writeLocal = (attemptId: string, d: Draft | null) => {
   try { if (d) localStorage.setItem(localKey(attemptId), JSON.stringify(d)); else localStorage.removeItem(localKey(attemptId)); } catch { /* storage may be blocked */ }
 };
 
-export function QuizPlayer({ kind }: { kind: "lesson" | "exam" }) {
-  const { id } = useParams();
+export function QuizPlayer({ kind }: { kind: "lesson" | "exam" | "remember" }) {
+  const { id, lessonId, subId } = useParams();
   const navigate = useNavigate();
   const [breakRound, setBreakRound] = useState<number | null>(null);
   const [quiz, setQuiz] = useState<Started | null>(null);
@@ -75,8 +75,8 @@ export function QuizPlayer({ kind }: { kind: "lesson" | "exam" }) {
     setError(null); setResult(null); setAnswers({}); setHints({}); setIndex(0); setQuiz(null); setSubmitError(false); setSaved(null); setBreakRound(null);
     restored.current = false;
     try {
-      const path = kind === "lesson" ? `/api/lessons/${id}/quiz/start` : `/api/exams/${id}/start`;
-      const started = await api<Started>(path, { method: "POST", body: {} });
+      const path = kind === "lesson" ? `/api/lessons/${id}/quiz/start` : kind === "remember" ? "/api/quest/remember/start" : `/api/exams/${id}/start`;
+      const started = await api<Started>(path, { method: "POST", body: kind === "remember" ? { lessonId, subId } : {} });
       // Pick up where the child left off: answers saved on this device and on the server.
       const local = readLocal(started.attemptId);
       const server = started.draft ?? null;
@@ -96,7 +96,7 @@ export function QuizPlayer({ kind }: { kind: "lesson" | "exam" }) {
     } catch (e) {
       setError(e instanceof ApiError ? { code: e.code, message: e.status === 404 ? "That quiz isn't open yet." : e.message } : { code: "error", message: "We couldn't open the quiz." });
     }
-  }, [id, kind]);
+  }, [id, kind, lessonId, subId]);
   useEffect(() => { void start(); }, [start]);
 
   // Save every change: instantly on this device, and (a moment later) on the server.
@@ -190,7 +190,7 @@ export function QuizPlayer({ kind }: { kind: "lesson" | "exam" }) {
     <Shell>
       <header className="flex flex-col gap-2">
         <p className="font-bold text-muted">
-          {kind === "exam" ? "Exam" : "Quiz"}{multi ? ` · round ${round + 1} of ${rd.count} · question ${index - lowest + 1} of ${roundEnd(round, rd.size, total) - lowest + 1}` : ` · question ${index + 1} of ${total}`}
+          {kind === "exam" ? "Exam" : kind === "remember" ? "Remember" : "Quiz"}{multi ? ` · round ${round + 1} of ${rd.count} · question ${index - lowest + 1} of ${roundEnd(round, rd.size, total) - lowest + 1}` : ` · question ${index + 1} of ${total}`}
           {quiz.mode === "practice" && " · ⭐ practice"}
         </p>
         <div className="h-3 overflow-hidden rounded-full bg-black/20" role="progressbar" aria-valuemin={0} aria-valuemax={quiz.questions.length} aria-valuenow={answered} aria-label="Questions answered">
@@ -271,7 +271,7 @@ function Shell({ children }: { children: ReactNode }) {
   return <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-4 py-6 sm:px-8">{children}</main>;
 }
 
-function Results({ result, quiz, again, kind, lessonId }: { result: Result; quiz: Started; again: () => void; kind: "lesson" | "exam"; lessonId: string }) {
+function Results({ result, quiz, again, kind, lessonId }: { result: Result; quiz: Started; again: () => void; kind: "lesson" | "exam" | "remember"; lessonId: string }) {
   const [why, setWhy] = useState<Record<string, string>>({});
   const stars = quizStars(result.percent);
 
@@ -298,8 +298,8 @@ function Results({ result, quiz, again, kind, lessonId }: { result: Result; quiz
           ? <QuizCelebration stars={stars} grand={kind === "exam"} />
           : <p className="text-6xl" aria-label={`${stars} out of 3 stars`}>{"⭐".repeat(stars) || "🌱"}</p>}
         <h1 id="score" className="font-display text-4xl font-extrabold">{result.score} out of {result.maxScore} ({Math.round(result.percent)}%)</h1>
-        <p className="text-xl">{result.passed ? "Brilliant work! You passed! 🎉" : "Good try! Have a look at what to learn next, then have another go. 💪"}</p>
-        {result.mode === "practice" && <p className="text-muted">This was practice, so it is saved separately. Your first try is the one that counts for your score.</p>}
+        <p className="text-xl">{kind === "remember" ? (result.percent >= 60 ? "You remembered it! 🧠" : "Good try! A little more practice and it will stick. 💪") : result.passed ? "Brilliant work! You passed! 🎉" : "Good try! Have a look at what to learn next, then have another go. 💪"}</p>
+        {result.mode === "practice" && kind !== "remember" && <p className="text-muted">This was practice, so it is saved separately. Your first try is the one that counts for your score.</p>}
       </section>
 
       {kind === "lesson" && result.mode === "graded" && <TopicFollowUp lessonId={lessonId} passed={result.passed} percent={result.percent} passPercent={quiz.passPercent} />}

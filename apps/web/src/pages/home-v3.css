@@ -30,7 +30,7 @@
 .hv3-play svg { width: 30px; height: 30px; }
 .hv3-kid { position: absolute; right: -20px; bottom: -6px; height: 84%; max-height: 560px; aspect-ratio: 540 / 724; pointer-events: none; filter: drop-shadow(0 10px 18px rgba(0,0,0,.3)); }
 .hv3-kid-still, .hv3-kid-live { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
-.hv3-daily { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.hv3-daily { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
 .hv3-tile { position: relative; display: flex; gap: 12px; align-items: center; min-height: 84px; padding: 12px 14px; color: var(--text); text-decoration: none; }
 .hv3-tile .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; flex: none; color: var(--on-tint, #141a40); }
 .hv3-tile .ic svg { width: 30px; height: 30px; }
@@ -61,6 +61,6 @@
 @media (max-width: 700px) {
   .hv3 { height: auto; min-height: 100dvh; }
   .hv3-main { grid-template-rows: auto auto auto; }
-  .hv3-hero { min-height: 380px; } .hv3-daily { grid-template-columns: 1fr; } .hv3-row { min-height: 76px; }
+  .hv3-hero { min-height: 380px; } .hv3-daily { grid-auto-flow: row; grid-template-columns: 1fr; } .hv3-row { min-height: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { .hv3-kid-live { display: none; } }

@@ -52,6 +52,7 @@ function StudentRoutes() {
       <Route path="/topic/:id" element={<TopicPage />} />
       <Route path="/topic/:id/part/:subId" element={<LessonPlayer mode="part" />} />
       <Route path="/lesson/:id/quiz" element={<QuizPlayer kind="lesson" />} />
+      <Route path="/remember/:lessonId/:subId" element={<QuizPlayer kind="remember" />} />
       <Route path="/exam/:id" element={<QuizPlayer kind="exam" />} />
       <Route path="/map" element={<SemesterMap />} />
       <Route path="/map/play/:semester/:week" element={<GamePlay />} />

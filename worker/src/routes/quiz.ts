@@ -3,6 +3,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import type { AppEnv } from "../env";
 import { assignedCourseIds, examsForCourses, openExamSemesters } from "../lib/exams";
+import { dueSkills, learnedToday, localDayStart, rememberDoneToday, startRemember } from "../lib/quest";
 import { allTopicsPassed, blueprintIsCourse, grandScopeKey } from "../lib/grand";
 import { fail, parseBody } from "../lib/http";
 import { attemptDraft, attemptQuestions, attemptReview, saveDraft, startAttempt, submitAttempt, type AttemptRow, type QuizRow } from "../lib/quiz";
@@ -11,7 +12,7 @@ import { requireStudent } from "../middleware/auth";
 
 /** Quizzes and exams for a signed-in child. The browser never receives answers until an attempt is submitted. */
 export const quizRoutes = new Hono<AppEnv>();
-for (const path of ["/lessons/:id/quiz/*", "/lessons/:id/attempts", "/quiz/*", "/exams", "/exams/*"]) quizRoutes.use(path, requireStudent);
+for (const path of ["/quest", "/quest/*", "/lessons/:id/quiz/*", "/lessons/:id/attempts", "/quiz/*", "/exams", "/exams/*"]) quizRoutes.use(path, requireStudent);
 
 const QUIZ_COLUMNS = "id, kind, pass_percent, shuffle_questions, shuffle_options, max_attempts";
 
@@ -198,4 +199,33 @@ quizRoutes.post("/exams/:id/start", async (c) => {
   const started = await startAttempt(db, { userId: user.id, quiz, lessonId: null, scopeKey: `exam:${quiz.course_id}:${quiz.semester}`, mode: "graded" });
   if (!started.ok) return fail(c, 403, started.reason, started.reason === "no_attempts_left" ? "You have used all your tries for this exam." : "This exam has no questions yet.");
   return c.json(startedBody(started.attempt, quiz, await attemptQuestions(db, started.attempt, quiz), started.resumed, await ageBandFor(db, started.attempt)));
+});
+
+/** Today's quest: a short Remember round on a part she has not seen for a week, then the next part. */
+quizRoutes.get("/quest", async (c) => {
+  const user = c.get("user");
+  const now = new Date();
+  const since = localDayStart(now, c.env.TIMEZONE ?? "UTC");
+  const vis = await visibleLessonsFor(c.env.DB, user.id, todayIn(c.env.TIMEZONE));
+  const [due, remembered, learned] = await Promise.all([
+    dueSkills(c.env.DB, user.id, now, vis.lessons.map((l) => l.lessonId)),
+    rememberDoneToday(c.env.DB, user.id, since),
+    learnedToday(c.env.DB, user.id, since),
+  ]);
+  const remember = due[0] ?? null;
+  const rememberOpen = !!remember && !remembered;
+  return c.json({ remember: rememberOpen ? remember : null, dueCount: due.length, rememberDone: remembered, learnedToday: learned, complete: !rememberOpen && learned });
+});
+
+const rememberSchema = z.object({ lessonId: z.string().min(1).max(120), subId: z.string().min(1).max(120) });
+
+/** Start (or resume) the Remember round for one part. Only parts of topics she can open. */
+quizRoutes.post("/quest/remember/start", async (c) => {
+  const user = c.get("user");
+  const body = await parseBody(c, rememberSchema);
+  const vis = await visibleLessonsFor(c.env.DB, user.id, todayIn(c.env.TIMEZONE));
+  if (!vis.lessons.some((l) => l.lessonId === body.lessonId)) return fail(c, 404, "not_found");
+  const started = await startRemember(c.env.DB, user.id, body.lessonId, body.subId);
+  if (!started.ok) return fail(c, 404, "no_questions", "There are no questions for this part yet.");
+  return c.json(startedBody(started.attempt, started.quiz, await attemptQuestions(c.env.DB, started.attempt, started.quiz), started.resumed, await ageBandFor(c.env.DB, started.attempt)));
 });

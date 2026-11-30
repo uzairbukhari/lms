@@ -11,6 +11,7 @@ import { TEXT_SIZE_LABEL, getEasyFont, getTextSize, nextTextSize, setEasyFont, s
 import "./home-v3.css";
 
 export type UpNext = { kind: "carry" | "balance"; courseId: string; subject: string; lessonId: string } | null;
+export type Quest = { remember: { lessonId: string; subId: string; topic: string; part: string; daysAway: number } | null; dueCount: number; rememberDone: boolean; learnedToday: boolean; complete: boolean };
 type ExamRow = { id: string; title: string; maxAttempts: number | null; attemptsUsed: number; passed: boolean };
 
 const ICONS = {
@@ -38,7 +39,7 @@ const label = (s: string) => SUBJECT_LOOK[s]?.label ?? s;
 
 export function HomeV3(p: {
   user: SessionUser; logout: () => void | Promise<void>; paths: SubjectPath[]; upNext: UpNext; stars: number; points: number | null;
-  rewards: Rewards | null; cards: CardSummary | null; teaser: TeaserState | null; exams: ExamRow[]; hasMapLinks?: boolean;
+  rewards: Rewards | null; cards: CardSummary | null; teaser: TeaserState | null; exams: ExamRow[]; hasMapLinks?: boolean; quest?: Quest | null;
 }) {
   const { user, paths, upNext } = p;
   const [menu, setMenu] = useState(false);
@@ -114,6 +115,7 @@ export function HomeV3(p: {
         </section>
 
         <div className="hv3-daily">
+          {p.quest?.remember && <DailyTile to={`/remember/${p.quest.remember.lessonId}/${p.quest.remember.subId}`} icon="grow" bg="maths" title="Remember" sub={`3 questions: ${shortTitle(p.quest.remember.part)}`} badge={1} />}
           {p.cards && p.cards.daily > 0 && <DailyTile to="/cards/daily" icon="cards" bg="english" title="Today's cards" sub={p.cards.dailyDone ? "All done today" : `${p.cards.daily} to practise`} badge={p.cards.dailyDone ? undefined : p.cards.daily} />}
           <DailyTile to="/teaser" icon="puzzle" bg="data-ai" title="Brain teaser" sub={p.teaser?.done ? "Done today" : "A new one today"} badge={p.teaser && !p.teaser.done ? 1 : undefined} />
           {openExam ? <DailyTile to={`/exam/${openExam.id}`} icon="exam" bg="maths" title="Exam" sub={openExam.title} badge={1} /> : <DailyTile to="/map" icon="map" bg="science" title="Journey map" sub="See your adventure" />}

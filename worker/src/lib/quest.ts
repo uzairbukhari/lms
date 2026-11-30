@@ -1,0 +1,76 @@
+import { DAY_MS, REVIEW_GAP_DAYS, skillsFor, type SkillKey } from "./mastery";
+import { loadQuestions, pickForAttempt, type AttemptRow, type QuizRow } from "./quiz";
+
+// The daily quest: a short "Remember" round (3 questions on one part she has not seen for a week) before the next part.
+// Remember rounds are ordinary practice attempts, so they feed skill mastery like any other answers.
+
+export const REMEMBER_SIZE = 3;
+export const rememberScope = (lessonId: string, subId: string) => `remember:${lessonId}:${subId}`;
+
+const ms = (iso: string) => Date.parse(iso.includes("T") ? iso : `${iso.replace(" ", "T")}Z`);
+
+export type DueSkill = { lessonId: string; subId: string; topic: string; part: string; daysAway: number };
+
+/** UTC instant of local midnight today, as a D1 timestamp ("YYYY-MM-DD HH:MM:SS"). */
+export function localDayStart(now: Date, timeZone: string): string {
+  const wall = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(now).replace(", ", "T");
+  const offset = Date.parse(`${wall}Z`) - now.getTime();
+  const midnightWall = Date.parse(`${wall.slice(0, 10)}T00:00:00Z`);
+  return new Date(midnightWall - offset).toISOString().slice(0, 19).replace("T", " ");
+}
+
+/** Parts she has practised before and not touched for a week, most overdue first. Skills in the topics she can open only. */
+export async function dueSkills(db: D1Database, userId: string, now: Date, openLessonIds: string[]): Promise<DueSkill[]> {
+  if (openLessonIds.length === 0) return [];
+  const skills = await skillsFor(db, userId, now.toISOString(), openLessonIds);
+  const due: { key: SkillKey; days: number }[] = [];
+  for (const [key, s] of skills) {
+    if (s.earned < 1 || !s.lastSeen) continue;
+    const days = (now.getTime() - ms(s.lastSeen)) / DAY_MS;
+    if (days >= REVIEW_GAP_DAYS) due.push({ key, days });
+  }
+  due.sort((a, b) => b.days - a.days);
+  const out: DueSkill[] = [];
+  for (const d of due) {
+    const [lessonId, subId] = d.key.split("::") as [string, string];
+    const row = await db.prepare("SELECT title, source_json FROM lessons WHERE id = ?").bind(lessonId).first<{ title: string; source_json: string }>();
+    if (!row) continue;
+    let part = subId;
+    try { part = (JSON.parse(row.source_json) as { sub_lessons?: { id: string; title: string }[] }).sub_lessons?.find((s) => s.id === subId)?.title ?? subId; } catch { /* keep id */ }
+    out.push({ lessonId, subId, topic: row.title, part, daysAway: Math.floor(d.days) });
+  }
+  return out;
+}
+
+export async function rememberDoneToday(db: D1Database, userId: string, since: string): Promise<boolean> {
+  const r = await db.prepare("SELECT 1 FROM quiz_attempts WHERE user_id = ? AND scope_key LIKE 'remember:%' AND status = 'submitted' AND submitted_at >= ? LIMIT 1").bind(userId, since).first();
+  return !!r;
+}
+
+export async function learnedToday(db: D1Database, userId: string, since: string): Promise<boolean> {
+  const a = await db.prepare("SELECT 1 FROM quiz_attempts WHERE user_id = ? AND status = 'submitted' AND submitted_at >= ? LIMIT 1").bind(userId, since).first();
+  if (a) return true;
+  const p = await db.prepare("SELECT 1 FROM sub_lesson_progress WHERE user_id = ? AND viewed = 1 AND updated_at >= ? LIMIT 1").bind(userId, since).first();
+  return !!p;
+}
+
+export type RememberStart = { ok: true; attempt: AttemptRow; quiz: QuizRow; resumed: boolean } | { ok: false; reason: "no_questions" };
+
+/** Begin (or resume) the Remember round for one part: up to three of its questions, rotating to a variant each time. */
+export async function startRemember(db: D1Database, userId: string, lessonId: string, subId: string): Promise<RememberStart> {
+  const quiz = await db.prepare("SELECT id, kind, pass_percent, shuffle_questions, shuffle_options, max_attempts FROM quizzes WHERE lesson_id = ? AND is_current = 1").bind(lessonId).first<QuizRow>();
+  if (!quiz) return { ok: false, reason: "no_questions" };
+  const scope = rememberScope(lessonId, subId);
+  const open = await db.prepare("SELECT * FROM quiz_attempts WHERE user_id = ? AND scope_key = ? AND status = 'in_progress' AND quiz_id = ? ORDER BY attempt_number DESC LIMIT 1").bind(userId, scope, quiz.id).first<AttemptRow>();
+  if (open) return { ok: true, attempt: open, quiz, resumed: true };
+  const last = await db.prepare("SELECT COALESCE(MAX(attempt_number), 0) AS n FROM quiz_attempts WHERE user_id = ? AND scope_key = ?").bind(userId, scope).first<{ n: number }>();
+  const number = (last?.n ?? 0) + 1;
+  const bank = (await loadQuestions(db, quiz.id)).filter((q) => q.sub_lesson === subId);
+  const picked = pickForAttempt(bank, number + 1).slice(0, REMEMBER_SIZE);
+  if (picked.length === 0) return { ok: false, reason: "no_questions" };
+  const order = picked.map((q) => q.id);
+  const id = crypto.randomUUID();
+  await db.prepare("INSERT INTO quiz_attempts (id, user_id, quiz_id, lesson_id, scope_key, attempt_number, mode, question_order) VALUES (?, ?, ?, ?, ?, ?, 'practice', ?)").bind(id, userId, quiz.id, lessonId, scope, number, JSON.stringify(order)).run();
+  const attempt = await db.prepare("SELECT * FROM quiz_attempts WHERE id = ?").bind(id).first<AttemptRow>();
+  return { ok: true, attempt: attempt as AttemptRow, quiz, resumed: false };
+}
