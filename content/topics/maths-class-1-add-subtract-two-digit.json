@@ -103,7 +103,7 @@
     },
     {
      "type": "text",
-     "markdown": "A **2-digit number** is made of **tens** and **ones**.\n\n34 is 3 tens and 4 ones.\n\n**Partition** means to split a number into parts.",
+     "markdown": "A **2-digit number** is tens and ones: 34 is 3 tens and 4 ones. **Partition** means split.",
      "say": "Every two-digit number is made of tens and ones. Take thirty-four. It has three tens and four ones. A ten is a long rod. A one is a little square. Let's split thirty-four and twenty-three together."
     },
     {
@@ -227,7 +227,7 @@
     },
     {
      "type": "text",
-     "markdown": "**Add** the tens, then add the ones, then put them together.\n\n25 + 14: 20 + 10 = 30 and 5 + 4 = 9, so the **total** is 39.",
+     "markdown": "**Add** the tens, then the ones, then join them. 25 + 14: 30 + 9 = 39.",
      "say": "Here is the trick. Add the tens. Then add the ones. Then put the two answers together. Let's try twenty-five plus fourteen. Watch the frog hop along the number line."
     },
     {
@@ -1654,11 +1654,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, the answer is 48"
+      "text": "Yes, the answer is 48",
+      "feedback": "Add 30 to the tens only. 30 has no ones to add."
      },
      {
       "id": "b",
-      "text": "Yes, the answer is 35"
+      "text": "Yes, the answer is 35",
+      "feedback": "Adding 30 does not take away tens. Only the tens digit changes."
      },
      {
       "id": "c",
@@ -1837,7 +1839,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, tens must always go first"
+      "text": "Yes, tens must always go first",
+      "feedback": "You can start with the ones too. The total is the same."
      },
      {
       "id": "b",
@@ -1845,7 +1848,8 @@
      },
      {
       "id": "c",
-      "text": "No, you should never add the tens"
+      "text": "No, you should never add the tens",
+      "feedback": "Adding tens is fine. You can do tens or ones first."
      }
     ],
     "answer": [
@@ -2010,7 +2014,8 @@
     "options": [
      {
       "id": "a",
-      "text": "She should have said the answer is 15"
+      "text": "She should have said the answer is 15",
+      "feedback": "15 is only the ones total. Add the 50 as well."
      },
      {
       "id": "b",
@@ -2018,7 +2023,8 @@
      },
      {
       "id": "c",
-      "text": "Nothing went wrong. 55 is right"
+      "text": "Nothing went wrong. 55 is right",
+      "feedback": "55 forgot the ten inside 15. Check: 50 + 15."
      }
     ],
     "answer": [
@@ -2037,7 +2043,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, 24 is right"
+      "text": "Yes, 24 is right",
+      "feedback": "24 left out the 9 ones. Add all of 4 to 29."
      },
      {
       "id": "b",
@@ -2045,7 +2052,8 @@
      },
      {
       "id": "c",
-      "text": "No, the answer is 25"
+      "text": "No, the answer is 25",
+      "feedback": "29 + 4 is more than 25. Go up to 30 first."
      }
     ],
     "answer": [
@@ -2120,11 +2128,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, take the small digit from the big digit"
+      "text": "Yes, take the small digit from the big digit",
+      "feedback": "You cannot take 6 from 4, so the digits cannot just swap."
      },
      {
       "id": "b",
-      "text": "No, the answer is 48"
+      "text": "No, the answer is 48",
+      "feedback": "48 is too big. Take 36 from 74 carefully."
      },
      {
       "id": "c",
@@ -2147,11 +2157,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, 69 is right"
+      "text": "Yes, 69 is right",
+      "feedback": "69 is bigger than 60. Taking away makes smaller."
      },
      {
       "id": "b",
-      "text": "No, the answer is 61"
+      "text": "No, the answer is 61",
+      "feedback": "61 is more than 60. Taking away makes smaller."
      },
      {
       "id": "c",
@@ -2174,11 +2186,13 @@
     "options": [
      {
       "id": "a",
-      "text": "No, tens must always come first"
+      "text": "No, tens must always come first",
+      "feedback": "You can take away the ones first. The answer is the same."
      },
      {
       "id": "b",
-      "text": "No, the ones must always come first"
+      "text": "No, the ones must always come first",
+      "feedback": "You can take away the tens first too. Any order works."
      },
      {
       "id": "c",
@@ -2317,7 +2331,8 @@
     "options": [
      {
       "id": "a",
-      "text": "36 - 75"
+      "text": "36 - 75",
+      "feedback": "36 - 75 does not work. Start from the whole."
      },
      {
       "id": "b",
@@ -2325,7 +2340,8 @@
      },
      {
       "id": "c",
-      "text": "75 + 36"
+      "text": "75 + 36",
+      "feedback": "Adding makes the whole bigger. Take the part away."
      }
     ],
     "answer": [
@@ -2428,7 +2444,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Because 3 is the tens digit in 30"
+      "text": "Because 3 is the tens digit in 30",
+      "feedback": "The 3 is 3 tens, not the reason for adding back."
      },
      {
       "id": "b",
@@ -2436,7 +2453,8 @@
      },
      {
       "id": "c",
-      "text": "She should not have added. A take-away never adds"
+      "text": "She should not have added. A take-away never adds",
+      "feedback": "Adding back can be right. She took away too much."
      }
     ],
     "answer": [
@@ -2522,7 +2540,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, the answer is 56"
+      "text": "Yes, the answer is 56",
+      "feedback": "The 2 ones do not change. Only the tens add up."
      },
      {
       "id": "b",
@@ -2530,7 +2549,8 @@
      },
      {
       "id": "c",
-      "text": "Yes, the answer is 42"
+      "text": "Yes, the answer is 42",
+      "feedback": "42 is smaller than 52. Adding makes it bigger."
      }
     ],
     "answer": [
@@ -2712,7 +2732,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, ones must always go first"
+      "text": "Yes, ones must always go first",
+      "feedback": "You can start with the tens too. The total is the same."
      },
      {
       "id": "b",
@@ -2720,7 +2741,8 @@
      },
      {
       "id": "c",
-      "text": "No, you should never add the ones"
+      "text": "No, you should never add the ones",
+      "feedback": "Adding ones is fine. You can do ones or tens first."
      }
     ],
     "answer": [
@@ -2890,11 +2912,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Nothing went wrong. 63 is right"
+      "text": "Nothing went wrong. 63 is right",
+      "feedback": "63 forgot the ten inside 13. Check: 60 + 13."
      },
      {
       "id": "b",
-      "text": "She should have said the answer is 13"
+      "text": "She should have said the answer is 13",
+      "feedback": "13 is only the ones total. Add the 60 as well."
      },
      {
       "id": "c",
@@ -2918,11 +2942,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, 34 is right"
+      "text": "Yes, 34 is right",
+      "feedback": "34 left out the 9 ones. Add all of 5 to 39."
      },
      {
       "id": "b",
-      "text": "No, the answer is 35"
+      "text": "No, the answer is 35",
+      "feedback": "39 + 5 is more than 35. Go up to 40 first."
      },
      {
       "id": "c",
@@ -3004,11 +3030,13 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, take the small digit from the big digit"
+      "text": "Yes, take the small digit from the big digit",
+      "feedback": "You cannot take 7 from 3, so the digits cannot just swap."
      },
      {
       "id": "b",
-      "text": "No, the answer is 46"
+      "text": "No, the answer is 46",
+      "feedback": "46 is too big. Take 47 from 83 carefully."
      },
      {
       "id": "c",
@@ -3032,7 +3060,8 @@
     "options": [
      {
       "id": "a",
-      "text": "Yes, 59 is right"
+      "text": "Yes, 59 is right",
+      "feedback": "59 is bigger than 50. Taking away makes smaller."
      },
      {
       "id": "b",
@@ -3040,7 +3069,8 @@
      },
      {
       "id": "c",
-      "text": "No, the answer is 51"
+      "text": "No, the answer is 51",
+      "feedback": "51 is more than 50. Taking away makes smaller."
      }
     ],
     "answer": [
@@ -3060,7 +3090,8 @@
     "options": [
      {
       "id": "a",
-      "text": "No, the ones must always come first"
+      "text": "No, the ones must always come first",
+      "feedback": "You can take away the ones first. The answer is the same."
      },
      {
       "id": "b",
@@ -3068,7 +3099,8 @@
      },
      {
       "id": "c",
-      "text": "No, tens must always come first"
+      "text": "No, tens must always come first",
+      "feedback": "You can take away the tens first too. Any order works."
      }
     ],
     "answer": [
@@ -3209,11 +3241,13 @@
     "options": [
      {
       "id": "a",
-      "text": "82 + 47"
+      "text": "82 + 47",
+      "feedback": "Adding makes the whole bigger. Take the part away."
      },
      {
       "id": "b",
-      "text": "47 - 82"
+      "text": "47 - 82",
+      "feedback": "47 - 82 does not work. Start from the whole."
      },
      {
       "id": "c",
@@ -3323,7 +3357,8 @@
     "options": [
      {
       "id": "a",
-      "text": "He should not have added. A take-away never adds"
+      "text": "He should not have added. A take-away never adds",
+      "feedback": "Adding back can be right. He took away too much."
      },
      {
       "id": "b",
@@ -3331,7 +3366,8 @@
      },
      {
       "id": "c",
-      "text": "Because 2 is the tens digit in 28"
+      "text": "Because 2 is the tens digit in 28",
+      "feedback": "The 2 is not the tens digit of 28. 28 has 2 tens, but that is not why."
      }
     ],
     "answer": [
