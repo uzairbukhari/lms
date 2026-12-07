@@ -50,6 +50,9 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 
+// androidbrowserhelper pulls in a browser alpha that needs compileSdk 36; the stable release is enough.
+configurations.all { resolutionStrategy.force("androidx.browser:browser:1.8.0") }
+
 dependencies {
     implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.6.0")
     implementation("androidx.browser:browser:1.8.0")
