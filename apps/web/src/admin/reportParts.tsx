@@ -1,6 +1,6 @@
 import { api } from "../api";
 import { useEffect, useState } from "react";
-import { Badge, Drawer, pct, SUBJECT_NAMES } from "./ui";
+import { Badge, Button, Drawer, pct, SUBJECT_NAMES, useFeedback } from "./ui";
 
 export type Totals = { lessonsStarted: number; lessonsCompleted: number; minutesSpent: number; gradedAttempts: number; practiceAttempts: number; averagePercent: number | null; hintsUsed: number; lastActive: string | null };
 export type Report = {
@@ -63,6 +63,13 @@ function show(q: Drill["questions"][number], v: unknown): string {
 export function AttemptDrawer({ attemptId, onClose }: { attemptId: string; onClose: () => void }) {
   const [drill, setDrill] = useState<Drill | null>(null);
   const [error, setError] = useState("");
+  const [wrongOnly, setWrongOnly] = useState(false);
+  const [flagged, setFlagged] = useState<Set<string>>(new Set());
+  const { toast } = useFeedback();
+  async function flag(questionId: string) {
+    try { await api(`/api/admin/insights/questions/${questionId}/rewrite`, { method: "POST", body: {} }); setFlagged((f) => new Set(f).add(questionId)); toast("A clearer wording was suggested. Approve it under Question insights."); }
+    catch (e) { toast(e instanceof Error ? e.message : "Could not suggest a rewrite.", true); }
+  }
   useEffect(() => { api<Drill>(`/api/admin/reports/attempts/${attemptId}`).then(setDrill).catch((e: Error) => setError(e.message)); }, [attemptId]);
   return (
     <Drawer title={drill ? `Attempt #${drill.attempt.attemptNumber} · ${pct(drill.percent)}` : "Attempt"} onClose={onClose}>
@@ -70,9 +77,12 @@ export function AttemptDrawer({ attemptId, onClose }: { attemptId: string; onClo
       {!drill && !error && <p className="a-muted">Loading…</p>}
       {drill && (
         <>
-          <div><Badge tone={drill.attempt.mode === "graded" ? "blue" : "slate"}>{drill.attempt.mode === "graded" ? "Graded" : "Practice"}</Badge></div>
-          <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
-            {drill.questions.map((q, i) => (
+          <div className="a-row" style={{ justifyContent: "space-between" }}>
+            <Badge tone={drill.attempt.mode === "graded" ? "blue" : "slate"}>{drill.attempt.mode === "graded" ? "Graded" : "Practice"}</Badge>
+            <label className="a-check"><input type="checkbox" checked={wrongOnly} onChange={(e) => setWrongOnly(e.target.checked)} /> Wrong answers only</label>
+          </div>
+          <ol className="a-attempt-qs" style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
+            {drill.questions.map((q, i) => ({ q, i })).filter(({ q }) => !wrongOnly || !q.correct).map(({ q, i }) => (
               <li key={q.questionId} className="a-card" style={{ padding: 12 }}>
                 <div className="a-row" style={{ justifyContent: "space-between", flexWrap: "nowrap", alignItems: "flex-start" }}>
                   <strong>{i + 1}. {q.prompt}</strong>
@@ -81,6 +91,7 @@ export function AttemptDrawer({ attemptId, onClose }: { attemptId: string; onClo
                 <p className="a-muted" style={{ marginTop: 6 }}>Answered: <strong style={{ color: "var(--a-text)" }}>{show(q, q.response)}</strong></p>
                 {!q.correct && <p className="a-muted">Correct answer: <strong style={{ color: "var(--a-text)" }}>{show(q, q.answer)}</strong></p>}
                 {(q.usedHint || q.skill) && <p className="a-faint" style={{ marginTop: 4 }}>{q.usedHint && "Used a hint"}{q.usedHint && q.skill && " · "}{q.skill && <code>{q.skill}</code>}</p>}
+                {!q.correct && <div style={{ marginTop: 8 }}><Button size="sm" disabled={flagged.has(q.questionId)} onClick={() => void flag(q.questionId)}>{flagged.has(q.questionId) ? "Rewrite suggested" : "Confusing question? Suggest a rewrite"}</Button></div>}
               </li>
             ))}
           </ol>

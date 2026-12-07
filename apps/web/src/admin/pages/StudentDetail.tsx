@@ -5,7 +5,7 @@ import { api } from "../../api";
 import { CredentialsModal } from "../Credentials";
 import { AttemptDrawer, Curve, day, subjectName, type Report } from "../reportParts";
 import { useCrumb } from "../Shell";
-import { Avatar, Badge, Button, Card, EmptyState, ErrorNote, PageHeader, pct, Skeleton, StatTile, Tabs, ago, useFeedback, useLoad } from "../ui";
+import { ActionSheet, Avatar, Badge, Button, Card, EmptyState, ErrorNote, PageHeader, pct, Skeleton, StatTile, Tabs, ago, useFeedback, useLoad } from "../ui";
 
 type Tab = "overview" | "lessons" | "card" | "skills" | "signins";
 type MasteryRow = { lessonId: string; topicTitle: string; subject: string; subId: string; title: string; level: number; label: string; answered: number; correct: number; lastSeen: string | null };
@@ -22,6 +22,7 @@ export function StudentDetail() {
   const [tab, setTab] = useState<Tab>("overview");
   const [attempt, setAttempt] = useState("");
   const [creds, setCreds] = useState<StudentCredentials[]>([]);
+  const [manage, setManage] = useState(false);
   const summary = students.data?.students.find((s) => s.id === id);
   const r = report.data;
   useCrumb(r?.student.displayName);
@@ -62,17 +63,18 @@ export function StudentDetail() {
         </div>
         <div className="a-actions">
           {summary && (
-            <label className="a-check">Home character
+            <label className="a-check a-hide-phone">Home character
               <select className="a-select" style={{ width: "auto", marginLeft: 6 }} value={summary.homeCharacter} onChange={(e) => void setCharacter(e.target.value as HomeCharacter)}>
                 {HOME_CHARACTERS.map((c) => <option key={c} value={c}>{c[0]!.toUpperCase() + c.slice(1)}</option>)}
               </select>
             </label>
           )}
-          <label className="a-check"><input type="checkbox" checked={practice} onChange={(e) => setPractice(e.target.checked)} /> Include practice in numbers</label>
+          <label className="a-check a-hide-phone"><input type="checkbox" checked={practice} onChange={(e) => setPractice(e.target.checked)} /> Include practice in numbers</label>
           <Link className="a-btn" to={`/admin/students/${id}/report-card`}>Report card</Link>
-          <Link className="a-btn" to={`/admin/prompt?student=${id}`}>Next lesson prompt</Link>
-          <Button onClick={() => void newPassword()}>New password</Button>
-          <a className="a-btn" href={`/api/admin/reports/students/${id}/export.csv`}><span style={{ display: "inline-flex" }}>Export CSV</span></a>
+          <Link className="a-btn a-hide-phone" to={`/admin/prompt?student=${id}`}>Next lesson prompt</Link>
+          <Button className="a-hide-phone" onClick={() => void newPassword()}>New password</Button>
+          <a className="a-btn a-hide-phone" href={`/api/admin/reports/students/${id}/export.csv`}><span style={{ display: "inline-flex" }}>Export CSV</span></a>
+          <Button className="a-phone-only" onClick={() => setManage(true)}>Manage</Button>
         </div>
       </div>
 
@@ -166,6 +168,12 @@ export function StudentDetail() {
         </Card>
       )}
 
+      {manage && <ActionSheet title={`Manage ${r.student.displayName.split(" ")[0]}`} onClose={() => setManage(false)} items={[
+        { label: "New password", onClick: () => void newPassword() },
+        { label: "Next lesson prompt", to: `/admin/prompt?student=${id}` },
+        { label: "Export CSV", onClick: () => { window.location.assign(`/api/admin/reports/students/${id}/export.csv`); } },
+        { label: practice ? "Hide practice in numbers" : "Include practice in numbers", onClick: () => setPractice((p) => !p) },
+      ]} />}
       {attempt && <AttemptDrawer attemptId={attempt} onClose={() => setAttempt("")} />}
       {creds.length > 0 && <CredentialsModal creds={creds} onClose={() => setCreds([])} />}
     </>

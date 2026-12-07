@@ -79,7 +79,7 @@ export function Settings({ email }: { email: string }) {
   const list = backups.data?.backups ?? [];
   return (
     <>
-      <PageHeader title="Settings" description="Backups, early-opened weeks and your account." />
+      <PageHeader title="Settings" description="Backups, AI limit, topics opened early and your account." />
       <Card title="Account"><p>Signed in as <strong>{email}</strong> through Cloudflare Access.</p></Card>
       <AiCap />
       <AiAlert />
@@ -90,10 +90,10 @@ export function Settings({ email }: { email: string }) {
           <ul className="a-list">{list.map((b) => <li key={b.key}><code>{b.key}</code><span className="a-faint">{b.sizeBytes ? `${Math.max(1, Math.round(b.sizeBytes / 1024))} KB` : ""} {ago(b.uploaded)}</span></li>)}</ul>
         )}
       </Card>
-      <Card flush title="Weeks opened early">
-        {(unlocks.data?.unlocks ?? []).length === 0 ? <EmptyState title="Nothing opened early">Open a week from a class's Access tab.</EmptyState> : (
+      <Card flush title="Opened early">
+        {(unlocks.data?.unlocks ?? []).length === 0 ? <EmptyState title="Nothing opened early">Open a topic early from Today or a class's Access tab.</EmptyState> : (
           <ul className="a-list">{unlocks.data?.unlocks.map((u) => (
-            <li key={u.id}><span>{u.courseTitle} · S{u.semester} {u.week === 13 ? "exam week" : `week ${u.week}`} <span className="a-faint">for {className(u.classId)}{u.expiresAt ? ` until ${u.expiresAt}` : ""}</span></span>
+            <li key={u.id}><span>{u.courseTitle} <span className="a-faint">for {className(u.classId)}{u.expiresAt ? ` until ${u.expiresAt}` : ""}</span></span>
               <Button size="sm" onClick={() => void api(`/api/admin/unlocks/${u.id}`, { method: "DELETE" }).then(() => { toast("Closed again."); return unlocks.reload(); }).catch((e: Error) => toast(e.message, true))}>Close</Button></li>
           ))}</ul>
         )}

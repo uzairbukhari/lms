@@ -30,14 +30,14 @@ export async function buildInbox(env: Pick<Bindings, "DB" | "ASSETS_BUCKET">, no
   ]);
 
   for (const f of stuck.results) {
-    items.push({ key: `stuck:${f.id}`, kind: "stuck", title: `${f.child} is stuck`, body: `Pressed “I'm stuck” in ${f.lesson}.`, at: f.at, href: `/admin/stuck`,
+    items.push({ key: `stuck:${f.id}`, kind: "stuck", title: `${f.child.split(" ")[0]} is stuck`, body: `Pressed “I'm stuck” in ${f.lesson}.`, at: f.at, href: `/admin/stuck`,
       actions: [{ label: "See spots", href: "/admin/stuck", primary: true }, { label: "Mark done", post: { url: `/api/admin/stuck/${f.id}/done`, body: { done: true } } }] });
   }
   if (rewrites && rewrites.n > 0) {
     items.push({ key: "rewrites", kind: "rewrites", title: `${rewrites.n} question rewrite${rewrites.n === 1 ? "" : "s"} to approve`, body: "A clearer wording is waiting for your yes or no.", at: rewrites.at, href: "/admin/insights", actions: [{ label: "Review", href: "/admin/insights", primary: true }] });
   }
   for (const p of projects.results) {
-    items.push({ key: `project:${p.id}`, kind: "project", title: `${p.child} saved a project`, body: `“${p.title}”${p.hasPhoto ? " with a photo" : ""}`, at: p.at, href: "/admin/projects", actions: [{ label: "Look", href: "/admin/projects", primary: true }] });
+    items.push({ key: `project:${p.id}`, kind: "project", title: `${p.child.split(" ")[0]} saved a project`, body: `“${p.title}”${p.hasPhoto ? " with a photo" : ""}`, at: p.at, href: "/admin/projects", actions: [{ label: "Look", href: "/admin/projects", primary: true }] });
   }
   const digests = await Promise.all(students.map((s) => studentDigest(db, s, now.toISOString()).then((d) => ({ s, d })).catch(() => null)));
   for (const r of digests) {

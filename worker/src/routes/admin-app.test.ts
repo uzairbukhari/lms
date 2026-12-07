@@ -105,7 +105,7 @@ describe("inbox, widget and app links", () => {
     await env.DB.prepare("INSERT INTO projects (id, user_id, title) VALUES ('pr1', 'kid1', 'Bridge')").run();
     const inbox = await json<{ items: { key: string; kind: string; title: string }[] }>(await call("/api/admin/inbox"));
     const project = inbox.items.find((i) => i.key === "project:pr1");
-    expect(project?.title).toBe("Zainab saved a project".replace("Zainab", "Zainab Bukhari"));
+    expect(project?.title).toBe("Zainab saved a project");
     expect(inbox.items.some((i) => i.kind === "backup")).toBe(true);
     await call("/api/admin/inbox/dismiss", { body: { key: "project:pr1" } });
     await call("/api/admin/inbox/dismiss", { body: { key: "backup:none", snoozeDays: 3 } });

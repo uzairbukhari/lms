@@ -118,7 +118,8 @@ export function Shell({ email, children }: { email: string; children: ReactNode 
         <header className="a-topbar">
           <div className="a-row" style={{ minWidth: 0, flexWrap: "nowrap" }}>
             {isDetail && <button type="button" className="a-back" aria-label="Back" onClick={() => history.back()}><Icon name="arrow" size={18} /></button>}
-            <nav className="a-crumbs" aria-label="Breadcrumb">
+            {!isDetail && <span className="a-top-brand"><span className="a-brand-mark"><Icon name="mark" size={16} /></span>LA Admin</span>}
+            <nav className={"a-crumbs" + (isDetail ? " detail" : "")} aria-label="Breadcrumb">
               {section && <><Link to={`/admin/${section}`}>{sectionLabel}</Link></>}
               {!section && <span className="current">Dashboard</span>}
               {section && parts.length > 1 && <><span aria-hidden="true">/</span><span className="current">{leaf ?? "…"}</span></>}

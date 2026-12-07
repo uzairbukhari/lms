@@ -102,7 +102,7 @@ export function Dashboard() {
                         <Link to={`/admin/classes/${c.id}`} className="a-cell-title">{c.name}</Link>
                         <div className="a-cell-sub">{c.studentCount} student{c.studentCount === 1 ? "" : "s"} · {c.courses.length ? c.courses.join(", ") : "no courses"}</div>
                       </div>
-                      {c.now ? <Badge tone={c.now.exam ? "amber" : "blue"}>S{c.now.semester} · {c.now.exam ? "Exam week" : `Week ${c.now.week}`}</Badge> : <Badge>{c.hasCalendar ? "Between terms" : "No calendar"}</Badge>}
+                      <Badge tone={c.courses.length ? "blue" : "amber"}>{c.courses.length ? `${c.courses.length} course${c.courses.length === 1 ? "" : "s"}` : "No courses"}</Badge>
                     </li>
                   ))}
                 </ul>

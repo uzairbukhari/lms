@@ -3,8 +3,8 @@ import { SUBJECTS } from "@lms/schema";
 import { api } from "../../api";
 import { LessonOutline } from "../LessonOutline";
 import {
-  Badge, Button, Card, compare, Drawer, EmptyState, ErrorNote, LinkButton, PageHeader, RowMenu, SearchBox, Skeleton, SortTh, StatusBadge,
-  SUBJECT_NAMES, ago, useFeedback, useLoad, useSort,
+  ActionSheet, Badge, Button, Card, ChipRow, Icon, compare, Drawer, EmptyState, ErrorNote, LinkButton, PageHeader, RowMenu, SearchBox, Sheet, Skeleton, SortTh, StatusBadge,
+  SUBJECT_NAMES, ago, useFeedback, useIsPhone, useLoad, useSort,
 } from "../ui";
 
 type LessonRow = {
@@ -29,6 +29,10 @@ export function Lessons() {
   const tagList = useLoad<{ tags: { id: string; kind: string; label: string }[] }>("/api/admin/tags");
   const [outline, setOutline] = useState<LessonRow | null>(null);
   const sort = useSort<"title" | "subject" | "updated">("subject");
+  const phone = useIsPhone();
+  const [limit, setLimit] = useState(30);
+  const [actionsFor, setActionsFor] = useState<LessonRow | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const rows = useMemo(() => {
     const list = (lessons.data?.lessons ?? []).filter((l) =>
@@ -55,13 +59,36 @@ export function Lessons() {
   const previewSheet = (l: LessonRow) => { window.open(`/api/admin/lessons/${l.id}/worksheet`, "_blank", "noopener"); };
 
   const all = lessons.data?.lessons ?? [];
+  const shown = rows.slice(0, limit);
+  const lessonItems = (l: LessonRow) => [
+    { label: "Preview", onClick: () => window.open(`/admin/lessons/${l.id}/preview`, "_blank", "noopener") },
+    { label: "Edit", to: `/admin/lessons/${l.id}/edit` },
+    { label: "Outline", onClick: () => setOutline(l) },
+    { label: "Videos", to: `/admin/lessons/${l.id}/videos` },
+    { label: l.tags.length ? "Edit tags" : "Add tags", onClick: () => setTagFor(l) },
+    ...(l.worksheet.state === "ready" || l.worksheet.state === "stale" ? [{ label: "Download worksheet (PDF)", onClick: () => download(l, "worksheet.pdf") }, { label: "Download answer key (PDF)", onClick: () => download(l, "answers.pdf") }] : []),
+    ...(l.status !== "published" ? [{ label: "Publish", onClick: () => void setLessonStatus(l, "published") }] : [{ label: "Unpublish", onClick: () => void setLessonStatus(l, "draft") }]),
+    ...(l.status !== "archived" ? [{ label: "Archive", danger: true, onClick: () => void setLessonStatus(l, "archived") }] : [{ label: "Restore as draft", onClick: () => void setLessonStatus(l, "draft") }]),
+    { label: "Copy JSON", onClick: () => void copySource(l) },
+  ];
   const sheetCounts = { ready: all.filter((l) => l.worksheet.state === "ready").length, stale: all.filter((l) => l.worksheet.state === "stale").length, none: all.filter((l) => l.worksheet.state === "none").length };
   return (
     <>
       <PageHeader title="Lessons" description="Everything you have imported from Claude. Publish a lesson to make it available to its classes." actions={<LinkButton to="/admin/lessons/import" variant="primary" icon="plus">Import lesson</LinkButton>} />
       <ErrorNote error={lessons.error} />
       <Card flush>
-        <div className="a-toolbar">
+        {phone && (
+          <div className="a-toolbar" style={{ flexDirection: "column", alignItems: "stretch", overflow: "visible" }}>
+            <div className="a-row" style={{ flexWrap: "nowrap" }}>
+              <div className="a-search" style={{ flex: 1 }}><Icon name="search" /><input className="a-input" type="search" aria-label="Search lessons" placeholder="Search lessons" value={q} onChange={(e) => { setQ(e.target.value); setLimit(30); }} /></div>
+              <Button icon="settings" aria-label="More filters" onClick={() => setFiltersOpen(true)} />
+            </div>
+            <ChipRow label="Subject" value={subject as never} onChange={(v) => { setSubject(v); setLimit(30); }} options={SUBJECTS.map((s) => ({ id: s, label: SUBJECT_NAMES[s] ?? s }))} />
+            <ChipRow label="Status" value={status as never} onChange={(v) => { setStatus(v); setLimit(30); }} options={[{ id: "published", label: "Published" }, { id: "draft", label: "Draft" }, { id: "archived", label: "Archived" }]} />
+            <span className="a-faint">{rows.length} of {all.length} lessons</span>
+          </div>
+        )}
+        {!phone && <div className="a-toolbar">
           <SearchBox value={q} onChange={setQ} placeholder="Search lessons" />
           <select className="a-select" aria-label="Subject" value={subject} onChange={(e) => setSubject(e.target.value)}>
             <option value="">All subjects</option>{SUBJECTS.map((s) => <option key={s} value={s}>{SUBJECT_NAMES[s]}</option>)}
@@ -82,15 +109,30 @@ export function Lessons() {
             <option value="">All classes</option>{(lessons.data?.classes ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
           <span className="a-spacer" /><span className="a-faint">{rows.length} of {all.length} · worksheets: {sheetCounts.ready} ready, {sheetCounts.stale} out of date, {sheetCounts.none} not made yet</span>
-        </div>
+        </div>}
         {lessons.loading && !lessons.data ? <Skeleton /> : rows.length === 0 ? (
           <EmptyState title={all.length === 0 ? "No lessons yet" : "No lessons match"} action={all.length === 0 ? <LinkButton to="/admin/lessons/import" variant="primary" icon="plus">Import your first lesson</LinkButton> : undefined}>
             {all.length === 0 ? "Ask Claude to write a lesson in the LMS format, then paste the JSON here." : "Try different filters."}
           </EmptyState>
+        ) : phone ? (
+          <>
+            <ul className="a-list">{shown.map((l) => (
+              <li key={l.id} style={{ padding: 0 }}>
+                <button type="button" className="a-lesson-row" onClick={() => setActionsFor(l)} aria-label={`Actions for ${l.title}`}>
+                  <span style={{ minWidth: 0 }}>
+                    <span className="a-cell-title" style={{ display: "block" }}>{l.title}</span>
+                    <span className="a-cell-sub">{SUBJECT_NAMES[l.subject] ?? l.subject} · ages {l.ageMin !== null ? `${l.ageMin}-${l.ageMax}` : l.ageBand} · {l.questionCount} Qs · {ago(l.updatedAt)}</span>
+                  </span>
+                  <StatusBadge status={l.status} />
+                </button>
+              </li>
+            ))}</ul>
+            {rows.length > shown.length && <div className="a-card-body"><Button onClick={() => setLimit((n) => n + 30)}>Show 30 more ({rows.length - shown.length} left)</Button></div>}
+          </>
         ) : (
           <div className="a-table-wrap"><table className="a-table">
             <thead><tr><SortTh label="Lesson" k="title" sort={sort} /><SortTh label="Subject" k="subject" sort={sort} /><th>Status</th><th className="num">Qs</th><th>Placement</th><SortTh label="Updated" k="updated" sort={sort} /><th /></tr></thead>
-            <tbody>{rows.map((l) => (
+            <tbody>{shown.map((l) => (
               <tr key={l.id}>
                 <td><div className="a-cell-title">{l.title}</div><div className="a-cell-sub">v{l.version} · ages {l.ageMin !== null ? `${l.ageMin}-${l.ageMax}` : l.ageBand}{l.unit ? ` · ${l.unit}` : ""}</div><div className="a-row" style={{ gap: 4, marginTop: 4 }}>{l.tags.map((t) => <Badge key={t.id} plain>{t.label}</Badge>)}<button type="button" className="a-btn sm ghost" onClick={() => setTagFor(l)}>{l.tags.length ? "Edit tags" : "+ Tags"}</button></div></td>
                 <td>{SUBJECT_NAMES[l.subject] ?? l.subject}</td>
@@ -117,9 +159,21 @@ export function Lessons() {
                 </div></td>
               </tr>
             ))}</tbody>
-          </table></div>
+          </table>{rows.length > shown.length && <div className="a-card-body"><Button onClick={() => setLimit((n) => n + 30)}>Show 30 more ({rows.length - shown.length} left)</Button></div>}</div>
         )}
       </Card>
+      {actionsFor && <ActionSheet title={actionsFor.title} items={lessonItems(actionsFor)} onClose={() => setActionsFor(null)} />}
+      {filtersOpen && (
+        <Sheet title="Filters" onClose={() => setFiltersOpen(false)}>
+          <div className="a-card-body">
+            <label className="a-field"><span className="lab">Tag</span><select className="a-select" value={tag} onChange={(e) => setTag(e.target.value)}><option value="">Any tag</option>{(tagList.data?.tags ?? []).map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
+            <label className="a-field"><span className="lab">Age</span><select className="a-select" value={age} onChange={(e) => setAge(e.target.value)}><option value="">Any age</option>{[5, 6, 7, 8, 9, 10, 11].map((n) => <option key={n} value={n}>Age {n}</option>)}</select></label>
+            <label className="a-field"><span className="lab">Worksheet</span><select className="a-select" value={sheet} onChange={(e) => setSheet(e.target.value)}><option value="">Any</option><option value="ready">Ready</option><option value="stale">Out of date</option><option value="none">Not made yet</option></select></label>
+            <label className="a-field"><span className="lab">Class</span><select className="a-select" value={cls} onChange={(e) => setCls(e.target.value)}><option value="">All classes</option>{(lessons.data?.classes ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+            <Button variant="primary" onClick={() => setFiltersOpen(false)}>Show {rows.length} lessons</Button>
+          </div>
+        </Sheet>
+      )}
       {tagFor && <TagEditor lesson={tagFor} all={tagList.data?.tags ?? []} onClose={() => setTagFor(null)} onSaved={async () => { setTagFor(null); await Promise.all([lessons.reload(), tagList.reload()]); }} />}
       {outline && <Drawer title={`What “${outline.title}” teaches`} onClose={() => setOutline(null)} footer={<Button onClick={() => setOutline(null)}>Close</Button>}><LessonOutline lessonId={outline.id} /></Drawer>}
     </>

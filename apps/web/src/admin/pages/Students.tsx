@@ -185,7 +185,7 @@ function TestStudentPanel({ student, classes, onChange, onCreds }: { student: St
   if (!student) {
     return (
       <Card title="Test student" actions={<Button icon="plus" onClick={() => void create()} disabled={busy}>Create test student</Button>}>
-        <p className="a-muted">A practice login for you. Put it in any class and pick any school week to preview exactly what a child would see. Nothing it does is counted in reports, scores or AI usage.</p>
+        <p className="a-muted">A practice login for you. Put it in any class to preview exactly what a child would see. Nothing it does is counted in reports, scores or AI usage.</p>
       </Card>
     );
   }
