@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="today" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_today" android:shortcutLongLabel="@string/shortcut_today">
+        <intent android:action="android.intent.action.VIEW" android:data="https://lms.sipwise.trade/admin/today"
+            android:targetPackage="trade.sipwise.laadmin" android:targetClass="trade.sipwise.laadmin.LauncherEntryActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="import" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_import" android:shortcutLongLabel="@string/shortcut_import">
+        <intent android:action="android.intent.action.VIEW" android:data="https://lms.sipwise.trade/admin/lessons/import"
+            android:targetPackage="trade.sipwise.laadmin" android:targetClass="trade.sipwise.laadmin.LauncherEntryActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="children" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_children" android:shortcutLongLabel="@string/shortcut_children">
+        <intent android:action="android.intent.action.VIEW" android:data="https://lms.sipwise.trade/admin/students"
+            android:targetPackage="trade.sipwise.laadmin" android:targetClass="trade.sipwise.laadmin.LauncherEntryActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { Card, Icon, PageHeader } from "../ui";
-import { inAndroidApp } from "../lib/push";
+import { appVersion, inAndroidApp, newerVersion } from "../lib/push";
+import { useLoad } from "../ui";
 
 type Row = { to: string; label: string; sub?: string; icon: string; external?: boolean };
 const GROUPS: { title: string; rows: Row[] }[] = [
@@ -25,9 +26,21 @@ const GROUPS: { title: string; rows: Row[] }[] = [
 
 /** The fifth tab: everything that is not one of the four daily destinations. */
 export function More({ email }: { email: string }) {
+  const latest = useLoad<{ version: string | null }>("/api/admin/android/latest");
+  const app = inAndroidApp();
+  const installed = appVersion();
+  const newest = latest.data?.version ?? null;
+  const update = newest && (app ? (installed ? newerVersion(newest, installed) : false) : true);
   return (
     <>
-      <PageHeader title="More" description={`Signed in as ${email}${inAndroidApp() ? " · LA Admin app" : ""}`} />
+      <PageHeader title="More" description={`Signed in as ${email}${app ? ` · LA Admin app${installed ? ` ${installed}` : ""}` : ""}`} />
+      {update && (
+        <Card title={app ? "Update available" : "Install the Android app"} flush>
+          <div className="a-more-group">
+            <a href="/api/admin/android/apk" className="a-more-row"><Icon name="download" size={20} /><span className="grow"><span>{app ? `LA Admin ${newest}` : `Download LA Admin ${newest}`}</span><br /><span className="sub">{app ? `You have ${installed ?? "an older version"}. Tap, then open the downloaded file to update.` : "On your Android phone: tap, then open the downloaded file and allow installing from this browser."}</span></span><Icon name="chevron" size={16} /></a>
+          </div>
+        </Card>
+      )}
       {GROUPS.map((g) => (
         <Card key={g.title} title={g.title} flush>
           <div className="a-more-group">

@@ -1,0 +1,81 @@
+name: Android release
+
+# Builds the LA Admin Android app (apps/android).
+#  - Pull requests that touch the app: a quick debug build, to catch compile errors.
+#  - Tag android-vX.Y.Z: a signed release APK, attached to a GitHub release and published to R2 so the admin can download it
+#    (More > Install the Android app). Version comes from the tag: android-v1.2.0 is version 1.2.0.
+on:
+  push:
+    tags: ["android-v*"]
+  pull_request:
+    paths: ["apps/android/**", ".github/workflows/android-release.yml"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/android } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew --no-daemon assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: la-admin-test-build
+          path: apps/android/app/build/outputs/apk/release/*.apk
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/android-v')
+    runs-on: ubuntu-latest
+    environment: prod
+    permissions: { contents: write }
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Version from the tag
+        run: |
+          v="${GITHUB_REF_NAME#android-v}"
+          IFS=. read -r major minor patch <<< "$v"
+          echo "APP_VERSION=$v" >> "$GITHUB_ENV"
+          echo "APP_VERSION_CODE=$((major * 10000 + minor * 100 + ${patch:-0}))" >> "$GITHUB_ENV"
+      - name: Signing key
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "Signing with your release key."
+          else
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: the APK is signed with a throwaway debug key and cannot update over a differently signed install."
+          fi
+      - name: Build
+        working-directory: apps/android
+        run: ./gradlew --no-daemon assembleRelease -PappVersion="$APP_VERSION" -PappVersionCode="$APP_VERSION_CODE"
+      - name: Name the APK and print its certificate fingerprint
+        run: |
+          cp apps/android/app/build/outputs/apk/release/app-release.apk "LA-Admin-$APP_VERSION.apk"
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          fp=$("$apksigner" verify --print-certs "LA-Admin-$APP_VERSION.apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1 | sed 's/../&:/g; s/:$//' | tr a-f A-F)
+          echo "Certificate SHA-256: $fp"
+          { echo "### LA Admin $APP_VERSION"; echo "Signing certificate SHA-256 (set this as ANDROID_CERT_SHA256 on the Worker):"; echo; echo "\`$fp\`"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: GitHub release
+        run: gh release create "$GITHUB_REF_NAME" "LA-Admin-$APP_VERSION.apk" --title "LA Admin $APP_VERSION" --notes "Android app for the Learning Adventures admin. Install from the admin: More, Install the Android app." --verify-tag
+      - run: npm ci
+      - name: Publish to R2
+        run: node scripts/publish-android-release.mjs "$APP_VERSION" "LA-Admin-$APP_VERSION.apk" "LA Admin $APP_VERSION"

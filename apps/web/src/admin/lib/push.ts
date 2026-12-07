@@ -3,8 +3,24 @@ import { api } from "../../api";
 /** Android's TWA opens the app with this referrer; Chrome keeps it only for the launch, so we remember it. */
 export const ANDROID_PACKAGE = "trade.sipwise.laadmin";
 
+/** The app's version, which the Android shell adds to the address (?av=1.0.0) each time it opens the admin. */
+export function appVersion(): string | null {
+  try {
+    const av = new URLSearchParams(location.search).get("av");
+    if (av && /^\d+(\.\d+){0,3}$/.test(av)) localStorage.setItem("lms.admin.av", av);
+    return localStorage.getItem("lms.admin.av");
+  } catch { return null; }
+}
+
+export const newerVersion = (a: string, b: string) => {
+  const x = a.split(".").map(Number), y = b.split(".").map(Number);
+  for (let i = 0; i < 4; i++) { const d = (x[i] ?? 0) - (y[i] ?? 0); if (d) return d > 0; }
+  return false;
+};
+
 export function inAndroidApp(): boolean {
   try {
+    appVersion();
     if (document.referrer.startsWith(`android-app://${ANDROID_PACKAGE}`)) localStorage.setItem("lms.admin.twa", "1");
     return localStorage.getItem("lms.admin.twa") === "1";
   } catch { return false; }

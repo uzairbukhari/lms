@@ -126,6 +126,18 @@ describe("inbox, widget and app links", () => {
     expect((await call("/api/widget/summary", { headers: { Authorization: `Bearer ${made.token}` } })).status).toBe(401);
   });
 
+  it("offers the newest APK only when one was published", async () => {
+    expect((await call("/api/admin/android/apk")).status).toBe(404);
+    expect(await json(await call("/api/admin/android/latest"))).toEqual({ version: null });
+    await env.ASSETS_BUCKET.put("android/releases/1.0.0/LA-Admin.apk", new Uint8Array([80, 75, 3, 4]));
+    await env.ASSETS_BUCKET.put("android/latest.json", JSON.stringify({ version: "1.0.0", key: "android/releases/1.0.0/LA-Admin.apk", notes: "First" }));
+    expect((await json<{ version: string }>(await call("/api/admin/android/latest"))).version).toBe("1.0.0");
+    const apk = await call("/api/admin/android/apk");
+    expect(apk.status).toBe(200);
+    expect(apk.headers.get("content-type")).toBe("application/vnd.android.package-archive");
+    expect((await apk.arrayBuffer()).byteLength).toBe(4);
+  });
+
   it("serves assetlinks.json from the configured fingerprint", async () => {
     expect(await json(await call("/.well-known/assetlinks.json"))).toEqual([]);
     const withKey = { ...env, ANDROID_CERT_SHA256: "aa:bb" } as Bindings;

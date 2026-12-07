@@ -123,3 +123,23 @@ adminAppRoutes.get("/devices", async (c) => {
   ]);
   return c.json({ windows: desktops.results, notificationDevices: phones.results, widgets: tokens.results });
 });
+
+// --- The Android app itself -------------------------------------------------------------------------------
+
+/** The newest published APK version, so the admin can offer an update (the app adds its own version to the address). */
+adminAppRoutes.get("/android/latest", async (c) => {
+  const obj = await c.env.ASSETS_BUCKET.get("android/latest.json");
+  if (!obj) return c.json({ version: null });
+  const meta = (await obj.json()) as { version: string; notes?: string; pub_date?: string };
+  return c.json({ version: meta.version, notes: meta.notes ?? "", publishedAt: meta.pub_date ?? null });
+});
+
+/** Downloads the newest APK. Behind Cloudflare Access, so only you can fetch it. */
+adminAppRoutes.get("/android/apk", async (c) => {
+  const meta = await c.env.ASSETS_BUCKET.get("android/latest.json");
+  if (!meta) return fail(c, 404, "no_apk", "No Android app has been published yet.");
+  const { key, version } = (await meta.json()) as { key: string; version: string };
+  const apk = await c.env.ASSETS_BUCKET.get(key);
+  if (!apk) return fail(c, 404, "no_apk", "The APK file is missing.");
+  return new Response(apk.body, { headers: { "Content-Type": "application/vnd.android.package-archive", "Content-Disposition": `attachment; filename="LA-Admin-${version}.apk"`, "Cache-Control": "no-store" } });
+});
