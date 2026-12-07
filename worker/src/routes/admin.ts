@@ -28,6 +28,7 @@ import { adminInsightRoutes } from "./admin-insight";
 import { adminProgressRoutes } from "./admin-progress";
 import { adminOverviewRoutes } from "./admin-overview";
 import { adminReportRoutes } from "./admin-reports";
+import { adminAppRoutes } from "./admin-app";
 import { adminV3Routes } from "./admin-v3";
 import { adminWorksheetRoutes } from "./admin-worksheets";
 import { adminVideoRoutes } from "./admin-videos";
@@ -59,6 +60,7 @@ adminRoutes.route("/", adminAiUsageRoutes);
 adminRoutes.route("/", adminVideoRoutes);
 adminRoutes.route("/", adminV3Routes);
 adminRoutes.route("/", adminWorksheetRoutes);
+adminRoutes.route("/", adminAppRoutes);
 
 // --- Classes (list and create; membership is managed from the student screens) -------------------
 

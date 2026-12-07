@@ -9,6 +9,8 @@ import { fail, parseBody } from "../lib/http";
 import { attemptDraft, attemptQuestions, attemptReview, saveDraft, startAttempt, submitAttempt, type AttemptRow, type QuizRow } from "../lib/quiz";
 import { todayIn, visibleLessonsFor } from "../lib/visibility";
 import { requireStudent } from "../middleware/auth";
+import { defer } from "../lib/defer";
+import { notify } from "../lib/notify";
 
 /** Quizzes and exams for a signed-in child. The browser never receives answers until an attempt is submitted. */
 export const quizRoutes = new Hono<AppEnv>();
@@ -98,6 +100,8 @@ quizRoutes.post("/quiz/attempts/:id/submit", async (c) => {
   if (own.attempt.status !== "in_progress") return fail(c, 409, "already_submitted", "This quiz was already handed in.");
   const body = await parseBody(c, submitSchema);
   const result = await submitAttempt(c.env.DB, own.attempt, own.quiz, body.answers as never, { hintsUsed: body.hintsUsed, durationSec: body.durationSec });
+  const user = c.get("user");
+  if (!user.isTest) defer(c, notifyQuiz(c.env, user.displayName ?? "A child", own.attempt, result));
   return c.json({ attemptId: own.attempt.id, mode: own.attempt.mode, attemptNumber: own.attempt.attempt_number, ...result });
 });
 
@@ -230,3 +234,22 @@ quizRoutes.post("/quest/remember/start", async (c) => {
   if (!started.ok) return fail(c, 404, "no_questions", "There are no questions for this part yet.");
   return c.json(startedBody(started.attempt, started.quiz, await attemptQuestions(c.env.DB, started.attempt, started.quiz), started.resumed, await ageBandFor(c.env.DB, started.attempt)));
 });
+
+/** Tells the parent about a handed-in quiz: a pass, a third failed try in a row, or (as a digest item) just the result. */
+async function notifyQuiz(env: AppEnv["Bindings"], name: string, attempt: AttemptRow, result: { percent: number; passed: boolean }): Promise<void> {
+  const title = attempt.lesson_id
+    ? (await env.DB.prepare("SELECT title FROM lessons WHERE id = ?").bind(attempt.lesson_id).first<{ title: string }>())?.title ?? "a quiz"
+    : "an exam";
+  const pct = Math.round(result.percent);
+  const url = attempt.user_id ? `/admin/students/${attempt.user_id}` : "/admin/today";
+  const graded = attempt.mode === "graded";
+  if (graded && result.passed) {
+    await notify(env, { kind: "passed", title: `${name} passed ${title}`, body: `${pct}% on the big quiz.`, url, dedupeKey: `${attempt.user_id}:${attempt.lesson_id}:pass`, actions: [{ action: "open", title: "See answers", url }, { action: "next", title: "Open next topic", url: "/admin/today" }] });
+  } else if (graded && attempt.lesson_id) {
+    const recent = await env.DB.prepare("SELECT passed FROM quiz_attempts WHERE user_id = ? AND lesson_id = ? AND status = 'submitted' AND mode = 'graded' ORDER BY submitted_at DESC LIMIT 3").bind(attempt.user_id, attempt.lesson_id).all<{ passed: number }>();
+    if (recent.results.length === 3 && recent.results.every((r) => r.passed !== 1)) {
+      await notify(env, { kind: "stuck", title: `${name} is finding ${title} hard`, body: "Three tries under the pass mark. A few minutes together would help.", url, dedupeKey: `${attempt.user_id}:${attempt.lesson_id}:3tries`, actions: [{ action: "open", title: "See answers", url }] });
+    }
+  }
+  await notify(env, { kind: "quiz", title: `${name}: ${title} ${pct}%`, body: result.passed ? "Passed." : "Not passed yet.", url });
+}

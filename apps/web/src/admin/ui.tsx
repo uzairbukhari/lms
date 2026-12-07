@@ -33,6 +33,12 @@ const PATHS: Record<string, string> = {
   sort: "M8 9l4-4 4 4M8 15l4 4 4-4",
   trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
   mark: "M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z",
+  today: "M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+  bell: "M6 17V11a6 6 0 1 1 12 0v6l2 2H4zM10 21h4",
+  phone: "M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2",
+  logout: "M10 4H5v16h5M15 8l4 4-4 4M19 12H9",
+  chevron: "M9 6l6 6-6 6",
+  camera: "M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",
 };
 
 export function Icon({ name, size = 16 }: { name: keyof typeof PATHS | string; size?: number }) {
@@ -164,6 +170,36 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: 
   );
 }
 
+/* ---------- Phone helpers ---------- */
+
+/** True on a phone-width window (under 600 px, Android's "compact" size class). Follows rotation and folding live. */
+export function useIsPhone(): boolean {
+  const q = "(max-width: 599px)";
+  const [phone, setPhone] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
+  useEffect(() => {
+    const m = window.matchMedia(q);
+    const h = () => setPhone(m.matches);
+    m.addEventListener("change", h);
+    h();
+    return () => m.removeEventListener("change", h);
+  }, []);
+  return phone;
+}
+
+/** A short tick on touch screens: used for reorder and approve. */
+export function haptic(ms = 10) { try { navigator.vibrate?.(ms); } catch { /* not supported */ } }
+
+/** A row of filter chips. One chip is "on"; tapping it again clears it. */
+export function ChipRow<T extends string>({ label, options, value, onChange }: { label: string; options: { id: T; label: string }[]; value: T | ""; onChange: (v: T | "") => void }) {
+  return (
+    <div className="a-chips" role="group" aria-label={label}>
+      {options.map((o) => (
+        <button key={o.id} type="button" className="a-chip" aria-pressed={value === o.id} onClick={() => onChange(value === o.id ? "" : o.id)}>{o.label}</button>
+      ))}
+    </div>
+  );
+}
+
 /* ---------- Overlays ---------- */
 
 function useEscape(onClose: () => void) {
@@ -187,6 +223,21 @@ function Overlay({ kind, title, onClose, children, footer, wide }: { kind: "moda
         </div>
         <div className="a-dialog-body">{children}</div>
         {footer && <div className="a-dialog-foot">{footer}</div>}
+      </div>
+    </div>
+  );
+}
+/** A bottom sheet: slides up from the bottom edge, closes with a tap outside, the Escape key or the close button. */
+export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  useEscape(onClose);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { ref.current?.focus(); }, []);
+  return (
+    <div className="a-overlay sheet" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="a-dialog a-sheet" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref}>
+        <div className="a-sheet-grip" aria-hidden="true" />
+        <div className="a-dialog-head"><h2>{title}</h2><Button variant="ghost" icon="close" aria-label="Close" onClick={onClose} /></div>
+        <div className="a-sheet-body">{children}</div>
       </div>
     </div>
   );
@@ -246,19 +297,21 @@ export function useFeedback(): Ctx {
 export type MenuItem = { label: string; onClick?: () => void; to?: string; danger?: boolean };
 export function RowMenu({ items, label = "More actions" }: { items: MenuItem[]; label?: string }) {
   const [open, setOpen] = useState(false);
+  const phone = useIsPhone();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!open) return;
+    if (!open || phone) return;
     const h = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     document.addEventListener("mousedown", h);
     document.addEventListener("keydown", k);
     return () => { document.removeEventListener("mousedown", h); document.removeEventListener("keydown", k); };
-  }, [open]);
+  }, [open, phone]);
   return (
     <div className="a-menu" ref={ref}>
       <Button variant="ghost" size="sm" icon="more" aria-label={label} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} />
-      {open && (
+      {open && phone && <ActionSheet title={label} items={items} onClose={() => setOpen(false)} />}
+      {open && !phone && (
         <div className="a-menu-pop" role="menu">
           {items.map((it) =>
             it.to ? <Link key={it.label} to={it.to} role="menuitem" onClick={() => setOpen(false)}>{it.label}</Link> : (
@@ -268,6 +321,21 @@ export function RowMenu({ items, label = "More actions" }: { items: MenuItem[]; 
         </div>
       )}
     </div>
+  );
+}
+
+/** The same actions as a row menu, as big rows in a bottom sheet. */
+export function ActionSheet({ title, items, onClose }: { title: string; items: MenuItem[]; onClose: () => void }) {
+  return (
+    <Sheet title={title} onClose={onClose}>
+      <div className="a-sheet-list" role="menu">
+        {items.map((it) =>
+          it.to ? <Link key={it.label} to={it.to} role="menuitem" onClick={onClose}>{it.label}</Link> : (
+            <button key={it.label} role="menuitem" className={it.danger ? "danger" : ""} onClick={() => { onClose(); it.onClick?.(); }}>{it.label}</button>
+          ),
+        )}
+      </div>
+    </Sheet>
   );
 }
 

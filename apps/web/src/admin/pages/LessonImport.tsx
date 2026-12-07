@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import type { LessonIssue } from "@lms/schema";
 import { api, ApiError } from "../../api";
 import { Button, Card, Icon, PageHeader, useFeedback } from "../ui";
@@ -7,7 +7,8 @@ import { Button, Card, Icon, PageHeader, useFeedback } from "../ui";
 type Summary = { title: string; blocks: number; questions: number };
 
 export function LessonImport() {
-  const [text, setText] = useState("");
+  const loc = useLocation();
+  const [text, setText] = useState(() => (loc.state as { prefill?: string } | null)?.prefill ?? "");
   const [issues, setIssues] = useState<LessonIssue[]>([]);
   const [summary, setSummary] = useState<{ s: Summary; missing: string[] } | null>(null);
   const [busy, setBusy] = useState(false);
