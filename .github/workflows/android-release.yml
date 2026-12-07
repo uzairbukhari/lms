@@ -75,7 +75,8 @@ jobs:
           echo "Certificate SHA-256: $fp"
           { echo "### LA Admin $APP_VERSION"; echo "Signing certificate SHA-256 (set this as ANDROID_CERT_SHA256 on the Worker):"; echo; echo "\`$fp\`"; } >> "$GITHUB_STEP_SUMMARY"
       - name: GitHub release
-        run: gh release create "$GITHUB_REF_NAME" "LA-Admin-$APP_VERSION.apk" --title "LA Admin $APP_VERSION" --notes "Android app for the Learning Adventures admin. Install from the admin: More, Install the Android app." --verify-tag
+        run: |
+          gh release create "$GITHUB_REF_NAME" "LA-Admin-$APP_VERSION.apk" --title "LA Admin $APP_VERSION" --notes "Android app for the Learning Adventures admin. Install it from the admin, under More." --verify-tag
       - run: npm ci
       - name: Publish to R2
         run: node scripts/publish-android-release.mjs "$APP_VERSION" "LA-Admin-$APP_VERSION.apk" "LA Admin $APP_VERSION"
