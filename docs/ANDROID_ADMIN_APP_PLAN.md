@@ -1,6 +1,6 @@
 # Android admin app plan
 
-Status: plan for Uzair's review (7 Dec 2026). Nothing is built yet.
+Status: approved 7 Dec 2026 and built in PR #108. How it is built and what to set up: `docs/ANDROID_ADMIN_APP.md`.
 
 Design images: `docs/android-admin/design/` (10 screens). Review screenshots of today's admin on an Android phone: `docs/android-admin/review/`.
 

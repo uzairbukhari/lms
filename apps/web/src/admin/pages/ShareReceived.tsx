@@ -16,17 +16,19 @@ export function ShareReceived() {
       const keys = await cache.keys();
       const files: File[] = [];
       let text = "";
+      let shared = "";
       for (const k of keys) {
         const res = await cache.match(k);
         if (!res) continue;
         const name = decodeURIComponent(k.url.split("/").pop() ?? "file");
         const blob = await res.blob();
-        if (name === "text") text += await blob.text();
+        if (name === "text") shared += await blob.text();
         else if (blob.type === "application/json" || name.endsWith(".json") || blob.type.startsWith("text/")) text += await blob.text();
         else files.push(new File([blob], name, { type: blob.type }));
         await cache.delete(k);
       }
-      if (text.trim()) { nav("/admin/lessons/import", { replace: true, state: { prefill: text } }); return; }
+      const pick = text.trim() ? text : files.length === 0 ? shared : "";
+      if (pick.trim()) { nav("/admin/lessons/import", { replace: true, state: { prefill: pick } }); return; }
       if (files.length) {
         setState("uploading");
         let ok = 0;

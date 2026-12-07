@@ -3,11 +3,11 @@
  * - Receives Web Push and shows notifications with action buttons.
  * - Receives "Share to LA Admin" (lesson files, pictures) and hands them to the app.
  * Scope is /admin/ only: the children's site is never touched. */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = `lms-admin-shell-${VERSION}`;
 const DATA = `lms-admin-data-${VERSION}`;
 const SHELL_KEY = "/admin/__shell";
-const SNAPSHOT = /^\/api\/admin\/(today-home|inbox|students|overview|classes|lessons)$/;
+const SNAPSHOT = /^\/api\/admin\/(me|today-home|inbox|students|overview|classes|lessons)$/;
 
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
