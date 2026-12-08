@@ -27,10 +27,10 @@ export function Exams() {
 
   return (
     <>
-      <PageHeader title="Exams" description="Semester-end exams are built from that semester's lesson quiz questions. Children sit an exam in its exam week, or earlier if you open it on the class's Access tab." actions={<Button variant="primary" icon="plus" onClick={() => setBuilding(true)}>Build exam</Button>} />
+      <PageHeader title="Exams" description="Course exams are built from the lesson quiz questions in a course. Children sit an exam when it opens, or earlier if you open it on the class's Access tab." actions={<Button variant="primary" icon="plus" onClick={() => setBuilding(true)}>Build exam</Button>} />
       <ErrorNote error={exams.error} />
       <Card flush>
-        {exams.loading && !exams.data ? <Skeleton /> : list.length === 0 ? <EmptyState title="No exams yet" action={<Button variant="primary" onClick={() => setBuilding(true)}>Build your first exam</Button>}>Build an exam once a semester has published lessons with quizzes.</EmptyState> : (
+        {exams.loading && !exams.data ? <Skeleton /> : list.length === 0 ? <EmptyState title="No exams yet" action={<Button variant="primary" onClick={() => setBuilding(true)}>Build your first exam</Button>}>Build an exam once a course has published lessons with quizzes.</EmptyState> : (
           <div className="a-table-wrap"><table className="a-table">
             <thead><tr><th>Exam</th><th className="num">Questions</th><th className="num">Pass mark</th><th className="num">Tries allowed</th><th /></tr></thead>
             <tbody>{list.map((e) => (

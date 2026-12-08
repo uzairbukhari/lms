@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LAAdmin">
+
+        <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
+
+        <!-- The icon you tap. It asks for your fingerprint, then opens the admin. -->
+        <activity
+            android:name=".LockActivity"
+            android:exported="true"
+            android:theme="@style/Theme.LAAdmin.Lock">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- lmsadmin://lock : the admin page asks for the lock again after five minutes away. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="lmsadmin" android:host="lock" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- lmsadmin://widget?token=... : stores the widget's read-only token. No screen. -->
+        <activity
+            android:name=".LinkActivity"
+            android:exported="true"
+            android:theme="@style/Theme.LAAdmin.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="lmsadmin" android:host="widget" />
+            </intent-filter>
+        </activity>
+
+        <!-- Every link into /admin (shortcuts, notifications, the widget) lands here first. It checks the lock, then opens the admin. -->
+        <activity
+            android:name=".LauncherEntryActivity"
+            android:exported="true"
+            android:theme="@style/Theme.LAAdmin.NoDisplay">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="lms.sipwise.trade" android:pathPrefix="/admin" />
+            </intent-filter>
+        </activity>
+
+        <!-- The admin itself: a Trusted Web Activity (the site in full-screen Chrome, no browser bar). -->
+        <activity
+            android:name=".TwaActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:alwaysRetainTaskState="true"
+            android:theme="@style/Theme.LAAdmin.Twa">
+            <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="@string/default_url" />
+            <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/brand" />
+            <meta-data android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR" android:resource="@color/white" />
+        </activity>
+
+        <!-- Shows Web Push messages as this app's own notifications (with their action buttons). -->
+        <service android:name=".NotificationService" android:enabled="true" android:exported="true">
+            <meta-data android:name="android.support.customtabs.trusted.SMALL_ICON" android:resource="@drawable/ic_stat" />
+            <intent-filter>
+                <action android:name="android.support.customtabs.trusted.TRUSTED_WEB_ACTIVITY_SERVICE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
+        <!-- Home-screen widget -->
+        <receiver android:name=".AdminWidgetReceiver" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
+        </receiver>
+
+    </application>
+</manifest>

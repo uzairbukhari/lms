@@ -4,6 +4,12 @@ import { api, ApiError } from "../api";
 import { LessonPlayer } from "../pages/LessonPlayer";
 import "./admin.css";
 import { Shell } from "./Shell";
+import { AppLock } from "./AppLock";
+import { registerAdminWorker } from "./lib/push";
+import { More } from "./pages/More";
+import { Notifications } from "./pages/Notifications";
+import { DevicesPage } from "./pages/Devices";
+import { ShareReceived } from "./pages/ShareReceived";
 import { FeedbackProvider } from "./ui";
 import { AiLog } from "./pages/AiLog";
 import { ClassDetail } from "./pages/ClassDetail";
@@ -34,8 +40,29 @@ import { Students } from "./pages/Students";
 
 type Gate = "checking" | { email: string } | { error: string };
 
+/** The admin is its own installable app: swap in its manifest (the student site keeps /manifest.webmanifest). */
+function useAdminManifest() {
+  useEffect(() => {
+    const link = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+    const old = link?.getAttribute("href");
+    link?.setAttribute("href", "/admin.webmanifest");
+    link?.setAttribute("crossorigin", "use-credentials");
+    const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const oldTheme = theme?.content;
+    if (theme) theme.content = "#4338ca";
+    void registerAdminWorker();
+    return () => { if (old) link?.setAttribute("href", old); if (theme && oldTheme) theme.content = oldTheme; };
+  }, []);
+}
+
+/** A phone or an unfolded foldable lands on Today; a big screen lands on the Dashboard. */
+function Landing() {
+  return window.matchMedia("(max-width: 1023px)").matches ? <Navigate to="/admin/today" replace /> : <Dashboard />;
+}
+
 export function AdminApp() {
   const [gate, setGate] = useState<Gate>("checking");
+  useAdminManifest();
 
   useEffect(() => {
     api<{ admin: { email: string } }>("/api/admin/me")
@@ -50,6 +77,8 @@ export function AdminApp() {
   if ("error" in gate) return <div className="admin-root" style={{ padding: 32 }} role="alert">{gate.error}</div>;
 
   return (
+    <>
+    <AppLock />
     <Routes>
       {/* The preview shows a lesson exactly as a child sees it, so it sits outside the admin shell and styling. */}
       <Route path="lessons/:id/preview" element={<LessonPlayer mode="preview" />} />
@@ -59,7 +88,11 @@ export function AdminApp() {
           <FeedbackProvider>
             <Shell email={gate.email}>
               <Routes>
-                <Route index element={<Dashboard />} />
+                <Route index element={<Landing />} />
+                <Route path="more" element={<More email={gate.email} />} />
+                <Route path="notifications" element={<Notifications />} />
+                <Route path="devices" element={<DevicesPage />} />
+                <Route path="share-received" element={<ShareReceived />} />
                 <Route path="students" element={<Students />} />
                 <Route path="students/:id" element={<StudentDetail />} />
                 <Route path="classes" element={<Classes />} />
@@ -94,5 +127,6 @@ export function AdminApp() {
         </div>
       } />
     </Routes>
+    </>
   );
 }

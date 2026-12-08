@@ -7,6 +7,8 @@ import { fail, parseBody } from "../lib/http";
 import type { QuestionRow } from "../lib/quiz";
 import { todayIn, visibleLessonsFor } from "../lib/visibility";
 import { requireStudent } from "../middleware/auth";
+import { defer } from "../lib/defer";
+import { notify } from "../lib/notify";
 
 /** Flashcards, Boost round, Word Book, exam revision and "I'm stuck" (docs/FLASHCARDS.md). Everything is the child's own. */
 export const cardRoutes = new Hono<AppEnv>();
@@ -106,6 +108,13 @@ cardRoutes.post("/stuck", async (c) => {
     .first();
   if (!dup) {
     await c.env.DB.prepare("INSERT INTO stuck_flags (id, user_id, lesson_id, slide, question_id) VALUES (?, ?, ?, ?, ?)").bind(crypto.randomUUID(), user.id, body.lessonId, body.slide ?? null, body.questionId ?? null).run();
+    if (!user.isTest) {
+      const db = c.env.DB;
+      defer(c, (async () => {
+        const lesson = await db.prepare("SELECT title FROM lessons WHERE id = ?").bind(body.lessonId).first<{ title: string }>();
+        await notify(c.env, { kind: "stuck", title: `${user.displayName} is stuck`, body: `Pressed “I'm stuck” in ${lesson?.title ?? "a lesson"}.`, url: "/admin/stuck", dedupeKey: `${user.id}:${body.lessonId}:${body.slide ?? ""}:${body.questionId ?? ""}`, actions: [{ action: "open", title: "See spots", url: "/admin/stuck" }] });
+      })());
+    }
   }
   return c.json({ ok: true });
 });

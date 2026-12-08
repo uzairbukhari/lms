@@ -32,6 +32,8 @@ export type Bindings = {
   DIGEST_EMAIL?: { send(message: unknown): Promise<unknown> };
   DIGEST_TO?: string;
   DIGEST_FROM?: string;
+  /** SHA-256 fingerprint(s) of the LA Admin app signing certificate, comma separated. Served in /.well-known/assetlinks.json so the app opens without a browser bar. */
+  ANDROID_CERT_SHA256?: string;
   /** Parent PIN that closes the Windows app's focus mode (Worker secret). */
   DESKTOP_EXIT_PIN?: string;
 };

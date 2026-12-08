@@ -3,6 +3,8 @@ import { z } from "zod";
 import type { AppEnv } from "../env";
 import { fail, parseBody } from "../lib/http";
 import { requireStudent } from "../middleware/auth";
+import { defer } from "../lib/defer";
+import { notify } from "../lib/notify";
 
 /** Project studio: a child keeps her own projects (words and one photo each). Parents see them under /api/admin/projects. */
 export const projectRoutes = new Hono<AppEnv>();
@@ -28,6 +30,8 @@ projectRoutes.post("/projects", async (c) => {
   const count = (await c.env.DB.prepare("SELECT COUNT(*) AS n FROM projects WHERE user_id = ?").bind(c.get("user").id).first<{ n: number }>())?.n ?? 0;
   if (count >= 100) return fail(c, 409, "too_many", "That is a lot of projects! Ask a grown-up to tidy up.");
   await c.env.DB.prepare("INSERT INTO projects (id, user_id, title, made, learnt) VALUES (?, ?, ?, ?, ?)").bind(id, c.get("user").id, b.title, b.made, b.learnt).run();
+  const user = c.get("user");
+  if (!user.isTest) defer(c, notify(c.env, { kind: "project", title: `${user.displayName} saved a project`, body: `“${b.title}”`, url: "/admin/projects", dedupeKey: id, actions: [{ action: "open", title: "Look", url: "/admin/projects" }] }));
   return c.json({ id }, 201);
 });
 

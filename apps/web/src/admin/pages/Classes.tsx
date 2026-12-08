@@ -47,7 +47,7 @@ export function Classes() {
           <EmptyState title="No classes yet" action={<Button variant="primary" icon="plus" onClick={() => setCreating(true)}>Create a class</Button>}>A class holds students and the courses they follow.</EmptyState>
         ) : (
           <div className="a-table-wrap"><table className="a-table">
-            <thead><tr><th>Class</th><th className="num">Students</th><th>Courses</th><th>School year</th><th>Status</th></tr></thead>
+            <thead><tr><th>Class</th><th className="num">Students</th><th>Courses</th><th>Schedule</th><th>Status</th></tr></thead>
             <tbody>{rows.map((c) => {
               const i = info.get(c.id);
               return (
@@ -55,7 +55,7 @@ export function Classes() {
                   <td><Link to={`/admin/classes/${c.id}`} className="a-cell-title">{c.name}</Link>{c.description && <div className="a-cell-sub">{c.description}</div>}</td>
                   <td className="num">{c.studentCount}</td>
                   <td>{i ? (i.courses.length ? i.courses.join(", ") : <Badge tone="amber">None assigned</Badge>) : "–"}</td>
-                  <td>{i ? (i.now ? <Badge tone={i.now.exam ? "amber" : "blue"}>S{i.now.semester} · {i.now.exam ? "Exam week" : `Week ${i.now.week}`}</Badge> : <Badge tone={i.hasCalendar ? "slate" : "amber"}>{i.hasCalendar ? "Between terms" : "No dates set"}</Badge>) : "–"}</td>
+                  <td>{i ? (i.now ? <Badge tone={i.now.exam ? "amber" : "blue"}>{i.now.exam ? "Exam time" : "Term time"}</Badge> : <Badge tone="slate">{i.hasCalendar ? "Between terms" : "Open path"}</Badge>) : "–"}</td>
                   <td><Badge tone={c.isActive ? "green" : "slate"}>{c.isActive ? "Active" : "Archived"}</Badge></td>
                 </tr>
               );

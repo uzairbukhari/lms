@@ -18,7 +18,7 @@ export function PlanList() {
   const rows = courses.data?.courses ?? [];
   return (
     <>
-      <PageHeader title="Year plan" description="A course is an ordered set of lessons. Place its lessons into semesters and weeks, then assign the course to a class." actions={<Button variant="primary" icon="plus" onClick={() => setCreating(true)}>New course</Button>} />
+      <PageHeader title="Course plan" description="A course is an ordered set of lessons. Put its lessons in order, then assign the course to a class." actions={<Button variant="primary" icon="plus" onClick={() => setCreating(true)}>New course</Button>} />
       <ErrorNote error={courses.error} />
       <Card flush>
         {courses.loading && !courses.data ? <Skeleton /> : rows.length === 0 ? (
@@ -111,13 +111,13 @@ export function PlanDetail() {
     try {
       await api(`/api/admin/courses/${courseId}/lessons`, { method: "PUT", body: { slots: slots.map((s) => ({ lessonId: s.lessonId, semester: s.semester, week: s.week })) } });
       setDirty(false);
-      toast("Year plan saved.");
+      toast("Course plan saved.");
       await Promise.all([courses.reload(), slotsQ.reload()]);
     } catch (e) { toast(e instanceof Error ? e.message : "Could not save the plan.", true); }
     setSaving(false);
   }
 
-  if (slotsQ.error && !slotsQ.data) return <><PageHeader title="Course" /><ErrorNote error={slotsQ.error} /><Link to="/admin/plan">Back to year plans</Link></>;
+  if (slotsQ.error && !slotsQ.data) return <><PageHeader title="Course" /><ErrorNote error={slotsQ.error} /><Link to="/admin/plan">Back to course plans</Link></>;
   if (!course || !slotsQ.data) return <div className="a-card"><Skeleton rows={6} /></div>;
 
   return (
@@ -159,7 +159,7 @@ export function PlanDetail() {
       {dirty && (
         <div className="a-sticky-save" role="status"><strong>Unsaved changes</strong><span className="a-spacer" />
           <Button onClick={() => { setSlots(slotsQ.data?.slots ?? []); setDirty(false); }}>Discard</Button>
-          <Button variant="primary" disabled={saving} onClick={() => void save()}>Save year plan</Button>
+          <Button variant="primary" disabled={saving} onClick={() => void save()}>Save course plan</Button>
         </div>
       )}
     </>

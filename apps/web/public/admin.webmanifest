@@ -1,0 +1,33 @@
+{
+  "id": "/admin",
+  "name": "LA Admin",
+  "short_name": "LA Admin",
+  "description": "Learning Adventures parent console",
+  "start_url": "/admin/today?source=app",
+  "scope": "/admin/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#4338ca",
+  "icons": [
+    { "src": "/admin/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/admin/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/admin/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today", "url": "/admin/today", "icons": [{ "src": "/admin/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Import lesson", "url": "/admin/lessons/import", "icons": [{ "src": "/admin/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Children", "url": "/admin/students", "icons": [{ "src": "/admin/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "share_target": {
+    "action": "/admin/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [{ "name": "file", "accept": ["application/json", "text/plain", ".json", "image/*", "audio/mpeg"] }]
+    }
+  }
+}
