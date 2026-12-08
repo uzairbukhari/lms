@@ -12,6 +12,7 @@ import { GAMES } from "../games/registry";
 import { skinFor } from "../games/skins";
 import { getSoundOn, setSoundOn, sfx } from "../lib/sound";
 import { useTheme } from "../theme";
+import "../anim/fx.css";
 import { ClipOverlay, SPACE, SpaceBackdrop, calmMotion, useIntroToday } from "../journey/space3d";
 
 // The semester map (docs/SEMESTER_MAP.md): a winding trail from Start (bottom) up through 12 weekly checkpoints to
@@ -160,7 +161,7 @@ export function SemesterMap() {
     <main className="relative mx-auto flex min-h-screen max-w-5xl flex-col">
       {s3d && <SpaceBackdrop />}
       {intro && map && <ClipOverlay mode="full" src={SPACE.intro} poster={SPACE.introPoster} onDone={endIntro} />}
-      <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6" style={{ background: "color-mix(in srgb, var(--bg) 88%, transparent)", backdropFilter: "blur(6px)", borderBottom: "var(--border-width) solid var(--surface-border)" }}>
+      <header className="fx-drop sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6" style={{ background: "color-mix(in srgb, var(--bg) 88%, transparent)", backdropFilter: "blur(6px)", borderBottom: "var(--border-width) solid var(--surface-border)" }}>
         <div className="flex items-center gap-3">
           <Link to="/" className="btn !min-h-12" aria-label="Back to my lessons"><span aria-hidden="true">🏠</span> Home</Link>
           <div>
@@ -199,7 +200,7 @@ export function SemesterMap() {
           <div className={"relative mx-auto w-full " + (s3d ? "sp-open" : "")} style={{ maxWidth: 540, aspectRatio: `${W} / ${H}` }}>
             <svg viewBox={`0 0 ${W} ${H}`} className={"absolute inset-0 h-full w-full " + (s3d ? "sp-trail sp-open-fade" : "")} aria-hidden="true">
               <path d={fullTrail} fill="none" stroke="var(--trail)" strokeWidth="26" strokeLinecap="round" opacity="0.55" />
-              <path d={fullTrail} fill="none" stroke="var(--surface)" strokeWidth="6" strokeLinecap="round" strokeDasharray="2 16" opacity="0.9" />
+              <path className="map-march" d={fullTrail} fill="none" stroke="var(--surface)" strokeWidth="6" strokeLinecap="round" strokeDasharray="2 16" opacity="0.9" />
               {reachedTrail && <path d={reachedTrail} fill="none" stroke="var(--accent)" strokeWidth="14" strokeLinecap="round" />}
               {pos - seg > 0.001 && pos < STOPS - 1 && (
                 <path d={segment(seg)} fill="none" stroke="var(--accent)" strokeWidth="14" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - (pos - seg)} />
@@ -320,14 +321,15 @@ function WeekStop({ s3d, journey, cp, icon, wobble, arrived, onTap }: { s3d: boo
       i={cp.week}
       onClick={onTap}
       label={label}
-      className={(wobble ? "shake " : "") + (arrived ? "map-arrive " : "") + (cp.isCurrentWeek && !reached ? "intro-glow " : "")}
-      style={{
+      className={(wobble ? "shake " : "") + (arrived ? "map-arrive " : "") + (cp.isCurrentWeek && !reached ? "intro-glow " : "") + (wobble || arrived ? "" : "fx-pop ")}
+      style={{ ["--i" as string]: cp.week,
         background: locked ? "var(--done-tint)" : reached ? "var(--accent)" : "var(--surface)",
         border: `5px solid ${cp.isCurrentWeek ? "var(--accent)" : "var(--surface-border)"}`,
         boxShadow: reached ? "0 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent), 0 8px 0 rgba(0,0,0,0.25)" : "0 6px 0 rgba(0,0,0,0.2)",
       }}
     >
-      <span aria-hidden="true" className={"text-[44px] leading-none " + (locked ? "opacity-40 grayscale" : "")}>{icon}</span>
+      <span aria-hidden="true" className={"text-[44px] leading-none " + (locked ? "opacity-40 grayscale" : "m-bob")} style={{ ["--i" as string]: cp.week }}>{icon}</span>
+      {reached && <span aria-hidden="true" className="pt-spark">✦</span>}
       {locked && <span aria-hidden="true" className="absolute text-3xl">🔒</span>}
       <span aria-hidden="true" className="absolute -left-3 -top-3 flex h-9 min-w-9 items-center justify-center rounded-full px-1 font-display text-lg font-extrabold" style={{ background: "var(--surface)", color: "var(--text)", border: "3px solid var(--surface-border)" }}>
         {cp.week}
