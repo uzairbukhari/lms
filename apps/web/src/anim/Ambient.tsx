@@ -8,7 +8,7 @@ const n = (count: number) => Array.from({ length: count }, (_, i) => i);
 const sty = (o: S): S => o;
 
 /** Pages where reading and thinking come first: the scene fades back so nothing competes with the content. */
-const QUIET = /^\/(lesson|topic\/[^/]+\/part|remember|exam|map)\b|\/quiz$/;
+const QUIET = /^\/(lesson|topic\/[^/]+\/part|remember|exam|map|topic)\b|\/quiz$/;
 
 /**
  * A slow, themed scene behind every student screen (stars and a passing rocket, floating sweets, drifting clouds and

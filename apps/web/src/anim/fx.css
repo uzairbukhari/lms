@@ -88,3 +88,8 @@
   .amb { display: none; }
   .btn:hover:not(:disabled), .hv3-tile:hover, .hv3-row:hover, .hv3-pill:hover, .hv3-play:hover { transform: none; }
 }
+
+/* Lessons: sentence cards answer a tap (kept quiet on purpose so reading comes first). */
+.sentence-card { transition: transform 0.2s cubic-bezier(.3,1.6,.5,1), box-shadow 0.2s; }
+.sentence-card:active { transform: scale(0.98); }
+@media (hover: hover) { .sentence-card:hover { transform: translateY(-2px); } }
