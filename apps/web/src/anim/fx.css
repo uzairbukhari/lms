@@ -93,3 +93,7 @@
 .sentence-card { transition: transform 0.2s cubic-bezier(.3,1.6,.5,1), box-shadow 0.2s; }
 .sentence-card:active { transform: scale(0.98); }
 @media (hover: hover) { .sentence-card:hover { transform: translateY(-2px); } }
+
+/* Quiz answers: a picked tile pops, and the whole question card is already sliding in (see QuizPlayer). */
+.tile-badge { transition: transform 0.25s cubic-bezier(.3,1.6,.5,1); }
+label:has(input:checked) .tile-badge { transform: scale(1.18) rotate(-6deg); }

@@ -1,3 +1,4 @@
+import "../anim/fx.css";
 import { quizStars, type Response } from "@lms/schema";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -188,17 +189,17 @@ export function QuizPlayer({ kind }: { kind: "lesson" | "exam" | "remember" }) {
 
   return (
     <Shell>
-      <header className="flex flex-col gap-2">
+      <header className="fx-drop flex flex-col gap-2">
         <p className="font-bold text-muted">
           {kind === "exam" ? "Exam" : kind === "remember" ? "Remember" : "Quiz"}{multi ? ` · round ${round + 1} of ${rd.count} · question ${index - lowest + 1} of ${roundEnd(round, rd.size, total) - lowest + 1}` : ` · question ${index + 1} of ${total}`}
           {quiz.mode === "practice" && " · ⭐ practice"}
         </p>
         <div className="h-3 overflow-hidden rounded-full bg-black/20" role="progressbar" aria-valuemin={0} aria-valuemax={quiz.questions.length} aria-valuenow={answered} aria-label="Questions answered">
-          <div className="h-full bg-accent transition-all" style={{ width: `${(answered / quiz.questions.length) * 100}%` }} />
+          <div className="fx-shine h-full rounded-full bg-accent transition-all duration-500" style={{ width: `${(answered / quiz.questions.length) * 100}%` }} />
         </div>
       </header>
 
-      <section className="card flex flex-col gap-4 p-6">
+      <section key={q.id} className="card fx-slide-r flex flex-col gap-4 p-6">
         <ListenButton text={questionToSpeech(q as ViewQuestion)} />
         <QuestionView q={q} value={answers[q.id]} onChange={(v) => setAnswers((a) => ({ ...a, [q.id]: v }))} />
         <div className="flex flex-col gap-2">
@@ -211,7 +212,7 @@ export function QuizPlayer({ kind }: { kind: "lesson" | "exam" | "remember" }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button type="button" className="btn" disabled={index === lowest} onClick={() => setIndex(index - 1)}>← Back</button>
         {last ? (
-          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void submit()}>{busy ? "Handing in…" : "Hand in 🎉"}</button>
+          <button type="button" className={"btn btn-primary" + (answered >= quiz.questions.length && !busy ? " fx-breathe fx-ping" : "")} disabled={busy} onClick={() => void submit()}>{busy ? "Handing in…" : "Hand in 🎉"}</button>
         ) : lastInRound ? (
           <button type="button" className="btn btn-primary" onClick={() => setBreakRound(round)}>Finish round {round + 1} ✓</button>
         ) : (
@@ -245,7 +246,7 @@ function RoundBreak({ done, rounds, onNext, onLater }: { done: number; rounds: n
   const left = rounds - done;
   return (
     <Shell>
-      <section className="card relative flex flex-col items-center gap-4 p-8 text-center" aria-labelledby="round-done">
+      <section className="card fx-pop relative flex flex-col items-center gap-4 p-8 text-center" aria-labelledby="round-done">
         <div className="relative flex h-24 items-center justify-center"><RewardBurst count={10} radius={90} /></div>
         <h1 id="round-done" className="font-display text-4xl font-extrabold">Round {done} done! 🎈</h1>
         <p className="flex gap-1.5" role="img" aria-label={`${done} of ${rounds} rounds finished`}>
@@ -296,8 +297,8 @@ function Results({ result, quiz, again, kind, lessonId }: { result: Result; quiz
         {burst && <RewardBurst count={16} radius={170} />}
         {result.passed
           ? <QuizCelebration stars={stars} grand={kind === "exam"} />
-          : <p className="text-6xl" aria-label={`${stars} out of 3 stars`}>{"⭐".repeat(stars) || "🌱"}</p>}
-        <h1 id="score" className="font-display text-4xl font-extrabold">{result.score} out of {result.maxScore} ({Math.round(result.percent)}%)</h1>
+          : <p className={"text-6xl " + (stars ? "fx-pop" : "fx-bob")} aria-label={`${stars} out of 3 stars`}>{"⭐".repeat(stars) || "🌱"}</p>}
+        <h1 id="score" className="fx-pop font-display text-4xl font-extrabold" style={{ ["--i" as string]: 6 }}>{result.score} out of {result.maxScore} ({Math.round(result.percent)}%)</h1>
         <p className="text-xl">{kind === "remember" ? (result.percent >= 60 ? "You remembered it! 🧠" : "Good try! A little more practice and it will stick. 💪") : result.passed ? "Brilliant work! You passed! 🎉" : "Good try! Have a look at what to learn next, then have another go. 💪"}</p>
         {result.mode === "practice" && kind !== "remember" && <p className="text-muted">This was practice, so it is saved separately. Your first try is the one that counts for your score.</p>}
       </section>
@@ -315,7 +316,7 @@ function Results({ result, quiz, again, kind, lessonId }: { result: Result; quiz
         {result.review.map((r, i) => ({ r, i })).sort((a, b) => (long ? Number(a.r.correct) - Number(b.r.correct) : 0) || a.i - b.i).filter(({ r }) => showRight || !r.correct).map(({ r, i }) => {
           const q = quiz.questions.find((x) => x.id === r.questionId) as Question;
           return (
-            <li key={r.questionId} className="card flex flex-col gap-1 p-4 text-lg">
+            <li key={r.questionId} className="card fx-rise flex flex-col gap-1 p-4 text-lg" style={{ ["--i" as string]: Math.min(i, 8) + 4 }}>
               <p className="font-bold">{r.correct ? "✅" : "❌"} {i + 1}. {q.prompt}</p>
               <p>Your answer: {words(q, r.response)}</p>
               {!r.correct && <p>Right answer: <strong>{words(q, r.answer)}</strong></p>}
