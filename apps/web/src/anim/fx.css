@@ -97,3 +97,16 @@
 /* Quiz answers: a picked tile pops, and the whole question card is already sliding in (see QuizPlayer). */
 .tile-badge { transition: transform 0.25s cubic-bezier(.3,1.6,.5,1); }
 label:has(input:checked) .tile-badge { transform: scale(1.18) rotate(-6deg); }
+
+/* --- Phase 5: every student page --------------------------------------------------------------------------------- */
+/* Headers drop in and each page fades in. Opacity only, so lesson and quiz screens stay calm. */
+main > header:not([class*="fx-"]) { animation: fx-drop 0.55s cubic-bezier(.3,1.4,.5,1) backwards; }
+main:not(.hv3) { animation: fx-fade 0.3s ease-out backwards; }
+/* Page headings and score numbers: a quick, friendly bounce. */
+main > header h1 { transform-origin: 0 60%; }
+/* Rewards, collection and sticker tiles feel like objects you can pick up. */
+@media (hover: hover) { li.card:hover, article.card:hover { transform: translateY(-3px) rotate(-0.4deg); } }
+li.card, article.card { transition: transform 0.2s cubic-bezier(.3,1.6,.5,1); }
+[data-calm] main > header, [data-calm] main:not(.hv3) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { main > header, main:not(.hv3) { animation: none !important; } li.card:hover, article.card:hover { transform: none; } }
+[data-calm] li.card:hover, [data-calm] article.card:hover { transform: none; }

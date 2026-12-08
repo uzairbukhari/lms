@@ -1,3 +1,4 @@
+import "../anim/fx.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api";
@@ -14,7 +15,7 @@ export function Collection() {
   const subjects = [...new Set(book?.collected.map((c) => c.subject) ?? [])];
   return (
     <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-4 py-8 sm:px-8">
-      <header className="flex items-center gap-4">
+      <header className="fx-drop flex items-center gap-4">
         <Link to="/" aria-label="Back" className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-line bg-surface text-2xl">←</Link>
         <div>
           <h1 className="font-display text-4xl font-extrabold">My collection</h1>
@@ -33,7 +34,7 @@ export function Collection() {
           <h2 className="font-display text-2xl font-bold">{SUBJECT_LOOK[subject]?.label ?? subject}</h2>
           <ul className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(180px,1fr))]">
             {book!.collected.filter((c) => c.subject === subject).map((c) => (
-              <li key={`${c.lessonId}:${c.subId}`} className="card relative flex flex-col items-center gap-2 p-4 text-center">
+              <li key={`${c.lessonId}:${c.subId}`} className={"card fx-pop relative flex flex-col items-center gap-2 p-4 text-center" + (c.isNew ? " m-glow" : "")}>
                 {c.isNew && <span className="absolute right-2 top-2 rounded-full bg-accent px-2 py-0.5 text-xs font-extrabold text-white">New!</span>}
                 <span aria-hidden="true" className="text-6xl">{c.emoji}</span>
                 <b className="font-display text-lg leading-tight">{c.title}</b>
@@ -50,7 +51,7 @@ export function Collection() {
           <p className="text-lg text-muted">You know these well. Do their quiz again from the date shown to win the keepsake.</p>
           <ul className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(220px,1fr))]">
             {book.almost.map((a) => (
-              <li key={`${a.lessonId}:${a.subId}`} className="card flex items-center gap-3 p-3" style={{ borderStyle: "dashed" }}>
+              <li key={`${a.lessonId}:${a.subId}`} className="card fx-slide-l flex items-center gap-3 p-3" style={{ borderStyle: "dashed" }}>
                 <span aria-hidden="true" className="text-4xl" style={{ filter: "grayscale(1)", opacity: 0.55 }}>{a.emoji}</span>
                 <span className="flex flex-col"><b className="leading-tight">{a.title}</b><small className="text-muted">from {longDate(a.readyOn)}</small></span>
               </li>

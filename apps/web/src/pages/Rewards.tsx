@@ -1,3 +1,5 @@
+import { RewardBurst } from "../anim/rewards/RewardBurst";
+import "../anim/fx.css";
 import { SLOT_LABEL, SHOP_SLOTS } from "@lms/schema";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
@@ -39,15 +41,15 @@ export function Rewards() {
           {fresh.length > 0 && (
             <>
               <Confetti />
-              <section role="status" className="pop-in card flex flex-col items-center gap-2 p-6 text-center">
+              <section role="status" className="fx-pop card relative flex flex-col items-center gap-2 p-6 text-center"><RewardBurst count={14} radius={140} />
                 <h2 className="font-display text-2xl font-extrabold">🎉 New {fresh.length === 1 ? "sticker" : "stickers"}!</h2>
                 <p className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xl">{fresh.map((s) => <span key={s.id} className="inline-flex items-center gap-2"><span aria-hidden="true" className="text-5xl">{s.emoji}</span><span className="font-bold">{s.name}</span></span>)}</p>
               </section>
             </>
           )}
 
-          <section aria-labelledby="streak" className="card flex flex-wrap items-center gap-5 p-5">
-            <span aria-hidden="true" className="text-6xl">{data.streak.current > 0 ? "🔥" : "🌱"}</span>
+          <section aria-labelledby="streak" className="card fx-rise flex flex-wrap items-center gap-5 p-5">
+            <span aria-hidden="true" className={"text-6xl " + (data.streak.current > 0 ? "fx-flicker" : "fx-sway")}>{data.streak.current > 0 ? "🔥" : "🌱"}</span>
             <div>
               <h2 id="streak" className="font-display text-2xl font-extrabold">{data.streak.current === 0 ? "Start a streak!" : `${data.streak.current}-week streak`}</h2>
               <p className="text-lg text-muted">
@@ -60,9 +62,9 @@ export function Rewards() {
           <section aria-labelledby="stickers" className="flex flex-col gap-3">
             <h2 id="stickers" className="font-display text-3xl font-extrabold">Sticker book ({data.stickers.filter((s) => s.earned).length} of {data.stickers.length})</h2>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {data.stickers.map((s) => (
-                <li key={s.id} className="card flex flex-col items-center gap-1 p-4 text-center" style={{ opacity: s.earned ? 1 : 0.55 }}>
-                  <span aria-hidden="true" className="text-5xl" style={{ filter: s.earned ? "none" : "grayscale(1)" }}>{s.earned ? s.emoji : "❔"}</span>
+              {data.stickers.map((s, idx) => (
+                <li key={s.id} className="card fx-pop flex flex-col items-center gap-1 p-4 text-center" style={{ opacity: s.earned ? 1 : 0.55, ["--i" as string]: idx }}>
+                  <span aria-hidden="true" className={"text-5xl " + (s.earned ? "fx-bob" : "")} style={{ filter: s.earned ? "none" : "grayscale(1)", ["--i" as string]: idx }}>{s.earned ? s.emoji : "❔"}</span>
                   <p className="text-lg font-bold">{s.earned ? s.name : "Secret sticker"}</p>
                   <p className="text-sm text-muted">{s.earned ? "Collected!" : s.how}</p>
                 </li>
@@ -82,7 +84,7 @@ export function Rewards() {
                 <h3 className="font-display text-xl font-bold">{SLOT_LABEL[slot]}</h3>
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                   {data.shop.filter((i) => i.slot === slot).map((i) => (
-                    <li key={i.id} className="card flex flex-col items-center gap-2 p-4 text-center">
+                    <li key={i.id} className="card fx-rise flex flex-col items-center gap-2 p-4 text-center">
                       <span aria-hidden="true" className="text-5xl">{i.emoji}</span>
                       <p className="font-bold">{i.name}</p>
                       {i.owned ? (
