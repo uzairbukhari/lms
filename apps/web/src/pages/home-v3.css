@@ -69,3 +69,28 @@
 .hv3-tbar { flex: 1; height: 12px; border-radius: 99px; background: rgba(128,128,160,.25); overflow: hidden; }
 .hv3-tbar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ffb703, #fb8500); }
 .hv3-together small { opacity: .8; white-space: nowrap; }
+
+/* Motion (anim/fx.css has the shared keyframes). */
+@keyframes hv3-count-in { from { transform: scale(1.5); } to { transform: none; } }
+.hv3-pill .hv3-num.bump { animation: hv3-count-in 0.5s cubic-bezier(.3,1.6,.5,1); display: inline-block; }
+.hv3-badge { animation: fx-ping 2.2s ease-out infinite; }
+.hv3-dot { animation: fx-ping 1.8s ease-out infinite; }
+.hv3-play { animation: fx-breathe 2.8s ease-in-out 1.2s infinite; }
+.hv3-play::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 35%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); animation: fx-shine 4.2s ease-in-out 1.5s infinite; pointer-events: none; }
+.hv3-play { overflow: hidden; }
+.hv3-play svg { animation: fx-bob 1.6s ease-in-out infinite; }
+.hv3-dots i.done { animation: fx-pop 0.4s cubic-bezier(.3,1.6,.5,1) calc(0.5s + var(--i, 0) * 90ms) backwards; }
+.hv3-dots i:not(.done):first-of-type { animation: fx-ping 2.4s ease-out infinite; }
+.hv3-ring { transition: background 0.8s; }
+.hv3-ring .hv3-sic { animation: fx-bob calc(3.4s + var(--i, 0) * 0.5s) ease-in-out calc(var(--i, 0) * -0.8s) infinite; }
+.hv3-sic { transition: transform 0.2s; }
+.hv3-map svg { transition: transform 0.4s; } .hv3-map:hover svg { transform: rotate(-12deg) scale(1.15); }
+.hv3-hi { transform-origin: 0 50%; }
+.hv3-flame { color: #ff8a00; }
+.hv3-kid { animation: fx-rise 0.8s cubic-bezier(.2,.9,.3,1) 0.3s backwards; }
+.hv3-kid-still { animation: fx-breathe 4s ease-in-out infinite; transform-origin: 50% 100%; }
+.hv3-tbar i { animation: fx-fill 1s cubic-bezier(.3,.7,.3,1) 0.5s both; position: relative; overflow: hidden; }
+.hv3-tbar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: fx-shine 3.2s ease-in-out infinite; }
+.hv3-eyebrow .hv3-sic { animation: fx-wiggle 3.5s ease-in-out 1s infinite; }
+@media (prefers-reduced-motion: reduce), (update: slow) { .hv3-badge, .hv3-dot, .hv3-play, .hv3-play::after, .hv3-play svg, .hv3-dots i, .hv3-ring .hv3-sic, .hv3-kid-still, .hv3-tbar i::after, .hv3-eyebrow .hv3-sic { animation: none !important; } }
+[data-calm] .hv3-badge, [data-calm] .hv3-dot, [data-calm] .hv3-play, [data-calm] .hv3-play::after, [data-calm] .hv3-play svg, [data-calm] .hv3-dots i, [data-calm] .hv3-ring .hv3-sic, [data-calm] .hv3-kid-still, [data-calm] .hv3-tbar i, [data-calm] .hv3-tbar i::after, [data-calm] .hv3-eyebrow .hv3-sic, [data-calm] .hv3-kid { animation: none !important; }

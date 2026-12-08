@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link } from "react-router";
 import type { SessionUser } from "@lms/schema";
 import { Avatar } from "../components/Avatar";
+import { isCalm } from "../anim/cues";
 import { HomeCharacter } from "../components/HomeCharacter";
 import type { CardSummary } from "../lib/cards";
 import type { Rewards, TeaserState } from "../lib/rewards";
@@ -64,14 +65,14 @@ export function HomeV3(p: {
 
   return (
     <main className="hv3">
-      <header className="hv3-top">
+      <header className="hv3-top fx-drop">
         <Avatar name={user.displayName} avatar={user.avatar} size={56} />
         <div>
           <h1 className="hv3-hi">Hi, {user.displayName}!</h1>
           <p>{streak > 1 ? `${streak} weeks in a row. Keep it up!` : "Welcome back"}</p>
         </div>
         <div className="hv3-pills">
-          <span className="hv3-pill" aria-label={`${p.stars} stars`}><span style={{ color: "var(--star)", display: "inline-flex" }}><Ico n="star" /></span>{p.stars}</span>
+          <span className="hv3-pill" aria-label={`${p.stars} stars`}><span style={{ color: "var(--star)", display: "inline-flex" }}><Ico n="star" /></span><CountUp value={p.stars} /></span>
           <div className="hv3-menu-wrap" ref={wrap}>
             <button type="button" className="hv3-pill hv3-me" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
               <Ico n="me" /> Me {newSticker && <span className="hv3-dot" role="img" aria-label="New sticker" />}
@@ -85,7 +86,7 @@ export function HomeV3(p: {
                 {p.cards && p.cards.boost > 0 && <Link to="/cards/boost"><Ico n="cards" size={24} /> Boost round</Link>}
                 <Link to="/projects"><Ico n="star" size={24} /> My projects</Link>
                 <Link to="/map"><Ico n="map" size={24} /> Journey map</Link>
-                {streak > 0 && <Link to="/rewards"><Ico n="flame" size={24} /> {streak} week streak</Link>}
+                {streak > 0 && <Link to="/rewards"><span className="fx-flicker hv3-flame"><Ico n="flame" size={24} /></span> {streak} week streak</Link>}
                 <button type="button" data-keep-open onClick={() => { const n = nextTextSize(size); setSize(n); setTextSize(n); }}>Aa Text size: {TEXT_SIZE_LABEL[size]}</button>
                 <button type="button" data-keep-open aria-pressed={easy} onClick={() => { setEasy(!easy); setEasyFont(!easy); }}>Easy-read letters: {easy ? "On" : "Off"}</button>
                 <button type="button" onClick={() => void p.logout()}><Ico n="out" size={24} /> Log out</button>
@@ -96,13 +97,13 @@ export function HomeV3(p: {
       </header>
 
       <div className="hv3-main">
-        <section className="hv3-hero hv3-card" aria-label="Up next">
+        <section className="hv3-hero hv3-card fx-rise" style={{ "--i": 2 } as CSSProperties} aria-label="Up next">
           {topic && path ? (
             <>
               <div className="hv3-eyebrow"><span className="hv3-sic" style={tint(path.subject)}><SubjectIcon subject={path.subject} size={18} /></span>{upNext?.kind === "carry" ? "Carry on" : "Up next"} · {label(path.subject)}</div>
               <h1>{shortTitle(topic.title)}</h1>
               <p className="hv3-part">{topic.partsDone > 0 && topic.partsDone < topic.partsTotal ? `Part ${topic.partsDone + 1} of ${topic.partsTotal}` : topic.partsDone >= topic.partsTotal && topic.partsTotal > 0 ? "Ready for the big quiz" : `${topic.partsTotal} parts to explore`}</p>
-              {topic.partsTotal > 0 && <div className="hv3-dots" role="img" aria-label={`${topic.partsDone} of ${topic.partsTotal} parts done`}>{Array.from({ length: topic.partsTotal }, (_, i) => <i key={i} className={i < topic.partsDone ? "done" : ""} />)}</div>}
+              {topic.partsTotal > 0 && <div className="hv3-dots" role="img" aria-label={`${topic.partsDone} of ${topic.partsTotal} parts done`}>{Array.from({ length: topic.partsTotal }, (_, i) => <i key={i} className={i < topic.partsDone ? "done" : ""} style={{ "--i": i } as CSSProperties} />)}</div>}
               <Link to={`/topic/${topic.lessonId}`} className="hv3-play"><Ico n="play" /> {topic.partsDone > 0 ? "Keep going" : "Start"}</Link>
             </>
           ) : (
@@ -116,21 +117,21 @@ export function HomeV3(p: {
         </section>
 
         <div className="hv3-daily">
-          {p.quest?.remember && <DailyTile to={`/remember/${p.quest.remember.lessonId}/${p.quest.remember.subId}`} icon="grow" bg="maths" title="Remember" sub={`3 questions: ${shortTitle(p.quest.remember.part)}`} badge={1} />}
-          {p.cards && p.cards.daily > 0 && <DailyTile to="/cards/daily" icon="cards" bg="english" title="Today's cards" sub={p.cards.dailyDone ? "All done today" : `${p.cards.daily} to practise`} badge={p.cards.dailyDone ? undefined : p.cards.daily} />}
-          <DailyTile to="/teaser" icon="puzzle" bg="data-ai" title="Brain teaser" sub={p.teaser?.done ? "Done today" : "A new one today"} badge={p.teaser && !p.teaser.done ? 1 : undefined} />
-          {openExam ? <DailyTile to={`/exam/${openExam.id}`} icon="exam" bg="maths" title="Exam" sub={openExam.title} badge={1} /> : <DailyTile to="/map" icon="map" bg="science" title="Journey map" sub="See your adventure" />}
+          {p.quest?.remember && <DailyTile to={`/remember/${p.quest.remember.lessonId}/${p.quest.remember.subId}`} icon="grow" bg="maths" title="Remember" sub={`3 questions: ${shortTitle(p.quest.remember.part)}`} badge={1}  idx={0} />}
+          {p.cards && p.cards.daily > 0 && <DailyTile to="/cards/daily" icon="cards" bg="english" title="Today's cards" sub={p.cards.dailyDone ? "All done today" : `${p.cards.daily} to practise`} badge={p.cards.dailyDone ? undefined : p.cards.daily}  idx={1} />}
+          <DailyTile to="/teaser" icon="puzzle" bg="data-ai" title="Brain teaser" sub={p.teaser?.done ? "Done today" : "A new one today"} badge={p.teaser && !p.teaser.done ? 1 : undefined}  idx={2} />
+          {openExam ? <DailyTile to={`/exam/${openExam.id}`} icon="exam" bg="maths" title="Exam" sub={openExam.title} badge={1}  idx={3} /> : <DailyTile to="/map" icon="map" bg="science" title="Journey map" sub="See your adventure"  idx={4} />}
         </div>
 
         {p.quest?.together && (
-          <div className="hv3-together hv3-card" role="img" aria-label={`Team goal: ${Math.min(p.quest.together.done, p.quest.together.target)} of ${p.quest.together.target} this week`}>
+          <div className="hv3-together hv3-card fx-rise" style={{ "--i": 5 } as CSSProperties} role="img" aria-label={`Team goal: ${Math.min(p.quest.together.done, p.quest.together.target)} of ${p.quest.together.target} this week`}>
             <b>{p.quest.together.reached ? "Team goal reached! 🎉" : "Team goal this week"}</b>
             <span className="hv3-tbar"><i style={{ width: `${Math.min(100, Math.round((100 * p.quest.together.done) / p.quest.together.target))}%` }} /></span>
             <small>{Math.min(p.quest.together.done, p.quest.together.target)} / {p.quest.together.target} together</small>
           </div>
         )}
 
-        <section className="hv3-subjects hv3-card" aria-labelledby="hv3-subj">
+        <section className="hv3-subjects hv3-card fx-slide-r" style={{ "--i": 3 } as CSSProperties} aria-labelledby="hv3-subj">
           <h2 id="hv3-subj">My subjects</h2>
           {paths.map((x) => {
             const done = doneIn(x);
@@ -139,9 +140,9 @@ export function HomeV3(p: {
             const pct = x.topics.length ? Math.round((done / x.topics.length) * 100) : 0;
             const mapTo = `/path/${x.courseId}/${x.subject}`;
             return (
-              <div key={`${x.courseId}:${x.subject}`} className={"hv3-row" + (on ? " on" : "")}>
+              <div key={`${x.courseId}:${x.subject}`} className={"hv3-row fx-slide-r" + (on ? " on" : "")} style={{ "--i": 5 + paths.indexOf(x) } as CSSProperties}>
                 <Link to={cur ? `/topic/${cur.lessonId}` : mapTo} className="hv3-row-main" aria-label={`${label(x.subject)}: ${cur ? shortTitle(cur.title) : "all topics done"}. ${done} of ${x.topics.length} topics done${on ? ". Up next" : ""}`}>
-                  <span className="hv3-ring" style={{ "--p": pct } as CSSProperties}><span className="hv3-sic" style={tint(x.subject)}><SubjectIcon subject={x.subject} size={26} /></span></span>
+                  <span className="hv3-ring" style={{ "--p": pct, "--i": paths.indexOf(x) } as CSSProperties}><span className="hv3-sic" style={tint(x.subject)}><SubjectIcon subject={x.subject} size={26} /></span></span>
                   <span className="hv3-st"><small>{label(x.subject)}</small><b>{cur ? shortTitle(cur.title) : "All topics done"}</b><span>{cur ? `Topic ${done + 1} of ${x.topics.length}` : `${x.topics.length} of ${x.topics.length} topics`}</span></span>
                 </Link>
                 <Link to={mapTo} className="hv3-map" aria-label={`Open the ${label(x.subject)} map`}><Ico n="map" /></Link>
@@ -154,12 +155,32 @@ export function HomeV3(p: {
   );
 }
 
-function DailyTile({ to, icon, bg, title, sub, badge }: { to: string; icon: keyof typeof ICONS; bg: string; title: string; sub: ReactNode; badge?: number }) {
+function DailyTile({ to, icon, bg, title, sub, badge, idx = 0 }: { idx?: number; to: string; icon: keyof typeof ICONS; bg: string; title: string; sub: ReactNode; badge?: number }) {
   return (
-    <Link to={to} className="hv3-tile hv3-card" aria-label={`${title}. ${typeof sub === "string" ? sub : ""}${badge ? ` (${badge})` : ""}`}>
+    <Link to={to} className="hv3-tile hv3-card fx-pop" style={{ "--i": 3 + idx } as CSSProperties} aria-label={`${title}. ${typeof sub === "string" ? sub : ""}${badge ? ` (${badge})` : ""}`}>
       <span className="ic" style={tint(bg)}><Ico n={icon} /></span>
       <div><b>{title}</b><span className="sub">{sub}</span></div>
       {badge ? <span className="hv3-badge" aria-hidden="true">{badge}</span> : null}
     </Link>
   );
+}
+
+/** A number that rolls up from its old value, with a little bump when it changes. */
+function CountUp({ value }: { value: number }) {
+  const [shown, setShown] = useState(0);
+  const [bump, setBump] = useState(false);
+  useEffect(() => {
+    if (isCalm() || shown === value) { setShown(value); return; }
+    const from = shown, start = performance.now(), dur = Math.min(1200, 300 + Math.abs(value - from) * 40);
+    let raf = 0;
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - start) / dur);
+      setShown(Math.round(from + (value - from) * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(tick); else { setBump(true); window.setTimeout(() => setBump(false), 600); }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value]);
+  return <span className={"hv3-num" + (bump ? " bump" : "")}>{shown}</span>;
 }

@@ -1,3 +1,4 @@
+import "../anim/fx.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api";
@@ -31,7 +32,7 @@ export function WordBook() {
             <h2 className="font-display text-2xl font-bold"><span aria-hidden="true">{look.emoji} </span>{look.label}</h2>
             <ul className="flex flex-col gap-3">
               {list.map((w) => (
-                <li key={`${w.lesson}:${w.word}`} className="card flex items-start gap-3 p-4">
+                <li key={`${w.lesson}:${w.word}`} className="card fx-rise flex items-start gap-3 p-4">
                   <div className="flex-1">
                     <p className="text-xl font-extrabold">{w.word} {w.mastered && <span title="You know this one!">🏅</span>}</p>
                     <p className="text-lg">{w.meaning}</p>

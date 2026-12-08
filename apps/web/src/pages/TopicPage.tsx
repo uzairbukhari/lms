@@ -1,3 +1,4 @@
+import "../anim/fx.css";
 import { gradeQuestion, type CheckQuestion, type Response } from "@lms/schema";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -88,7 +89,7 @@ function TopicBody({ lesson, topic, quiz, look, doneCount, total, allDone, nextI
   useEffect(() => { api<CollectionBook>("/api/collection").then((b) => setFresh(b.collected.filter((c) => c.lessonId === lesson.id && c.isNew))).catch(() => undefined); }, [lesson.id]);
   return (
     <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-3 px-4 py-5 sm:px-8">
-      <header className="flex flex-wrap items-center justify-between gap-3">
+      <header className="fx-drop flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
           <button type="button" aria-label="Back" onClick={() => navigate(-1)} className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-line bg-surface"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
           <div>
@@ -108,13 +109,13 @@ function TopicBody({ lesson, topic, quiz, look, doneCount, total, allDone, nextI
         {topic.warmUp.length > 0 && <button type="button" aria-pressed={panel === "remember"} className="btn !min-h-11 !text-base" onClick={() => toggle("remember")}>🧠 Remember</button>}
       </div>
       {panel === "goals" && (
-        <section className="card grid gap-4 p-5 sm:grid-cols-2" aria-label="What you will learn">
+        <section className="card fx-rise grid gap-4 p-5 sm:grid-cols-2" aria-label="What you will learn">
           {topic.successCriteria.length > 0 && <div><h2 className="font-display text-xl font-bold">By the end I can…</h2><ul className="mt-1 list-disc pl-5 text-lg">{topic.successCriteria.map((c) => <li key={c}>{c.replace(/^I can /i, "")}</li>)}</ul></div>}
           {topic.realLife && <div><h2 className="font-display text-xl font-bold">Where you will use it</h2><p className="mt-1 text-lg">{topic.realLife}</p></div>}
         </section>
       )}
       {fresh.length > 0 && (
-        <Link to="/collection" role="status" className="card flex items-center gap-3 p-3 text-lg font-bold" style={{ borderColor: "#ffd166" }}>
+        <Link to="/collection" role="status" className="card fx-pop m-glow flex items-center gap-3 p-3 text-lg font-bold" style={{ borderColor: "#ffd166" }}>
           <span aria-hidden="true" className="text-3xl">{fresh[0]!.emoji}</span> New for your collection: {fresh.map((c) => c.title).join(" and ")}! See it →
         </Link>
       )}
@@ -128,10 +129,10 @@ function TopicBody({ lesson, topic, quiz, look, doneCount, total, allDone, nextI
           const k = KIND[s.kind];
           const here = nextId === s.id;
           return (
-            <article key={s.id} aria-label={`Part ${i + 1}, ${k.label}: ${s.title}${s.viewed ? " (done)" : ""}`} className={"card flex min-w-[188px] flex-1 basis-[188px] snap-start flex-col gap-3 p-4 " + (here ? "m-glow" : "")} style={here ? { borderColor: "#ffd166", borderWidth: 3 } : undefined}>
+            <article key={s.id} aria-label={`Part ${i + 1}, ${k.label}: ${s.title}${s.viewed ? " (done)" : ""}`} className={"card fx-rise flex min-w-[188px] flex-1 basis-[188px] snap-start flex-col gap-3 p-4 " + (here ? "m-glow" : "")} style={{ ["--i" as string]: i + 1, ...(here ? { borderColor: "#ffd166", borderWidth: 3 } : undefined) }}>
               <div className="relative flex flex-1 items-center justify-center rounded-2xl text-7xl" style={{ minHeight: 160, background: pastel(i), color: "#161a40" }}>
                 <span aria-hidden="true" className="m-bob inline-block" style={{ "--i": i, fontSize: "clamp(4.5rem, 12vh, 8rem)" } as CSSProperties}>{k.emoji}</span>
-                {s.viewed && <span aria-hidden="true" className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-lg font-extrabold" style={{ background: "#161a40", color: "#ffd166" }}>✓</span>}
+                {s.viewed && <span aria-hidden="true" className="fx-pop absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-lg font-extrabold" style={{ background: "#161a40", color: "#ffd166" }}>✓</span>}
               </div>
               <p className="text-sm font-extrabold uppercase tracking-wide text-muted">Part {i + 1} · {k.label}{s.viewed ? " · Done" : here ? " · Your quest" : ""}</p>
               <h2 className="font-display text-[26px] font-bold leading-tight">{s.title}</h2>

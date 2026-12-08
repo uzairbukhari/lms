@@ -1,3 +1,4 @@
+import "../anim/fx.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api";
@@ -23,7 +24,7 @@ export function Growth() {
       {data?.subjects.map((s) => {
         const look = SUBJECT_LOOK[s.subject] ?? { emoji: "📘", label: s.subject };
         return (
-          <section key={s.subject} aria-label={look.label} className="card flex flex-col gap-4 p-5">
+          <section key={s.subject} aria-label={look.label} className="card fx-rise flex flex-col gap-4 p-5">
             <div className="flex items-center gap-4">
               <span aria-hidden="true" className="text-7xl">{s.stage.emoji}</span>
               <div>

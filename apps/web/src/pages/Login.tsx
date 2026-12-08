@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import { ApiError } from "../api";
 import { useAuth, getRecentUsers } from "../auth";
 import { Avatar } from "../components/Avatar";
@@ -35,10 +35,14 @@ export function Login() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-6 px-4 py-8">
-      <h1 className="text-center font-display text-4xl font-extrabold sm:text-5xl">Learning Adventures</h1>
+      <h1 className="text-center font-display text-4xl font-extrabold sm:text-5xl" aria-label="Learning Adventures">
+        {Array.from("Learning Adventures").map((ch, i) => (
+          <span key={i} aria-hidden="true" className="lg-letter" style={{ "--i": i } as CSSProperties}>{ch === " " ? "\u00a0" : ch}</span>
+        ))}
+      </h1>
 
       {recent.length > 0 && (
-        <section aria-label="Who is learning today?" className="flex flex-col gap-3">
+        <section aria-label="Who is learning today?" className="fx-rise flex flex-col gap-3" style={{ "--i": 6 } as CSSProperties}>
           <h2 className="text-center font-display text-2xl font-bold">Who is learning today?</h2>
           <ul className="flex flex-wrap justify-center gap-3">
             {recent.map((r) => (
@@ -58,12 +62,12 @@ export function Login() {
         </section>
       )}
 
-      <section aria-labelledby="pick-look" className="flex flex-col items-center gap-3">
+      <section aria-labelledby="pick-look" className="fx-rise flex flex-col items-center gap-3" style={{ "--i": 8 } as CSSProperties}>
         <h2 id="pick-look" className="font-display text-2xl font-bold">🎨 Pick your look</h2>
         <ThemeSwitcher />
       </section>
 
-      <form onSubmit={submit} className="card flex flex-col gap-4 p-6">
+      <form onSubmit={submit} className={"card fx-pop flex flex-col gap-4 p-6" + (error ? " lg-shake" : "")} key={error ? "e" + resets + error : "f"} style={{ "--i": 10 } as CSSProperties}>
         <label className="flex flex-col gap-1 text-lg font-bold">
           My username
           <input
@@ -97,6 +101,23 @@ export function Login() {
           {busy ? "Checking…" : "Let's go!"}
         </button>
       </form>
+      <LoginKids />
     </main>
+  );
+}
+
+/** Three friends at the bottom corners of wide screens. Tap one and they cheer. */
+function LoginKids() {
+  const [cheer, setCheer] = useState<string | null>(null);
+  const kids: { id: string; side: string }[] = [{ id: "fatima", side: "lk-l" }, { id: "ibrahim", side: "lk-r2" }, { id: "zainab", side: "lk-r" }];
+  return (
+    <div className="lk" aria-hidden="true">
+      {kids.map((k, i) => (
+        <button key={k.id} type="button" tabIndex={-1} className={`lk-kid ${k.side}` + (cheer === k.id ? " cheer" : "")} style={{ "--i": i } as CSSProperties}
+          onClick={() => { setCheer(k.id); window.setTimeout(() => setCheer(null), 1300); }}>
+          <img src={`/kids/${k.id}-${cheer === k.id ? "cheer" : "wave"}.webp`} alt="" draggable={false} />
+        </button>
+      ))}
+    </div>
   );
 }

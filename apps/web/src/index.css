@@ -2,6 +2,8 @@
 @import "./themes.css";
 @import "./anim/anim.css";
 @import "./anim/splash.css";
+@import "./anim/fx.css";
+@import "./anim/map.css";
 
 /* Map theme variables to Tailwind utilities: bg-bg, bg-surface, text-text, text-muted, bg-accent, ... */
 @theme inline {
@@ -298,3 +300,20 @@ body {
 html[data-text-size="s"] { font-size: 90%; }
 html[data-text-size="l"] { font-size: 115%; }
 html[data-easy-font="1"] body, html[data-easy-font="1"] button, html[data-easy-font="1"] input { font-family: Verdana, Tahoma, "Trebuchet MS", sans-serif; letter-spacing: 0.02em; }
+
+/* Login screen: the title bounces in letter by letter, wrong passwords shake the card, and three friends wave from the corners. */
+@keyframes lg-letter { 0% { opacity: 0; transform: translateY(-34px) scale(0.5) rotate(-12deg); } 60% { opacity: 1; transform: translateY(5px) scale(1.12) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+.lg-letter { display: inline-block; animation: lg-letter 0.6s cubic-bezier(.3,1.5,.5,1) calc(var(--i) * 45ms + 0.1s) backwards; }
+.lg-shake { animation: shake 0.45s ease-in-out; }
+.lk { display: none; }
+@media (min-width: 1280px) and (min-height: 640px) {
+  .lk { display: block; position: fixed; inset: auto 0 0 0; height: min(52vh, 460px); pointer-events: none; z-index: 1; }
+  .lk-kid { position: absolute; bottom: -6px; height: 100%; aspect-ratio: 600 / 840; background: none; border: 0; padding: 0; pointer-events: auto; cursor: pointer; transform-origin: 50% 100%; animation: fx-rise 0.9s cubic-bezier(.2,.9,.3,1) calc(1s + var(--i) * 0.2s) backwards, fx-sway 4s ease-in-out calc(2s + var(--i) * 0.4s) infinite; filter: drop-shadow(0 10px 14px rgba(0,0,0,.28)); -webkit-tap-highlight-color: transparent; }
+  .lk-kid img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; display: block; user-select: none; }
+  .lk-kid.cheer { animation: lk-jump 0.6s ease-in-out 2; }
+  .lk-l { left: max(1vw, calc(50vw - 700px)); } .lk-r { right: max(1vw, calc(50vw - 700px)); } .lk-r2 { display: none; right: calc(max(1vw, calc(50vw - 700px)) + 15vw); height: 56%; }
+  @media (min-width: 1400px) { .lk-r2 { display: block; } }
+}
+@keyframes lk-jump { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-34px) scale(1.04); } }
+[data-calm] .lg-letter, [data-calm] .lk-kid { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .lg-letter, .lk-kid { animation: none !important; } }
