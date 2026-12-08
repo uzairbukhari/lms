@@ -1,0 +1,26 @@
+/* Map and trail motion (phase 2). Transform/opacity only; Calm mode and reduce motion turn the loops off. */
+.pt-node { transition: scale 0.18s cubic-bezier(.3,1.6,.5,1); }
+@media (hover: hover) { a.pt-node:hover { scale: 1.08; } }
+a.pt-node:active { scale: 0.94; }
+@keyframes pt-wiggle { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-14deg); } 90% { transform: rotate(12deg); } 94% { transform: rotate(-8deg); } 98% { transform: rotate(4deg); } }
+.pt-lock { animation: pt-wiggle 7s ease-in-out infinite; transform-origin: 50% 20%; }
+@keyframes pt-twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.6) rotate(0); } 50% { opacity: 1; transform: scale(1.25) rotate(40deg); } }
+.pt-spark { position: absolute; top: -4px; right: -2px; font-size: 22px; line-height: 1; color: #fff3c4; text-shadow: 0 0 8px #ffd166; animation: pt-twinkle 2.6s ease-in-out infinite; }
+@keyframes pt-rays { to { transform: rotate(360deg); } }
+.pt-rays { position: absolute; left: 50%; top: 44px; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 50%; z-index: -1; background: repeating-conic-gradient(rgba(255,209,102,0.55) 0 10deg, transparent 10deg 30deg); -webkit-mask-image: radial-gradient(closest-side, transparent 34%, #000 38%, transparent 100%); mask-image: radial-gradient(closest-side, transparent 34%, #000 38%, transparent 100%); animation: pt-rays 14s linear infinite; }
+/* The child stands beside the topic they are on and waves now and then. */
+.pt-kid { position: absolute; bottom: 4px; width: 78px; height: 110px; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); transform-origin: 50% 100%; animation: fx-sway 3.6s ease-in-out infinite; }
+.pt-kid.r { left: calc(100% + 6px); } .pt-kid.l { right: calc(100% + 6px); }
+.pt-kid .b { opacity: 0; }
+.pt-kid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+@keyframes pt-a { 0%, 55%, 100% { opacity: 1; } 62%, 92% { opacity: 0; } }
+@keyframes pt-b { 0%, 55%, 100% { opacity: 0; } 62%, 92% { opacity: 1; } }
+.pt-kid .a { animation: pt-a 5s ease-in-out infinite; } .pt-kid .b { animation: pt-b 5s ease-in-out infinite; }
+@keyframes map-march { to { stroke-dashoffset: -18; } }
+.map-march { animation: map-march 1.2s linear infinite; }
+/* Tap sparkles (see Ambient.tsx). */
+.tap-spark { position: fixed; z-index: 90; pointer-events: none; font-size: 22px; line-height: 1; margin: -11px 0 0 -11px; color: #ffd166; animation: tap-burst 0.7s cubic-bezier(.2,.8,.3,1) forwards; will-change: transform, opacity; }
+@keyframes tap-burst { 0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--r)); } }
+[data-calm] .pt-lock, [data-calm] .pt-spark, [data-calm] .pt-rays, [data-calm] .pt-kid, [data-calm] .pt-kid img, [data-calm] .map-march, [data-calm] .tap-spark { animation: none !important; }
+[data-calm] .pt-kid .b { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .pt-lock, .pt-spark, .pt-rays, .pt-kid, .pt-kid img, .map-march, .tap-spark { animation: none !important; } .pt-kid .b { opacity: 0; } .tap-spark { display: none; } }

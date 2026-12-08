@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useParams } from "react-router";
 import { api } from "../api";
+import { useAuth } from "../auth";
+import "../anim/fx.css";
 import { Loader } from "../components/Loader";
 import { pastel, starsFor, tileGlyph, type GrandQuiz, type PathTopic, type SubjectPath } from "../lib/topic";
 import { SUBJECT_LOOK, shortTitle } from "./StudentHome";
@@ -9,14 +11,14 @@ const colourOf = pastel;
 
 function Lock({ size = 28 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-label="Locked" role="img"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-label="Locked" role="img" className="pt-lock"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
   );
 }
 
 function Stars({ n, size = 18 }: { n: number; size?: number }) {
   return (
     <span className="inline-flex gap-0.5" aria-label={`${n} of 3 stars`} role="img">
-      {[0, 1, 2].map((i) => <svg key={i} width={size} height={size} viewBox="0 0 24 24" fill={i < n ? "#f5b800" : "none"} stroke={i < n ? "#d99a00" : "currentColor"} strokeWidth="1.8" strokeLinejoin="round" style={{ opacity: i < n ? 1 : 0.3 }}><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z" /></svg>)}
+      {[0, 1, 2].map((i) => <svg key={i} className={i < n ? "fx-pop" : ""} width={size} height={size} viewBox="0 0 24 24" fill={i < n ? "#f5b800" : "none"} stroke={i < n ? "#d99a00" : "currentColor"} strokeWidth="1.8" strokeLinejoin="round" style={{ opacity: i < n ? 1 : 0.3, "--i": i + 4 } as CSSProperties}><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z" /></svg>)}
     </span>
   );
 }
@@ -74,7 +76,8 @@ function GrandStop({ grand, allDone, x, y, dense }: { grand: GrandQuiz | null; a
   const stars = grand?.status === "passed" ? starsFor(grand.bestPercent) : 0;
   const body = (
     <>
-      <span className="relative flex items-center justify-center rounded-full" style={{ width: size, height: size, background: lit ? "#ffd166" : "#171c4d", border: lit ? "5px solid #fff3c4" : "3px dashed rgba(140,150,230,0.45)", color: lit ? "#161a40" : "var(--done-text)" }}>
+      {state === "ready" && <span className="pt-rays" aria-hidden="true" />}
+      <span className={"relative flex items-center justify-center rounded-full" + (state === "ready" ? " fx-breathe" : "")} style={{ width: size, height: size, background: lit ? "#ffd166" : "#171c4d", border: lit ? "5px solid #fff3c4" : "3px dashed rgba(140,150,230,0.45)", color: lit ? "#161a40" : "var(--done-text)" }}>
         {state === "locked" && grand ? <Lock size={30} /> : (
           <svg className={state === "ready" ? "m-twinkle" : ""} width="34" height="34" viewBox="0 0 24 24" fill={lit ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z" /></svg>
         )}
@@ -86,14 +89,16 @@ function GrandStop({ grand, allDone, x, y, dense }: { grand: GrandQuiz | null; a
       </span>
     </>
   );
-  const cls = "absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center";
-  const style = { left: `${x}%`, top: `${y}%`, opacity: lit ? 1 : 0.7 };
+  const cls = "pt-node fx-pop absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center";
+  const style = { left: `${x}%`, top: `${y}%`, opacity: lit ? 1 : 0.7, "--i": 12 } as CSSProperties;
   if (grand && lit) return <Link to={`/exam/${grand.quizId}`} className={cls} style={style} aria-label={`Grand quiz: ${state === "passed" ? "passed" : "ready"}, ${grand.questionCount} questions`}>{body}</Link>;
   return <div className={cls} style={style} aria-label={`${label}${lit ? "" : " (locked)"}`}>{body}</div>;
 }
 
 /** Trail map: topics as numbered pastel circles on a winding path (solid where you have been, dotted ahead) ending at the semester exam star. */
 function Trail({ path }: { path: SubjectPath }) {
+  const { user } = useAuth();
+  const hc = user?.homeCharacter ?? "zainab";
   const upIdx = path.topics.findIndex((t) => t.status === "current" || t.status === "early");
   const up = upIdx >= 0 ? path.topics[upIdx]! : null;
   const n = path.topics.length;
@@ -102,11 +107,11 @@ function Trail({ path }: { path: SubjectPath }) {
   const reached = Math.max(0, path.topics.reduce((a, t, i) => (t.status !== "locked" ? i : a), 0));
   const allDone = path.topics.every((t) => t.status === "done");
   const upCard = up && (
-        <section className={"card z-10 flex flex-col gap-3 p-5 w-full max-w-[420px] self-end"} aria-label="Up next">
+        <section className={"card fx-rise z-10 flex flex-col gap-3 p-5 w-full max-w-[420px] self-end"} style={{ "--i": 10 } as CSSProperties} aria-label="Up next">
           <p className="text-sm font-extrabold uppercase tracking-wide" style={{ color: "#ffd166" }}>Topic {upIdx + 1} · Up next</p>
           <p className="font-display text-2xl font-bold leading-tight">{shortTitle(up.title)}</p>
           <div className="flex items-center gap-3">
-            <div className="h-3 flex-1 overflow-hidden rounded-full" style={{ background: "#0e1235" }}><div className="h-full rounded-full" style={{ width: `${up.partsTotal ? (up.partsDone / up.partsTotal) * 100 : 0}%`, background: "#ffd166" }} /></div>
+            <div className="h-3 flex-1 overflow-hidden rounded-full" style={{ background: "#0e1235" }}><div className="fx-fill h-full rounded-full" style={{ width: `${up.partsTotal ? (up.partsDone / up.partsTotal) * 100 : 0}%`, background: "#ffd166" }} /></div>
             <span className="text-sm font-bold">{up.partsDone} of {up.partsTotal} parts</span>
           </div>
           <Link to={`/topic/${up.lessonId}`} className="btn btn-primary !min-h-14 text-xl">▶ {up.partsDone > 0 ? "Keep going" : "Start"}</Link>
@@ -117,8 +122,12 @@ function Trail({ path }: { path: SubjectPath }) {
     <div className="relative min-h-[300px] flex-1">
       <svg aria-hidden="true" className="absolute inset-0 h-full w-full" viewBox="0 0 1180 820" preserveAspectRatio="none">
         <path className="m-march" d={curve(pts, 0, n)} fill="none" stroke="var(--trail)" strokeWidth="5" strokeDasharray="2 14" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        {reached > 0 && <path d={curve(pts, 0, reached)} fill="none" stroke="#ffd166" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
       </svg>
+      {reached > 0 && (
+        <svg aria-hidden="true" className="fx-fill absolute inset-0 h-full w-full" viewBox="0 0 1180 820" preserveAspectRatio="none" style={{ animationDuration: "1.6s", animationDelay: "0.2s" }}>
+          <path d={curve(pts, 0, reached)} fill="none" stroke="#ffd166" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+      )}
       {path.topics.map((t, i) => {
         const [x, y] = pts[i]!;
         const locked = t.status === "locked";
@@ -130,14 +139,21 @@ function Trail({ path }: { path: SubjectPath }) {
             <span className={"relative flex items-center justify-center rounded-full font-display font-extrabold " + (here ? "m-pulse" : "m-float")} style={{ "--i": i, width: size, height: size, fontSize: dense ? (here ? 44 : 32) : here ? 54 : 40, background: locked ? "#171c4d" : colourOf(i), color: locked ? "var(--done-text)" : "#161a40", border: locked ? "3px dashed rgba(140,150,230,0.45)" : "5px solid #ffd166", } as CSSProperties}>
               {locked ? <Lock size={30} /> : i + 1}
             </span>
+            {t.status === "done" && <span className="pt-spark" aria-hidden="true">✦</span>}
+            {here && (
+              <span className={"pt-kid " + (x > 50 ? "l" : "r")} aria-hidden="true">
+                <img className="a" src={`/kids/${hc}-stand.webp`} alt="" draggable={false} />
+                <img className="b" src={`/kids/${hc}-wave.webp`} alt="" draggable={false} />
+              </span>
+            )}
             <span className="absolute left-1/2 top-full mt-1 flex w-max -translate-x-1/2 flex-col items-center gap-1">
             <span className={"text-center font-display font-bold leading-tight " + (dense ? "max-w-[110px] text-sm" : "max-w-[150px] text-base")} style={{ color: locked ? "var(--done-text)" : undefined }}>{shortTitle(t.title)}</span>
             {t.status === "done" && <span className="text-sm font-bold" style={{ color: "#ffd166" }}>{stars} {stars === 1 ? "star" : "stars"}</span>}
             </span>
           </>
         );
-        const cls = "absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center";
-        const style = { left: `${x}%`, top: `${y}%`, zIndex: here ? 2 : 1 };
+        const cls = "pt-node fx-pop absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center";
+        const style = { left: `${x}%`, top: `${y}%`, zIndex: here ? 2 : 1, "--i": i + 1 } as CSSProperties;
         return locked
           ? <div key={t.lessonId} className={cls} style={style} aria-label={`Topic ${i + 1}: ${t.title} (locked)`}>{body}</div>
           : <Link key={t.lessonId} to={`/topic/${t.lessonId}`} className={cls} style={style} aria-label={`Topic ${i + 1}: ${t.title}${t.status === "done" ? " (done)" : ""}`}>{body}</Link>;
@@ -178,7 +194,7 @@ function Cards({ path, emoji }: { path: SubjectPath; emoji: string }) {
           const stars = starsFor(t.bestPercent);
           const glyph = tileGlyph(t.title, emoji);
           return (
-            <article key={t.lessonId} className={"card flex min-w-[240px] flex-1 basis-[240px] snap-start flex-col gap-3 p-4 " + (t.status === "current" || t.status === "early" ? "m-glow" : "")} style={{ maxHeight: 620, ...(t.status === "current" || t.status === "early" ? { borderColor: "#ffd166", borderWidth: 3 } : {}) }} aria-label={`Topic ${i + 1}: ${t.title}`}>
+            <article key={t.lessonId} className={"card fx-rise flex min-w-[240px] flex-1 basis-[240px] snap-start flex-col gap-3 p-4 " + (t.status === "current" || t.status === "early" ? "m-glow" : "")} style={{ ["--i" as string]: i, maxHeight: 620, ...(t.status === "current" || t.status === "early" ? { borderColor: "#ffd166", borderWidth: 3 } : {}) }} aria-label={`Topic ${i + 1}: ${t.title}`}>
               <div className="flex flex-1 items-center justify-center rounded-2xl font-display font-extrabold text-white" style={{ minHeight: 140, maxHeight: 320, background: locked ? "var(--done-bg)" : colourOf(i), color: locked ? "var(--done-text)" : "#161a40", fontSize: glyph.length > 3 ? 54 : 64 }}>
                 <span className="m-bob inline-block" style={{ "--i": i } as CSSProperties}>{locked ? <Lock size={56} /> : glyph}</span>
               </div>
@@ -232,7 +248,7 @@ export function SubjectPathPage() {
   const pick = (v: "trail" | "cards") => { setView(v); try { localStorage.setItem("lms-path-view", v); } catch { /* private mode */ } };
   return (
     <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-4 px-4 py-5 sm:px-8">
-      <header className="flex flex-wrap items-center justify-between gap-3">
+      <header className="fx-drop flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
           <Link to="/" aria-label="Back to home" className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-line bg-surface"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></Link>
           <div>

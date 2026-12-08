@@ -1,3 +1,4 @@
+import "../anim/fx.css";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { GAME_INFO, MAX_GAME_BONUS, gameBonus } from "@lms/schema";
@@ -104,7 +105,7 @@ export function GamePlay() {
 
   return (
     <main className="mx-auto flex h-[100dvh] max-w-6xl flex-col gap-3 overflow-hidden p-3 sm:p-5">
-      <header className="flex items-center justify-between gap-3">
+      <header className="fx-drop flex items-center justify-between gap-3">
         <button
           type="button"
           className="btn !min-h-12"
@@ -127,7 +128,7 @@ export function GamePlay() {
           <p className="text-xl">{info.blurb}</p>
           <ol className="flex w-full flex-col gap-2 text-left text-lg">
             {game.how.map((h, i) => (
-              <li key={h} className="flex items-center gap-3 rounded-2xl px-4 py-2" style={{ background: "var(--track)" }}>
+              <li key={h} className="fx-slide-l flex items-center gap-3 rounded-2xl px-4 py-2" style={{ background: "var(--track)", ["--i" as string]: i + 3 }}>
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent font-display font-extrabold text-on-accent">{i + 1}</span>
                 {h}
               </li>

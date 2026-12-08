@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { useLocation } from "react-router";
 import { useAuth } from "../auth";
 import "./fx.css";
@@ -8,7 +8,7 @@ const n = (count: number) => Array.from({ length: count }, (_, i) => i);
 const sty = (o: S): S => o;
 
 /** Pages where reading and thinking come first: the scene fades back so nothing competes with the content. */
-const QUIET = /^\/(lesson|topic\/[^/]+\/part|remember|exam)\b|\/quiz$/;
+const QUIET = /^\/(lesson|topic\/[^/]+\/part|remember|exam|map)\b|\/quiz$/;
 
 /**
  * A slow, themed scene behind every student screen (stars and a passing rocket, floating sweets, drifting clouds and
@@ -17,6 +17,7 @@ const QUIET = /^\/(lesson|topic\/[^/]+\/part|remember|exam)\b|\/quiz$/;
 export function Ambient() {
   const { theme } = useAuth();
   const { pathname } = useLocation();
+  useTapSparkles(theme);
   return (
     <div className={"amb" + (QUIET.test(pathname) ? " amb-quiet" : "")} aria-hidden="true" data-theme-scene={theme}>
       {theme === "space" && <Space />}
@@ -77,4 +78,40 @@ function Forest() {
       {n(8).map((i) => <span key={`l${i}`} className="amb-leaf" style={sty({ "--i": i, "--x": `${(i * 13 + 6) % 92}%`, "--w": `${22 + (i % 3) * 6}px`, "--sx": `${(i % 2 ? 1 : -1) * (8 + i * 2)}vw`, "--r": `${(i % 2 ? 1 : -1) * 540}deg` })}>{LEAVES[i % LEAVES.length]}</span>)}
     </>
   );
+}
+
+const GLYPHS: Record<string, string[]> = {
+  space: ["✦", "★", "✨", "✦"],
+  candy: ["🍬", "✨", "💖", "🍭"],
+  sunny: ["🌼", "✨", "☀️", "🌻"],
+  forest: ["🍃", "✨", "🍄", "🍂"],
+};
+
+/** Every tap throws a few themed sparkles. Capped and throttled so fast games never pile them up; off in Calm mode. */
+function useTapSparkles(theme: string) {
+  useEffect(() => {
+    const glyphs = GLYPHS[theme] ?? GLYPHS.space!;
+    let last = 0;
+    let alive = 0;
+    const onDown = (e: PointerEvent) => {
+      if (document.documentElement.hasAttribute("data-calm") || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+      const now = performance.now();
+      if (now - last < 110 || alive > 14) return;
+      last = now;
+      for (let i = 0; i < 4; i++) {
+        const el = document.createElement("span");
+        const a = (Math.PI * 2 * (i + Math.random() * 0.6)) / 4;
+        const d = 34 + Math.random() * 34;
+        el.className = "tap-spark";
+        el.textContent = glyphs[(i + Math.floor(Math.random() * 3)) % glyphs.length] ?? "✦";
+        el.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 16}px;--r:${Math.round((Math.random() - 0.5) * 120)}deg`;
+        el.setAttribute("aria-hidden", "true");
+        document.body.appendChild(el);
+        alive++;
+        window.setTimeout(() => { el.remove(); alive--; }, 720);
+      }
+    };
+    document.addEventListener("pointerdown", onDown, { passive: true });
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [theme]);
 }
