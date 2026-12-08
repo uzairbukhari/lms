@@ -3,6 +3,7 @@ import { TopicPage } from "./pages/TopicPage";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { AuthProvider, useAuth } from "./auth";
 import { Loader } from "./components/Loader";
+import { Ambient } from "./anim/Ambient";
 import { Splash, SCENES, DRAWN_SCENES, type SplashScene } from "./anim/Splash";
 import { Suspense, lazy, useState } from "react";
 import { LessonPlayer } from "./pages/LessonPlayer";
@@ -36,6 +37,7 @@ function StudentApp() {
   return (
     <>
       {splash && <Splash scene={sceneFromUrl()} onDone={() => { splashShown = true; setSplash(false); }} />}
+      <Ambient />
       <StudentRoutes />
     </>
   );
