@@ -1,3 +1,4 @@
+import "../anim/fx.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api";
@@ -56,7 +57,7 @@ export function Projects() {
         {note && <p role="status" className="text-muted">{note}</p>}
       </section>
       {items === null ? <p>Loading…</p> : items.length === 0 ? <p className="text-muted">No projects yet. Make something and show it here!</p> : items.map((p) => (
-        <article key={p.id} className="card flex flex-col gap-2 p-4">
+        <article key={p.id} className="card fx-rise flex flex-col gap-2 p-4">
           <h2 className="text-2xl font-bold">{p.title}</h2>
           {p.hasPhoto && <img src={`/api/projects/${p.id}/photo`} alt={`Photo of ${p.title}`} className="max-h-96 w-full rounded-2xl object-contain" loading="lazy" />}
           {p.made && <p><b>What I made:</b> {p.made}</p>}

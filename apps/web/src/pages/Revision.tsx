@@ -1,3 +1,4 @@
+import "../anim/fx.css";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { api } from "../api";
@@ -25,7 +26,7 @@ export function Revision() {
       {data?.subjects.map((s) => {
         const look = SUBJECT_LOOK[s.subject] ?? { emoji: "📘", label: s.subject };
         return (
-          <section key={s.subject} aria-label={look.label} className="card flex flex-col gap-4 p-5">
+          <section key={s.subject} aria-label={look.label} className="card fx-rise flex flex-col gap-4 p-5">
             <h2 className="font-display text-2xl font-extrabold"><span aria-hidden="true">{look.emoji} </span>{look.label}</h2>
             <p className="text-muted">{s.lessons.length} {s.lessons.length === 1 ? "lesson" : "lessons"}: {s.lessons.join(", ")}</p>
             {s.words.length > 0 && (

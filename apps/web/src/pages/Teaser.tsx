@@ -1,3 +1,4 @@
+import "../anim/fx.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api";
@@ -37,7 +38,7 @@ export function Teaser() {
       {failed && <p role="alert" className="card p-5 text-lg">We couldn't load today's puzzle. Please try again.</p>}
       {!state && !failed && <p className="text-lg text-muted">Finding today's puzzle…</p>}
       {state && t && (
-        <section className="card flex flex-col gap-5 p-6" aria-live="polite">
+        <section className="card fx-pop flex flex-col gap-5 p-6" aria-live="polite">
           <p className="text-xl font-bold">{t.prompt}</p>
           {t.shown && <p className="text-center font-display text-4xl font-extrabold" aria-label={t.shown.replace("□", "blank").replace("?", "what")}>{t.shown}</p>}
           <ul className="grid grid-cols-2 gap-3">

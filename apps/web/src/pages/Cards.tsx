@@ -1,3 +1,4 @@
+import "../anim/fx.css";
 import type { Response } from "@lms/schema";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
@@ -89,7 +90,7 @@ function CardView({ card, onDone }: { card: DeckCard; onDone: (right: boolean) =
   if (card.mode === "question") {
     const q = card.question;
     return (
-      <section className="card flex flex-col gap-4 p-6" aria-label="Question card">
+      <section className="card fx-slide-r flex flex-col gap-4 p-6" aria-label="Question card">
         <p className="font-bold text-muted">A question to try again</p>
         <QuestionView q={q} value={response} onChange={setResponse} disabled={result !== null} />
         {result === null ? (
@@ -109,7 +110,7 @@ function CardView({ card, onDone }: { card: DeckCard; onDone: (right: boolean) =
   const listen = <button type="button" className="btn self-start" onClick={() => speak(card.front, undefined, { force: true })} aria-label="Read the card aloud">🔊 Listen</button>;
   if (card.mode === "choose") {
     return (
-      <section className="card flex flex-col gap-4 p-6" aria-label="Choose card">
+      <section className="card fx-slide-r flex flex-col gap-4 p-6" aria-label="Choose card">
         <p className="font-bold text-muted">What does this mean?</p>
         <p className="font-display text-4xl font-extrabold">{card.emoji ? `${card.emoji} ` : ""}{card.front}</p>
         {listen}
@@ -130,7 +131,7 @@ function CardView({ card, onDone }: { card: DeckCard; onDone: (right: boolean) =
   }
 
   return (
-    <section className="card flex flex-col gap-4 p-6" aria-label="Flip card">
+    <section className="card fx-slide-r flex flex-col gap-4 p-6" aria-label="Flip card">
       <p className="font-display text-4xl font-extrabold">{card.emoji ? `${card.emoji} ` : ""}{card.front}</p>
       {listen}
       {!flipped ? (
