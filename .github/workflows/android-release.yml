@@ -78,7 +78,12 @@ jobs:
           { echo "### LA Admin $APP_VERSION"; echo "Signing certificate SHA-256 (set this as ANDROID_CERT_SHA256 on the Worker):"; echo; echo "\`$fp\`"; } >> "$GITHUB_STEP_SUMMARY"
       - name: GitHub release
         run: |
-          gh release create "$GITHUB_REF_NAME" "LA-Admin-$APP_VERSION.apk" --title "LA Admin $APP_VERSION" --notes "Android app for the Learning Adventures admin. Install it from the admin, under More." --verify-tag
+          # The release may already exist (created from the GitHub website when tagging): then just attach the APK.
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "LA-Admin-$APP_VERSION.apk" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "LA-Admin-$APP_VERSION.apk" --title "LA Admin $APP_VERSION" --notes "Android app for the Learning Adventures admin. Install it from the admin, under More." --verify-tag
+          fi
       - run: npm ci
       - name: Publish to R2
         run: node scripts/publish-android-release.mjs "$APP_VERSION" "LA-Admin-$APP_VERSION.apk" "LA Admin $APP_VERSION"
