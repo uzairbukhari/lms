@@ -22,6 +22,7 @@ import { applyCalm, flyStar, getCalm, setCalm, setGuideMood, useCue } from "../a
 import { Guide } from "../anim/Guide";
 import { Journey } from "../anim/Journey";
 import { Trail } from "../anim/Trail";
+import { RewardBurst } from "../anim/rewards/RewardBurst";
 import { useTheme } from "../theme";
 import { isControl, wordAtPoint, type PressedWord } from "../lib/wordHelp";
 import { SPEEDS, getNarrationRate, getSoundOn, hasTapped, setNarrationRate, isSpeaking, preloadNarration, sentences, setNarrationEnabled, setSoundOn, sfx, speak, speechSupported, stopSpeech } from "../lib/sound";
@@ -355,7 +356,7 @@ function Deck({ data, mode, lessonId, back, assetUrl, save, partOf }: {
 
   return (
     <main className="fixed inset-0 flex flex-col" aria-label={lesson.title}>
-      <header className="flex items-center gap-3 px-3 pb-2 pt-3 sm:px-6">
+      <header className="fx-drop flex items-center gap-3 px-3 pb-2 pt-3 sm:px-6">
         <Link className="btn !min-h-12 !px-4" to={back} onClick={(e) => { stopSpeech(); save(index, index === last); closePreviewWindow(e, back); }} aria-label="Leave the lesson">✕<span className="hidden sm:inline"> Exit</span></Link>
         <div className="flex-1" role="progressbar" aria-valuemin={1} aria-valuemax={slides.length} aria-valuenow={index + 1} aria-label="Lesson progress">
           <Trail slides={slides} index={index} theme={theme} />
@@ -558,7 +559,7 @@ function SlideView(p: ViewProps) {
     case "finish":
       return (
         <>
-          <div className="pop-in text-center text-[clamp(4rem,10vw,6rem)]" aria-hidden="true">🎉</div>
+          <div className="relative text-center text-[clamp(4rem,10vw,6rem)]" aria-hidden="true"><RewardBurst count={18} radius={170} /><span className="fx-pop inline-block"><span className="fx-bob inline-block">🎉</span></span></div>
           <h2 className={`${titleCls} text-center`}>{slide.title}</h2>
           {p.partOf ? (
             <>
