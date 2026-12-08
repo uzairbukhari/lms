@@ -61,7 +61,7 @@ export function QuestionView({ q, value, onChange, disabled, status = "idle", cr
   const name = `q-${q.prompt.length}-${q.type}`;
   const pick = (v: Response) => { sfx("tap"); onChange(v); };
   return (
-    <fieldset className="flex flex-col gap-3" disabled={disabled}>
+    <fieldset key={q.prompt} className="fx-rise flex flex-col gap-3" disabled={disabled}>
       <legend className="mb-3 text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold leading-snug">
         {q.emoji ? <span aria-hidden="true">{q.emoji} </span> : null}
         <Markdown text={q.prompt} />
