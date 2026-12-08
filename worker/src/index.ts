@@ -18,6 +18,7 @@ import { quizRoutes } from "./routes/quiz";
 import { rewardRoutes } from "./routes/rewards";
 import { studentRoutes } from "./routes/student";
 import { widgetRoutes } from "./routes/widget";
+import { getSetting } from "./lib/settings";
 import { checkAiThreshold, notify, flushPending } from "./lib/notify";
 
 export type { Bindings } from "./env";
@@ -43,8 +44,10 @@ app.route("/api", projectRoutes);
 app.route("/api", widgetRoutes);
 
 /** Proves to Android that the LA Admin app owns this site, so it opens full screen with no browser bar. Not behind Access. */
-app.get("/.well-known/assetlinks.json", (c) => {
-  const fingerprints = (c.env.ANDROID_CERT_SHA256 ?? "").split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
+app.get("/.well-known/assetlinks.json", async (c) => {
+  // The fingerprint is a Worker variable, or the app_settings row "android_cert_sha256" (so it can be set without a deploy).
+  const stored = c.env.ANDROID_CERT_SHA256 ?? (await getSetting(c.env.DB, "android_cert_sha256").catch(() => null)) ?? "";
+  const fingerprints = stored.split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
   return c.json(
     fingerprints.length === 0 ? [] : [{ relation: ["delegate_permission/common.handle_all_urls"], target: { namespace: "android_app", package_name: ANDROID_PACKAGE, sha256_cert_fingerprints: fingerprints } }],
     200,
