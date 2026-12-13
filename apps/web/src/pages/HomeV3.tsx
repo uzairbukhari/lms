@@ -9,6 +9,7 @@ import type { Rewards, TeaserState } from "../lib/rewards";
 import type { SubjectPath } from "../lib/topic";
 import { SubjectIcon, TINT, SUBJECT_LOOK, shortTitle } from "./StudentHome";
 import { TEXT_SIZE_LABEL, getEasyFont, getTextSize, nextTextSize, setEasyFont, setTextSize } from "../lib/display";
+import { getSoundOn, setSoundOn, sfx } from "../lib/sound";
 import "./home-v3.css";
 
 export type UpNext = { kind: "carry" | "balance"; courseId: string; subject: string; lessonId: string } | null;
@@ -46,6 +47,7 @@ export function HomeV3(p: {
   const [menu, setMenu] = useState(false);
   const [size, setSize] = useState(getTextSize);
   const [easy, setEasy] = useState(getEasyFont);
+  const [sound, setSound] = useState(getSoundOn);
   const wrap = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!menu) return;
@@ -74,7 +76,7 @@ export function HomeV3(p: {
         <div className="hv3-pills">
           <span className="hv3-pill" aria-label={`${p.stars} stars`}><span style={{ color: "var(--star)", display: "inline-flex" }}><Ico n="star" /></span><CountUp value={p.stars} /></span>
           <div className="hv3-menu-wrap" ref={wrap}>
-            <button type="button" className="hv3-pill hv3-me" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
+            <button type="button" className="hv3-pill hv3-me" aria-haspopup="menu" aria-expanded={menu} onClick={() => { sfx("tap"); setMenu((m) => !m); }}>
               <Ico n="me" /> Me {newSticker && <span className="hv3-dot" role="img" aria-label="New sticker" />}
             </button>
             {menu && (
@@ -89,6 +91,7 @@ export function HomeV3(p: {
                 {streak > 0 && <Link to="/rewards"><span className="fx-flicker hv3-flame"><Ico n="flame" size={24} /></span> {streak} week streak</Link>}
                 <button type="button" data-keep-open onClick={() => { const n = nextTextSize(size); setSize(n); setTextSize(n); }}>Aa Text size: {TEXT_SIZE_LABEL[size]}</button>
                 <button type="button" data-keep-open aria-pressed={easy} onClick={() => { setEasy(!easy); setEasyFont(!easy); }}>Easy-read letters: {easy ? "On" : "Off"}</button>
+                <button type="button" data-keep-open aria-pressed={sound} onClick={() => { const on = !sound; setSoundOn(on); setSound(on); if (on) sfx("tap"); }}>{sound ? "🔔" : "🔕"} Sound: {sound ? "On" : "Off"}</button>
                 <button type="button" onClick={() => void p.logout()}><Ico n="out" size={24} /> Log out</button>
               </nav>
             )}

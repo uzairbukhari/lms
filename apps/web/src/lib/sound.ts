@@ -414,7 +414,13 @@ function unlockAudio(): void {
   }
 }
 
+// The context can fall asleep again later (a tab in the background, the Windows sound device changing). Any tap wakes it.
+function rewake(): void {
+  if (ctx && ctx.state !== "running") void ctx.resume().catch(() => undefined);
+}
+
 if (typeof window !== "undefined") {
+  for (const e of UNLOCK_EVENTS) window.addEventListener(e, rewake, { capture: true, passive: true });
   for (const e of UNLOCK_EVENTS) window.addEventListener(e, unlockAudio, { capture: true, passive: true });
 }
 
