@@ -3290,5 +3290,260 @@
     "variant_of": "q30"
    }
   ]
- }
+ },
+ "worksheet": [
+  {
+   "prompt": "A condition is a question with...",
+   "explanation": "True or false.",
+   "sub_lesson": "decide",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "A true or false answer"
+    },
+    {
+     "id": "b",
+     "text": "Many answers"
+    },
+    {
+     "id": "c",
+     "text": "No answer"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Else is the path for...",
+   "explanation": "If true do one thing, else do another.",
+   "sub_lesson": "decide",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "False"
+    },
+    {
+     "id": "b",
+     "text": "True"
+    },
+    {
+     "id": "c",
+     "text": "Both"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "if score > 5 then say \"Pass\" else say \"Try again\". The score is 7. What does it say?",
+   "explanation": "7 > 5 is true.",
+   "sub_lesson": "decide",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pass"
+    },
+    {
+     "id": "b",
+     "text": "Try again"
+    },
+    {
+     "id": "c",
+     "text": "Nothing"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "The score is 3. What does it say?",
+   "explanation": "3 > 5 is false.",
+   "sub_lesson": "decide",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Try again"
+    },
+    {
+     "id": "b",
+     "text": "Pass"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Which symbol checks if two values are the same?",
+   "explanation": "= means same.",
+   "sub_lesson": "compare",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "="
+    },
+    {
+     "id": "b",
+     "text": ">"
+    },
+    {
+     "id": "c",
+     "text": "<"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Which is true? 8 > 5",
+   "explanation": "8 is bigger.",
+   "sub_lesson": "compare",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "True"
+    },
+    {
+     "id": "b",
+     "text": "False"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "A variable score starts at 0. A player gets 3 right and each is worth 2 points. What is the score?",
+   "explanation": "3 × 2 = 6.",
+   "sub_lesson": "score",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 6,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "To trace a program you...",
+   "explanation": "Trace to find bugs.",
+   "sub_lesson": "score",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Follow it step by step"
+    },
+    {
+     "id": "b",
+     "text": "Run it once"
+    },
+    {
+     "id": "c",
+     "text": "Delete it"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Pseudocode is...",
+   "explanation": "Plan first.",
+   "sub_lesson": "build",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "The plan in plain words"
+    },
+    {
+     "id": "b",
+     "text": "A kind of bug"
+    },
+    {
+     "id": "c",
+     "text": "A sprite"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: score = 0. Add 5 if the answer is right, take away 2 if wrong. A player answers: right, wrong, right, right. What is the final score?",
+   "explanation": "5 − 2 + 5 + 5 = 13.",
+   "hint": "Go through the answers in order.",
+   "sub_lesson": "score",
+   "depth": "reason",
+   "type": "number",
+   "answer": {
+    "value": 13,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Challenge: if age > 8 then say \"Big\" else say \"Small\". Age is 8. What does it say?",
+   "explanation": "8 > 8 is false.",
+   "hint": "Is 8 greater than 8?",
+   "sub_lesson": "compare",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Small"
+    },
+    {
+     "id": "b",
+     "text": "Big"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: A quiz always says \"Wrong!\" even for correct answers. What is the most likely bug?",
+   "explanation": "Trace both paths.",
+   "hint": "Test both the true path and the false path.",
+   "sub_lesson": "build",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "The condition is checking the wrong answer"
+    },
+    {
+     "id": "b",
+     "text": "The sprite is too big"
+    },
+    {
+     "id": "c",
+     "text": "The score is too high"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  }
+ ]
 }

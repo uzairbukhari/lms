@@ -193,3 +193,12 @@ On import the Worker renders once and refuses a worksheet that comes out at 3 or
 3. **Name on the sheet**: blank Name line, one PDF per lesson (recommended), or pre-filled with Fatima's or Zainab's name (one PDF per child per lesson).
 4. **Colour**: one light subject colour (recommended, as in the images) or pure black and white.
 5. **Later, not now**: should the girls also see a "Print my worksheet" button at the end of a lesson in their app? Not in this plan unless you want it.
+
+## Hand-written worksheets (Dec 2026 update)
+
+Sheets built from the quiz bank repeated the same kind of question many times. Maths, Science and Data & AI lessons for Class 1 and Class 4 (72 topics) now carry their own optional `worksheet` list in the topic file: 11 to 12 questions, ordered by part, that review and stretch what the lesson taught.
+
+- Same question types as the mini quizzes (`checkQuestionSchema`), 6 to 14 per sheet. If `worksheet` is missing, the sheet falls back to the quiz bank as before.
+- `sub_lesson` groups questions under a part heading. `depth: "reason"` marks a challenge question: it is printed with a "★ Challenge" label and its `hint` is printed under it. Other questions do not print hints.
+- The answer key prints the answer plus the `explanation`.
+- `TEMPLATE_VERSION` is 2, so existing PDFs show as out of date. After importing the changed topics, run `node scripts/render-worksheets.mjs --all` to remake them.

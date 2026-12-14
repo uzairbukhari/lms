@@ -3454,5 +3454,308 @@
     "variant_of": "q30"
    }
   ]
- }
+ },
+ "worksheet": [
+  {
+   "prompt": "Which shape has 5 sides?",
+   "explanation": "Penta means five.",
+   "sub_lesson": "flat",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hexagon"
+    },
+    {
+     "id": "b",
+     "text": "Pentagon"
+    },
+    {
+     "id": "c",
+     "text": "Square"
+    }
+   ],
+   "answer": [
+    "b"
+   ]
+  },
+  {
+   "prompt": "How many corners does a rectangle have?",
+   "explanation": "A rectangle has 4 sides and 4 corners.",
+   "sub_lesson": "flat",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 4,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Match the shape to the number of sides.",
+   "explanation": "Count the sides.",
+   "sub_lesson": "flat",
+   "depth": "apply",
+   "type": "match",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Triangle"
+    },
+    {
+     "id": "l2",
+     "text": "Hexagon"
+    },
+    {
+     "id": "l3",
+     "text": "Pentagon"
+    }
+   ],
+   "right": [
+    {
+     "id": "r2",
+     "text": "6"
+    },
+    {
+     "id": "r3",
+     "text": "5"
+    },
+    {
+     "id": "r1",
+     "text": "3"
+    }
+   ],
+   "answer": {
+    "l1": "r1",
+    "l2": "r2",
+    "l3": "r3"
+   }
+  },
+  {
+   "prompt": "Match the object to its shape.",
+   "explanation": "Think about how each one looks.",
+   "sub_lesson": "solid",
+   "depth": "apply",
+   "type": "match",
+   "left": [
+    {
+     "id": "l1",
+     "text": "A football"
+    },
+    {
+     "id": "l2",
+     "text": "A tin of beans"
+    },
+    {
+     "id": "l3",
+     "text": "A dice"
+    },
+    {
+     "id": "l4",
+     "text": "An ice cream cone"
+    }
+   ],
+   "right": [
+    {
+     "id": "r2",
+     "text": "Cylinder"
+    },
+    {
+     "id": "r3",
+     "text": "Cube"
+    },
+    {
+     "id": "r4",
+     "text": "Cone"
+    },
+    {
+     "id": "r1",
+     "text": "Sphere"
+    }
+   ],
+   "answer": {
+    "l1": "r1",
+    "l2": "r2",
+    "l3": "r3",
+    "l4": "r4"
+   }
+  },
+  {
+   "prompt": "How many flat faces does a cube have?",
+   "explanation": "Top, bottom and 4 sides.",
+   "sub_lesson": "solid",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 6,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "A sphere has no flat faces.",
+   "explanation": "A sphere is completely round.",
+   "sub_lesson": "solid",
+   "depth": "apply",
+   "type": "true_false",
+   "answer": [
+    true
+   ]
+  },
+  {
+   "prompt": "Which letter has a line of symmetry down the middle?",
+   "explanation": "A is the same on both sides of a vertical fold.",
+   "sub_lesson": "symmetry",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "A"
+    },
+    {
+     "id": "b",
+     "text": "F"
+    },
+    {
+     "id": "c",
+     "text": "G"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "A square has more than one line of symmetry.",
+   "explanation": "A square has 4 lines of symmetry.",
+   "sub_lesson": "symmetry",
+   "depth": "apply",
+   "type": "true_false",
+   "answer": [
+    true
+   ]
+  },
+  {
+   "prompt": "Face the door. Turn a half turn. Where do you face now?",
+   "explanation": "A half turn faces the other way.",
+   "sub_lesson": "turns",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "The same way"
+    },
+    {
+     "id": "b",
+     "text": "The opposite way"
+    },
+    {
+     "id": "c",
+     "text": "To your left"
+    }
+   ],
+   "answer": [
+    "b"
+   ]
+  },
+  {
+   "explanation": "Directions and turns.",
+   "sub_lesson": "turns",
+   "depth": "apply",
+   "type": "fill_blank",
+   "text": "Forward 2, turn {b1}, forward 1. A quarter turn left or right changes the way you {b2}.",
+   "prompt": "Fill in the gaps.",
+   "blanks": [
+    {
+     "id": "b1",
+     "options": [
+      {
+       "id": "a",
+       "text": "right"
+      },
+      {
+       "id": "b",
+       "text": "nothing"
+      },
+      {
+       "id": "c",
+       "text": "round"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "options": [
+      {
+       "id": "a",
+       "text": "face"
+      },
+      {
+       "id": "b",
+       "text": "eat"
+      },
+      {
+       "id": "c",
+       "text": "grow"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "b1": "a",
+    "b2": "a"
+   }
+  },
+  {
+   "prompt": "Challenge: A shape has 4 equal sides and 4 square corners. Another shape has 4 sides but only opposite sides are equal. Which pair is correct?",
+   "explanation": "A square has all sides equal. A rectangle has opposite sides equal.",
+   "hint": "Think about both shapes with 4 sides.",
+   "sub_lesson": "flat",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Square and rectangle"
+    },
+    {
+     "id": "b",
+     "text": "Triangle and square"
+    },
+    {
+     "id": "c",
+     "text": "Circle and rectangle"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: You push a cylinder and a cube across the floor to roll them. Which one rolls smoothly and why?",
+   "explanation": "A cylinder has a curved side so it can roll. A cube has flat faces.",
+   "hint": "Which shape has a curved face?",
+   "sub_lesson": "solid",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "The cylinder, it has a curved side"
+    },
+    {
+     "id": "b",
+     "text": "The cube, it has flat faces"
+    },
+    {
+     "id": "c",
+     "text": "Both roll the same"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  }
+ ]
 }
