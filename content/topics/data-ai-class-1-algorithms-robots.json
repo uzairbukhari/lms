@@ -3460,5 +3460,291 @@
     "variant_of": "q30"
    }
   ]
- }
+ },
+ "worksheet": [
+  {
+   "prompt": "Put these steps in order to make a cup of chai for the robot.",
+   "explanation": "An algorithm needs steps in the right order.",
+   "sub_lesson": "directions",
+   "depth": "apply",
+   "type": "order",
+   "items": [
+    {
+     "id": "c",
+     "text": "Pour the water in"
+    },
+    {
+     "id": "d",
+     "text": "Add the milk"
+    },
+    {
+     "id": "a",
+     "text": "Boil the water"
+    },
+    {
+     "id": "b",
+     "text": "Put the tea in the cup"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "prompt": "A robot starts at the left. It moves Forward 3 squares. How many squares has it moved?",
+   "explanation": "One square for each forward.",
+   "sub_lesson": "directions",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 3,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "The robot faces north. It turns right. Which way does it face?",
+   "explanation": "Right of north is east.",
+   "sub_lesson": "directions",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "East"
+    },
+    {
+     "id": "b",
+     "text": "West"
+    },
+    {
+     "id": "c",
+     "text": "South"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Which is an algorithm?",
+   "explanation": "Steps in order.",
+   "sub_lesson": "directions",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Clear steps in the right order"
+    },
+    {
+     "id": "b",
+     "text": "A loud noise"
+    },
+    {
+     "id": "c",
+     "text": "A picture"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "explanation": "A loop repeats.",
+   "sub_lesson": "loops_if",
+   "depth": "apply",
+   "type": "fill_blank",
+   "text": "Instead of hop, hop, hop, say: {b1} hop {b2} times.",
+   "prompt": "Fill in the gaps.",
+   "blanks": [
+    {
+     "id": "b1",
+     "options": [
+      {
+       "id": "a",
+       "text": "repeat"
+      },
+      {
+       "id": "b",
+       "text": "stop"
+      },
+      {
+       "id": "c",
+       "text": "jump"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "options": [
+      {
+       "id": "a",
+       "text": "3"
+      },
+      {
+       "id": "b",
+       "text": "1"
+      },
+      {
+       "id": "c",
+       "text": "5"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "b1": "a",
+    "b2": "a"
+   }
+  },
+  {
+   "prompt": "Repeat: clap, stamp. Do this 4 times. How many claps in all?",
+   "explanation": "One clap each time.",
+   "sub_lesson": "loops_if",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 4,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "If it is raining, then...",
+   "explanation": "If-then.",
+   "sub_lesson": "loops_if",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Take an umbrella"
+    },
+    {
+     "id": "b",
+     "text": "Wear sandals"
+    },
+    {
+     "id": "c",
+     "text": "Go swimming"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "The steps are: put on shoes, then put on socks. What is the bug?",
+   "explanation": "Socks come first.",
+   "sub_lesson": "bugs",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "The order is wrong"
+    },
+    {
+     "id": "b",
+     "text": "The shoes are red"
+    },
+    {
+     "id": "c",
+     "text": "There are no steps"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Debugging means...",
+   "explanation": "Fix errors.",
+   "sub_lesson": "bugs",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Finding and fixing a mistake"
+    },
+    {
+     "id": "b",
+     "text": "Making a bug"
+    },
+    {
+     "id": "c",
+     "text": "Turning off the robot"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Which is an algorithm we follow at home?",
+   "explanation": "Steps in order.",
+   "sub_lesson": "around",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Brushing teeth step by step"
+    },
+    {
+     "id": "b",
+     "text": "A bedtime story picture"
+    },
+    {
+     "id": "c",
+     "text": "A toy"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: The star is 3 squares in front of the robot. Its steps are Forward, Forward, Forward, Forward. What is the bug?",
+   "explanation": "3 squares need 3 Forwards. The fourth makes it go past the star.",
+   "hint": "Count the squares to the star and the Forward blocks.",
+   "sub_lesson": "bugs",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "There is one Forward too many"
+    },
+    {
+     "id": "b",
+     "text": "A turn is missing"
+    },
+    {
+     "id": "c",
+     "text": "There is no bug"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: Write the first two steps of an algorithm to wash your hands.",
+   "explanation": "Turn on the tap and wet hands, then add soap.",
+   "hint": "What do you do first?",
+   "sub_lesson": "around",
+   "depth": "reason",
+   "type": "short_text",
+   "answer": {
+    "accepted": [
+     "wet your hands then add soap",
+     "turn on the tap, wet hands"
+    ]
+   }
+  }
+ ]
 }

@@ -2865,5 +2865,207 @@
     "variant_of": "q30"
    }
   ]
- }
+ },
+ "worksheet": [
+  {
+   "prompt": "A robot is at 2 across. It moves 3 squares right. How far across is it?",
+   "explanation": "2 + 3.",
+   "sub_lesson": "grid_moves",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 5,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "A counter is at 7 across. It moves 4 squares left. How far across is it?",
+   "explanation": "7 − 4.",
+   "sub_lesson": "grid_moves",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 3,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Which direction moves along the vertical axis?",
+   "explanation": "Up and down change y.",
+   "sub_lesson": "grid_moves",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Left"
+    },
+    {
+     "id": "b",
+     "text": "Up"
+    },
+    {
+     "id": "c",
+     "text": "Right"
+    }
+   ],
+   "answer": [
+    "b"
+   ]
+  },
+  {
+   "prompt": "A corner is at (1, 1). It moves 2 right and 1 up. What is the new y coordinate?",
+   "explanation": "1 + 1.",
+   "sub_lesson": "slide_shape",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 2,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "A triangle has a corner at (2, 3). After sliding 3 right and 2 up, what is the new x coordinate?",
+   "explanation": "2 + 3.",
+   "sub_lesson": "slide_shape",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 5,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "(2, 3) moved 3 right. What is the new x coordinate?",
+   "explanation": "2 + 3.",
+   "sub_lesson": "treasure_moves",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 5,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Which point is 3 across and 2 up?",
+   "explanation": "Across first.",
+   "sub_lesson": "treasure_moves",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "(2, 3)"
+    },
+    {
+     "id": "b",
+     "text": "(3, 2)"
+    },
+    {
+     "id": "c",
+     "text": "(3, 3)"
+    }
+   ],
+   "answer": [
+    "b"
+   ]
+  },
+  {
+   "prompt": "What reverses 3 right?",
+   "explanation": "Reverse directions.",
+   "sub_lesson": "design_path",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "3 right"
+    },
+    {
+     "id": "b",
+     "text": "3 left"
+    },
+    {
+     "id": "c",
+     "text": "3 up"
+    }
+   ],
+   "answer": [
+    "b"
+   ]
+  },
+  {
+   "prompt": "3 right + 4 right. How many squares right in total?",
+   "explanation": "3 + 4.",
+   "sub_lesson": "design_path",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 7,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Challenge: A robot goes 5 right, 2 up, 3 left. How many squares right is it from the start? (Right total minus left total.)",
+   "explanation": "5 − 3 = 2.",
+   "hint": "Add the right moves, take away the left moves.",
+   "sub_lesson": "design_path",
+   "depth": "reason",
+   "type": "number",
+   "answer": {
+    "value": 2,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Challenge: A square has corners (1, 1), (3, 1), (3, 3), (1, 3). It slides 4 right. Which is a new corner?",
+   "explanation": "(1, 1) becomes (5, 1).",
+   "hint": "Only the x coordinates change.",
+   "sub_lesson": "slide_shape",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "(5, 1)"
+    },
+    {
+     "id": "b",
+     "text": "(1, 5)"
+    },
+    {
+     "id": "c",
+     "text": "(4, 4)"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: A map shows treasure at (6, 4). You are at (2, 1). Which route works?",
+   "explanation": "6 − 2 = 4 right and 4 − 1 = 3 up.",
+   "hint": "Subtract the coordinates.",
+   "sub_lesson": "treasure_moves",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "4 right, 3 up"
+    },
+    {
+     "id": "b",
+     "text": "2 right, 4 up"
+    },
+    {
+     "id": "c",
+     "text": "6 right, 3 up"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  }
+ ]
 }

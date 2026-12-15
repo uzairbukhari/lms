@@ -2759,5 +2759,192 @@
     "variant_of": "q30"
    }
   ]
- }
+ },
+ "worksheet": [
+  {
+   "prompt": "What is 63 × 10?",
+   "explanation": "Move each digit one place left.",
+   "sub_lesson": "tens_times",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 630,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "What is 8 × 100?",
+   "explanation": "Two places left.",
+   "sub_lesson": "tens_times",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 800,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "What is 4,500 ÷ 10?",
+   "explanation": "One place right.",
+   "sub_lesson": "tens_divide",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 450,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "What is 7,000 ÷ 100?",
+   "explanation": "Two places right.",
+   "sub_lesson": "tens_divide",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 70,
+    "tolerance": 0
+   }
+  },
+  {
+   "explanation": "Digits move on the place value grid.",
+   "sub_lesson": "tens_times",
+   "depth": "apply",
+   "type": "fill_blank",
+   "text": "To multiply by 100, every digit moves {b1} places to the {b2}.",
+   "prompt": "Fill in the gaps.",
+   "blanks": [
+    {
+     "id": "b1",
+     "options": [
+      {
+       "id": "a",
+       "text": "two"
+      },
+      {
+       "id": "b",
+       "text": "one"
+      },
+      {
+       "id": "c",
+       "text": "three"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "options": [
+      {
+       "id": "a",
+       "text": "left"
+      },
+      {
+       "id": "b",
+       "text": "right"
+      },
+      {
+       "id": "c",
+       "text": "down"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "b1": "a",
+    "b2": "a"
+   }
+  },
+  {
+   "prompt": "6 × 7 = 42. What is 60 × 7?",
+   "explanation": "60 is 10 times bigger than 6.",
+   "sub_lesson": "scaling",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 420,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "42 ÷ 6 = 7. What is 4,200 ÷ 6?",
+   "explanation": "4,200 is 100 times 42.",
+   "sub_lesson": "scaling",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 700,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "A pack has 24 pencils. How many pencils in 10 packs?",
+   "explanation": "24 × 10 = 240.",
+   "sub_lesson": "money_scale",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 240,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "50 × 100. How many rupees are in 100 notes of Rs 50?",
+   "explanation": "50 × 100 = 5,000.",
+   "sub_lesson": "money_scale",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 5000,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Challenge: 8 × 9 = 72. What is 80 × 90?",
+   "explanation": "80 is 10 times 8 and 90 is 10 times 9. 72 × 100 = 7,200.",
+   "hint": "Scale both numbers by 10.",
+   "sub_lesson": "scaling",
+   "depth": "reason",
+   "type": "number",
+   "answer": {
+    "value": 7200,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Challenge: A number multiplied by 100 gives 9,300. What is the number?",
+   "explanation": "Divide 9,300 by 100.",
+   "hint": "Do the opposite.",
+   "sub_lesson": "tens_divide",
+   "depth": "reason",
+   "type": "number",
+   "answer": {
+    "value": 93,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Challenge: Aisha says 70 × 10 = 710. Which explanation is correct?",
+   "explanation": "70 × 10 = 700.",
+   "hint": "Does multiplying by 10 mean adding 10?",
+   "sub_lesson": "money_scale",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "She added 10; multiplying moves digits one place left to make 700"
+    },
+    {
+     "id": "b",
+     "text": "She is right"
+    },
+    {
+     "id": "c",
+     "text": "The answer is 7,000"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  }
+ ]
 }

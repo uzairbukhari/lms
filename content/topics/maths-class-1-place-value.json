@@ -3623,5 +3623,251 @@
     "variant_of": "q30"
    }
   ]
- }
+ },
+ "worksheet": [
+  {
+   "prompt": "In 73, how many tens and how many ones? Write the number of tens.",
+   "explanation": "73 = 70 + 3.",
+   "sub_lesson": "tens_ones",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 7,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Which number has 6 tens and 2 ones?",
+   "explanation": "6 tens = 60, plus 2 = 62.",
+   "sub_lesson": "tens_ones",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "26"
+    },
+    {
+     "id": "b",
+     "text": "62"
+    },
+    {
+     "id": "c",
+     "text": "60"
+    }
+   ],
+   "answer": [
+    "b"
+   ]
+  },
+  {
+   "explanation": "The left digit is the tens.",
+   "sub_lesson": "tens_ones",
+   "depth": "apply",
+   "type": "fill_blank",
+   "text": "Swap the digits of 45. You get {b1}. In 45 the 4 is worth {b2}.",
+   "prompt": "Fill in the gaps.",
+   "blanks": [
+    {
+     "id": "b1",
+     "options": [
+      {
+       "id": "a",
+       "text": "54"
+      },
+      {
+       "id": "b",
+       "text": "45"
+      },
+      {
+       "id": "c",
+       "text": "9"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "options": [
+      {
+       "id": "a",
+       "text": "40"
+      },
+      {
+       "id": "b",
+       "text": "4"
+      },
+      {
+       "id": "c",
+       "text": "14"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "b1": "a",
+    "b2": "a"
+   }
+  },
+  {
+   "prompt": "Partition 58: 50 + ?",
+   "explanation": "58 = 50 + 8.",
+   "sub_lesson": "partition",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 8,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Count in tens: 30, 40, 50, ... What number comes 3 jumps after 30?",
+   "explanation": "30, then 40, 50, 60 is 3 jumps.",
+   "sub_lesson": "partition",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 60,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Which number is 4 tens and 9 ones, written as a number?",
+   "explanation": "40 + 9 = 49.",
+   "sub_lesson": "partition",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 49,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "A number is exactly halfway between 40 and 50. What is it?",
+   "explanation": "Halfway between 40 and 50 is 45.",
+   "sub_lesson": "numberline",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "44"
+    },
+    {
+     "id": "b",
+     "text": "45"
+    },
+    {
+     "id": "c",
+     "text": "46"
+    }
+   ],
+   "answer": [
+    "b"
+   ]
+  },
+  {
+   "prompt": "Put these numbers in order, smallest first: 61, 16, 66, 46",
+   "explanation": "Compare the tens first.",
+   "sub_lesson": "numberline",
+   "depth": "apply",
+   "type": "order",
+   "items": [
+    {
+     "id": "c",
+     "text": "61"
+    },
+    {
+     "id": "d",
+     "text": "66"
+    },
+    {
+     "id": "a",
+     "text": "16"
+    },
+    {
+     "id": "b",
+     "text": "46"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "prompt": "Which is correct?",
+   "explanation": "4 tens is less than 5 tens.",
+   "sub_lesson": "compare",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "38 > 83"
+    },
+    {
+     "id": "b",
+     "text": "49 < 52"
+    },
+    {
+     "id": "c",
+     "text": "70 < 69"
+    }
+   ],
+   "answer": [
+    "b"
+   ]
+  },
+  {
+   "prompt": "Ali has 3 packs of 10 pencils and 8 loose pencils. He needs 50. How many more pencils does he need?",
+   "explanation": "3 tens and 8 is 38. 50 - 38 = 12.",
+   "hint": "Find how many he has first.",
+   "sub_lesson": "compare",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 12,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Challenge: Zainab says the number with the bigger ones digit is always the bigger number. Compare 39 and 41. Is she right?",
+   "explanation": "Always compare the tens first. 41 > 39.",
+   "hint": "Look at the tens digits first.",
+   "sub_lesson": "compare",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "No, 41 is bigger because 4 tens is more than 3 tens"
+    },
+    {
+     "id": "b",
+     "text": "Yes, 39 is bigger because 9 is bigger than 1"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: I am a number between 40 and 50. My ones digit is double my tens digit minus 4. What number am I?",
+   "explanation": "Tens digit is 4. Double is 8. 8 - 4 = 4. The number is 44.",
+   "hint": "The tens digit is 4. Work out the ones.",
+   "sub_lesson": "compare",
+   "depth": "reason",
+   "type": "number",
+   "answer": {
+    "value": 44,
+    "tolerance": 0
+   }
+  }
+ ]
 }

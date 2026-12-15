@@ -3380,5 +3380,245 @@
     "variant_of": "q30"
    }
   ]
- }
+ },
+ "worksheet": [
+  {
+   "prompt": "Find the mean of 4, 6 and 8.",
+   "explanation": "4 + 6 + 8 = 18. 18 ÷ 3 = 6.",
+   "sub_lesson": "surveys",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 6,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Find the mode: 3, 5, 5, 7, 5, 9.",
+   "explanation": "5 appears three times.",
+   "sub_lesson": "surveys",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 5,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Find the median: 2, 9, 4, 7, 5. (Put them in order first.)",
+   "explanation": "Order: 2, 4, 5, 7, 9. The middle is 5.",
+   "sub_lesson": "surveys",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 5,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Which sample is fairer for a survey about the school lunch?",
+   "explanation": "A fairer sample is more reliable.",
+   "sub_lesson": "surveys",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Children from every year group"
+    },
+    {
+     "id": "b",
+     "text": "Only your best friends"
+    },
+    {
+     "id": "c",
+     "text": "Only Year 6"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "An honest bar chart starts the vertical axis at...",
+   "explanation": "Starting at 0 is fair.",
+   "sub_lesson": "honest",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Zero"
+    },
+    {
+     "id": "b",
+     "text": "Any number"
+    },
+    {
+     "id": "c",
+     "text": "The biggest value"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "In a database, each row is...",
+   "explanation": "Each column is a field.",
+   "sub_lesson": "honest",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "One item"
+    },
+    {
+     "id": "b",
+     "text": "One field"
+    },
+    {
+     "id": "c",
+     "text": "One chart"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Where do these go on a Venn diagram of \"likes tea\" and \"likes milk\"? (Both = in the middle)",
+   "explanation": "Overlap is for both.",
+   "sub_lesson": "venn_chance",
+   "depth": "apply",
+   "type": "match",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Likes tea only"
+    },
+    {
+     "id": "l2",
+     "text": "Likes milk only"
+    },
+    {
+     "id": "l3",
+     "text": "Likes both"
+    },
+    {
+     "id": "l4",
+     "text": "Likes neither"
+    }
+   ],
+   "right": [
+    {
+     "id": "r2",
+     "text": "Right circle"
+    },
+    {
+     "id": "r3",
+     "text": "Middle"
+    },
+    {
+     "id": "r4",
+     "text": "Outside the circles"
+    },
+    {
+     "id": "r1",
+     "text": "Left circle"
+    }
+   ],
+   "answer": {
+    "l1": "r1",
+    "l2": "r2",
+    "l3": "r3",
+    "l4": "r4"
+   }
+  },
+  {
+   "prompt": "A coin is flipped 20 times: 12 heads. How many tails?",
+   "explanation": "20 − 12 = 8.",
+   "sub_lesson": "venn_chance",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 8,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Rainfall: Mon 4 mm, Tue 6 mm, Wed 9 mm, Thu 12 mm. What is the trend?",
+   "explanation": "Each day is more.",
+   "sub_lesson": "use_data",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Going up"
+    },
+    {
+     "id": "b",
+     "text": "Going down"
+    },
+    {
+     "id": "c",
+     "text": "Staying the same"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: The mean of 5 numbers is 8. Four of the numbers are 6, 7, 9 and 10. What is the fifth?",
+   "explanation": "5 × 8 = 40. 6 + 7 + 9 + 10 = 32. 40 − 32 = 8.",
+   "hint": "The total is the mean times how many numbers.",
+   "sub_lesson": "surveys",
+   "depth": "reason",
+   "type": "number",
+   "answer": {
+    "value": 8,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Challenge: A bar chart shows Class A with 52 and Class B with 55, but the axis starts at 50 so B looks twice as tall. Is this honest?",
+   "explanation": "The bars are misleading.",
+   "hint": "Where should the axis start?",
+   "sub_lesson": "honest",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "No, the axis should start at 0"
+    },
+    {
+     "id": "b",
+     "text": "Yes"
+    },
+    {
+     "id": "c",
+     "text": "It depends on the colour"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: A plant is 12 cm in week 1, 15 cm in week 2, 18 cm in week 3. Use the trend to predict week 5.",
+   "explanation": "It grows 3 cm each week. Week 4 is 21, week 5 is 24.",
+   "hint": "How much does it grow each week?",
+   "sub_lesson": "use_data",
+   "depth": "reason",
+   "type": "number",
+   "answer": {
+    "value": 24,
+    "tolerance": 0
+   }
+  }
+ ]
 }

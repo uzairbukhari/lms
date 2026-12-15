@@ -3738,5 +3738,348 @@
     "variant_of": "q30"
    }
   ]
- }
+ },
+ "worksheet": [
+  {
+   "prompt": "Sort into living, dead or never alive.",
+   "explanation": "Living things grow, feed and have babies.",
+   "sub_lesson": "alive",
+   "depth": "apply",
+   "type": "match",
+   "left": [
+    {
+     "id": "l1",
+     "text": "A cat"
+    },
+    {
+     "id": "l2",
+     "text": "A dry leaf"
+    },
+    {
+     "id": "l3",
+     "text": "A stone"
+    },
+    {
+     "id": "l4",
+     "text": "A flower"
+    }
+   ],
+   "right": [
+    {
+     "id": "r2",
+     "text": "Dead"
+    },
+    {
+     "id": "r3",
+     "text": "Never alive"
+    },
+    {
+     "id": "r4",
+     "text": "Living"
+    },
+    {
+     "id": "r1",
+     "text": "Living"
+    }
+   ],
+   "answer": {
+    "l1": "r1",
+    "l2": "r2",
+    "l3": "r3",
+    "l4": "r4"
+   }
+  },
+  {
+   "prompt": "Which of these can move, feed and grow?",
+   "explanation": "Only living things move, feed and grow.",
+   "sub_lesson": "alive",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "A toy car"
+    },
+    {
+     "id": "b",
+     "text": "A snail"
+    },
+    {
+     "id": "c",
+     "text": "A spoon"
+    }
+   ],
+   "answer": [
+    "b"
+   ]
+  },
+  {
+   "prompt": "A wooden table was never alive.",
+   "explanation": "The wood came from a tree that was once alive.",
+   "sub_lesson": "alive",
+   "depth": "apply",
+   "type": "true_false",
+   "answer": [
+    false
+   ]
+  },
+  {
+   "prompt": "Where would you find a camel?",
+   "explanation": "A camel lives in a hot dry desert.",
+   "sub_lesson": "habitats",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Desert"
+    },
+    {
+     "id": "b",
+     "text": "Pond"
+    },
+    {
+     "id": "c",
+     "text": "Ocean"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Match the animal to its habitat.",
+   "explanation": "A habitat gives food, water and shelter.",
+   "sub_lesson": "habitats",
+   "depth": "apply",
+   "type": "match",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Fish"
+    },
+    {
+     "id": "l2",
+     "text": "Mole"
+    },
+    {
+     "id": "l3",
+     "text": "Bee"
+    },
+    {
+     "id": "l4",
+     "text": "Penguin"
+    }
+   ],
+   "right": [
+    {
+     "id": "r2",
+     "text": "Soil"
+    },
+    {
+     "id": "r3",
+     "text": "Meadow"
+    },
+    {
+     "id": "r4",
+     "text": "Cold ice"
+    },
+    {
+     "id": "r1",
+     "text": "Pond"
+    }
+   ],
+   "answer": {
+    "l1": "r1",
+    "l2": "r2",
+    "l3": "r3",
+    "l4": "r4"
+   }
+  },
+  {
+   "prompt": "Which is NOT needed by animals to stay alive?",
+   "explanation": "Animals need food, water, air and shelter.",
+   "sub_lesson": "needs",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Food"
+    },
+    {
+     "id": "b",
+     "text": "Toys"
+    },
+    {
+     "id": "c",
+     "text": "Air"
+    }
+   ],
+   "answer": [
+    "b"
+   ]
+  },
+  {
+   "prompt": "Order the food chain: Who eats who? Start with the plant.",
+   "explanation": "The arrow points to the eater.",
+   "sub_lesson": "chains",
+   "depth": "apply",
+   "type": "order",
+   "items": [
+    {
+     "id": "b",
+     "text": "Rabbit"
+    },
+    {
+     "id": "a",
+     "text": "Grass"
+    },
+    {
+     "id": "c",
+     "text": "Fox"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "prompt": "In the chain grass → rabbit → fox, who eats the rabbit?",
+   "explanation": "The arrow points to the eater.",
+   "sub_lesson": "chains",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "The grass"
+    },
+    {
+     "id": "b",
+     "text": "The fox"
+    },
+    {
+     "id": "c",
+     "text": "Nobody"
+    }
+   ],
+   "answer": [
+    "b"
+   ]
+  },
+  {
+   "prompt": "Challenge: The grass in a field dies. What happens to the rabbits?",
+   "explanation": "Rabbits need grass, so they would find it hard to feed.",
+   "hint": "What do rabbits eat?",
+   "sub_lesson": "chains",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "They have less to eat and may leave or starve"
+    },
+    {
+     "id": "b",
+     "text": "Nothing changes"
+    },
+    {
+     "id": "c",
+     "text": "They eat the foxes"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: A seed does not seem to move or eat. Is it alive?",
+   "explanation": "A seed is alive and can grow when it has water and warmth.",
+   "hint": "Can a seed turn into a plant?",
+   "sub_lesson": "alive",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Yes, it can grow into a plant"
+    },
+    {
+     "id": "b",
+     "text": "No, it never was"
+    },
+    {
+     "id": "c",
+     "text": "It is dead"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: Name one animal and say what it eats and where it lives.",
+   "explanation": "Any sensible answer such as a fish eats small creatures and lives in a pond.",
+   "hint": "Use the words eats and lives.",
+   "sub_lesson": "habitats",
+   "depth": "reason",
+   "type": "short_text",
+   "answer": {
+    "accepted": [
+     "A rabbit eats grass and lives in a field"
+    ]
+   }
+  },
+  {
+   "explanation": "Four things animals need.",
+   "sub_lesson": "needs",
+   "depth": "apply",
+   "type": "fill_blank",
+   "text": "Animals need {b1}, water, air and {b2} to stay alive.",
+   "prompt": "Fill in the gaps.",
+   "blanks": [
+    {
+     "id": "b1",
+     "options": [
+      {
+       "id": "a",
+       "text": "food"
+      },
+      {
+       "id": "b",
+       "text": "toys"
+      },
+      {
+       "id": "c",
+       "text": "paint"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "options": [
+      {
+       "id": "a",
+       "text": "shelter"
+      },
+      {
+       "id": "b",
+       "text": "sweets"
+      },
+      {
+       "id": "c",
+       "text": "clothes"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "b1": "a",
+    "b2": "a"
+   }
+  }
+ ]
 }

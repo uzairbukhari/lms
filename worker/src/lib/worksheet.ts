@@ -8,7 +8,7 @@
  */
 
 /** Bump when the layout changes so older PDFs show as "out of date". */
-export const TEMPLATE_VERSION = 1;
+export const TEMPLATE_VERSION = 2;
 
 type Q = Record<string, any>;
 type LessonFile = {
@@ -16,6 +16,8 @@ type LessonFile = {
   blocks?: Q[];
   sub_lessons?: { id: string; title: string; blocks?: Q[] }[];
   quiz: { questions: Q[] };
+  /** Hand-written worksheet questions; used instead of the quiz bank when present. */
+  worksheet?: Q[];
 };
 
 const SUBJECT_LABEL: Record<string, string> = {
@@ -27,6 +29,14 @@ const optText = (opts: Q[]) => Object.fromEntries(opts.map((o) => [o.id, o.text 
 
 /** The printed question and its answer, or null for a type that has no paper form. */
 function renderQuestion(q: Q): { html: string; answer: string } | null {
+  const r = renderBase(q);
+  if (!r) return null;
+  const star = q.depth === "reason" ? '<span class="star">★ Challenge</span> ' : "";
+  const hint = q.hint && q.depth === "reason" ? `<div class="hintline">Hint: ${esc(q.hint)}</div>` : "";
+  return { html: star ? `<div>${star}</div>${r.html}${hint}` : r.html + hint, answer: r.answer };
+}
+
+function renderBase(q: Q): { html: string; answer: string } | null {
   const prompt = esc(String(q.prompt ?? "").replace(/\bTap /g, "Circle ").replace(/\btap /g, "circle ").replace("Slide to show", "Write the number").replace(/\bDrag /g, "Draw a line for ").replace(/\bdrag /g, "draw a line for "));
   switch (q.type) {
     case "multiple_choice":
@@ -120,13 +130,16 @@ export function worksheetModel(file: LessonFile): WorksheetModel {
   const parts = file.sub_lessons ?? [];
   const order = parts.map((p) => p.id);
   const title = new Map(parts.map((p) => [p.id, p.title]));
-  const questions = (file.quiz?.questions ?? [])
-    .map((q, i) => ({ q, i }))
-    .sort((a, b) => {
-      const pa = order.indexOf(a.q.sub_lesson), pb = order.indexOf(b.q.sub_lesson);
-      return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || a.i - b.i;
-    })
-    .map((x) => x.q);
+  const custom = file.worksheet && file.worksheet.length > 0;
+  const questions = custom
+    ? file.worksheet!
+    : (file.quiz?.questions ?? [])
+        .map((q, i) => ({ q, i }))
+        .sort((a, b) => {
+          const pa = order.indexOf(a.q.sub_lesson), pb = order.indexOf(b.q.sub_lesson);
+          return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || a.i - b.i;
+        })
+        .map((x) => x.q);
 
   const items: string[] = [];
   const answers: Record<number, string> = {};
@@ -140,7 +153,7 @@ export function worksheetModel(file: LessonFile): WorksheetModel {
       items.push(`<div class="part">Part: ${esc(title.get(q.sub_lesson) ?? "")}</div>`);
     }
     n += 1;
-    answers[n] = esc(r.answer);
+    answers[n] = esc(r.answer) + (custom && q.explanation ? ` <i>(${esc(q.explanation)})</i>` : "");
     items.push(`<div class="item q" data-n="${n}"><span class="qn">${n}</span><div>${r.html}</div></div>`);
   }
   const ican = (lesson.success_criteria ?? []).map((c) => `<div class="row"><span>${esc(c)}</span><span class="faces">☺ ☹</span></div>`).join("");
@@ -206,6 +219,8 @@ h1,h2,h3 { font-family:'Fredoka', sans-serif; font-weight:600; margin:0; }
 .akey { columns:2; column-gap:6mm; font-size:9.5pt; line-height:1.3; flex:1; min-height:0; overflow:hidden; }
 .akey div { break-inside:avoid; margin-bottom:1.1mm; }
 .akey b { font-family:'Fredoka'; color:var(--accent); font-weight:600; }
+.star { font-family:'Fredoka'; font-weight:600; color:#b45309; font-size:9.5pt; }
+.hintline { font-size:9.5pt; color:var(--soft); font-style:italic; margin-top:.6mm; }
 .hint { position:fixed; top:8px; right:12px; background:#111827; color:#fff; font:13px system-ui; padding:8px 12px; border-radius:8px; z-index:9; }
 @media print { .hint { display:none; } }
 `;

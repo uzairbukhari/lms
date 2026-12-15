@@ -3336,5 +3336,274 @@
     "variant_of": "q30"
    }
   ]
- }
+ },
+ "worksheet": [
+  {
+   "prompt": "A pixel is stored as...",
+   "explanation": "Numbers.",
+   "sub_lesson": "numbers",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "A number"
+    },
+    {
+     "id": "b",
+     "text": "A word"
+    },
+    {
+     "id": "c",
+     "text": "A smell"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "In greyscale, 0 is...",
+   "explanation": "0 is black and 255 is white.",
+   "sub_lesson": "numbers",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Black"
+    },
+    {
+     "id": "b",
+     "text": "White"
+    },
+    {
+     "id": "c",
+     "text": "Grey"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Which number is closest to white?",
+   "explanation": "255 is white.",
+   "sub_lesson": "numbers",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "250"
+    },
+    {
+     "id": "b",
+     "text": "5"
+    },
+    {
+     "id": "c",
+     "text": "100"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "A tiny picture has 3 rows of 4 pixels. How many pixels is that?",
+   "explanation": "3 × 4 = 12.",
+   "sub_lesson": "numbers",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 12,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "An edge is where...",
+   "explanation": "Edges are clues.",
+   "sub_lesson": "features",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pixel numbers change sharply"
+    },
+    {
+     "id": "b",
+     "text": "The picture ends"
+    },
+    {
+     "id": "c",
+     "text": "The picture is dark"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Why do many features give a better answer?",
+   "explanation": "More clues.",
+   "sub_lesson": "features",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "More clues make it more certain"
+    },
+    {
+     "id": "b",
+     "text": "Features are big"
+    },
+    {
+     "id": "c",
+     "text": "Features make it faster"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Confidence is...",
+   "explanation": "Like 90% sure.",
+   "sub_lesson": "train",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "How sure the program is"
+    },
+    {
+     "id": "b",
+     "text": "How big the picture is"
+    },
+    {
+     "id": "c",
+     "text": "How loud it is"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "A label names...",
+   "explanation": "Training uses labels.",
+   "sub_lesson": "train",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "What a picture shows"
+    },
+    {
+     "id": "b",
+     "text": "The file size"
+    },
+    {
+     "id": "c",
+     "text": "The camera"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Who should check an important image AI result?",
+   "explanation": "Human check.",
+   "sub_lesson": "limits",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "A person"
+    },
+    {
+     "id": "b",
+     "text": "Another random program"
+    },
+    {
+     "id": "c",
+     "text": "Nobody"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: A row of pixels reads 0, 0, 255, 255. What does the row look like?",
+   "explanation": "0 is black, 255 is white.",
+   "hint": "Which end is black?",
+   "sub_lesson": "numbers",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Two black pixels then two white pixels"
+    },
+    {
+     "id": "b",
+     "text": "All white"
+    },
+    {
+     "id": "c",
+     "text": "All black"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: A model says \"90% confident it is a cat\" but the picture is a dog. What does this show?",
+   "explanation": "High confidence is not always right.",
+   "hint": "Is it always correct?",
+   "sub_lesson": "train",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Confidence can be wrong"
+    },
+    {
+     "id": "b",
+     "text": "The model is perfect"
+    },
+    {
+     "id": "c",
+     "text": "The picture is wrong"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: Why should we test image AI on many kinds of pictures? Write one reason.",
+   "explanation": "So it works fairly for all kinds of pictures and people.",
+   "hint": "Think about fairness.",
+   "sub_lesson": "limits",
+   "depth": "reason",
+   "type": "short_text",
+   "answer": {
+    "accepted": [
+     "so it works for everyone",
+     "so it is fair"
+    ]
+   }
+  }
+ ]
 }

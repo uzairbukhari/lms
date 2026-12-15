@@ -3449,5 +3449,261 @@
     "variant_of": "q30"
    }
   ]
- }
+ },
+ "worksheet": [
+  {
+   "prompt": "Machine learning finds patterns in...",
+   "explanation": "Examples.",
+   "sub_lesson": "training",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Training data"
+    },
+    {
+     "id": "b",
+     "text": "A password"
+    },
+    {
+     "id": "c",
+     "text": "A keyboard"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "A label is...",
+   "explanation": "Wrong labels teach wrong things.",
+   "sub_lesson": "training",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "The right answer for an example"
+    },
+    {
+     "id": "b",
+     "text": "A kind of bug"
+    },
+    {
+     "id": "c",
+     "text": "A sound"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "You show a machine 1,000 photos labelled \"cat\" but some are really dogs. What happens?",
+   "explanation": "Wrong labels teach wrong things.",
+   "sub_lesson": "training",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "It learns some wrong things"
+    },
+    {
+     "id": "b",
+     "text": "It becomes perfect"
+    },
+    {
+     "id": "c",
+     "text": "Nothing"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "To test a machine, we use...",
+   "explanation": "Test on new ones.",
+   "sub_lesson": "testing",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "New examples it has not seen"
+    },
+    {
+     "id": "b",
+     "text": "The same examples"
+    },
+    {
+     "id": "c",
+     "text": "No examples"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "A machine gets 45 out of 50 right. What is its accuracy as a percentage?",
+   "explanation": "45 ÷ 50 = 0.9 = 90%.",
+   "sub_lesson": "testing",
+   "depth": "apply",
+   "type": "number",
+   "answer": {
+    "value": 90,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Bias happens when training data is...",
+   "explanation": "Variety matters.",
+   "sub_lesson": "gets_wrong",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Not varied or fair"
+    },
+    {
+     "id": "b",
+     "text": "Very large"
+    },
+    {
+     "id": "c",
+     "text": "Very new"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "A machine trained only on pictures of ripe red apples sees a green apple. What might it say?",
+   "explanation": "It has not seen enough examples.",
+   "sub_lesson": "gets_wrong",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Not an apple"
+    },
+    {
+     "id": "b",
+     "text": "Apple"
+    },
+    {
+     "id": "c",
+     "text": "A banana"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Always check AI answers with...",
+   "explanation": "Check.",
+   "sub_lesson": "checking",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "A trusted source"
+    },
+    {
+     "id": "b",
+     "text": "Another chatbot only"
+    },
+    {
+     "id": "c",
+     "text": "Nothing"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Using AI honestly means...",
+   "explanation": "Be open about using AI.",
+   "sub_lesson": "checking",
+   "depth": "apply",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Saying when you used it"
+    },
+    {
+     "id": "b",
+     "text": "Hiding it"
+    },
+    {
+     "id": "c",
+     "text": "Letting it do all your work"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: A machine gets 18 out of 24 right. What fraction (out of 4) of the examples did it get right?",
+   "explanation": "18 ÷ 24 = 3/4.",
+   "hint": "Divide top and bottom by 6.",
+   "sub_lesson": "testing",
+   "depth": "reason",
+   "type": "number",
+   "answer": {
+    "value": 3,
+    "tolerance": 0
+   }
+  },
+  {
+   "prompt": "Challenge: How could you make a pet-photo AI fairer for black cats?",
+   "explanation": "Add missing examples, then train and test again.",
+   "hint": "What is missing from the data?",
+   "sub_lesson": "gets_wrong",
+   "depth": "reason",
+   "type": "multiple_choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add many more black cat photos and test again"
+    },
+    {
+     "id": "b",
+     "text": "Remove all cats"
+    },
+    {
+     "id": "c",
+     "text": "Use only brown cats"
+    }
+   ],
+   "answer": [
+    "a"
+   ]
+  },
+  {
+   "prompt": "Challenge: Write two ways you could check an AI answer about a history fact.",
+   "explanation": "Check a trusted book or site, and compare sources.",
+   "hint": "Think of sources you trust.",
+   "sub_lesson": "checking",
+   "depth": "reason",
+   "type": "short_text",
+   "answer": {
+    "accepted": [
+     "Look in a book and ask a teacher",
+     "check a trusted website"
+    ]
+   }
+  }
+ ]
 }

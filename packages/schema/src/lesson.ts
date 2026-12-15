@@ -493,6 +493,12 @@ export const lessonFileSchema = z
     blocks: z.array(blockSchema).max(60),
     sub_lessons: z.array(subLessonSchema).min(1).max(8).optional(),
     quiz: quizSchema,
+    /**
+     * Optional hand-written paper worksheet (6 to 14 questions, in printed order). Without it the printed sheet falls back to the
+     * quiz bank. Use `sub_lesson` to group questions under a part heading, `depth: "reason"` to mark a challenge question (printed
+     * with a star), and `hint` for a small clue printed under questions that are a stretch.
+     */
+    worksheet: z.array(checkQuestionSchema).min(6).max(14).optional(),
   })
   .superRefine((f, ctx) => {
     if (!f.sub_lessons && f.blocks.length === 0) ctx.addIssue({ code: "custom", path: ["blocks"], message: "A lesson needs at least one block (or sub_lessons)" });
@@ -502,6 +508,9 @@ export const lessonFileSchema = z
       const ids = new Set(f.sub_lessons.map((x) => x.id));
       f.quiz.questions.forEach((q, i) => {
         if (q.sub_lesson && !ids.has(q.sub_lesson)) ctx.addIssue({ code: "custom", path: ["quiz", "questions", i, "sub_lesson"], message: `No sub-lesson with id "${q.sub_lesson}"` });
+      });
+      (f.worksheet ?? []).forEach((q, i) => {
+        if (q.sub_lesson && !ids.has(q.sub_lesson)) ctx.addIssue({ code: "custom", path: ["worksheet", i, "sub_lesson"], message: `No sub-lesson with id "${q.sub_lesson}"` });
       });
       if (f.schema_version === SCHEMA_VERSION_V3) {
         const mains = f.quiz.questions.filter((q) => !q.variant_of);
