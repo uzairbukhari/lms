@@ -10,6 +10,8 @@ import { LessonPlayer } from "./pages/LessonPlayer";
 import { Login } from "./pages/Login";
 import { StudentHome } from "./pages/StudentHome";
 
+/** The adults' study portal: its own accounts, styling and API. It sits outside AuthProvider, so it never touches a child's session. */
+const AdultApp = lazy(() => import("./adult/AdultApp").then((m) => ({ default: m.AdultApp })));
 const AdminApp = lazy(() => import("./admin/AdminApp").then((m) => ({ default: m.AdminApp })));
 const SemesterMap = lazy(() => import("./pages/SemesterMap").then((m) => ({ default: m.SemesterMap })));
 const GamePlay = lazy(() => import("./pages/GamePlay").then((m) => ({ default: m.GamePlay })));
@@ -73,17 +75,27 @@ function StudentRoutes() {
   );
 }
 
+/** The children's site and the parents' admin. */
+function FamilyApp() {
+  return (
+    <AuthProvider>
+      <Suspense fallback={<Loader label="Opening…" fullScreen />}>
+      <Routes>
+        <Route path="/admin/*" element={<AdminApp />} />
+        <Route path="*" element={<StudentApp />} />
+      </Routes>
+      </Suspense>
+    </AuthProvider>
+  );
+}
+
 export function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <Suspense fallback={<Loader label="Opening…" fullScreen />}>
-        <Routes>
-          <Route path="/admin/*" element={<AdminApp />} />
-          <Route path="*" element={<StudentApp />} />
-        </Routes>
-        </Suspense>
-      </AuthProvider>
+      <Routes>
+        <Route path="/adult/*" element={<Suspense fallback={null}><AdultApp /></Suspense>} />
+        <Route path="*" element={<FamilyApp />} />
+      </Routes>
     </BrowserRouter>
   );
 }

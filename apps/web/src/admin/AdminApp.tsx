@@ -14,6 +14,7 @@ import { FeedbackProvider } from "./ui";
 import { AiLog } from "./pages/AiLog";
 import { ClassDetail } from "./pages/ClassDetail";
 import { Classes } from "./pages/Classes";
+import { Adults } from "./pages/Adults";
 import { Teachers } from "./pages/Teachers";
 import { Courses } from "./pages/Courses";
 import { CourseBuilder } from "./pages/CourseBuilder";
@@ -100,6 +101,7 @@ export function AdminApp() {
                 <Route path="lessons" element={<Lessons />} />
                 <Route path="courses" element={<Courses />} />
                 <Route path="teachers" element={<Teachers />} />
+                <Route path="adults" element={<Adults />} />
                 <Route path="courses/:id" element={<CourseBuilder />} />
                 <Route path="lessons/import" element={<LessonImport />} />
                 <Route path="lessons/:id/edit" element={<LessonEdit />} />
