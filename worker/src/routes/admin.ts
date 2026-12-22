@@ -18,6 +18,7 @@ import { generatePassword, randomInt } from "../lib/words";
 import { addDays, currentSlot, type TermRow } from "../lib/terms";
 import { serveAsset } from "../lib/assets";
 import { requireAdmin } from "../middleware/auth";
+import { adminAdultRoutes } from "../adult/admin-adults";
 import { adminCardRoutes } from "./admin-cards";
 import { adminClassRoutes } from "./admin-classes";
 import { adminContentRoutes } from "./admin-content";
@@ -61,6 +62,7 @@ adminRoutes.route("/", adminVideoRoutes);
 adminRoutes.route("/", adminV3Routes);
 adminRoutes.route("/", adminWorksheetRoutes);
 adminRoutes.route("/", adminAppRoutes);
+adminRoutes.route("/", adminAdultRoutes);
 
 // --- Classes (list and create; membership is managed from the student screens) -------------------
 

@@ -26,6 +26,8 @@ function units(word: string): Unit[] {
   for (const ch of word.replace(/\u0640/g, "")) {
     const last = out[out.length - 1];
     if (ch === SHADDA && last) last.shadda = true;
+    // An ending written on its own (ـُونَ) starts with a mark: give it an empty carrier.
+    else if (!last && ((ch >= FATHATAN && ch <= SUKUN) || ch === DAGGER)) out.push({ c: "", v: ch, shadda: false });
     else if ((ch === DAGGER || ch === MADDA_ABOVE) && last) last.v += DAGGER;
     else if (ch >= FATHATAN && ch <= SUKUN && last) last.v += ch;
     else out.push({ c: ch, v: "", shadda: false });
@@ -49,12 +51,20 @@ function wordToLatin(word: string): string {
     return pre + body + ending;
   }
   if (stripHarakat(word) === "لله") return "lillāhi";
+  // Written with a silent wāw.
+  if (stripHarakat(word) === "أولئك") return "ulāʾika";
 
   // Attached one-letter words before the article: wa-l-, bi-l-, ka-l-, fa-l-, and li + al = lil-.
   for (const [prefix, latin] of Object.entries(PREFIXES)) {
     if (word.startsWith(prefix + "ال")) return `${latin}-${wordToLatin(word.slice(prefix.length)).replace(/^a/, "")}`;
   }
+  for (const [prefix, latin] of [["وَ", "wa-"], ["فَ", "fa-"]] as const) if (word.startsWith(prefix + "لِل")) return latin + wordToLatin(word.slice(prefix.length));
   if (word.startsWith("لِلْ")) return `lil-${body(units(word.slice("لِلْ".length)))}`;
+  if (word.startsWith("لِل")) {
+    const u = units(word.slice("لِل".length));
+    const first = u[0];
+    if (first?.shadda && SUN.has(first.c)) { first.shadda = false; return `li${CONSONANTS[first.c]}-${body(u)}`; }
+  }
 
   // The definite article, assimilating to sun letters.
   if (/^(ا|ٱ)\u064E?ل/.test(word)) {
@@ -64,6 +74,8 @@ function wordToLatin(word: string): string {
       next.shadda = false;
       return `a${CONSONANTS[next.c]}-${body(u.slice(2))}`;
     }
+    // al + a word that itself begins with hamzat al-wasl: الِاسْمُ, al-ismu.
+    if (next?.c === "ا" && bare(next) && has(lam, KASRA)) return `al-i${body(u.slice(3))}`;
     if (next && has(lam, SUKUN)) return `al-${body(u.slice(2))}`;
     // alladhī, allatī: the lām itself is doubled.
     if (lam.shadda) { lam.shadda = false; return `al${body(u.slice(1))}`; }
@@ -85,6 +97,8 @@ function body(u: Unit[]): string {
         continue;
       }
       if (has(cur, FATHATAN)) { out += "an"; continue; }
+      // Hamzat al-wasl after an attached word is silent: وَاسْمِي, wa-smī.
+      if (cur.c !== "ى" && bare(cur) && has(next, SUKUN) && i === 1) { out += "-"; continue; }
       if (has(prev, FATHATAN)) continue;
       if (prev?.c === "و" && last && bare(prev) && has(u[i - 2], DAMMA)) continue; // the silent alif of katabū
       if (prev?.c === "و" && last && has(prev, SUKUN) && has(u[i - 2], FATHA)) continue; // raʾaw
@@ -97,17 +111,15 @@ function body(u: Unit[]): string {
 
     if (cur.c === "ة") {
       const vowel = vowelOf(cur);
-      out += vowel ? `t${vowel}` : "";
+      out += vowel ? `t${vowel}` : out.endsWith("ā") ? "h" : "";
       continue;
     }
     let c = CONSONANTS[cur.c];
-    if (c === undefined) { out += cur.c; continue; }
+    if (c === undefined) { out += cur.c + vowelOf(cur); continue; }
     if (c === "ʾ" && i === 0) c = "";
     out += cur.shadda ? c + c : c;
     out += vowelOf(cur);
     if (has(cur, DAGGER)) out = out.replace(/a?$/, "ā");
-    // Nisba and the like: kasra + yāʾ with shadda reads "iyy" already.
-    void next;
   }
   return out;
 }
@@ -145,7 +157,7 @@ export function unvowelledWords(text: string): string[] {
     if (letters.length <= 1) continue;
     if (/^[وفبتك]?\u064E?\u0650?(ا|ٱ)?لل/.test(stripHarakat(word)) && stripHarakat(word).includes("لله")) continue;
     const ok = u.every((x, i) => {
-      if (x.v !== "" || x.shadda) return true;
+      if (x.v !== "" || x.shadda || !ARABIC_RANGE.test(x.c)) return true;
       const prev = u[i - 1], next = u[i + 1];
       if ("اىآٱ".includes(x.c)) return true;
       if (x.c === "ة" && !next) return true;

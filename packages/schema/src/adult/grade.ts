@@ -1,4 +1,4 @@
-import { stripHarakat } from "./translit";
+import { ARABIC_RANGE, stripHarakat } from "./translit";
 import type { Question } from "./types";
 
 /** What the browser sends for one question: option texts, a typed string, pairs as right-hand sides, or words in order. */
@@ -47,6 +47,8 @@ export function publicQuestion(q: Question, pick: () => number = Math.random) {
     type: q.type,
     prompt: q.prompt,
     ...(q.context ? { context: q.context } : {}),
+    // Shows the on-screen Arabic keyboard.
+    ...(q.answers && ARABIC_RANGE.test(q.answers[0]!) ? { arabic: true } : {}),
     ...(q.options ? { options: shuffle(q.options.map((o) => o.text)) } : {}),
     ...(q.pairs ? { left: q.pairs.map((p) => p[0]), right: shuffle(q.pairs.map((p) => p[1])) } : {}),
     ...(q.words ? { words: shuffle([...q.words, ...(q.extra ?? [])]) } : {}),

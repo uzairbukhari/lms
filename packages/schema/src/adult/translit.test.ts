@@ -29,6 +29,21 @@ describe("transliterate", () => {
     ["اللّٰهُ", "Allāhu"],
     ["مَا اسْمُكَ؟", "mā ismuka?"],
     ["قُرْآنٌ", "qurʾānun"],
+    ["وَاسْمِي", "wa-smī"],
+    ["الِاسْمُ", "al-ismu"],
+    ["لِلشَّمْسِ", "lish-shamsi"],
+    ["وَلِلْبَيْتِ", "wa-lil-bayti"],
+    ["ـُونَ", "ūna"],
+    ["شَيْئًا", "shayʾan"],
+    ["مُسْتَشْفًى", "mustashfan"],
+    ["اللُّغَةُ", "al-lughatu"],
+    ["قَالُوا", "qālū"],
+    ["ذَٰلِكَ", "dhālika"],
+    ["أُولَٰئِكَ", "ulāʾika"],
+    ["بِسْمِ اللّٰهِ", "bismi Allāhi"],
+    ["صَلَاة", "ṣalāh"],
+    ["جَاؤُوا", "jāʾū"],
+    ["يَوْمُ الِاثْنَيْنِ", "yawmu al-ithnayni"],
   ];
   it.each(cases)("%s -> %s", (arabic, latin) => expect(transliterate(arabic)).toBe(latin));
 });

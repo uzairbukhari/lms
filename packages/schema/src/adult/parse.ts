@@ -36,15 +36,11 @@ function arabic(ctx: Ctx, line: number, raw: string): Arabic {
   return { ar, tr: transliterate(ar) };
 }
 
-/** Arabic written inside {{...}} in running text must be vowelled too (unless it starts with ~). */
+/** All Arabic in running text, quizzes and cards must be vowelled too. ~ before a word or inside {{~...}} opts out. */
 function checkInline(ctx: Ctx, line: number, text: string) {
   if (!ctx.arabicCourse) return;
-  for (const m of text.matchAll(/\{\{([^}]*)\}\}/g)) {
-    const inner = m[1]!.trim();
-    if (inner.startsWith("~")) continue;
-    const bad = unvowelledWords(inner);
-    if (bad.length) ctx.problems.push({ file: ctx.file, line, message: `Missing vowel marks: ${bad.join(" ")}` });
-  }
+  const bad = unvowelledWords(text.replace(/\{\{~[^}]*\}\}/g, " ").replace(/~[\u0621-\u0671\u0640]+/g, " "));
+  if (bad.length) ctx.problems.push({ file: ctx.file, line, message: `Missing vowel marks: ${bad.join(" ")}` });
 }
 
 const cells = (s: string) => s.split("|").map((x) => x.trim());
@@ -165,7 +161,7 @@ const QTYPES: QuestionType[] = ["single", "multi", "type", "match", "order"];
 
 function parseQuiz(ctx: Ctx, lines: Line[]): Question[] {
   const out: Question[] = [];
-  let q: Question | null = null;
+  let q = null as Question | null;
   let start = 0;
   const finish = () => {
     if (!q) return;
@@ -188,7 +184,8 @@ function parseQuiz(ctx: Ctx, lines: Line[]): Question[] {
   for (const { s, n } of lines) {
     const t = s.trim();
     if (!t) continue;
-    checkInline(ctx, n, t);
+    // Typed answers are compared without vowels, so they may be written either way.
+    if (!(t.startsWith("= ") && q?.type === "type")) checkInline(ctx, n, t);
     const head = /^\?\s*(\w+):\s*(.+)$/.exec(t);
     if (head) {
       finish();
