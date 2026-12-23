@@ -1,107 +1,139 @@
-import { useEffect, useMemo, useState, type DragEvent } from "react";
-import { useParams } from "react-router";
-import { SUBJECTS } from "@lms/schema";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation, useParams } from "react-router";
 import { api } from "../../api";
 import { useCrumb } from "../Shell";
-import { Badge, Button, Card, ErrorNote, PageHeader, SearchBox, Skeleton, StatusBadge, SUBJECT_NAMES, useFeedback, useLoad } from "../ui";
+import { Button, Card, EmptyState, ErrorNote, PageHeader, RowMenu, Skeleton, StatusBadge, SUBJECT_NAMES, useFeedback, useLoad } from "../ui";
+import { agesOf, type PickLesson } from "../lib/picker";
+import { LessonPicker } from "./LessonPicker";
 
-type Lesson = { id: string; title: string; subject: string; status: string; ageMin: number | null; ageMax: number | null; tags: { id: string; label: string }[] };
-type Item = { lessonId: string; title: string; subject: string; status: string; section: string | null };
-type Builder = { course: { id: string; title: string; ageMin: number | null; ageMax: number | null }; items: Item[]; classes: { classId: string; name: string }[] };
+type Item = { lessonId: string; title: string; subject: string; status: string; section: string | null; ageMin: number | null; ageMax: number | null };
+type Builder = { course: { id: string; title: string; subject: string | null }; items: Item[] };
 
-/** Two panes: the lesson library (search, subject, tag, age) and the course. Drag lessons across, drag to reorder, or use the buttons. */
+/** One list of the course's lessons, a picker to add more, and the classes that get the course. */
 export function CourseBuilder() {
   const { id = "" } = useParams();
   const built = useLoad<Builder>(`/api/admin/courses/${id}/builder`);
-  const lib = useLoad<{ lessons: Lesson[] }>("/api/admin/lessons");
-  const tagsQ = useLoad<{ tags: { id: string; label: string; kind: string }[] }>("/api/admin/tags");
+  const lib = useLoad<{ lessons: PickLesson[] }>("/api/admin/lessons");
   const { toast } = useFeedback();
+  const isNew = (useLocation().state as { isNew?: boolean } | null)?.isNew === true;
   const [items, setItems] = useState<Item[]>([]);
   const [title, setTitle] = useState("");
   const [dirty, setDirty] = useState(false);
-  const [q, setQ] = useState("");
-  const [subject, setSubject] = useState("");
-  const [tag, setTag] = useState("");
-  const [age, setAge] = useState("");
+  const [picking, setPicking] = useState(isNew);
+  const [dragging, setDragging] = useState<number | null>(null);
   const [over, setOver] = useState<number | null>(null);
+  const [heading, setHeading] = useState<string | null>(null);
   useCrumb(built.data?.course.title);
 
   useEffect(() => { if (built.data) { setItems(built.data.items); setTitle(built.data.course.title); setDirty(false); } }, [built.data]);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
 
-  const inCourse = useMemo(() => new Set(items.map((i) => i.lessonId)), [items]);
-  const results = useMemo(() => (lib.data?.lessons ?? []).filter((l) =>
-    !inCourse.has(l.id) && l.status !== "archived" && (!q || l.title.toLowerCase().includes(q.toLowerCase())) && (!subject || l.subject === subject) &&
-    (!tag || l.tags.some((t) => t.id === tag)) && (!age || (l.ageMin !== null && l.ageMax !== null && Number(age) >= l.ageMin && Number(age) <= l.ageMax))), [lib.data, inCourse, q, subject, tag, age]);
-
+  const taken = useMemo(() => new Set(items.map((i) => i.lessonId)), [items]);
   const change = (next: Item[]) => { setItems(next); setDirty(true); };
-  const add = (l: Lesson, at = items.length) => { const n = [...items]; n.splice(at, 0, { lessonId: l.id, title: l.title, subject: l.subject, status: l.status, section: null }); change(n); };
-  const move = (from: number, to: number) => { const n = [...items]; const [m] = n.splice(from, 1); n.splice(to > from ? to - 1 : to, 0, m!); change(n); };
-  const drop = (e: DragEvent, at: number) => {
-    e.preventDefault(); setOver(null);
-    const lessonId = e.dataTransfer.getData("lesson");
-    const from = e.dataTransfer.getData("item");
-    if (lessonId) { const l = lib.data?.lessons.find((x) => x.id === lessonId); if (l) add(l, at); }
-    else if (from !== "") move(Number(from), at);
+  const patch = (i: number, p: Partial<Item>) => change(items.map((x, k) => (k === i ? { ...x, ...p } : x)));
+  /** Puts the lesson from place `from` at place `to`. */
+  const move = (from: number, to: number) => { const n = [...items]; const [m] = n.splice(from, 1); n.splice(to, 0, m!); change(n); };
+  const add = (picked: PickLesson[]) => {
+    change([...items, ...picked.map((l) => ({ lessonId: l.id, title: l.title, subject: l.subject, status: l.status, section: null, ageMin: l.ageMin, ageMax: l.ageMax }))]);
+    setPicking(false);
   };
 
   async function save() {
     try {
-      await api(`/api/admin/courses/${id}/builder`, { method: "PUT", body: { title, items: items.map((i) => ({ lessonId: i.lessonId, section: i.section })) } });
+      await api(`/api/admin/courses/${id}/builder`, { method: "PUT", body: { title: title.trim() || undefined, items: items.map((i) => ({ lessonId: i.lessonId, section: i.section?.trim() || null })) } });
       toast("Course saved."); setDirty(false); await built.reload();
     } catch (e) { toast(e instanceof Error ? e.message : "Could not save.", true); }
   }
 
   if (built.loading && !built.data) return <Skeleton />;
+  const addButton = <Button variant="primary" icon="plus" disabled={!lib.data} onClick={() => setPicking(true)}>Add lessons</Button>;
   return (
     <>
-      <PageHeader title={<input className="a-input" aria-label="Course name" style={{ fontSize: 20, fontWeight: 700, maxWidth: 420 }} value={title} onChange={(e) => { setTitle(e.target.value); setDirty(true); }} />}
-        description={built.data?.classes.length ? `Used by ${built.data.classes.map((c) => c.name).join(", ")}. Changes affect those classes.` : "Not in any class yet."}
-        actions={<Button variant="primary" disabled={!dirty} onClick={() => void save()}>{dirty ? "Save changes" : "Saved"}</Button>} />
+      <PageHeader title={<input className="a-input a-course-name" aria-label="Course name" value={title} onChange={(e) => { setTitle(e.target.value); setDirty(true); }} />}
+        description="Add lessons, put them in order, then give the course to a class." />
       <ErrorNote error={built.error || lib.error} />
-      <div className="a-grid cols-2">
-        <Card title="Lesson library" flush>
-          <div className="a-toolbar">
-            <SearchBox value={q} onChange={setQ} placeholder="Search lessons" />
-            <select className="a-select" aria-label="Subject" value={subject} onChange={(e) => setSubject(e.target.value)}><option value="">All subjects</option>{SUBJECTS.map((s) => <option key={s} value={s}>{SUBJECT_NAMES[s]}</option>)}</select>
-            <select className="a-select" aria-label="Tag" value={tag} onChange={(e) => setTag(e.target.value)}><option value="">Any tag</option>{(tagsQ.data?.tags ?? []).map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select>
-            <select className="a-select" aria-label="Age" value={age} onChange={(e) => setAge(e.target.value)}><option value="">Any age</option>{[5, 6, 7, 8, 9, 10, 11].map((n) => <option key={n} value={n}>Age {n}</option>)}</select>
-          </div>
-          <ul style={{ listStyle: "none", margin: 0, padding: 8, maxHeight: "60vh", overflow: "auto" }}>
-            {results.length === 0 && <li className="a-faint" style={{ padding: 16 }}>No lessons match.</li>}
-            {results.map((l) => (
-              <li key={l.id} draggable onDragStart={(e) => e.dataTransfer.setData("lesson", l.id)} className="a-row" style={{ padding: "8px 10px", border: "1px solid var(--a-border, #e2e8f0)", borderRadius: 8, margin: "6px 0", cursor: "grab", flexWrap: "nowrap", justifyContent: "space-between" }}>
-                <div style={{ minWidth: 0 }}>
-                  <div className="a-cell-title">{l.title}</div>
-                  <div className="a-cell-sub">{SUBJECT_NAMES[l.subject] ?? l.subject}{l.ageMin ? ` · ages ${l.ageMin}-${l.ageMax}` : ""} {l.status !== "published" && <StatusBadge status={l.status} />} {l.tags.slice(0, 3).map((t) => <Badge key={t.id} plain>{t.label}</Badge>)}</div>
-                </div>
-                <Button size="sm" icon="plus" aria-label={`Add ${l.title}`} onClick={() => add(l)}>Add</Button>
-              </li>
-            ))}
-          </ul>
-        </Card>
-        <Card title={`In this course (${items.length})`} flush>
-          <ol style={{ listStyle: "none", margin: 0, padding: 8, minHeight: 160 }} onDragOver={(e) => e.preventDefault()} onDrop={(e) => drop(e, items.length)}>
-            {items.length === 0 && <li className="a-faint" style={{ padding: 24, textAlign: "center" }}>Drag lessons here, or press Add.</li>}
-            {items.map((it, i) => (
-              <li key={it.lessonId} draggable onDragStart={(e) => e.dataTransfer.setData("item", String(i))} onDragOver={(e) => { e.preventDefault(); setOver(i); }} onDragLeave={() => setOver(null)} onDrop={(e) => { e.stopPropagation(); drop(e, i); }}
-                style={{ padding: "8px 10px", border: "1px solid var(--a-border, #e2e8f0)", borderTop: over === i ? "3px solid var(--a-accent, #4f46e5)" : undefined, borderRadius: 8, margin: "6px 0", cursor: "grab" }}>
-                <div className="a-row" style={{ flexWrap: "nowrap", justifyContent: "space-between" }}>
-                  <div className="a-row" style={{ flexWrap: "nowrap", minWidth: 0 }}>
-                    <b style={{ width: 24 }}>{i + 1}</b>
-                    <div style={{ minWidth: 0 }}><div className="a-cell-title">{it.title}</div><div className="a-cell-sub">{SUBJECT_NAMES[it.subject] ?? it.subject} {it.status !== "published" && <StatusBadge status={it.status} />}</div></div>
+      <div className="a-grid split a-builder">
+        <Card title={`Lessons (${items.length})`} actions={items.length > 0 ? addButton : undefined} flush>
+          {items.length === 0 ? <EmptyState title="No lessons yet" action={addButton}>Tick all the lessons you want and add them together.</EmptyState> : (
+            <ol className="a-course-list">
+              {items.map((it, i) => (
+                <li key={it.lessonId} className={over === i ? "over" : ""}
+                  onDragOver={(e) => { e.preventDefault(); setOver(i); }} onDragLeave={() => setOver(null)}
+                  onDrop={(e) => { e.preventDefault(); setOver(null); if (dragging !== null) move(dragging, i); setDragging(null); }}>
+                  {(it.section !== null || heading === it.lessonId) && (
+                    <input className="a-input a-course-heading" aria-label={`Heading above ${it.title}`} placeholder="Heading, for example Term 1" autoFocus={heading === it.lessonId}
+                      value={it.section ?? ""} onChange={(e) => patch(i, { section: e.target.value })}
+                      onBlur={() => { setHeading(null); if (it.section === "") patch(i, { section: null }); }} />
+                  )}
+                  <div className="a-course-row" draggable onDragStart={(e) => { e.dataTransfer.setData("text/plain", it.title); setDragging(i); }} onDragEnd={() => { setDragging(null); setOver(null); }}>
+                    <b className="num">{i + 1}</b>
+                    <div className="what">
+                      <div className="a-cell-title">{it.title}</div>
+                      <div className="a-cell-sub">{SUBJECT_NAMES[it.subject] ?? it.subject}{agesOf(it) ? ` · ages ${agesOf(it)}` : ""} {it.status !== "published" && <StatusBadge status={it.status} />}</div>
+                    </div>
+                    <div className="tools">
+                      <Button size="sm" aria-label={`Move ${it.title} up`} disabled={i === 0} onClick={() => move(i, i - 1)}>↑</Button>
+                      <Button size="sm" aria-label={`Move ${it.title} down`} disabled={i === items.length - 1} onClick={() => move(i, i + 1)}>↓</Button>
+                      <RowMenu label={`Actions for ${it.title}`} items={[
+                        { label: "Preview", onClick: () => window.open(`/admin/lessons/${it.lessonId}/preview`, "_blank", "noopener") },
+                        it.section === null ? { label: "Add heading above", onClick: () => { setHeading(it.lessonId); patch(i, { section: "" }); } } : { label: "Remove heading", onClick: () => patch(i, { section: null }) },
+                        { label: "Remove from course", danger: true, onClick: () => change(items.filter((_, k) => k !== i)) },
+                      ]} />
+                    </div>
                   </div>
-                  <div className="a-row" style={{ flexWrap: "nowrap" }}>
-                    <Button size="sm" aria-label={`Move ${it.title} up`} disabled={i === 0} onClick={() => move(i, i - 1)}>↑</Button>
-                    <Button size="sm" aria-label={`Move ${it.title} down`} disabled={i === items.length - 1} onClick={() => move(i, i + 2)}>↓</Button>
-                    <Button size="sm" variant="danger" aria-label={`Remove ${it.title}`} onClick={() => change(items.filter((_, k) => k !== i))}>Remove</Button>
-                  </div>
-                </div>
-                <input className="a-input" style={{ marginTop: 6 }} aria-label={`Section heading before ${it.title}`} placeholder="Section heading (optional)" value={it.section ?? ""} onChange={(e) => change(items.map((x, k) => (k === i ? { ...x, section: e.target.value || null } : x)))} />
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          )}
         </Card>
+        <CourseClasses courseId={id} title={built.data?.course.title ?? ""} />
       </div>
+      {dirty && (
+        <div className="a-sticky-save" role="status">
+          <span>Unsaved changes</span><span className="a-spacer" />
+          <Button onClick={() => { if (built.data) { setItems(built.data.items); setTitle(built.data.course.title); setDirty(false); } }}>Undo</Button>
+          <Button variant="primary" onClick={() => void save()}>Save course</Button>
+        </div>
+      )}
+      {picking && lib.data && <LessonPicker lessons={lib.data.lessons} taken={taken} startSubject={built.data?.course.subject ?? ""} onAdd={add} onClose={() => setPicking(false)} />}
     </>
+  );
+}
+
+/** Tick a class to give it this course. It saves straight away. */
+function CourseClasses({ courseId, title }: { courseId: string; title: string }) {
+  const classes = useLoad<{ classes: { id: string; name: string }[] }>("/api/admin/classes");
+  const usage = useLoad<{ usage: { courseId: string; classId: string }[] }>("/api/admin/course-usage");
+  const { toast, confirm } = useFeedback();
+  const [busy, setBusy] = useState("");
+  const has = new Set((usage.data?.usage ?? []).filter((u) => u.courseId === courseId).map((u) => u.classId));
+
+  async function flip(c: { id: string; name: string }, on: boolean) {
+    if (!on && !(await confirm({ title: `Take “${title}” away from ${c.name}?`, message: "The children in that class stop seeing it. Their scores are kept.", confirmLabel: "Take away", danger: true }))) return;
+    setBusy(c.id);
+    try { await api(`/api/admin/classes/${c.id}/courses/${courseId}`, { method: on ? "POST" : "DELETE" }); await usage.reload(); toast(on ? `${c.name} now has this course.` : `Taken away from ${c.name}.`); }
+    catch (e) { toast(e instanceof Error ? e.message : "Could not change the class.", true); }
+    finally { setBusy(""); }
+  }
+
+  return (
+    <Card title="Classes with this course">
+      <ErrorNote error={classes.error || usage.error} />
+      {!classes.data || !usage.data ? <Skeleton rows={2} /> : classes.data.classes.length === 0 ? <p className="a-faint">No classes yet. <Link to="/admin/classes">Create one</Link>.</p> : (
+        <div className="a-class-ticks">
+          {classes.data.classes.map((c) => (
+            <div key={c.id} className="a-row" style={{ justifyContent: "space-between", flexWrap: "nowrap" }}>
+              <label className="a-check"><input type="checkbox" checked={has.has(c.id)} disabled={busy === c.id} onChange={(e) => void flip(c, e.target.checked)} /> {c.name}</label>
+              {has.has(c.id) && <Link to={`/admin/classes/${c.id}`}>Unlock rules</Link>}
+            </div>
+          ))}
+        </div>
+      )}
+    </Card>
   );
 }

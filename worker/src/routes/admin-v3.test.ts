@@ -98,3 +98,20 @@ describe("archived classes", () => {
     expect(all.classes.map((c) => c.id)).toContain("arc1");
   });
 });
+
+describe("giving a course to a class from the course page", () => {
+  it("appends it, leaves the other courses alone, and takes it away again", async () => {
+    await env.DB.prepare("INSERT INTO classes (id, name) VALUES ('u1','Usage class')").run();
+    await env.DB.prepare("INSERT INTO courses (id, title) VALUES ('u-a','A'), ('u-b','B')").run();
+    await call("/api/admin/classes/u1/courses", "PUT", { courses: [{ courseId: "u-a", unlockRule: "open" }] });
+    expect((await call("/api/admin/classes/u1/courses/u-b", "POST")).status).toBe(200);
+    expect((await call("/api/admin/classes/u1/courses/u-b", "POST")).status).toBe(200);
+    const got = await j<{ courses: { courseId: string; unlockRule: string }[] }>(await call("/api/admin/classes/u1/courses"));
+    expect(got.courses.map((x) => [x.courseId, x.unlockRule])).toEqual([["u-a", "open"], ["u-b", "mastery"]]);
+    const usage = async () => (await j<{ usage: { courseId: string; classId: string }[] }>(await call("/api/admin/course-usage"))).usage.filter((u) => u.classId === "u1").map((u) => u.courseId).sort();
+    expect(await usage()).toEqual(["u-a", "u-b"]);
+    expect((await call("/api/admin/classes/u1/courses/u-a", "DELETE")).status).toBe(200);
+    expect(await usage()).toEqual(["u-b"]);
+    expect((await call("/api/admin/classes/u1/courses/nope", "POST")).status).toBe(404);
+  });
+});
