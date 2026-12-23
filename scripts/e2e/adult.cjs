@@ -1,0 +1,276 @@
+// End-to-end check of the adult portal and of its isolation from the children's site, in a real browser.
+// Needs Playwright on the machine (it is not a dependency of this repository):
+//   npm run build && cd worker
+//   npx wrangler d1 migrations apply e2e-db --local -c ../scripts/e2e/wrangler.jsonc --persist-to /tmp/e2e/state
+//   npx wrangler dev --local -c ../scripts/e2e/wrangler.jsonc --persist-to /tmp/e2e/state --port 8799
+//   NODE_PATH=$(npm root -g) node scripts/e2e/adult.cjs
+// Start from an empty database each time: the script creates its own accounts.
+const { chromium } = require("playwright");
+const { buildSync } = require("esbuild");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const B = process.env.E2E_URL ?? "http://localhost:8799";
+const root = path.join(__dirname, "../..");
+const content = path.join(root, "content/adult");
+buildSync({ entryPoints: [path.join(root, "packages/schema/src/adult/index.ts")], bundle: true, platform: "node", format: "cjs", outfile: "/tmp/adult-schema.cjs", logLevel: "error" });
+const { parseCourse } = require("/tmp/adult-schema.cjs");
+const course = (slug) => {
+  const dir = path.join(content, slug);
+  const files = Object.fromEntries(fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => [f.slice(0, -3), fs.readFileSync(path.join(dir, f), "utf8")]));
+  return parseCourse(JSON.parse(fs.readFileSync(path.join(dir, "course.json"), "utf8")), files).course;
+};
+const arabic = course("arabic");
+
+let failed = 0;
+const ok = (name, pass, detail = "") => { if (!pass) failed++; console.log(`${pass ? "ok  " : "FAIL"} ${name}${!pass && detail !== "" ? `: ${JSON.stringify(detail)}` : ""}`); };
+const json = async (page, url, method = "GET", body) => page.evaluate(async ([u, m, b]) => {
+  const r = await fetch(u, { method: m, headers: { "content-type": "application/json" }, body: b ? JSON.stringify(b) : undefined });
+  return { status: r.status, body: await r.json().catch(() => null) };
+}, [url, method, body]);
+const answerOf = (q, right) => {
+  if (q.type === "single") return q.options.find((o) => o.correct === right).text;
+  if (q.type === "multi") return q.options.filter((o) => o.correct === right).map((o) => o.text);
+  if (q.type === "type") return right ? q.answers[0] : "zzz";
+  if (q.type === "match") return right ? q.pairs.map((p) => p[1]) : [...q.pairs.map((p) => p[1])].reverse().map((x, i, a) => (a.length % 2 && i === (a.length - 1) / 2 ? a[0] : x));
+  return right ? q.words : [...q.words].reverse();
+};
+
+/** Answers the question on the screen with the mouse, the way a person would. */
+async function answer(page, lesson, right) {
+  const norm = (s) => s.replace(/\{\{~?|\}\}|\*|`/g, "").replace(/\s+/g, "").normalize("NFC");
+  const prompt = norm(await page.locator(".sx-question .prompt").innerText());
+  const q = lesson.questions.find((x) => norm(x.prompt) === prompt);
+  if (!q) throw new Error(`Question not found: ${prompt}`);
+  const click = async (sel, text) => {
+    const all = page.locator(sel);
+    for (let i = 0; i < (await all.count()); i++) {
+      const b = all.nth(i);
+      const t = norm((await b.locator(".body").count()) ? await b.locator(".body > span").first().innerText() : await b.innerText());
+      if (t === norm(text) && (await b.isEnabled())) return b.click();
+    }
+    throw new Error(`No option "${text}" in "${q.prompt}"`);
+  };
+  const a = answerOf(q, right);
+  if (q.type === "single") await click(".sx-option", a);
+  else if (q.type === "multi") for (const x of a) await click(".sx-option", x);
+  else if (q.type === "type") await page.fill(".sx-input.big", a);
+  else if (q.type === "match") for (const [i, x] of a.entries()) { if (!right && i > 0) { await page.locator(".sx-match .bank button:not(.used)").first().click(); continue; } await click(".sx-match .bank button", x); }
+  else for (const x of a) await click(".sx-order .bank button", x);
+  await page.click(".foot .primary");
+  await page.waitForSelector(".verdict.right, .verdict.wrong");
+  const verdict = (await page.locator(".verdict").innerText()) === "Correct";
+  const why = (await page.locator(".sx-why, .sx-option small").allInnerTexts()).join(" ");
+  return { q, verdict, why };
+}
+
+async function quiz(page, lesson, rightFor, shot) {
+  const kinds = new Set();
+  const bad = [];
+  for (let i = 0; ; i++) {
+    const want = rightFor(i);
+    const r = await answer(page, lesson, want);
+    if (shot && !kinds.has(r.q.type)) await page.locator(".sx-quiz").screenshot({ path: `${shot}/quiz-${r.q.type}.png` });
+    kinds.add(r.q.type);
+    if (r.verdict !== want || r.why.length < 8) bad.push([r.q.prompt, want, r.why]);
+    const last = (await page.locator(".foot .primary").innerText()).startsWith("See");
+    await page.click(".foot .primary");
+    if (last) break;
+  }
+  await page.waitForSelector(".sx-quiz.done");
+  return { kinds: [...kinds], bad, score: await page.locator(".score").innerText() };
+}
+
+(async () => {
+  const shots = process.env.E2E_SHOTS;
+  if (shots) fs.mkdirSync(shots, { recursive: true });
+  const browser = await chromium.launch();
+  const errors = [];
+  const open = async () => {
+    const cx = await browser.newContext({ viewport: { width: 1440, height: 960 }, reducedMotion: "reduce" });
+    const page = await cx.newPage();
+    page.on("pageerror", (e) => errors.push(e.message));
+    return page;
+  };
+  const signIn = async (page, user, pass) => {
+    await page.goto(`${B}/adult`);
+    await page.fill("input[autocomplete=username]", user);
+    await page.fill("input[type=password]", pass);
+    await page.keyboard.press("Enter");
+    await page.waitForLoadState("networkidle");
+  };
+
+  // Accounts, made the way the parent makes them
+  const admin = await open();
+  await admin.goto(`${B}/adult`);
+  const mk = (url, body) => json(admin, url, "POST", body);
+  ok("admin creates learner one", (await mk("/api/admin/adults", { displayName: "One", username: "one", password: "Adult-pass-1" })).status === 201);
+  ok("admin creates learner two", (await mk("/api/admin/adults", { displayName: "Two", username: "two", password: "Adult-pass-2", canManage: false })).status === 201);
+  const kid = await mk("/api/admin/students", { displayName: "Child", username: "child", password: "Click123", classIds: [] });
+  ok("admin creates a child", kid.status === 201, kid);
+
+  // Isolation of the three logins
+  const one = await open(), two = await open(), child = await open();
+  await signIn(one, "child", "Click123");
+  ok("a child cannot sign in to the adult portal", (await one.locator("input[type=password]").count()) === 1 && (await json(one, "/api/adult/dashboard")).status === 401);
+  await one.context().clearCookies();
+  await signIn(one, "one", "Adult-pass-1");
+  await signIn(two, "two", "Adult-pass-2");
+  ok("learner one is greeted by name", (await one.locator("h1").innerText()).includes("One"));
+  ok("learner two is greeted by name", (await two.locator("h1").innerText()).includes("Two"));
+  await child.goto(`${B}/login`);
+  const kidLogin = await json(child, "/api/login", "POST", { username: "child", password: "Click123" });
+  ok("the child signs in to the children's site", kidLogin.status === 200, kidLogin);
+  const adultAsKid = await json(child, "/api/login", "POST", { username: "one", password: "Adult-pass-1" });
+  ok("an adult account does not work on the children's site", adultAsKid.status === 401, adultAsKid);
+  ok("a child's session cannot read the adult portal", (await json(child, "/api/adult/dashboard")).status === 401);
+  ok("an adult session cannot read a child's home", [401, 403].includes((await json(one, "/api/home")).status));
+  await child.goto(`${B}/adult`);
+  await child.waitForTimeout(500);
+  ok("the child sees only the adult sign-in form at /adult", (await child.locator(".sx-root input[type=password]").count()) === 1);
+  await child.goto(`${B}/`);
+  await child.waitForTimeout(800);
+  ok("the child's own site still opens", (await child.locator(".sx-root").count()) === 0 && !(await child.evaluate(() => document.documentElement.dataset.portal)));
+  ok("learner two may not manage courses", (await json(two, "/api/adult/manage/courses")).status === 403);
+
+  // Every lesson of every course renders, for both directions of text
+  await json(two, "/api/adult/me/settings", "PATCH", { unlockAll: true });
+  const wide = [], broken = [], rtl = [];
+  let pages = 0;
+  for (const slug of ["arabic", "forward-deployed-engineer", "claude-architect"]) {
+    for (const id of Object.keys(course(slug).lessons)) {
+      for (const width of [1440, 390]) {
+        await two.setViewportSize({ width, height: 900 });
+        await two.goto(`${B}/adult/courses/${slug}/${id}`);
+        await two.waitForSelector(".sx-article h1", { timeout: 15000 }).catch(() => broken.push(id));
+        pages++;
+        const r = await two.evaluate(() => ({
+          over: document.documentElement.scrollWidth - innerWidth,
+          raw: (() => {
+            const copy = document.querySelector(".sx-page").cloneNode(true);
+            copy.querySelectorAll("pre, code").forEach((e) => e.remove());
+            return copy.textContent.match(/.{0,20}(\{\{|\}\}|:::|\*|undefined|\[object).{0,20}/)?.[0];
+          })(),
+          ltr: [...document.querySelectorAll(".sx-ar")].filter((e) => getComputedStyle(e).direction !== "rtl").length,
+          font: [...document.querySelectorAll(".sx-ar")].filter((e) => !getComputedStyle(e).fontFamily.includes("Scheherazade")).length,
+          small: [...document.querySelectorAll(".sx-ar")].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 17).length,
+          clipped: [...document.querySelectorAll(".sx-breakdown li, .sx-letter, .sx-example")].filter((e) => e.scrollWidth > e.clientWidth + 1).length,
+        }));
+        if (r.over > 0 || r.clipped) wide.push([id, width, r.over, r.clipped]);
+        if (r.raw) broken.push([id, r.raw]);
+        if (r.ltr || r.font || r.small) rtl.push([id, r]);
+      }
+    }
+  }
+  ok(`all lessons render without leftover markup (${pages} page loads)`, broken.length === 0, broken);
+  ok("no lesson is wider than the screen at 1440 or 390 pixels", wide.length === 0, wide);
+  ok("all Arabic is right to left, in the Arabic typeface, and at least 17px", rtl.length === 0, rtl);
+  await two.setViewportSize({ width: 1440, height: 960 });
+  await two.goto(`${B}/adult/courses/arabic/idafa`);
+  await two.waitForSelector(".sx-article h1");
+  await two.evaluate(() => document.fonts.ready);
+  ok("the Arabic typeface is really loaded", await two.evaluate(() => document.fonts.check('30px "Scheherazade New"', "كتاب")));
+  await json(two, "/api/adult/me/settings", "PATCH", { unlockAll: false });
+
+  // Roadmap: stage 2 is closed until the checkpoint is passed
+  const go = (page, slug, id) => page.goto(`${B}/adult/courses/${slug}/${id}`).then(() => page.waitForTimeout(400));
+  ok("stage 2 is locked at first", (await json(one, "/api/adult/courses/arabic/lessons/gender")).status === 403);
+
+  // Quiz: half wrong, then retry the missed ones, then pass
+  const first = arabic.lessons["how-the-script-works"];
+  await go(one, "arabic", first.id);
+  await one.click(".sx-quiz.intro .primary");
+  const r1 = await quiz(one, first, (i) => i % 2 === 0);
+  ok("wrong and right answers are told apart, each with a reason", r1.bad.length === 0, r1.bad);
+  const wrongs = Math.floor(first.questions.length / 2);
+  ok("missed questions are offered again", (await one.locator(".sx-quiz.done .sx-btn", { hasText: "Retry" }).innerText()) === `Retry ${wrongs} missed questions`);
+  if (shots) await one.screenshot({ path: `${shots}/quiz-result.png` });
+  await one.reload(); await one.waitForTimeout(500);
+  await one.locator(".sx-btn", { hasText: "Retry" }).click();
+  ok("the retry holds only what was missed", (await one.locator(".sx-quiz .bar .soft").innerText()).endsWith(`1 / ${wrongs}`));
+  const r2 = await quiz(one, first, () => true);
+  ok("a perfect retry clears the list", r2.score.startsWith("100") && (await one.locator(".sx-btn", { hasText: "Retry" }).count()) === 0);
+  ok("a retry alone does not complete the lesson", (await json(one, "/api/adult/courses/arabic/lessons/how-the-script-works")).body.status !== "done");
+
+  // Every kind of question, through the first checkpoint, which opens stage 2
+  const cp = arabic.lessons["checkpoint-script"];
+  await go(one, "arabic", cp.id);
+  await one.keyboard.press("q");
+  const r3 = await quiz(one, cp, () => true, shots);
+  ok(`checkpoint passed with every kind of question (${r3.kinds.join(", ")})`, r3.score.startsWith("100") && r3.bad.length === 0, r3);
+  ok("passing the checkpoint opens stage 2", (await json(one, "/api/adult/courses/arabic/lessons/gender")).status === 200);
+  ok("and only stage 2", (await json(one, "/api/adult/courses/arabic/lessons/past-tense-one")).status === 403);
+  ok("learner two's stage 2 is still closed", (await json(two, "/api/adult/courses/arabic/lessons/gender")).status === 403);
+
+  // Progress, notes, bookmarks and cards: kept, and private to each account
+  await go(one, "arabic", first.id);
+  await one.keyboard.press("b");
+  await one.keyboard.press("m");
+  await one.fill(".sx-notes", "Six letters never join: ا د ذ ر ز و");
+  await one.waitForFunction(() => document.querySelector(".sx-panel [role=status]")?.textContent === "Saved" , null, { timeout: 5000 });
+  await one.waitForTimeout(900);
+  await one.reload(); await one.waitForTimeout(500);
+  await one.keyboard.press("m");
+  ok("a note survives a reload", (await one.inputValue(".sx-notes")).startsWith("Six letters"));
+  const d1 = (await json(one, "/api/adult/dashboard")).body, d2 = (await json(two, "/api/adult/dashboard")).body;
+  const c1 = d1.courses.find((c) => c.slug === "arabic"), c2 = d2.courses.find((c) => c.slug === "arabic");
+  ok("learner one has progress, a streak, accuracy, a bookmark and cards", c1.done === 1 && d1.streak === 1 && d1.accuracy > 50 && d1.bookmarks.length === 1, d1);
+  ok("learner two has none of it", c2.done === 0 && d2.accuracy === null && d2.bookmarks.length === 0 && d2.recent.length === 0 && d2.missed.length === 0, d2);
+  const n2 = (await json(two, "/api/adult/notebook")).body;
+  ok("learner two's notebook is empty", JSON.stringify(n2).includes("Six letters") === false);
+
+  // Reading controls
+  const vowels = () => one.evaluate(() => /[\u064B-\u0652]/.test(document.querySelector(".sx-example .sx-ar").textContent));
+  await one.keyboard.press("m");
+  ok("vowel marks are shown at first", await vowels());
+  await one.keyboard.press("h"); ok("h hides the vowel marks", !(await vowels()));
+  await one.keyboard.press("h");
+  await one.keyboard.press("t"); ok("t hides the transliteration", (await one.locator(".sx-tr").count()) === 0);
+  await one.keyboard.press("t");
+  for (const theme of ["dark", "sepia", "light"]) {
+    await json(one, "/api/adult/me/settings", "PATCH", { theme });
+    await one.reload(); await one.waitForSelector(".sx-article");
+    // Contrast of body text, muted text and transliteration against the page
+    const low = await one.evaluate(() => {
+      const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const bgOf = (e) => { for (; e; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (!/, 0\)|transparent/.test(b)) return b; } return getComputedStyle(document.documentElement).backgroundColor; };
+      const out = {};
+      for (const e of document.querySelectorAll(".sx-root p, .sx-root .sx-tr, .sx-root small, .sx-root h4, .sx-root .sx-ar, .sx-root .sound, .sx-root a, .sx-root button")) {
+        if (!e.textContent.trim() || !e.offsetParent) continue;
+        const a = lum(getComputedStyle(e).color), b = lum(bgOf(e)), k = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        if (k < 4.5) out[`${e.tagName}.${e.className}`] = Math.round(k * 10) / 10;
+      }
+      return out;
+    });
+    ok(`${theme} theme: all text has a contrast of at least 4.5`, Object.keys(low).length === 0, low);
+  }
+
+  // Review queue
+  const cards = (await json(one, "/api/adult/review")).body;
+  if (cards.cards.length) {
+    await one.goto(`${B}/adult/review`); await one.waitForTimeout(500);
+    if (shots) await one.screenshot({ path: `${shots}/review-front.png` });
+    await one.keyboard.press("Space"); await one.keyboard.press("3"); await one.waitForTimeout(500);
+    const after = (await json(one, "/api/adult/review")).body;
+    ok("a reviewed card leaves today's queue", after.due === cards.due - 1, [cards.due, after.due]);
+  } else ok("a finished quiz puts cards in the review queue", false, cards);
+
+  // Adding a course through the page
+  await one.goto(`${B}/adult/manage`); await one.waitForTimeout(500);
+  ok("the manage page opens for learner one", (await one.locator("h1").count()) === 1 && (await json(one, "/api/adult/manage/courses")).status === 200);
+  const bundle = { manifest: { slug: "test-course", title: "Test course", subtitle: "s", description: "d", gating: "open", stages: [{ id: "a", title: "A", summary: "s", lessons: ["one"] }] }, files: { one: "---\ntitle: One\nkind: lesson\nsummary: A short one\nminutes: 5\n---\n\n## Heading\n\nText.\n\n@quiz\n? single: Which?\n- [x] This :: Yes.\n- [ ] That :: No.\n" } };
+  const saved = await json(one, "/api/adult/manage/courses", "POST", { ...bundle, publish: true });
+  ok("a course can be added", saved.status < 300, saved);
+  ok("and appears for learner two", (await json(two, "/api/adult/courses")).body.courses.some((c) => c.slug === "test-course"));
+  ok("and can be deleted", (await json(one, "/api/adult/manage/courses/test-course", "DELETE")).status === 200);
+
+  // Sessions end where they should
+  await json(one, "/api/adult/logout", "POST");
+  ok("signing out ends learner one's session only", (await json(one, "/api/adult/dashboard")).status === 401 && (await json(two, "/api/adult/dashboard")).status === 200);
+  ok("the child is still signed in", (await json(child, "/api/me")).body?.user !== null);
+  ok("no script errors on any page", errors.length === 0, errors);
+
+  await browser.close();
+  console.log(failed ? `\n${failed} checks failed` : "\nAll checks passed");
+  process.exit(failed ? 1 : 0);
+})();

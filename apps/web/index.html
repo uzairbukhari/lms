@@ -21,7 +21,18 @@
           document.documentElement.setAttribute("data-theme", t);
         }
       } catch (e) {}
+      // The adult portal has its own look: mark it before first paint so the children's background never shows.
+      if (/^\/adult(\/|$)/.test(location.pathname)) {
+        var root = document.documentElement, a = "system";
+        try { a = localStorage.getItem("lms-adult-theme") || a; } catch (e) {}
+        root.setAttribute("data-portal", "adult");
+        root.setAttribute("data-adult-theme", a);
+        var dark = a === "dark" || (a === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        root.style.background = a === "sepia" ? "#f4ecdc" : dark ? "#101615" : "#f7f8f8";
+        document.title = "Study";
+      }
     </script>
+    <style>html[data-portal="adult"] body { background: transparent; }</style>
   </head>
   <body>
     <div id="root"></div>

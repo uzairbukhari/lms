@@ -18,6 +18,7 @@ const GROUPS: { title: string; rows: Row[] }[] = [
     { to: "/admin/devices", label: "Devices and widget", sub: "Phones, Windows PCs, the home-screen widget", icon: "phone" },
     { to: "/admin/settings", label: "Settings", sub: "Backups, AI limit, security", icon: "settings" },
   ] },
+  { title: "Adults", rows: [{ to: "/admin/adults", label: "Adult learners", sub: "Accounts for the study portal", icon: "students" }] },
   { title: "Account", rows: [
     { to: "/", label: "Open the student site", icon: "external", external: true },
     { to: "/cdn-cgi/access/logout", label: "Sign out", sub: "Ends your Cloudflare Access session", icon: "logout", external: true },

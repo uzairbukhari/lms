@@ -5,6 +5,7 @@ import type { AppEnv, Bindings } from "./env";
 import { runBackup } from "./lib/backup";
 import { weeklyDigest } from "./lib/digest";
 import { sendDigest } from "./lib/digestEmail";
+import { adultRoutes } from "./adult";
 import { adminRoutes } from "./routes/admin";
 import { serveAsset } from "./lib/assets";
 import { requireStudent } from "./middleware/auth";
@@ -34,6 +35,9 @@ app.route("/api", authRoutes);
 app.route("/api", desktopRoutes);
 app.get("/api/assets/:filename", requireStudent, (c) => serveAsset(c, c.req.param("filename")));
 app.route("/api/admin", adminRoutes);
+// The adults' portal has its own accounts, session and tables (ADULT_LMS_EXPANSION_PLAN.md). Mounted before the children's
+// routers so none of their middleware runs on it.
+app.route("/api/adult", adultRoutes);
 app.route("/api", studentRoutes);
 app.route("/api", quizRoutes);
 app.route("/api", mapRoutes);

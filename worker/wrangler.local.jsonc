@@ -7,6 +7,8 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
+  // Course files for the adult portal (content/adult) are bundled as text.
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
   "observability": { "enabled": true },
 
   // Keep variables and secrets set in the Cloudflare dashboard (ADMIN_EMAIL, ACCESS_TEAM_DOMAIN, ACCESS_AUD)

@@ -7,7 +7,7 @@ type NavItem = { to: string; label: string; icon: string; end?: boolean };
 /** The sidebar on large screens. Words match the five phone tabs, so nothing moves around between devices. */
 const NAV: { label: string; items: NavItem[] }[] = [
   { label: "Overview", items: [{ to: "/admin", label: "Dashboard", icon: "dashboard", end: true }, { to: "/admin/today", label: "Today", icon: "today" }, { to: "/admin/stuck", label: "Stuck spots", icon: "alert" }, { to: "/admin/projects", label: "Projects", icon: "media" }] },
-  { label: "People", items: [{ to: "/admin/students", label: "Children", icon: "students" }, { to: "/admin/classes", label: "Classes", icon: "classes" }, { to: "/admin/teachers", label: "Teachers", icon: "students" }] },
+  { label: "People", items: [{ to: "/admin/students", label: "Children", icon: "students" }, { to: "/admin/classes", label: "Classes", icon: "classes" }, { to: "/admin/teachers", label: "Teachers", icon: "students" }, { to: "/admin/adults", label: "Adult learners", icon: "students" }] },
   { label: "Content", items: [{ to: "/admin/lessons", label: "Lessons", icon: "lessons" }, { to: "/admin/courses", label: "Courses", icon: "plan" }, { to: "/admin/prompt", label: "Next lesson prompt", icon: "upload" }, { to: "/admin/decks", label: "Flashcard decks", icon: "lessons" }, { to: "/admin/media", label: "Media library", icon: "media" }, { to: "/admin/plan", label: "Course plan", icon: "plan" }] },
   { label: "Assessment", items: [{ to: "/admin/progress", label: "Progress", icon: "reports" }, { to: "/admin/exams", label: "Exams", icon: "exams" }, { to: "/admin/reports", label: "Reports", icon: "reports" }, { to: "/admin/insights", label: "Question insights", icon: "exams" }] },
   { label: "System", items: [{ to: "/admin/ai-log", label: "AI replies", icon: "lessons" }, { to: "/admin/notifications", label: "Notifications", icon: "bell" }, { to: "/admin/settings", label: "Settings", icon: "settings" }] },
@@ -21,7 +21,7 @@ export const TABS: { id: TabId; label: string; icon: string; to: string; section
   { id: "children", label: "Children", icon: "students", to: "/admin/students", sections: ["students", "classes", "teachers"], chips: [{ to: "/admin/students", label: "Children", icon: "students" }, { to: "/admin/classes", label: "Classes", icon: "classes" }, { to: "/admin/teachers", label: "Teachers", icon: "students" }] },
   { id: "content", label: "Content", icon: "lessons", to: "/admin/lessons", sections: ["lessons", "courses", "decks", "media", "plan", "prompt"], chips: [{ to: "/admin/lessons", label: "Lessons", icon: "lessons" }, { to: "/admin/courses", label: "Courses", icon: "plan" }, { to: "/admin/decks", label: "Flashcards", icon: "lessons" }, { to: "/admin/media", label: "Media", icon: "media" }, { to: "/admin/plan", label: "Course plan", icon: "plan" }, { to: "/admin/prompt", label: "Next lesson", icon: "upload" }] },
   { id: "progress", label: "Progress", icon: "reports", to: "/admin/progress", sections: ["progress", "reports", "insights", "exams"], chips: [{ to: "/admin/progress", label: "Progress", icon: "reports" }, { to: "/admin/reports", label: "Reports", icon: "reports" }, { to: "/admin/insights", label: "Question insights", icon: "exams" }, { to: "/admin/exams", label: "Exams", icon: "exams" }] },
-  { id: "more", label: "More", icon: "more", to: "/admin/more", sections: ["more", "settings", "ai-log", "notifications", "devices"], chips: [] },
+  { id: "more", label: "More", icon: "more", to: "/admin/more", sections: ["more", "settings", "ai-log", "notifications", "devices", "adults"], chips: [] },
 ];
 
 export function tabFor(pathname: string): (typeof TABS)[number] {
@@ -29,7 +29,7 @@ export function tabFor(pathname: string): (typeof TABS)[number] {
   return TABS.find((t) => t.sections.includes(section)) ?? TABS[0]!;
 }
 
-const SECTION_LABELS: Record<string, string> = { students: "Children", classes: "Classes", lessons: "Lessons", courses: "Courses", teachers: "Teachers", media: "Media library", prompt: "Next lesson prompt", decks: "Flashcard decks", stuck: "Stuck spots", plan: "Course plan", exams: "Exams", reports: "Reports", insights: "Question insights", today: "Today", projects: "Projects", progress: "Progress", "ai-log": "AI replies", settings: "Settings", more: "More", notifications: "Notifications", devices: "Devices" };
+const SECTION_LABELS: Record<string, string> = { students: "Children", classes: "Classes", lessons: "Lessons", courses: "Courses", teachers: "Teachers", adults: "Adult learners", media: "Media library", prompt: "Next lesson prompt", decks: "Flashcard decks", stuck: "Stuck spots", plan: "Course plan", exams: "Exams", reports: "Reports", insights: "Question insights", today: "Today", projects: "Projects", progress: "Progress", "ai-log": "AI replies", settings: "Settings", more: "More", notifications: "Notifications", devices: "Devices" };
 
 const CrumbCtx = createContext<(label: string | null) => void>(() => {});
 /** A detail page calls this with its own name (for example a student's name) so the breadcrumb reads well. */

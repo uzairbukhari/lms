@@ -31,6 +31,12 @@ npm run typecheck && npm test
 - The parent area (behind Cloudflare Access) manages students and classes, imports lessons written with Claude, plans the
   year, builds exams and shows reports: learning curves, report cards, weak skills, every answer, CSV export.
 
+## Adult study portal
+
+A separate portal for the parents at `/adult`: its own accounts, tables and look, with courses in Arabic, forward deployed
+engineering and the Claude Architect certification. Accounts are made in Admin > Adult learners. Accounts, and how to add a
+course: [`docs/ADULT_COURSES.md`](docs/ADULT_COURSES.md).
+
 ## Deploy
 
 See [`docs/DEPLOY.md`](docs/DEPLOY.md) for the full checklist (secrets, Cloudflare Access, first run, backups).
