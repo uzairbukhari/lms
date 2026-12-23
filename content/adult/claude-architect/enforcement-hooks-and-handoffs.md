@@ -24,6 +24,14 @@ If the exam says "must", "in every case", "financial consequences" or "in 8 % of
 A sign says "Please wait". A barrier stays closed. Signs are cheap, friendly and sufficient nearly everywhere. At a level crossing you want a barrier.
 :::
 
+:::check
+? single: In 8 % of cases the agent skips verification, despite the instruction. What helps?
+- [x] A check in code before the tool
+- [ ] More examples of correct verification in the prompt
+- [ ] A clearer instruction in capitals
+> The barrier and the sign: a prompt asks, code prevents.
+:::
+
 ## Prerequisites
 
 The simplest enforcement is in the tool itself: it only works when the preceding step has demonstrably taken place.
@@ -83,6 +91,20 @@ Would a single violation be a **disaster** or merely **untidy**? Disaster: hook 
 
 :::pitfall A gap beside the barrier
 You block `rm -rf` with a hook, but a script the agent writes and executes does the same. Ask of each barrier: what other paths lead there? Real security comes from **rights** (the database account cannot delete), and the hook is a second layer.
+:::
+
+:::check
+? match: Which hook fits?
+- Block a refund above the limit => `PreToolUse`
+- Turn three date formats into one => `PostToolUse`
+- Load notes at the beginning => `SessionStart`
+> Before the call you can prevent. After it you can tidy up.
+
+? single: A `PreToolUse` script ends with exit code 2. What happens?
+- [ ] The session ends
+- [ ] The call runs, and a warning is written to the log
+- [x] The call is blocked
+> Its error output goes to the model as the reason.
 :::
 
 ## Requests with several concerns

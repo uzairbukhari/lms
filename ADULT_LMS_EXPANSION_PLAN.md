@@ -59,8 +59,12 @@ test out). The two technical courses are open. "Open everything" is a personal s
 
 ## 4. Study experience
 Today (resume, streak, reviews due, accuracy, roadmap progress), course roadmap, focus reader (light, sepia, dark; text and Arabic
-size; vowels on or off; transliteration on or off; outline, notes, bookmarks), quizzes with instant explanations and "Retry missed
+size; slides instead of a long page; vowels on or off; transliteration on or off; outline, notes, bookmarks), quizzes with instant explanations and "Retry missed
 questions", spaced-repetition review, notebook, command palette (`Ctrl K`) and keyboard control throughout.
+
+Added on 23 December 2026 after first use: lessons as slide decks with less text, mini quizzes in every lesson, recorded Arabic, speaking
+exercises with speech recognition, practice sessions, grades, and a mastery grid of lessons against skills. Every answer is one row in
+`adult_answers` (migration 0028); grades, levels and charts are all worked out from it. How it works: `docs/ADULT_COURSES.md`.
 
 ## 5. Curricula
 

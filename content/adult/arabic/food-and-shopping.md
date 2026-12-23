@@ -27,14 +27,14 @@ The thing you ask for is an object, so it is accusative: {{قَهْوَةً}}, {
 ## Dialogue 1: at a restaurant
 
 :::ex Ordering dinner
-مَسَاءَ الْخَيْرِ. طَاوِلَةٌ لِشَخْصَيْنِ مِنْ فَضْلِكَ. | Good evening. A table for two, please.
-أَهْلًا وَسَهْلًا. تَفَضَّلَا هُنَا. هَٰذِهِ قَائِمَةُ الطَّعَامِ. | Welcome. Here, please, both of you. This is the menu.
-بِمَاذَا تَنْصَحُنَا؟ | What do you recommend to us?
-السَّمَكُ الْيَوْمَ طَازَجٌ جِدًّا، وَالدَّجَاجُ الْمَشْوِيُّ لَذِيذٌ. | The fish is very fresh today, and the grilled chicken is delicious.
-سَآخُذُ السَّمَكَ مَعَ الْأُرْزِ، وَهِيَ سَتَأْخُذُ الدَّجَاجَ. | I will take the fish with rice, and she will take the chicken.
-وَمَاذَا تَشْرَبَانِ؟ | And what will you both drink?
-مَاءً فَقَطْ، وَبِدُونِ ثَلْجٍ. | Just water, and without ice.
-الْحِسَابَ مِنْ فَضْلِكَ. | The bill, please.
+m: مَسَاءَ الْخَيْرِ. طَاوِلَةٌ لِشَخْصَيْنِ مِنْ فَضْلِكَ. | Good evening. A table for two, please.
+n: أَهْلًا وَسَهْلًا. تَفَضَّلَا هُنَا. هَٰذِهِ قَائِمَةُ الطَّعَامِ. | Welcome. Here, please, both of you. This is the menu.
+m: بِمَاذَا تَنْصَحُنَا؟ | What do you recommend to us?
+n: السَّمَكُ الْيَوْمَ طَازَجٌ جِدًّا، وَالدَّجَاجُ الْمَشْوِيُّ لَذِيذٌ. | The fish is very fresh today, and the grilled chicken is delicious.
+m: سَآخُذُ السَّمَكَ مَعَ الْأُرْزِ، وَهِيَ سَتَأْخُذُ الدَّجَاجَ. | I will take the fish with rice, and she will take the chicken.
+n: وَمَاذَا تَشْرَبَانِ؟ | And what will you both drink?
+m: مَاءً فَقَطْ، وَبِدُونِ ثَلْجٍ. | Just water, and without ice.
+m: الْحِسَابَ مِنْ فَضْلِكَ. | The bill, please.
 :::
 
 ### Taking it apart
@@ -78,12 +78,12 @@ Many foods are **collective** nouns: {{تُفَّاحٌ}} is "apples" in general
 ## Dialogue 2: at the market
 
 :::ex How much is it?
-بِكَمْ هَٰذَا الْقَمِيصُ؟ | How much is this shirt? | for-how-much
-بِخَمْسَةٍ وَثَلَاثِينَ دِينَارًا. | Thirty-five dinars.
-هَٰذَا غَالٍ قَلِيلًا. هَلْ عِنْدَكَ شَيْءٌ أَرْخَصُ؟ | That is a little expensive. Do you have something cheaper?
-هَٰذَا بِعِشْرِينَ، وَلَٰكِنَّ النَّوْعَ لَيْسَ جَيِّدًا مِثْلَ الْأَوَّلِ. | This one is twenty, but the quality is not as good as the first.
-سَآخُذُ الْأَوَّلَ بِثَلَاثِينَ. مَا رَأْيُكَ؟ | I'll take the first for thirty. What do you say?
-حَسَنًا، تَفَضَّلْ. مَبْرُوكٌ! | All right, here you are. Congratulations!
+m: بِكَمْ هَٰذَا الْقَمِيصُ؟ | How much is this shirt? | for-how-much
+n: بِخَمْسَةٍ وَثَلَاثِينَ دِينَارًا. | Thirty-five dinars.
+m: هَٰذَا غَالٍ قَلِيلًا. هَلْ عِنْدَكَ شَيْءٌ أَرْخَصُ؟ | That is a little expensive. Do you have something cheaper?
+n: هَٰذَا بِعِشْرِينَ، وَلَٰكِنَّ النَّوْعَ لَيْسَ جَيِّدًا مِثْلَ الْأَوَّلِ. | This one is twenty, but the quality is not as good as the first.
+m: سَآخُذُ الْأَوَّلَ بِثَلَاثِينَ. مَا رَأْيُكَ؟ | I'll take the first for thirty. What do you say?
+n: حَسَنًا، تَفَضَّلْ. مَبْرُوكٌ! | All right, here you are. Congratulations!
 :::
 
 {{بِكَمْ}} is {{بِ}}, the preposition of price, plus {{كَمْ}}. The answer therefore begins with {{بِ}} as well. {{مَبْرُوكٌ}}, "blessed", is said to someone who has bought something new. The answer is {{اللّٰهُ يُبَارِكُ فِيكَ}}, "may God bless you".

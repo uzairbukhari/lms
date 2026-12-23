@@ -31,6 +31,14 @@ Retrieval is right if the collection does not fit, changes constantly, or if **n
 (a) Long context. (b) Retrieval. (c) Agentic search: each finding determines the next step. (d) Long context with a cache: a stable prefix, high frequency, no risk of missing passages.
 :::
 
+:::check
+? single: One manual of 200 pages, many questions. What do you try first?
+- [ ] An agent that opens the pages one after another
+- [ ] A search index with reranking
+- [x] The whole manual, with a cache
+> Begin with the simplest way that can work.
+:::
+
 ## A retrieval pipeline and its weak links
 
 ```
@@ -90,6 +98,20 @@ First tools (sorted), then instructions, then documents, then the history, and l
 
 :::pitfall Shortening history and destroying the cache
 In a long conversation, someone removes old messages from the beginning in each turn "to save tokens". This changes the prefix each time, and nothing is ever read from the cache. Rarely and in large steps is cheaper than constantly and in small ones.
+:::
+
+:::check
+? single: `cache_read_input_tokens` is always 0. Which cause fits?
+- [ ] The question comes last
+- [x] The prompt begins with the time
+- [ ] The system prompt has not changed for several weeks
+> The prefix must be exactly the same. Stable at the front, variable at the back.
+
+? single: From how many requests does a 5-minute cache pay off?
+- [ ] Only from about a hundred within the five minutes
+- [x] Two
+- [ ] Ten
+> 1.25 + 0.1 = 1.35, compared with 2.0 without a cache.
 :::
 
 ## Work it out

@@ -31,6 +31,14 @@ CLAUDE.md is in the context of **every** session. 600 lines cost money each time
 - **Rules** in `.claude/rules/`, one file per topic.
 - **Skills** for procedures needed only occasionally.
 
+:::check
+? single: A new colleague does not get the team's conventions. Why?
+- [ ] Their model is older
+- [x] They are in someone's home directory
+- [ ] The project file is too long, so the second half is skipped
+> Team rules belong in the project's `CLAUDE.md`. Check with `/memory`.
+:::
+
 ## Path-scoped rules
 
 ```markdown
@@ -96,6 +104,15 @@ Lists such as `permissions.allow` are **merged**, not replaced. And `deny` beats
 
 :::pitfall CLAUDE.md as protection
 "Do not read `.env`" in CLAUDE.md is a request. `"deny": ["Read(./.env)"]` in `settings.json` is a lock. What must be guaranteed belongs in permissions or hooks.
+:::
+
+:::check
+? match: Where does it belong?
+- Conventions for everyone => project `CLAUDE.md`
+- Rules for `*.test.ts` in all folders => `.claude/rules/` with a path pattern
+- A procedure needed now and then => a skill
+- Permissions and hooks => `settings.json`
+> Always, by pattern, on demand, and technically enforced.
 :::
 
 ## Custom subagents

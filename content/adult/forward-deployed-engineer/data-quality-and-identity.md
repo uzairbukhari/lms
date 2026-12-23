@@ -30,6 +30,14 @@ Data is produced by people with a goal. If you know their goal, you can predict 
 
 Clean at the **source** if you can, in the **pipeline** if you must, and never silently in the **report**. A correction in a report must be repeated in each subsequent report, and somebody will forget.
 
+:::check
+? single: 18 % of drivers have the number `0300 0000000`. What is the likeliest reason?
+- [ ] Fraud by the drivers
+- [ ] A fault in the database that overwrote the numbers
+- [x] The form insists on a number
+> Captured under pressure. Ask what the record was for, and cure it at the source.
+:::
+
 ## Identity: one firm, five spellings
 
 Meridian has three systems with hauliers: gate, invoicing and customs. No shared number. The names:
@@ -88,6 +96,20 @@ Which matters more depends on the **use**. For a sales overview, a missed pair i
 
 :::pitfall Merging is easy, separating is hard
 If you overwrite both records with a new one, a wrong merger can never be undone. Never merge destructively. Keep the original records and store the **link**, with score, rule and date. To separate, you delete a link.
+:::
+
+:::check
+? single: 200 pairs matched, 190 of them right. What is 0.95?
+- [x] Precision
+- [ ] Recall
+- [ ] The share of all true pairs in the data that were found
+> Precision looks at what you matched. Recall looks at what you should have matched.
+
+? single: Two hauliers were merged by mistake. Why is that worse than two left apart?
+- [x] Separating them later is hard
+- [ ] The computer needs far longer to compare the records
+- [ ] It takes more storage
+> Their histories are mixed. That is why the uncertain middle goes to a person.
 :::
 
 ## Test sets from day one

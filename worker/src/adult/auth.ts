@@ -24,6 +24,7 @@ export const settingsSchema = z.object({
   harakat: z.boolean().default(true),
   translit: z.boolean().default(true),
   unlockAll: z.boolean().default(false),
+  fullText: z.boolean().default(false),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 

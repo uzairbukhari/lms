@@ -40,6 +40,20 @@ The scale is not a percentage: 720 does not mean 72 % correct. Aim for a steady 
 
 A customer support agent. Code generation with Claude Code. A multi-agent research system. Developer productivity tools. Claude Code in continuous integration. Extraction of structured data. You already know the situations before you sit down, so the text costs you no reading time if you have thought each one through once.
 
+:::check
+? single: The exam lasts 120 minutes and has 60 questions. What follows?
+- [x] Two minutes for each question
+- [ ] Three minutes for each question
+- [ ] One minute for each question, and an hour for checking
+> A first pass of 75 minutes leaves time for the marked questions.
+
+? single: Does the passing score of 720 mean 72 % correct?
+- [ ] Yes
+- [ ] Only if all of the five domains were answered equally well
+- [x] No, it is a scaled score
+> The scale runs to 1,000 and is not a percentage.
+:::
+
 ## How a question is built
 
 A typical question describes a system, a **symptom**, and asks for the **most effective** measure. All four options sound sensible. Usually they are:
@@ -69,6 +83,14 @@ They settle a large part of the exam, and much of daily practice:
 
 :::key Proportion
 When two options are both effective, the exam prefers the **smaller** one: a better description before a new architecture, a clear criterion before a trained model. "Start with the simplest that works" is itself a tested principle.
+:::
+
+:::check
+? single: A rule must hold in every case. What enforces it?
+- [x] Code
+- [ ] Several examples that show the model how it is done
+- [ ] A firm sentence in the system prompt
+> Code for guarantees, prompts for judgement.
 :::
 
 ## Where practice has moved on

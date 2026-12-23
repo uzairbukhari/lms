@@ -28,6 +28,14 @@ Hence the first rule: **observe before you ask**. An hour next to a planner is w
 If you have only a single day, take a morning for the thing, an afternoon for the person, and ask about the failure over tea.
 :::
 
+:::check
+? match: What do you follow on each day?
+- Day 1 => one container, from ship to lorry
+- Day 2 => one planner, for a full shift
+- Day 3 => one failure, reconstructed
+> One thing, one person, one failure.
+:::
+
 ## Questions that produce facts
 
 | Instead of | Ask |
@@ -41,6 +49,20 @@ If you have only a single day, take a morning for the thing, an afternoon for th
 The pattern: **past and specific** beats **general and hypothetical**. People are poor at predicting their behaviour and rather good at describing Tuesday.
 
 After an answer, wait. Three seconds of silence often bring the sentence that matters: "…well, except on Fridays."
+
+:::check
+? single: Which question gives you the most reliable answer?
+- [ ] Would a warning be useful to you?
+- [x] What did you do yesterday when it happened?
+- [ ] How do you normally plan the yard on a busy afternoon?
+> Past and specific beats general and hypothetical.
+
+? single: A planner keeps a private notebook of early lorries. What is it to you?
+- [ ] A breach of process that you should report to the manager
+- [x] A requirement, already tested by its user
+- [ ] An old habit that the new system will end
+> Workarounds show what the official system does not do. Never embarrass the person who wrote one.
+:::
 
 ## Workarounds are specifications
 

@@ -67,6 +67,14 @@ invoice = result.parsed_output
 Claude Opus 5.6, Sonnet 5.6 and Fable 5.2, among others, **reject** `any` and a named tool with error 400. There you use structured outputs when you only want data, or `auto` with a clear instruction and `strict: true`, and check whether a call was made. In the exam, `any` remains the right answer to "guarantee that a tool is called, whichever fits".
 :::
 
+:::check
+? match: What does each value mean?
+- `auto` => the model may answer in text
+- `any` => some tool must be called
+- `{"type": "tool", …}` => exactly this tool
+> Current models no longer accept the two forced values. For the exam you need all three.
+:::
+
 ## Schemas that do not invite lies
 
 If a field is required and cannot be empty, the model has to write something, even if the document contains nothing. **The schema forces the invention.** Therefore:
@@ -82,6 +90,20 @@ A schema guarantees the **shape**. It does not guarantee that the date is right,
 :::
 
 That is why the schema above contains `total_stated` **and** `total_calculated`. If they differ, code notices immediately, and the document goes to a person. The model has been given a way to reveal a contradiction and not to smooth it over.
+
+:::check
+? single: A document has no date, but `date` is required. What happens?
+- [ ] The request fails
+- [x] The model invents one
+- [ ] The model leaves the field out and explains the reason
+> Make the field nullable, so that an honest answer is possible.
+
+? single: What does a strict schema guarantee?
+- [ ] That every value was found in the document
+- [x] The shape of the answer
+- [ ] That the total is right
+> Syntax, not truth. Sums and sources need their own check.
+:::
 
 ## Limits you should know
 

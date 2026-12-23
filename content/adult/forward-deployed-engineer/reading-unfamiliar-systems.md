@@ -29,6 +29,15 @@ Before the first query:
 On some databases a long `SELECT` takes locks that block writers, or fills the space needed for old row versions. "I was only reading" is a sentence nobody wants to say to a terminal manager while 60 lorries queue at the gate.
 :::
 
+:::check
+? multi: What do you arrange before the first query?
+- [x] A read-only account in your own name
+- [x] A timeout and a row limit
+- [ ] A shared administrator login, so that nothing is blocked
+- [x] A replica or a restored backup
+> Even reading can bring down an old production system.
+:::
+
 ## Step 1: Which tables are alive?
 
 Let the database tell you. Most keep statistics on size and changes. In PostgreSQL:
@@ -96,6 +105,20 @@ ORDER  BY 1, 2;
 
 :::key Three sources, then believe it
 Treat a fact as established when the **data**, the **behaviour** of the system and a **person** agree. Two of three is a hypothesis. One is a rumour.
+:::
+
+:::check
+? single: A position changes every night at 02:00 and no application code does it. Where do you look?
+- [x] In the scheduled jobs
+- [ ] In the network settings of the server on which it runs
+- [ ] In the screen the planners use
+> Rules also live in triggers, stored procedures, jobs, the client application and people's heads.
+
+? single: When do you believe what a column means?
+- [ ] When the official documentation from 2004 describes it
+- [x] When three sources agree
+- [ ] When its name is clear
+> Names lie, documents age. Screen, data and a user together are convincing.
 :::
 
 ## Keep a field guide

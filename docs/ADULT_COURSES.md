@@ -9,9 +9,25 @@ children's site except the server it runs on. Design and isolation: [`ADULT_LMS_
 2. **Add adult**: a name, a username, and a password (leave it empty and one is made). The password is shown once.
 3. Each person signs in at `/adult` and can change their password under their own name in the side bar.
 
-One account per person. Progress, quiz history, streak, review cards, notes and bookmarks belong to the account.
+One account per person. Progress, answers, grades, streak, review cards, notes and bookmarks belong to the account.
 "Can add and edit courses" is a separate switch. A forgotten password is reset on the same admin page.
 A child's username does not work at `/adult`, and an adult's does not work on the children's site.
+
+## How a lesson is studied
+
+- **Slides.** A lesson file is one text. The app measures it and cuts it into slides that fit the screen, so nothing has to be divided by
+  hand. Long paragraphs show their opening with a **More** button; **Display > Show the full text on slides** turns that off.
+- **Mini quizzes** stand between the parts of a lesson. In an Arabic course they are made from the lesson's own words, sentences, tables and
+  letters: listening, reading, sentence building, vocabulary, grammar and speaking. In other courses the author writes them (`:::check`, below).
+- **Speaking.** The learner records a sentence, and speech recognition (Cloudflare Workers AI, 150 a day for each person, inside the
+  shared AI budget) shows which words came through. Recordings are not kept. Without a microphone or budget, learners mark themselves.
+- **Practice** gives ten exercises from lessons already begun: first what went wrong, then what is new, then what is oldest.
+- **Progress** has the grade, a grid of lessons against skills, 28 days of answers, and the words that go wrong most.
+
+| Measure | How it is worked out |
+|---|---|
+| Lesson grade | 60% best full quiz, 40% mini quizzes (latest answer to each question). It appears once the quiz is taken. A from 90, B from 80, C from 70, D from 60. |
+| Skill level | The last 12 answers, recent ones counting more. **Mastered** needs 90%, at least 5 answers, and right answers on two days. |
 
 ## Three ways to add a course
 
@@ -106,7 +122,9 @@ Front of a flashcard | Back of it
 
 - `kind` is `lesson`, `checkpoint` (ends a stage) or `capstone` (ends the course).
 - Callouts: `:::note`, `:::key`, `:::pitfall`, `:::anchor` (a memory aid) and `:::beyond` (outside the exam or the core path).
-- Every option needs a reason after `::`. The right answer should not stand out by its length: in built-in courses a test fails if it
+- `:::check` holds one or more questions in the same format as `@quiz`, and becomes a mini quiz about the part above it. Two for each lesson works well.
+  Their ids follow their order, so add new ones after the old ones once people have started.
+- Every option needs a reason after `::`, or the question an explanation after `>`. The right answer should not stand out by its length: in built-in courses a test fails if it
   is the longest option in 45% or more of the single-choice questions.
 
 ### Arabic
@@ -123,6 +141,15 @@ Write Arabic as `{{كِتَابٌ}}`, fully vowelled. The transliteration is wor
 | `:::conj Title` | `person`, `form`, `meaning` |
 
 Columns are separated by `|`, and each block ends with `:::`.
+
+Start an `:::ex` row with `m:`, `f:` or `n:` to say who speaks (a man, a woman, a second man). With two speakers the block becomes a conversation
+with **Play all** and role play. `scripture: yes` in the front matter keeps a lesson's texts from being voiced or used in speaking exercises:
+a synthetic voice should not recite the Qur'an.
+
+### Recordings
+
+Listen buttons play a recording where there is one and the device's own Arabic voice where there is not. Listening exercises are made only from recordings.
+A new or edited sentence has none until `node scripts/adult-audio.mjs --record` is run; without `--record` it lists what is missing.
 
 ## Checks
 

@@ -31,6 +31,14 @@ The last line is the one that is forgotten. Someone built what you are replacing
 "What would make this a success **for you**?" and "What should I be careful about?" The second question gets the better answers.
 :::
 
+:::check
+? single: Whom do most maps of stakeholders forget?
+- [ ] The sponsor who pays for the project
+- [x] The author of the present solution
+- [ ] The users
+> The quiet opponent often knows most, and has most to lose.
+:::
+
 ## Bad news
 
 Something will go wrong: the extract stops, the model is worse than expected, the date will slip. The rule is **early, complete, with options**.
@@ -59,6 +67,20 @@ The decision returns to the person who owns the priorities, and the price is vis
 
 :::pitfall The corridor yes
 A friendly "sure, that should be easy" beside the coffee machine is a commitment in the ears of the other person. Practise the sentence: "Interesting. Let me look at what it would push back, and I will tell you tomorrow."
+:::
+
+:::check
+? single: The manager asks in the corridor: "Could it also print labels?" What do you say?
+- [ ] "No, that is not in the contract that we signed in March."
+- [x] "Yes, and it would move this other thing."
+- [ ] "Yes, no problem."
+> Make the price visible and give the decision back to whoever owns the priorities.
+
+? single: Bad news: what comes first?
+- [ ] The name of whoever caused it
+- [x] What has happened, without cushioning
+- [ ] Everything that is going well so far, to soften the blow
+> Then what it means, what you know, the options, and when they will hear from you again.
 :::
 
 ## When users and managers want opposite things

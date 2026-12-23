@@ -49,6 +49,15 @@ describe("course files", () => {
     expect(l.cards).toHaveLength(2);
     expect(l.questions.map((q) => q.type)).toEqual(["single", "type", "match", "order"]);
   });
+  it("reads mini quizzes, speakers and texts that are not to be voiced", () => {
+    const file = good.replace("@quiz", ":::ex Talk\nf: بَيْتٌ | A house\nm: كِتَابٌ | A book\n:::\n\n:::check\n? single: Which?\n- [x] house\n- [ ] book\n> Because.\n:::\n\n@quiz");
+    const { course, problems } = parseCourse(manifest, { one: file });
+    expect(problems).toEqual([]);
+    const l = course!.lessons.one!;
+    expect(l.stops.some((s) => s.after === l.blocks.length - 1 && s.questions.includes("c1"))).toBe(true);
+    expect(l.drills[0]).toMatchObject({ id: "c1", type: "single" });
+    expect(l.blocks.at(-1)).toMatchObject({ type: "examples", items: [{ arabic: { who: "f" } }, { arabic: { who: "m" } }] });
+  });
   it("reports missing vowels and bad questions with a line number", () => {
     const { problems } = parseCourse(manifest, { one: "---\ntitle: T\n---\n{{كتاب}}\n@quiz\n? single: x\n- [ ] a\n- [ ] b\n" });
     expect(problems.some((p) => p.message.includes("vowel") && p.line === 4)).toBe(true);

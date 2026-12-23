@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Answer } from "@lms/schema/adult";
 import { api } from "../api";
 import { useKeys, useSession } from "./context";
+import { play } from "./audio";
 import { Ar, Rich, hasArabic } from "./Text";
 import type { Checked, LessonView, PublicQuestion } from "./types";
-import { Btn, BtnLink, Kbd, Track, lessonPath, plural } from "./ui";
+import { Btn, BtnLink, Icon, Kbd, Track, lessonPath, plural } from "./ui";
 
 const KEYS = ["ضصثقفغعهخحجد", "شسيبلاتنمكطذ", "ئءؤرىةوزظأإآ"].map((r) => [...r]);
 
@@ -17,7 +18,7 @@ export function ArabicKeyboard({ onKey, onBack }: { onKey: (k: string) => void; 
   );
 }
 
-const filled = (q: PublicQuestion, a: Answer) =>
+export const filled = (q: PublicQuestion, a: Answer) =>
   q.type === "match" ? Array.isArray(a) && a.filter(Boolean).length === q.left!.length : Array.isArray(a) ? a.length > 0 : !!a?.trim();
 
 /** One question. Once `result` is set it is locked and shows which options were right and why. */
@@ -38,10 +39,12 @@ export function QuestionView({ q, answer, onAnswer, result }: { q: PublicQuestio
     <div className="sx-question">
       {q.context && <div className="sx-context"><Rich text={q.context} /></div>}
       <h3 className="prompt"><Rich text={q.prompt} /></h3>
+      {q.audio && <div className="sx-hear"><button type="button" className="big" aria-label="Play" onClick={() => void play(q.audio!)}><Icon name="listening" size={34} /></button><Btn kind="quiet" onClick={() => void play(q.audio!, true)}>Slowly</Btn></div>}
+      {q.show && <p className="show"><Ar keep>{q.show}</Ar></p>}
       {q.type === "multi" && !result && <p className="soft">Choose every correct answer.</p>}
 
       {q.options && (
-        <div className="sx-options" role={q.type === "single" ? "radiogroup" : "group"} aria-label="Answers">
+        <div className={"sx-options" + (q.options.every((o) => /^\{\{[^}]*\}\}$/.test(o)) ? " arabic" : "")} role={q.type === "single" ? "radiogroup" : "group"} aria-label="Answers">
           {q.options.map((o, i) => {
             const chosen = list.includes(o);
             const info = result?.options?.find((x) => x.text === o);
@@ -112,8 +115,8 @@ function Order({ q, list, onAnswer, result }: { q: PublicQuestion; list: string[
   );
 }
 
-type Result = { results: Checked[]; correct: number; total: number; percent: number; passed: boolean; passPercent: number };
-type Draft = { mode: "full" | "missed"; answers: Record<string, Answer>; checked: Record<string, Checked>; at: number };
+type Result = { grade: number | null; practice: { right: number; total: number }; results: Checked[]; correct: number; total: number; percent: number; passed: boolean; passPercent: number };
+type Draft = { mode: "full" | "missed"; answers: Record<string, Answer>; checked: Record<string, Checked>; at: number; began?: number };
 
 /** The whole assessment: one question at a time with instant feedback, then a summary with "Retry missed questions". */
 export function Quiz({ view, onDone }: { view: LessonView; onDone: () => void }) {
@@ -133,7 +136,7 @@ export function Quiz({ view, onDone }: { view: LessonView; onDone: () => void })
   }, [draft, key]);
 
   const questions = useMemo(() => (draft?.mode === "missed" ? view.questions.filter((q) => missed.includes(q.id)) : view.questions), [draft?.mode, view.questions, missed]);
-  const start = (mode: Draft["mode"]) => { setResult(null); setError(""); setDraft({ mode, answers: {}, checked: {}, at: 0 }); };
+  const start = (mode: Draft["mode"]) => { setResult(null); setError(""); setDraft({ mode, answers: {}, checked: {}, at: 0, began: Date.now() }); };
 
   const q = draft ? questions[draft.at] : undefined;
   const checked = q && draft ? draft.checked[q.id] : undefined;
@@ -155,7 +158,7 @@ export function Quiz({ view, onDone }: { view: LessonView; onDone: () => void })
     if (draft.at < questions.length - 1) { setDraft({ ...draft, at: draft.at + 1 }); return; }
     setBusy(true);
     try {
-      const r = await api<Result>(`${base}/quiz`, { body: { mode: draft.mode, answers: draft.answers } });
+      const r = await api<Result>(`${base}/quiz`, { body: { mode: draft.mode, answers: draft.answers, seconds: draft.began ? Math.min(3600, (Date.now() - draft.began) / 1000) : 0 } });
       const wrong = new Set(r.results.filter((x) => !x.correct).map((x) => x.id));
       const right = new Set(r.results.filter((x) => x.correct).map((x) => x.id));
       setMissed([...new Set([...missed.filter((id) => !right.has(id)), ...wrong])]);
@@ -174,6 +177,7 @@ export function Quiz({ view, onDone }: { view: LessonView; onDone: () => void })
         <p className="score">{result.percent}<small>%</small></p>
         <h2>{result.passed ? "Passed" : missed.length === 0 ? "Every missed question corrected" : `${result.correct} of ${result.total} correct`}</h2>
         <p className="soft">{result.passed ? `${result.correct} of ${result.total} correct. This lesson is complete and its flashcards are in your review queue.` : missed.length === 0 ? `Take the full quiz again to pass at ${result.passPercent}%.` : `You need ${result.passPercent}% on the full quiz to complete this lesson.`}</p>
+        {result.practice.total > 0 && view.questions.length === result.total && result.grade !== null && <p className="soft">Lesson grade so far: <b>{result.grade}%</b>, with {result.practice.right} of {result.practice.total} mini quiz answers right.</p>}
         <div className="sx-row">
           {missed.length > 0 && <Btn kind={result.passed ? undefined : "primary"} onClick={() => start("missed")}>Retry {plural(missed.length, "missed question")}</Btn>}
           {result.passed && view.next && <BtnLink kind="primary" to={lessonPath(view.course.slug, view.next.id)}>Next: {view.next.title}</BtnLink>}

@@ -41,6 +41,14 @@ The coordinator:
 A subagent begins **empty**. It does not know the user's question, the history, or what others have found. Whatever it needs must be in its task. This is the most frequent mistake and the most frequent exam question.
 :::
 
+:::check
+? single: What does a subagent know about the conversation so far?
+- [ ] The last few messages before it was started
+- [x] Only what its task says
+- [ ] Everything
+> Nothing is inherited. The coordinator must pass on the context.
+:::
+
 ## A good task for a subagent
 
 Bad: "Research the point from before in more detail."
@@ -97,6 +105,20 @@ The classic failure: a report on "the effect of AI on creative professions" cove
 
 :::pitfall Blaming the last in line
 If the report has gaps, people look first at the agent that wrote it, then at the search. Look at the **division of work** first. If each subagent did what it was told and something is missing anyway, the coordinator is to blame.
+:::
+
+:::check
+? single: A report on creative professions covers only visual arts. Where is the fault?
+- [ ] In the subagent that wrote the last part of the report
+- [x] In how the work was divided
+- [ ] In the web search
+> Each subagent did its task well. The tasks had a gap.
+
+? single: How are subagents started in parallel?
+- [ ] With `fork_session`, once for each of the subagents
+- [ ] With one `Task` call for each answer
+- [x] With several `Task` calls in one answer
+> Calls in the same answer can run at the same time.
 :::
 
 ## The refining loop

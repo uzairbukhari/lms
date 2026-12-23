@@ -22,6 +22,15 @@ minutes: 35
 
 Do not choose by elegance. A CSV that arrives tomorrow beats a change stream that arrives in three months. Begin with the simplest pattern that supports the **decision**: Meridian's planners decide once a day, so a daily extract is sufficient for the first slice.
 
+:::check
+? match: Match the situation to the way out
+- IT allows nothing but files => scheduled file
+- Hourly data is enough, and you have access => query on a replica
+- You need deletions within minutes => change data capture
+- A modern SaaS product => API
+> Choose the simplest way that serves the decision, not the most elegant.
+:::
+
 ## The incremental trap
 
 A full copy each time is simple and robust. Keep it as long as size allows. When it no longer does, the usual approach is a **watermark**: fetch what has changed since the last run.
@@ -82,6 +91,20 @@ Every load should answer four questions automatically, and refuse to publish if 
 
 :::pitfall Silence looks like success
 The worst failure is an empty file that loads without an error. The job is green, the dashboard shows zero lorries, and a planner sends the crew home. **Zero rows is a failure until proven otherwise.**
+:::
+
+:::check
+? single: Today's load has 40 % fewer rows than the same day last week. What should the load do?
+- [ ] Fill the gap with the rows from last week
+- [x] Refuse to publish, and raise an alarm
+- [ ] Publish, since the data is valid
+> Silence looks like success. An implausible load must be loud.
+
+? single: `0041207` arrives as `41207`. What went wrong?
+- [ ] The character encoding of the old export
+- [x] Text was read as a number
+- [ ] The time zone
+> Identifiers are text, even when they consist only of digits.
 :::
 
 ## Four small traps with large bills

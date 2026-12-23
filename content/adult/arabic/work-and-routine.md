@@ -52,12 +52,12 @@ They are nouns in the accusative used as adverbs, as in {{شُكْرًا}}.
 ## Talking about your job
 
 :::ex Dialogue: what do you do?
-مَاذَا تَعْمَلِينَ؟ | What do you do?
-أَعْمَلُ مُدِيرَةَ مَشْرُوعٍ فِي شَرِكَةِ بَرْمَجِيَّاتٍ. | I work as a project manager in a software company.
-وَمَا هِيَ مَسْؤُولِيَّاتُكِ؟ | And what are your responsibilities?
-أَنَا مَسْؤُولَةٌ عَنْ فَرِيقٍ مِنْ ثَمَانِيَةِ أَشْخَاصٍ. | I am responsible for a team of eight people.
-هَلْ تُحِبِّينَ عَمَلَكِ؟ | Do you like your work?
-نَعَمْ، لَٰكِنَّ الِاجْتِمَاعَاتِ كَثِيرَةٌ جِدًّا! | Yes, but there are far too many meetings!
+m: مَاذَا تَعْمَلِينَ؟ | What do you do?
+f: أَعْمَلُ مُدِيرَةَ مَشْرُوعٍ فِي شَرِكَةِ بَرْمَجِيَّاتٍ. | I work as a project manager in a software company.
+m: وَمَا هِيَ مَسْؤُولِيَّاتُكِ؟ | And what are your responsibilities?
+f: أَنَا مَسْؤُولَةٌ عَنْ فَرِيقٍ مِنْ ثَمَانِيَةِ أَشْخَاصٍ. | I am responsible for a team of eight people.
+m: هَلْ تُحِبِّينَ عَمَلَكِ؟ | Do you like your work?
+f: نَعَمْ، لَٰكِنَّ الِاجْتِمَاعَاتِ كَثِيرَةٌ جِدًّا! | Yes, but there are far too many meetings!
 :::
 
 "I work **as** a manager" has no word for "as". The profession simply stands in the accusative: {{أَعْمَلُ مُهَنْدِسًا}}, {{تَعْمَلُ طَبِيبَةً}}.
@@ -67,11 +67,11 @@ After {{لَٰكِنَّ}}, a sister of {{إِنَّ}}, the topic is accusative.
 ## Arranging a meeting
 
 :::ex On the telephone
-أَلُو، صَبَاحَ الْخَيْرِ. هَلْ يُمْكِنُنِي أَنْ أَتَحَدَّثَ مَعَ السَّيِّدَةِ لَيْلَى؟ | Hello, good morning. May I speak with Ms Layla?
-هِيَ فِي اجْتِمَاعٍ الْآنَ. هَلْ تُرِيدُ أَنْ تَتْرُكَ رِسَالَةً؟ | She is in a meeting now. Would you like to leave a message?
-نَعَمْ، مِنْ فَضْلِكَ. أُرِيدُ أَنْ أُحَدِّدَ مَوْعِدًا مَعَهَا هَٰذَا الْأُسْبُوعَ. | Yes, please. I want to set an appointment with her this week.
-هَلْ يُنَاسِبُكَ يَوْمُ الْأَرْبِعَاءِ فِي الْعَاشِرَةِ؟ | Does Wednesday at ten suit you?
-مُمْتَازٌ، يُنَاسِبُنِي ذَٰلِكَ. شُكْرًا لَكَ. | Excellent, that suits me. Thank you.
+m: أَلُو، صَبَاحَ الْخَيْرِ. هَلْ يُمْكِنُنِي أَنْ أَتَحَدَّثَ مَعَ السَّيِّدَةِ لَيْلَى؟ | Hello, good morning. May I speak with Ms Layla?
+f: هِيَ فِي اجْتِمَاعٍ الْآنَ. هَلْ تُرِيدُ أَنْ تَتْرُكَ رِسَالَةً؟ | She is in a meeting now. Would you like to leave a message?
+m: نَعَمْ، مِنْ فَضْلِكَ. أُرِيدُ أَنْ أُحَدِّدَ مَوْعِدًا مَعَهَا هَٰذَا الْأُسْبُوعَ. | Yes, please. I want to set an appointment with her this week.
+f: هَلْ يُنَاسِبُكَ يَوْمُ الْأَرْبِعَاءِ فِي الْعَاشِرَةِ؟ | Does Wednesday at ten suit you?
+m: مُمْتَازٌ، يُنَاسِبُنِي ذَٰلِكَ. شُكْرًا لَكَ. | Excellent, that suits me. Thank you.
 :::
 
 {{يُنَاسِبُنِي}} "suits me" is built like {{يُعْجِبُنِي}}: the time is the subject, you are the object.

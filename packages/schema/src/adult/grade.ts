@@ -36,6 +36,8 @@ export function isCorrect(q: Question, answer: Answer): boolean {
       return list.length === q.pairs!.length && q.pairs!.every((p, i) => list[i] === p[1]);
     case "order":
       return list.join(" ") === q.words!.join(" ");
+    case "speak":
+      return false; // graded from the recording, see say.ts
   }
 }
 
@@ -47,6 +49,10 @@ export function publicQuestion(q: Question, pick: () => number = Math.random) {
     type: q.type,
     prompt: q.prompt,
     ...(q.context ? { context: q.context } : {}),
+    ...(q.skill ? { skill: q.skill } : {}),
+    ...(q.audio ? { audio: q.audio } : {}),
+    ...(q.show ? { show: q.show } : {}),
+    ...(q.type === "speak" ? { item: q.item, explanation: q.explanation } : {}),
     // Shows the on-screen Arabic keyboard.
     ...(q.answers && ARABIC_RANGE.test(q.answers[0]!) ? { arabic: true } : {}),
     ...(q.options ? { options: shuffle(q.options.map((o) => o.text)) } : {}),
@@ -64,6 +70,7 @@ export function solution(q: Question) {
     ...(q.pairs ? { pairs: q.pairs } : {}),
     ...(q.words ? { words: q.words } : {}),
     ...(q.explanation ? { explanation: q.explanation } : {}),
+    ...(q.item ? { item: q.item } : {}),
   };
 }
 export type Solution = ReturnType<typeof solution>;

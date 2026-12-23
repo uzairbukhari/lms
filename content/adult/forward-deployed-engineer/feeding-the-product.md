@@ -26,6 +26,14 @@ Forward deployed work pays off if **each engagement makes the next one cheaper**
 
 Abstracting after the first case is guessing. You would generalise exactly those things that happened to be special at this customer.
 
+:::check
+? single: You meet the same need at a second customer. What do you do?
+- [ ] Build a general platform for it
+- [ ] Ask the product team to stop until the design is finished
+- [x] Copy it, change it, note the difference
+> After the third case you know what stays constant. Before that you are guessing.
+:::
+
 ## Primitives, not applications
 
 At Meridian you built yard planning, at Northfield leak detection, at Sehat form reading. As applications they have nothing in common. Look one level deeper:
@@ -71,6 +79,20 @@ If after ten customers the third figure is still two engineers full time, you ha
 
 :::reveal Customer 1 needed 30 engineer-weeks to first use, customer 2 needed 26, customer 3 needed 31. What do you ask?
 Was customer 3 in a different industry, so the sequence tells us little? If not: what was built again? Compare the code of the three and mark what is the same. Perhaps the common part exists but nobody knew about it, and then what is missing is not a library but someone to look after it. Also ask what the 30 weeks consist of: if 12 are waiting for access, software will not help, but a better first week will.
+:::
+
+:::check
+? single: What should happen to engineer-weeks until first real use?
+- [x] They fall from customer to customer
+- [ ] They rise with quality
+- [ ] They stay level, because every customer is different
+> If they do not, you are selling people and not software.
+
+? single: Suggested move, suggested street: what do you extract for the product?
+- [ ] Both applications, with a switch for each customer
+- [x] The shared primitive beneath them
+- [ ] The better of the two screens
+> Customers ask for applications. The product grows out of the pieces that they share.
 :::
 
 ## When not to take on an engagement

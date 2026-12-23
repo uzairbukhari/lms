@@ -15,7 +15,7 @@ const SPEECH_NEURONS_PER_1K_CHARS: Record<string, number> = { "@cf/deepgram/aura
 
 export type UsageKind = "hint" | "explain" | "narration" | "define" | "listen";
 /** Speech to text is billed per second of audio (`characters` holds the seconds for these models). */
-const LISTEN_NEURONS_PER_SEC: Record<string, number> = { "@cf/openai/whisper-tiny-en": 8.2 / 60 };
+const LISTEN_NEURONS_PER_SEC: Record<string, number> = { "@cf/openai/whisper-tiny-en": 8.2 / 60, "@cf/openai/whisper-large-v3-turbo": 46.63 / 60 };
 
 export function neuronsFor(model: string, u: { inputTokens?: number; outputTokens?: number; characters?: number }): number {
   const listen = LISTEN_NEURONS_PER_SEC[model];

@@ -74,14 +74,14 @@ To agree: {{أَنْتَ عَلَى حَقٍّ}} "you are right", {{أُوَاف
 "I have a headache" uses {{عِنْدِي}}. "My … hurts" uses a verb whose subject is the body part, like {{يُعْجِبُنِي}}:
 
 :::ex Dialogue
-مَا الْمُشْكِلَةُ؟ | What is the problem?
-يُؤْلِمُنِي بَطْنِي، وَعِنْدِي حُمَّى خَفِيفَةٌ. | My stomach hurts, and I have a slight fever.
-مُنْذُ مَتَى؟ | Since when?
-مُنْذُ يَوْمَيْنِ. لَمْ آكُلْ شَيْئًا الْيَوْمَ. | For two days. I have not eaten anything today.
-هَلْ عِنْدَكِ حَسَاسِيَّةٌ مِنْ أَيِّ دَوَاءٍ؟ | Are you allergic to any medicine?
-نَعَمْ، مِنَ الْبِنْسِلِينِ. | Yes, to penicillin.
-خُذِي هَٰذَا الدَّوَاءَ ثَلَاثَ مَرَّاتٍ فِي الْيَوْمِ بَعْدَ الْأَكْلِ، وَاشْرَبِي مَاءً كَثِيرًا. | Take this medicine three times a day after food, and drink plenty of water.
-شُكْرًا يَا دُكْتُورُ. | Thank you, doctor.
+m: مَا الْمُشْكِلَةُ؟ | What is the problem?
+f: يُؤْلِمُنِي بَطْنِي، وَعِنْدِي حُمَّى خَفِيفَةٌ. | My stomach hurts, and I have a slight fever.
+m: مُنْذُ مَتَى؟ | Since when?
+f: مُنْذُ يَوْمَيْنِ. لَمْ آكُلْ شَيْئًا الْيَوْمَ. | For two days. I have not eaten anything today.
+m: هَلْ عِنْدَكِ حَسَاسِيَّةٌ مِنْ أَيِّ دَوَاءٍ؟ | Are you allergic to any medicine?
+f: نَعَمْ، مِنَ الْبِنْسِلِينِ. | Yes, to penicillin.
+m: خُذِي هَٰذَا الدَّوَاءَ ثَلَاثَ مَرَّاتٍ فِي الْيَوْمِ بَعْدَ الْأَكْلِ، وَاشْرَبِي مَاءً كَثِيرًا. | Take this medicine three times a day after food, and drink plenty of water.
+f: شُكْرًا يَا دُكْتُورُ. | Thank you, doctor.
 :::
 
 Body parts that come in **pairs** are feminine: {{عَيْنٌ}} eye, {{يَدٌ}} hand, {{رِجْلٌ}} leg, {{أُذُنٌ}} ear. So {{تُؤْلِمُنِي عَيْنِي}}, but {{يُؤْلِمُنِي رَأْسِي}}.

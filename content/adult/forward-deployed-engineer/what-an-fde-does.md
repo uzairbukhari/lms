@@ -45,6 +45,21 @@ Traditional software fails when **features** are missing. AI and data platforms 
 
 Real teams blur these lines. What matters in an interview or on a project is that you can say **which hat you are wearing now**, because each implies a different definition of done.
 
+:::check
+? match: Who is measured by what?
+- Product engineer => one capability for many customers
+- Forward deployed engineer => many capabilities for one customer
+- Solutions architect => designs and reference implementations
+- Support engineer => restored service
+> The titles blur in real teams. The main output is what tells them apart.
+
+? single: Someone gives excellent advice on site but never ships code there. Is that forward deployed work?
+- [x] No, it leaves out production software
+- [ ] Yes, being on site is what counts
+- [ ] Yes, provided that the customer is satisfied with the advice
+> Presence and advice are not enough. The job is software that runs in the customer's environment.
+:::
+
 ## A day, honestly
 
 You are deployed at **Meridian Ports**, a fictional operator with container terminals in Karachi and Felixstowe. It will accompany this whole course. A Tuesday might look like this:
@@ -58,6 +73,14 @@ You are deployed at **Meridian Ports**, a fictional operator with container term
 
 :::pitfall The hero trap
 FDEs are often praised for saving the day single-handedly. A customer that depends on you personally is a failure that has not yet become visible. If only you can restart the pipeline, you have not delivered software, you have become part of it.
+:::
+
+:::check
+? single: Which habit describes the hero trap best?
+- [ ] You ask the customer's staff to do too much of the work
+- [ ] You refuse to help outside working hours
+- [x] You fix everything yourself, and nobody else can
+> Rescue work feels useful, but it makes the customer dependent on one person.
 :::
 
 ## Skills, in order of rarity

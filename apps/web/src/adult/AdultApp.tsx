@@ -17,6 +17,7 @@ import { api } from "../api";
 import { SessionCtx, useLoad, useSession } from "./context";
 import { Manage, ManageCourse } from "./Manage";
 import { CoursePage, Courses, Notebook, Review, SettingsPage, Today } from "./Pages";
+import { Practice, Progress } from "./Practice";
 import { Reader } from "./Reader";
 import type { AdultUser, Settings } from "./types";
 import { Btn, Icon, Kbd, PageState, lessonPath } from "./ui";
@@ -109,6 +110,8 @@ function Shell() {
           <Route index element={<Today />} />
           <Route path="courses" element={<Courses />} />
           <Route path="courses/:course" element={<CoursePage />} />
+          <Route path="courses/:course/practice" element={<Practice />} />
+          <Route path="courses/:course/progress" element={<Progress />} />
           <Route path="courses/:course/:lesson" element={<Reader />} />
           <Route path="review" element={<Review />} />
           <Route path="notebook" element={<Notebook />} />

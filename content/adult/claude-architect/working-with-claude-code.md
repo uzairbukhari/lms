@@ -29,6 +29,14 @@ The **Explore** subagent carries out extensive searches in its own context and r
 "Rename this function in 45 files" is large, but not a decision. "Add caching" can be three lines and still have five sensible designs. Plan when there is **something to decide**.
 :::
 
+:::check
+? single: A library must be migrated in 45 files. How do you begin?
+- [ ] With 45 separate sessions, one for each of the files
+- [ ] Directly, and plan if it becomes complicated
+- [x] In plan mode
+> The complexity is already stated in the task.
+:::
+
 ## Four ways to steer
 
 **1. Show examples.** If a description in words is interpreted differently each time, two or three pairs of input and output achieve more than a further paragraph.
@@ -57,6 +65,14 @@ Concrete cases: "`{name: null}` → `{"name": null}`; `{name: ""}` → `{"name":
 If **Edit** fails because the text occurs several times: include more surroundings, or, if that does not work, Read and then Write the file in full.
 
 **Build understanding gradually**: Grep for entry points, Read those, follow the imports, Grep again. Do not read all the files in advance. If a function is exported under several names by wrapper modules, first find **all** the names, then search for each of them.
+
+:::check
+? match: Which tool?
+- Find every call of a function => Grep
+- Find all files named `*.test.tsx` => Glob
+- Replace a unique passage => Edit
+> Grep looks inside files, Glob looks at their names.
+:::
 
 ## Long sessions
 

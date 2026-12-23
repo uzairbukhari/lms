@@ -81,13 +81,29 @@ async function quiz(page, lesson, rightFor, shot) {
   return { kinds: [...kinds], bad, score: await page.locator(".score").innerText() };
 }
 
+/** Waits until the lesson has been cut into slides, and says how many there are. */
+async function ready(page) {
+  await page.waitForFunction(() => /\d/.test(document.querySelector(".sx-turn .count")?.textContent ?? ""), null, { timeout: 15000 });
+  // Typefaces change the measurements, so the slides are cut again once they have arrived.
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(150);
+  return Number((await page.locator(".sx-turn .count").innerText()).split("/")[1]);
+}
+/** Turns slides from the first until something matching the selector is on the screen. */
+async function turnTo(page, sel) {
+  await page.keyboard.press("Home");
+  await page.waitForTimeout(50);
+  for (let i = 0; i < 60 && !(await page.locator(sel).count()); i++) { await page.keyboard.press("ArrowRight"); await page.waitForTimeout(30); }
+  if (!(await page.locator(sel).count())) throw new Error(`No slide has ${sel}`);
+}
+
 (async () => {
   const shots = process.env.E2E_SHOTS;
   if (shots) fs.mkdirSync(shots, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
   const errors = [];
   const open = async () => {
-    const cx = await browser.newContext({ viewport: { width: 1440, height: 960 }, reducedMotion: "reduce" });
+    const cx = await browser.newContext({ viewport: { width: 1440, height: 960 }, reducedMotion: "reduce", permissions: ["microphone"] });
     const page = await cx.newPage();
     page.on("pageerror", (e) => errors.push(e.message));
     return page;
@@ -133,59 +149,82 @@ async function quiz(page, lesson, rightFor, shot) {
   ok("the child's own site still opens", (await child.locator(".sx-root").count()) === 0 && !(await child.evaluate(() => document.documentElement.dataset.portal)));
   ok("learner two may not manage courses", (await json(two, "/api/adult/manage/courses")).status === 403);
 
-  // Every lesson of every course renders, for both directions of text
+  // Every slide of every lesson, on a desktop and a phone, in four windows at once
   await json(two, "/api/adult/me/settings", "PATCH", { unlockAll: true });
-  const wide = [], broken = [], rtl = [];
-  let pages = 0;
-  for (const slug of ["arabic", "forward-deployed-engineer", "claude-architect"]) {
-    for (const id of Object.keys(course(slug).lessons)) {
-      for (const width of [1440, 390]) {
-        await two.setViewportSize({ width, height: 900 });
-        await two.goto(`${B}/adult/courses/${slug}/${id}`);
-        await two.waitForSelector(".sx-article h1", { timeout: 15000 }).catch(() => broken.push(id));
-        pages++;
-        const r = await two.evaluate(() => ({
-          over: document.documentElement.scrollWidth - innerWidth,
-          raw: (() => {
-            const copy = document.querySelector(".sx-page").cloneNode(true);
-            copy.querySelectorAll("pre, code").forEach((e) => e.remove());
-            return copy.textContent.match(/.{0,20}(\{\{|\}\}|:::|\*|undefined|\[object).{0,20}/)?.[0];
-          })(),
-          ltr: [...document.querySelectorAll(".sx-ar")].filter((e) => getComputedStyle(e).direction !== "rtl").length,
-          font: [...document.querySelectorAll(".sx-ar")].filter((e) => !getComputedStyle(e).fontFamily.includes("Scheherazade")).length,
-          small: [...document.querySelectorAll(".sx-ar")].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 17).length,
-          clipped: [...document.querySelectorAll(".sx-breakdown li, .sx-letter, .sx-example")].filter((e) => e.scrollWidth > e.clientWidth + 1).length,
-        }));
-        if (r.over > 0 || r.clipped) wide.push([id, width, r.over, r.clipped]);
-        if (r.raw) broken.push([id, r.raw]);
-        if (r.ltr || r.font || r.small) rtl.push([id, r]);
+  const wide = [], tall = [], broken = [], rtl = [], noQuiz = [];
+  let slides = 0;
+  const all = ["arabic", "forward-deployed-engineer", "claude-architect"].flatMap((slug) => Object.values(course(slug).lessons).flatMap((l) => [1440, 390].map((width) => ({ slug, l, width }))));
+  const storageState = await two.context().storageState();
+  await Promise.all([0, 1, 2, 3].map(async () => {
+    // A window of its own for each: the browser slows down tabs that are out of sight.
+    const cx = await browser.newContext({ storageState, reducedMotion: "reduce" });
+    const tab = await cx.newPage();
+    tab.on("pageerror", (e) => errors.push(e.message));
+    // Lessons reopen where they were left, and here each one starts at its first slide.
+    await tab.addInitScript(() => localStorage.clear());
+    await tab.route("**/*.mp3", (r) => r.abort());
+    for (let job = all.pop(); job; job = all.pop()) {
+      const { slug, l, width } = job;
+      await tab.setViewportSize({ width, height: 900 });
+      await tab.goto(`${B}/adult/courses/${slug}/${l.id}`);
+      const total = await ready(tab).catch(() => 0);
+      if (!total) { broken.push(l.id); continue; }
+      let quizzes = 0;
+      for (let i = 1; i <= total; i++) {
+        slides++;
+        const r = await tab.evaluate(() => {
+          const slide = document.querySelector("main.sx-slide"), copy = slide.cloneNode(true);
+          copy.querySelectorAll("pre, code").forEach((e) => e.remove());
+          const ar = [...slide.querySelectorAll(".sx-ar")];
+          return {
+            mini: slide.classList.contains("mini"), quiz: slide.classList.contains("quiz"),
+            over: Math.max(document.documentElement.scrollWidth - innerWidth, slide.scrollWidth - slide.clientWidth), down: slide.scrollHeight - slide.clientHeight,
+            raw: copy.textContent.match(/.{0,20}(\{\{|\}\}|:::|\*|undefined|\[object).{0,20}/)?.[0],
+            ltr: ar.filter((e) => getComputedStyle(e).direction !== "rtl").length,
+            font: ar.filter((e) => !getComputedStyle(e).fontFamily.includes("Scheherazade")).length,
+            small: ar.filter((e) => parseFloat(getComputedStyle(e).fontSize) < 17).length,
+            // Two single letters side by side in separate pieces would read backwards.
+            backwards: ar.filter((e) => /^\S$/.test(e.textContent.replace(/[\u064B-\u0652]/g, "")) && e.nextSibling?.nodeType === 3 && e.nextSibling.textContent === " " && /^\S$/.test((e.nextElementSibling?.textContent ?? "").replace(/[\u064B-\u0652]/g, ""))).length,
+            clipped: [...slide.querySelectorAll(".sx-breakdown li, .sx-letter, .sx-example")].filter((e) => e.scrollWidth > e.clientWidth + 1).length,
+          };
+        });
+        if (r.mini) quizzes++;
+        if (r.over > 0 || r.clipped) wide.push([l.id, width, i, r.over, r.clipped]);
+        if (r.down > 1 && !r.quiz) tall.push([l.id, width, i, r.down]);
+        if (r.raw) broken.push([l.id, i, r.raw]);
+        if (r.ltr || r.font || r.small || r.backwards) rtl.push([l.id, i, r]);
+        if (i < total) { await tab.keyboard.press("ArrowRight"); await tab.waitForFunction((n) => document.querySelector(".sx-turn .count").textContent.startsWith(`${n} `), i + 1, { timeout: 5000 }).catch(() => { throw new Error(`${l.id} at ${width} does not turn from slide ${i} of ${total}`); }); }
       }
+      if (quizzes !== l.stops.length) noQuiz.push([l.id, width, quizzes, l.stops.length]);
     }
-  }
-  ok(`all lessons render without leftover markup (${pages} page loads)`, broken.length === 0, broken);
-  ok("no lesson is wider than the screen at 1440 or 390 pixels", wide.length === 0, wide);
+    await cx.close();
+  }));
+  ok(`all lessons render without leftover markup (${slides} slides)`, slides > 2000 && broken.length === 0, broken);
+  ok("no slide is wider than the screen at 1440 or 390 pixels", wide.length === 0, wide);
+  ok("every slide fits a desktop screen, and all but a few fit a phone", tall.every((t) => t[1] === 390) && tall.length <= 12, tall);
+  ok("every mini quiz of every lesson is there", noQuiz.length === 0, noQuiz);
   ok("all Arabic is right to left, in the Arabic typeface, and at least 17px", rtl.length === 0, rtl);
   await two.setViewportSize({ width: 1440, height: 960 });
   await two.goto(`${B}/adult/courses/arabic/idafa`);
-  await two.waitForSelector(".sx-article h1");
-  await two.evaluate(() => document.fonts.ready);
+  await ready(two);
   ok("the Arabic typeface is really loaded", await two.evaluate(() => document.fonts.check('30px "Scheherazade New"', "كتاب")));
   await json(two, "/api/adult/me/settings", "PATCH", { unlockAll: false });
 
   // Roadmap: stage 2 is closed until the checkpoint is passed
-  const go = (page, slug, id) => page.goto(`${B}/adult/courses/${slug}/${id}`).then(() => page.waitForTimeout(400));
+  const go = (page, slug, id) => page.goto(`${B}/adult/courses/${slug}/${id}`).then(() => ready(page));
   ok("stage 2 is locked at first", (await json(one, "/api/adult/courses/arabic/lessons/gender")).status === 403);
 
   // Quiz: half wrong, then retry the missed ones, then pass
   const first = arabic.lessons["how-the-script-works"];
   await go(one, "arabic", first.id);
+  await turnTo(one, ".sx-quiz.intro");
   await one.click(".sx-quiz.intro .primary");
   const r1 = await quiz(one, first, (i) => i % 2 === 0);
   ok("wrong and right answers are told apart, each with a reason", r1.bad.length === 0, r1.bad);
   const wrongs = Math.floor(first.questions.length / 2);
   ok("missed questions are offered again", (await one.locator(".sx-quiz.done .sx-btn", { hasText: "Retry" }).innerText()) === `Retry ${wrongs} missed questions`);
   if (shots) await one.screenshot({ path: `${shots}/quiz-result.png` });
-  await one.reload(); await one.waitForTimeout(500);
+  await one.reload(); await ready(one); await turnTo(one, ".sx-quiz");
   await one.locator(".sx-btn", { hasText: "Retry" }).click();
   ok("the retry holds only what was missed", (await one.locator(".sx-quiz .bar .soft").innerText()).endsWith(`1 / ${wrongs}`));
   const r2 = await quiz(one, first, () => true);
@@ -209,7 +248,7 @@ async function quiz(page, lesson, rightFor, shot) {
   await one.fill(".sx-notes", "Six letters never join: ا د ذ ر ز و");
   await one.waitForFunction(() => document.querySelector(".sx-panel [role=status]")?.textContent === "Saved" , null, { timeout: 5000 });
   await one.waitForTimeout(900);
-  await one.reload(); await one.waitForTimeout(500);
+  await one.reload(); await ready(one);
   await one.keyboard.press("m");
   ok("a note survives a reload", (await one.inputValue(".sx-notes")).startsWith("Six letters"));
   const d1 = (await json(one, "/api/adult/dashboard")).body, d2 = (await json(two, "/api/adult/dashboard")).body;
@@ -222,28 +261,67 @@ async function quiz(page, lesson, rightFor, shot) {
   // Reading controls
   const vowels = () => one.evaluate(() => /[\u064B-\u0652]/.test(document.querySelector(".sx-example .sx-ar").textContent));
   await one.keyboard.press("m");
+  await turnTo(one, ".sx-example");
   ok("vowel marks are shown at first", await vowels());
   await one.keyboard.press("h"); ok("h hides the vowel marks", !(await vowels()));
   await one.keyboard.press("h");
   await one.keyboard.press("t"); ok("t hides the transliteration", (await one.locator(".sx-tr").count()) === 0);
   await one.keyboard.press("t");
+  const lessonUrl = one.url();
   for (const theme of ["dark", "sepia", "light"]) {
     await json(one, "/api/adult/me/settings", "PATCH", { theme });
-    await one.reload(); await one.waitForSelector(".sx-article");
-    // Contrast of body text, muted text and transliteration against the page
-    const low = await one.evaluate(() => {
-      const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    // Contrast of all text on every slide, on the progress page and on the first page
+    const low = {};
+    const measure = async () => Object.assign(low, await one.evaluate(() => {
+      // Mixed colours are reported as "color(srgb …)", so let the browser turn every colour into red, green and blue.
+      const pen = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+      const seen = {}, rgb = (c) => { if (!seen[c]) { pen.clearRect(0, 0, 1, 1); pen.fillStyle = c; pen.fillRect(0, 0, 1, 1); seen[c] = pen.getImageData(0, 0, 1, 1).data.slice(0, 3); } return seen[c]; };
+      const lum = (c) => { const [r, g, b] = [...rgb(c)].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
       const bgOf = (e) => { for (; e; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (!/, 0\)|transparent/.test(b)) return b; } return getComputedStyle(document.documentElement).backgroundColor; };
       const out = {};
       for (const e of document.querySelectorAll(".sx-root p, .sx-root .sx-tr, .sx-root small, .sx-root h4, .sx-root .sx-ar, .sx-root .sound, .sx-root a, .sx-root button")) {
-        if (!e.textContent.trim() || !e.offsetParent) continue;
+        if (!e.textContent.trim() || !e.offsetParent || e.disabled || e.closest(".sx-slide.title")) continue;
         const a = lum(getComputedStyle(e).color), b = lum(bgOf(e)), k = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-        if (k < 4.5) out[`${e.tagName}.${e.className}`] = Math.round(k * 10) / 10;
+        if (k < 4.5) out[`${e.tagName}.${e.className} "${e.textContent.trim().slice(0, 24)}"`] = Math.round(k * 10) / 10;
       }
       return out;
-    });
+    }));
+    await one.goto(lessonUrl); const total = await ready(one);
+    await one.keyboard.press("Home");
+    for (let i = 0; i < total; i++) { await measure(); await one.keyboard.press("ArrowRight"); await one.waitForTimeout(40); }
+    for (const p of ["/adult", "/adult/courses/arabic/progress", "/adult/courses/arabic/practice"]) { await one.goto(B + p); await one.waitForSelector(p === "/adult" ? ".sx-skills" : p.endsWith("progress") ? ".sx-matrix" : ".sx-drill"); await measure(); }
     ok(`${theme} theme: all text has a contrast of at least 4.5`, Object.keys(low).length === 0, low);
   }
+
+  // Mini quizzes, speaking and practice: marked, recorded, and shown on the progress page
+  const mini = arabic.lessons["dots-and-short-vowels"];
+  const progress = async (page) => (await json(page, "/api/adult/courses/arabic/progress")).body;
+  const before = (await progress(one)).answers, other = (await progress(two)).answers;
+  await go(one, "arabic", mini.id);
+  await turnTo(one, ".sx-drill");
+  let given = 0;
+  for (; await one.locator(".sx-drill").count(); given++) {
+    if (await one.locator(".sx-say").count()) {
+      await one.click(".sx-mic");
+      await one.waitForSelector(".sx-mic.on");
+      await one.waitForTimeout(900);
+      await one.click(".sx-mic");
+      // There is no speech recognition here, so the learner compares the two recordings.
+      await one.locator(".sx-btn", { hasText: "I said it well" }).click();
+    } else if (await one.locator(".sx-drill .sx-options").count()) await one.keyboard.press("1");
+    else if (await one.locator(".sx-drill .sx-input").count()) { await one.fill(".sx-drill .sx-input", "ا"); await one.keyboard.press("Enter"); }
+    else { for (const w of await one.locator(".sx-drill .bank button").all()) await w.click(); await one.locator(".sx-verdict .sx-btn").click(); }
+    await one.waitForSelector(".sx-verdict.right, .sx-verdict.wrong");
+    await one.locator(".sx-verdict .sx-btn").click();
+    await one.waitForTimeout(60);
+  }
+  ok("a mini quiz ends with a tally", given === mini.stops[0].questions.length && (await one.locator(".sx-mini.done .tally").innerText()).endsWith(`/ ${given}`), given);
+  const p1 = await progress(one);
+  ok("each answer is recorded once, for learner one only", p1.answers === before + given && (await progress(two)).answers === other, [before, given, p1.answers]);
+  ok("the answers fill the mastery grid", p1.stages[0].lessons.find((l) => l.id === mini.id).cells.some((x) => x?.answers > 0) && p1.stages[0].lessons.find((l) => l.id === mini.id).practice.tried === given);
+  await one.goto(`${B}/adult/courses/arabic/practice`);
+  await one.waitForSelector(".sx-drill");
+  ok("a practice session has ten exercises", (await one.locator(".sx-dots i").count()) === 10);
 
   // Review queue
   const cards = (await json(one, "/api/adult/review")).body;

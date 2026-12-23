@@ -48,6 +48,14 @@ In the penultimate case each repetition only raises the pressure until the model
 Store with each finding or extraction the **pattern** that triggered it, for example `detected_pattern: "date in letterhead"`. When people reject results, you can see which patterns are to blame, and improve these alone.
 :::
 
+:::check
+? single: When is a retry pointless?
+- [x] The information is not in the document
+- [ ] Two digits were exchanged, and so the sum does not match
+- [ ] The date has the wrong format
+> Repeating only adds pressure, until the model invents something.
+:::
+
 ## Batches
 
 The Message Batches API processes many requests asynchronously:
@@ -70,6 +78,19 @@ Do not plan with the usual, but with the promised duration. If a blocking step d
 :::
 
 **Failures in a batch**: find them by `custom_id`, and submit only those again, changed where necessary (for example divide documents that were too long). Test the prompt on a **small sample** before you send 40,000. An error in the prompt multiplies by 40,000.
+
+:::check
+? match: Batch or synchronous?
+- Check before a merge => synchronous, someone is waiting
+- 40,000 old contracts => batch, half the price
+> Ask who is waiting. A batch may take up to 24 hours.
+
+? single: What links a batch result to its request?
+- [x] The `custom_id`
+- [ ] The time at which the request was accepted
+- [ ] The order in the file
+> Results may come back in any order.
+:::
 
 ## Who reviews?
 

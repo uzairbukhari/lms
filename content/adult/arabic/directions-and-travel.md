@@ -64,12 +64,12 @@ cross! | اُعْبُرْ | to a woman {{اُعْبُرِي}}
 ## Dialogue 1: in the street
 
 :::ex Finding the museum
-لَوْ سَمَحْتِ، كَيْفَ أَصِلُ إِلَى الْمَتْحَفِ الْوَطَنِيِّ؟ | Excuse me, how do I get to the National Museum?
-هُوَ قَرِيبٌ. اِمْشِ فِي هَٰذَا الشَّارِعِ حَتَّى الْجِسْرِ. | It is near. Walk along this street as far as the bridge.
-وَبَعْدَ الْجِسْرِ؟ | And after the bridge?
-خُذِ الشَّارِعَ الثَّانِيَ إِلَى الْيَسَارِ. الْمَتْحَفُ أَمَامَ الْمَحَطَّةِ. | Take the second street on the left. The museum is opposite the station.
-كَمْ دَقِيقَةً يَسْتَغْرِقُ ذَٰلِكَ؟ | How many minutes does that take?
-عَشْرَ دَقَائِقَ تَقْرِيبًا. | About ten minutes.
+m: لَوْ سَمَحْتِ، كَيْفَ أَصِلُ إِلَى الْمَتْحَفِ الْوَطَنِيِّ؟ | Excuse me, how do I get to the National Museum?
+f: هُوَ قَرِيبٌ. اِمْشِ فِي هَٰذَا الشَّارِعِ حَتَّى الْجِسْرِ. | It is near. Walk along this street as far as the bridge.
+m: وَبَعْدَ الْجِسْرِ؟ | And after the bridge?
+f: خُذِ الشَّارِعَ الثَّانِيَ إِلَى الْيَسَارِ. الْمَتْحَفُ أَمَامَ الْمَحَطَّةِ. | Take the second street on the left. The museum is opposite the station.
+m: كَمْ دَقِيقَةً يَسْتَغْرِقُ ذَٰلِكَ؟ | How many minutes does that take?
+f: عَشْرَ دَقَائِقَ تَقْرِيبًا. | About ten minutes.
 :::
 
 {{يَسْتَغْرِقُ}} "takes (time)" is a long verb of the type *ista-*, which you will unpack in Stage 5. {{عَشْرَ}} is accusative, because "it takes" is understood. {{حَتَّى}} before a noun means "as far as" and takes the genitive.
@@ -100,14 +100,14 @@ A traveller's day in four verbs: {{رَكِبَ}} (get on), {{نَزَلَ}} (ge
 ## Dialogue 2: tickets and a room
 
 :::ex At the station and the hotel
-تَذْكِرَةٌ إِلَى الْإِسْكَنْدَرِيَّةِ مِنْ فَضْلِكَ. | A ticket to Alexandria, please.
-ذَهَابًا فَقَطْ أَمْ ذَهَابًا وَإِيَابًا؟ | One way only, or return?
-ذَهَابًا وَإِيَابًا. مَتَى يُغَادِرُ الْقِطَارُ التَّالِي؟ | Return. When does the next train leave?
-فِي السَّاعَةِ الثَّانِيَةِ وَالنِّصْفِ مِنَ الرَّصِيفِ الرَّابِعِ. | At half past two from platform four.
-مَسَاءَ الْخَيْرِ، حَجَزْتُ غُرْفَةً بِاسْمِ أَحْمَدَ. | Good evening, I have booked a room in the name of Ahmad.
-لِكَمْ لَيْلَةٍ؟ | For how many nights?
-لِثَلَاثِ لَيَالٍ. هَلِ الْفَطُورُ مَشْمُولٌ؟ | For three nights. Is breakfast included?
-نَعَمْ. جَوَازُ السَّفَرِ مِنْ فَضْلِكَ. | Yes. Your passport, please.
+m: تَذْكِرَةٌ إِلَى الْإِسْكَنْدَرِيَّةِ مِنْ فَضْلِكَ. | A ticket to Alexandria, please.
+n: ذَهَابًا فَقَطْ أَمْ ذَهَابًا وَإِيَابًا؟ | One way only, or return?
+m: ذَهَابًا وَإِيَابًا. مَتَى يُغَادِرُ الْقِطَارُ التَّالِي؟ | Return. When does the next train leave?
+n: فِي السَّاعَةِ الثَّانِيَةِ وَالنِّصْفِ مِنَ الرَّصِيفِ الرَّابِعِ. | At half past two from platform four.
+m: مَسَاءَ الْخَيْرِ، حَجَزْتُ غُرْفَةً بِاسْمِ أَحْمَدَ. | Good evening, I have booked a room in the name of Ahmad.
+n: لِكَمْ لَيْلَةٍ؟ | For how many nights?
+m: لِثَلَاثِ لَيَالٍ. هَلِ الْفَطُورُ مَشْمُولٌ؟ | For three nights. Is breakfast included?
+n: نَعَمْ. جَوَازُ السَّفَرِ مِنْ فَضْلِكَ. | Yes. Your passport, please.
 :::
 
 {{أَمْ}} is "or" in a question that offers a choice. In statements "or" is {{أَوْ}}. After a preposition {{كَمْ}} may take the genitive, as in {{لِكَمْ لَيْلَةٍ}}.

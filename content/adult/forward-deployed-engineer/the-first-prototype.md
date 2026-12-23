@@ -33,6 +33,14 @@ If you cannot name the question, you are not building a prototype but the first 
 
 Always begin on the lowest level that can answer the question. The list on paper took two hours and taught the team that planners reject any move whose reason they do not understand. In a finished application, that discovery would have cost six weeks.
 
+:::check
+? single: You want to know whether planners trust a list of moves at all. What do you build?
+- [ ] A clickable design
+- [x] A printed list of 20 moves
+- [ ] A thin slice with real data, a real screen and one block
+> Begin on the lowest level that can answer the question.
+:::
+
 ## What may be faked, and what may not
 
 **Fake without hesitation:** login, layout, speed, automation, error handling, all blocks except one.
@@ -59,6 +67,22 @@ Instead:
 
 :::key Behaviour over praise
 "Very nice!" is politeness. "Can I keep the list?" is demand. Record what people **do** and whether they **come back** without being asked.
+:::
+
+:::check
+? multi: What may you never fake in a prototype?
+- [ ] The speed
+- [x] The data
+- [x] The user
+- [ ] The login
+- [x] The result
+> Login, layout and speed may be pretended. Data, user and result carry the answer.
+
+? single: The planner hesitates at a button. What do you do?
+- [x] Stay silent and note it
+- [ ] Explain briefly what the button is meant for
+- [ ] Ask whether they like the design
+> Hesitation is the finding. Behaviour counts for more than praise.
 :::
 
 ## Building fast without building badly

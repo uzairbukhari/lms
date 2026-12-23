@@ -26,6 +26,13 @@ The one sentence to remember.
 What the mistake looks like, and what to do instead.
 :::
 
+:::check
+? single: Which case shows the main idea?
+- [x] The right case
+- [ ] A tempting case
+> One sentence on why.
+:::
+
 | Situation | What to do |
 |---|---|
 | A | First option |
@@ -87,6 +94,8 @@ Rules
 - "sequential" opens a stage only after the previous stage's checkpoint is passed at 70%.
 - End each stage with a lesson of kind: checkpoint (12 or more questions). End the course with one of kind: capstone.
 - Each lesson: 1,000 to 1,800 words of real teaching with worked examples, then 8 or more questions. No placeholders.
+- The app cuts each lesson into slides. Keep paragraphs short and put the point first.
+- Put two :::check blocks in each lesson, each after the part it asks about, with one or two quick questions.
 - Every option of a choice question carries its own reason after "::". Wrong options must be mistakes people really make.
 - In an Arabic course every Arabic word carries all its vowel marks. Never write transliteration: it is generated. Put ~ before a word that is unvowelled on purpose.
 

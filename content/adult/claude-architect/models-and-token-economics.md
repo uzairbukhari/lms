@@ -37,6 +37,14 @@ A **token** is a piece of a word. As a rough guide, 1,000 tokens are about 700 t
 Input over 8 turns: 8 × 6,000 for the fixed part = 48,000. The history before turn n is (n − 1) × 1,500, summed 1,500 × 28 = 42,000. Together 90,000 tokens × $4 per million = $0.36. Output 8 × 300 = 2,400 × $20 per million = $0.048. In total about **$0.41**. With 10,000 conversations a day, that is $4,100. Notice that input makes up 88 %, and most of it is **repetition**. That is what caching is for.
 :::
 
+:::check
+? single: Why does a long agent loop get expensive?
+- [x] Every turn sends the history again
+- [ ] The price for each token rises with every turn
+- [ ] Tools are billed separately
+> Input grows with each turn, so trimming results pays off many times over.
+:::
+
 ## Levers, in this order
 
 1. **Remove waste.** Tool results with 40 fields of which 5 are needed. Tools nobody calls.
@@ -77,6 +85,21 @@ A sensible way of working: begin with the **strongest** model to find out whethe
 
 :::pitfall The cascade as a reflex
 "First Haiku, and if uncertain Opus" sounds efficient. But you need a reliable sign of uncertainty (a model's own statement is not one), you pay twice for hard cases, and the two models share no cache. Measure the simple alternative first: one strong model at low effort.
+:::
+
+:::check
+? multi: Which levers save money without losing quality?
+- [x] Batches
+- [ ] Moving to a smaller model
+- [x] Prompt caching
+- [x] Removing waste from tool results
+> Effort and model choice trade quality, so they come later.
+
+? single: A cheap model is right in 82 % of cases, and a correction costs $1.50. What do you compare?
+- [x] The cost for each correct result
+- [ ] The number of tokens that each model needs for its answer
+- [ ] The price for a million tokens
+> The dearer model can make the whole process cheaper.
 :::
 
 ## Thinking

@@ -54,6 +54,15 @@ def lookup_orders(customer_id):
     return ok({"orders": [slim(r) for r in rows]})
 ```
 
+:::check
+? match: Which kind of error is it?
+- Service overloaded => transient
+- Order number with 4 digits => validation
+- Refund above the limit => business
+- No access to this account => permission
+> Only the first is worth repeating unchanged.
+:::
+
 ## Where is it handled?
 
 **Locally, if possible.** Short-term failures are repeated in the tool or in the subagent. The coordinator does not need to learn about each hiccup.
@@ -79,6 +88,20 @@ Two extremes are wrong, and popular as distractors in the exam:
 
 :::pitfall Raw technical errors
 A stack trace of 200 lines costs context and gives no guidance. It may also contain internal paths or secrets. Write it to your log with an ID, and give the model the sentence plus the ID.
+:::
+
+:::check
+? single: A search finds nothing. Is that an error?
+- [ ] Yes, but only when the user expected to find something
+- [x] No, it is a valid result
+- [ ] Yes, with `is_error: true`
+> Empty is not an error. Confusing the two causes needless retries or false conclusions.
+
+? single: A subagent gets a timeout that it cannot solve. What does it report?
+- [ ] Nothing, and the whole research run is stopped
+- [x] What it tried, and what it has
+- [ ] An empty list
+> Swallowing and aborting are the two popular distractors.
 :::
 
 ## Tone towards the customer
