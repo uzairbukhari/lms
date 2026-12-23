@@ -191,6 +191,46 @@ adminV3Routes.put("/courses/:id/builder", async (c) => {
   return c.json({ ok: true });
 });
 
+// ---- Which classes use which course (the course pages give or take a course without opening each class) ----
+// A class "has" a course if either table says so: class_courses (current) or course_assignments (classes set up before it).
+const USAGE = `SELECT course_id, class_id FROM class_courses
+   UNION SELECT course_id, class_id FROM course_assignments WHERE class_id IS NOT NULL`;
+
+adminV3Routes.get("/course-usage", async (c) => {
+  const { results } = await c.env.DB.prepare(
+    `SELECT u.course_id AS courseId, k.id AS classId, k.name FROM (${USAGE}) u JOIN classes k ON k.id = u.class_id WHERE k.is_active = 1 ORDER BY k.name COLLATE NOCASE`,
+  ).all();
+  return c.json({ usage: results });
+});
+
+/** Adds one course to the end of a class's list. The class's other courses and their rules are left alone. */
+adminV3Routes.post("/classes/:id/courses/:courseId", async (c) => {
+  const classId = c.req.param("id");
+  const courseId = c.req.param("courseId");
+  if (!can(c.get("admin").actor, "class.courses", { classId })) return fail(c, 403, "forbidden");
+  const db = c.env.DB;
+  if (!(await db.prepare("SELECT 1 FROM classes WHERE id = ?").bind(classId).first())) return fail(c, 404, "not_found");
+  if (!(await db.prepare("SELECT 1 FROM courses WHERE id = ?").bind(courseId).first())) return fail(c, 404, "not_found");
+  await db.batch([
+    db.prepare("INSERT OR IGNORE INTO class_courses (class_id, course_id, position) VALUES (?1, ?2, (SELECT COALESCE(MAX(position), -1) + 1 FROM class_courses WHERE class_id = ?1))").bind(classId, courseId),
+    db.prepare("INSERT INTO course_assignments (id, course_id, class_id) SELECT lower(hex(randomblob(16))), ?1, ?2 WHERE NOT EXISTS (SELECT 1 FROM course_assignments WHERE class_id = ?2 AND course_id = ?1)").bind(courseId, classId),
+  ]);
+  await audit(c, "class.course.add", classId, { courseId });
+  return c.json({ ok: true });
+});
+
+adminV3Routes.delete("/classes/:id/courses/:courseId", async (c) => {
+  const classId = c.req.param("id");
+  const courseId = c.req.param("courseId");
+  if (!can(c.get("admin").actor, "class.courses", { classId })) return fail(c, 403, "forbidden");
+  await c.env.DB.batch([
+    c.env.DB.prepare("DELETE FROM class_courses WHERE class_id = ? AND course_id = ?").bind(classId, courseId),
+    c.env.DB.prepare("DELETE FROM course_assignments WHERE class_id = ? AND course_id = ?").bind(classId, courseId),
+  ]);
+  await audit(c, "class.course.remove", classId, { courseId });
+  return c.json({ ok: true });
+});
+
 // ---- Class exams: cover -> blueprint -> generate (lock / swap) -> publish ----
 
 async function classCourseIds(db: D1Database, classId: string, only?: string[]): Promise<string[]> {
