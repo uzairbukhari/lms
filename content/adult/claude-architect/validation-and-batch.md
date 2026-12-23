@@ -93,14 +93,14 @@ Alarmed. Check ten by hand: is the period in the contract at all? If not, the lo
 
 @quiz
 ? single: What belongs in a good retry?
-- [ ] The same request again, hoping for better luck :: Sometimes works, teaches nothing.
+- [ ] The same request again, with a request to be more careful :: Sometimes works, teaches nothing.
 - [x] The document, the failed attempt and the specific errors :: So the model can correct in a targeted way.
 - [ ] Only the errors :: Without the document it can only guess.
 - [ ] A higher `max_tokens` :: Only in case of truncation.
 
 ? single: When is a retry pointless?
 - [ ] When the format is wrong :: It helps there.
-- [ ] When the sum does not match :: Often helps.
+- [ ] When the sum of the items does not match the total :: Often helps.
 - [x] When the information is not in the document :: Pressure produces invention.
 - [ ] When the attempt was slow :: Irrelevant.
 
@@ -125,7 +125,7 @@ Alarmed. Check ten by hand: is the period in the contract at all? If not, the lo
 - [ ] A model with a larger context window :: Space is not the problem.
 - [ ] Ask developers to submit smaller changes :: Shifts the burden.
 - [x] First review each file alone, then make a separate pass for the interplay :: Attention is no longer divided.
-- [ ] Run three times and report only what appears in all :: Suppresses real findings that appear only sometimes.
+- [ ] Run the review three times on everything and report only what appears in all of the runs :: Suppresses real findings that appear only sometimes.
 
 ? single: Why does an independent instance find more errors than the author?
 - [ ] It uses more tokens :: Not the reason.

@@ -96,7 +96,7 @@ Lost in the middle. Demand shorter, structured findings, place an overview of al
 
 @quiz
 ? single: After several summaries the agent gives approximate amounts. The best measure:
-- [ ] A larger context window :: Summaries remain lossy.
+- [ ] A larger context window, so that a summary only becomes necessary much later in the conversation :: Summaries remain lossy.
 - [x] Keep exact facts in a separate block that is sent with every request and never summarised :: Exactness is preserved.
 - [ ] Ask the customer again :: Annoying.
 - [ ] Never summarise :: Not possible in long conversations.
@@ -114,11 +114,11 @@ Lost in the middle. Demand shorter, structured findings, place an overview of al
 ? single: An order query returns 40 fields, five are needed. Where do you trim?
 - [x] In the tool or by a hook, before the result enters the history :: Saves in every later turn.
 - [ ] In the final answer :: Too late.
-- [ ] By asking the model to ignore the rest :: It still costs attention.
+- [ ] By asking the model in the system prompt to ignore the rest :: It still costs attention.
 - [ ] Not at all :: Dilution.
 
 ? single: A run of many hours crashes. How do you avoid starting again?
-- [ ] Repeat the entire history :: Expensive and perhaps outdated.
+- [ ] Resume the entire history of every agent, so that nothing which was said before the crash is missing :: Expensive and perhaps outdated.
 - [x] Each agent saves its state in a manifest, and the coordinator loads it and distributes the rest :: Structured recovery.
 - [ ] Buy a more stable server :: Reduces crashes, does not solve them.
 - [ ] Set `max_turns` higher :: No.

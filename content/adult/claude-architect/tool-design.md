@@ -94,7 +94,7 @@ In the description: purpose, required verified customer ID and order number, lim
 
 @quiz
 ? single: The agent often confuses `get_customer` and `lookup_order`, both with one-line descriptions. What is the most effective first step?
-- [ ] A classifier in front that chooses the tool :: Over-engineered before the cause is fixed.
+- [ ] A classifier in front that reads the question and leaves only the right tool visible to the model :: Over-engineered before the cause is fixed.
 - [ ] Merge the two into one tool :: Possible, but more effort, and it hides the problem.
 - [x] Extend the descriptions by inputs, examples, limits and "use the other one if …" :: Cause, small effort.
 - [ ] Eight examples in the system prompt :: Costs tokens in each request, and the reason remains.
@@ -115,7 +115,7 @@ In the description: purpose, required verified customer ID and order number, lim
 - [ ] Give it all search tools :: Too much for its role.
 - [x] Give it one narrow `verify_fact` tool and leave complicated cases with the coordinator :: Suited to frequency.
 - [ ] Forbid checking :: Quality suffers.
-- [ ] Collect all questions until the end :: Blocks when later parts depend on them.
+- [ ] Collect all the questions until the end and have them answered together by the search agent :: Blocks when later parts depend on them.
 
 ? type: Roughly how many tools per agent does the guide regard as reliable, rather than 18? Answer "4-5".
 = 4-5 | 4 to 5 | 4–5 | four to five | 5 | 4
@@ -125,7 +125,7 @@ In the description: purpose, required verified customer ID and order number, lim
 - [ ] In the prompt: "ignore the other fields" :: They still occupy context in each turn.
 - [x] In the tool, before the result enters the context :: Then they cost nothing and do not distract.
 - [ ] In the final answer :: Too late.
-- [ ] Nowhere, since one million tokens is enough :: Attention is scarce, not only space.
+- [ ] Nowhere, since one million tokens of context is enough :: Attention is scarce, not only space.
 
 ? single: `fetch_url` is used to load arbitrary pages, although only documents are meant. Better:
 - [ ] A sentence of warning in the prompt :: Probabilistic.

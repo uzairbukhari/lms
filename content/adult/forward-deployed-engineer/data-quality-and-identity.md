@@ -109,7 +109,7 @@ Give them a place to correct once: a small table of decisions ("these two are th
 - [ ] The driver's phone number, a mandatory field :: Mandatory fields without benefit attract placeholders.
 - [x] The container's weight, which is checked by the crane :: It has consequences for the person entering it.
 - [ ] A free-text comment :: Rarely filled in, hard to use.
-- [ ] The "reason for delay" chosen from a list of 40 :: People take the first entry.
+- [ ] The "reason for delay", which clerks choose from a list of 40 :: People take the first entry.
 
 ? type: 200 matches made, 190 of them correct. What is the precision? Give a decimal.
 = 0.95 | 95% | .95 | 95 %
@@ -120,13 +120,13 @@ Give them a place to correct once: a small table of decisions ("these two are th
 > 190 / 250 = 0.76.
 
 ? single: Why "block" before comparing?
-- [ ] To protect personal data :: A different matter.
+- [ ] To protect personal data, since not everyone may see each record :: A different matter.
 - [x] Because comparing every record with every other grows quadratically :: Blocks reduce 300 million pairs to a manageable number.
 - [ ] To improve precision :: It saves time and may cost some recall.
 - [ ] To sort the results :: No.
 
 ? single: What is the safest way to store a match?
-- [ ] Overwrite both records with a combined one :: Cannot be undone.
+- [ ] Overwrite both records with a combined one that holds the best values :: Cannot be undone.
 - [ ] Delete the older record :: Loses history.
 - [x] Keep both and store a link with score, rule and date :: Separation is then the deletion of a link.
 - [ ] Note it in the report :: Then only that report knows.
@@ -147,7 +147,7 @@ Give them a place to correct once: a small table of decisions ("these two are th
 - [ ] One of the two is incompetent :: More probably the cases are truly ambiguous.
 - [ ] The test set is worthless :: It is very informative.
 - [x] There is a natural limit to accuracy, and expectations should be set accordingly :: No system can be better than the definition of "correct".
-- [ ] The algorithm should decide instead :: On what basis?
+- [ ] The algorithm should decide instead, since it at least always gives the same answer :: On what basis?
 
 @cards
 Which fields are reliable? | Those with consequences for the person who enters them

@@ -86,7 +86,7 @@ The third. The enthusiasts confirm what you already know. The experienced planne
 ? single: What is a prototype?
 - [ ] An early version of the product :: That leads to building before questions are settled.
 - [x] The cheapest object that can answer a specific question :: No question, no prototype.
-- [ ] A presentation for the management :: That may be a side effect.
+- [ ] A presentation for the management with screens that look real :: That may be a side effect.
 - [ ] A test of the server :: No.
 
 ? order: Order from lowest to highest fidelity
@@ -108,13 +108,13 @@ The third. The enthusiasts confirm what you already know. The experienced planne
 
 ? single: Which remark is the strongest evidence of demand?
 - [ ] "Very nice work!" :: Politeness.
-- [ ] "My manager will love it." :: About somebody else.
+- [ ] "This is excellent, my manager will love it." :: About somebody else.
 - [x] "Can I keep the list for tomorrow?" :: Behaviour: they want to use it.
 - [ ] "It should be blue." :: Taste.
 
 ? single: The director wants all six planners on the prototype from Monday. The best answer is:
 - [ ] "Of course." :: You take on an operation that is not secured.
-- [ ] "No, it is only a prototype." :: Correct, but dampens the energy and offers nothing.
+- [ ] "No, it is only a prototype. We would have to build it again properly first, and nobody can say today how long that would take." :: Correct, but dampens the energy and offers nothing.
 - [x] "Two planners next week with me beside them, all six in three weeks, and here is what is needed until then." :: Keeps the momentum and names the border.
 - [ ] "I'll ask the IT department." :: You leave the answer to others.
 

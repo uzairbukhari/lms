@@ -107,7 +107,7 @@ Search for a natural key: the same visit, the same target, status open, created 
 > The further you get from the paths the vendor intended, the more checks you bypass.
 
 ? single: The connection fails after you have sent a work order. What do you know?
-- [ ] The order was not created :: It may have been.
+- [ ] The order was not created, so it must be sent again :: It may have been.
 - [ ] The order was created :: It may not have been.
 - [x] Nothing certain, so repeating must be safe :: That is why each intention has a stable key.
 - [ ] The system is down :: Perhaps only the answer was lost.
@@ -116,13 +116,13 @@ Search for a natural key: the same visit, the same target, status open, created 
 - [ ] Slow networks :: It tolerates them but is not for that.
 - [x] A crash between saving your decision and calling the other system :: Decision and task are stored in one transaction.
 - [ ] Too many emails :: Nothing to do with email.
-- [ ] Wrong data types :: No.
+- [ ] Wrong data types that the other system would refuse to accept :: No.
 
 ? single: Why must the idempotency key be built from the intention and not from the time of the attempt?
 - [x] Each repetition would otherwise get a new key and create a duplicate :: The key must be the same for all attempts.
 - [ ] Times are hard to read :: Unimportant.
 - [ ] Time zones could conflict :: A side issue.
-- [ ] The other system refuses numbers :: No.
+- [ ] The other system refuses numbers that it did not generate itself :: No.
 
 ? multi: Which risks does a direct INSERT into another system's tables carry?
 - [x] Bypassed validation :: The application's checks do not run.
@@ -134,10 +134,10 @@ Search for a natural key: the same visit, the same target, status open, created 
 - [ ] Automatic, with a log :: Irreversible and legally sensitive.
 - [ ] One click by the planner :: Not the planner's authority.
 - [x] Not carried out by your software :: Irreversible, and another authority's responsibility.
-- [ ] A second planner confirms :: Two people without authority do not make one with it.
+- [ ] A second planner confirms each one :: Two people without authority do not make one with it.
 
 ? single: After six weeks, planners have accepted all 1,900 suggestions of one type unchanged. What now?
-- [ ] Automate at once, as the evidence is clear :: The customer has to decide.
+- [ ] Automate at once, as the evidence is clear and each confirmation costs planners time :: The customer has to decide.
 - [x] Propose automation to the customer with these figures, and keep sampling :: Loosen control with evidence, not by assumption.
 - [ ] Keep the click for ever :: Unnecessary work makes people careless.
 - [ ] Remove the suggestions :: They work.

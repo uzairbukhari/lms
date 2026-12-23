@@ -102,7 +102,7 @@ The difference is one or two tasks out of 50, well within chance. Run each task 
 - [x] 20 to 50 from real use, above all real failures :: Enough for large differences, and it can grow.
 - [ ] At least 5,000 :: Delays the start by months.
 - [ ] One very good one :: Shows nothing about breadth.
-- [ ] None as long as nobody complains :: Complaints come late.
+- [ ] None as long as nobody complains, since evaluations only pay off later :: Complaints come late.
 
 ? type: A task succeeds with probability 0.8. How likely is it to succeed twice in a row? Give a decimal.
 = 0.64 | 64% | .64 | 64 %
@@ -131,7 +131,7 @@ The difference is one or two tasks out of 50, well within chance. Run each task 
 - [ ] A friendly tone :: No.
 
 ? single: 84 % before, 87 % after, 50 tasks, one run each. What do you conclude?
-- [ ] The new prompt is better :: One or two tasks may be chance.
+- [ ] The new prompt is better, since three points are a clear rise :: One or two tasks may be chance.
 - [ ] The new prompt is worse :: Nor that.
 - [x] Not enough evidence: more runs, comparison by case :: Before deciding.
 - [ ] Evaluations are useless :: They need sufficient repetition.

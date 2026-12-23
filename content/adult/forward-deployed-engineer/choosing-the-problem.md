@@ -92,7 +92,7 @@ Do not argue about the score. Ask what makes it 2 for feasibility: perhaps only 
 @quiz
 ? single: "We need a chatbot" is best treated as:
 - [ ] a requirement :: It is a solution whose problem is unknown.
-- [ ] a mistake to be corrected at once :: You do not yet know that it is wrong.
+- [ ] a mistake to be corrected at once with the right terminology :: You do not yet know that it is wrong.
 - [x] a compressed story to be unpacked by asking when it last hurt :: One concrete case reveals decision, user and cost.
 - [ ] a reason to decline :: Too early.
 
@@ -107,7 +107,7 @@ Do not argue about the score. Ask what makes it 2 for feasibility: perhaps only 
 > 4 × 3 × 5 = 60.
 
 ? single: Which filter question shows whether better information has any value?
-- [ ] How much data do you have? :: Volume says nothing about usefulness.
+- [ ] How much data do you have, and in which systems? :: Volume says nothing about usefulness.
 - [ ] Which tools do you use? :: Background.
 - [x] What would you have done differently with it? :: If "nothing", the information has no value.
 - [ ] Who approved the budget? :: Useful for politics, not for this.
@@ -120,7 +120,7 @@ Do not argue about the score. Ask what makes it 2 for feasibility: perhaps only 
 - [ ] When the tool is popular :: Popularity is not a saving.
 
 ? single: Your estimate says 550,800 pounds. You realise that crane drivers are paid regardless of moves. What now?
-- [ ] Keep the number, since nobody will ask :: The finance director will.
+- [ ] Keep the number, since the sponsor has already used it in a presentation :: The finance director will.
 - [x] Correct it to the part that is really saved and state the assumption :: A figure that survives questions builds trust.
 - [ ] Drop the estimate :: An honest smaller estimate is still useful.
 - [ ] Replace it with "significant savings" :: Vague claims convince nobody.

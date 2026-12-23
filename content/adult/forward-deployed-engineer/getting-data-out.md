@@ -103,13 +103,13 @@ The pattern is fine, the time is not. Ask for the same export to run a second ti
 
 @quiz
 ? single: Why can `WHERE upd_ts > :last_run_ts` lose rows?
-- [ ] The comparison should be `>=` :: That handles equality only. Late commits are still missed.
+- [ ] The comparison should be `>=`, which includes rows from the same second :: That handles equality only. Late commits are still missed.
 - [x] A row may carry an earlier timestamp but be committed after your run :: It becomes visible behind your watermark.
 - [ ] Timestamps are imprecise :: Precision is not the main problem.
 - [ ] Indexes are missing :: That costs time, not rows.
 
 ? single: What makes re-reading a row harmless?
-- [ ] A larger overlap :: This increases repetition.
+- [ ] A larger overlap between the runs :: This increases repetition.
 - [x] An upsert by a stable key :: Writing the same row twice leaves one row.
 - [ ] A faster network :: Unrelated.
 - [ ] Sorting by date :: Order does not remove duplicates.
@@ -121,7 +121,7 @@ The pattern is fine, the time is not. Ask for the same export to run a second ti
 ? single: Why save the watermark in the same transaction as the data?
 - [ ] It is faster :: Barely.
 - [x] So that a crash cannot leave the state ahead of the data, or behind it :: Both are saved or neither is.
-- [ ] Because the database demands it :: It does not.
+- [ ] Because the database demands that all writes of a program share one transaction :: It does not.
 - [ ] To save storage :: No.
 
 ? multi: How can you notice deletions in the source?
@@ -133,7 +133,7 @@ The pattern is fine, the time is not. Ask for the same export to run a second ti
 ? single: The job is green, but the file had 0 rows. What should have happened?
 - [ ] Nothing: an empty file is valid :: Technically valid, operationally dangerous.
 - [x] The load should have refused to publish and raised an alarm :: Zero rows is a failure until proven otherwise.
-- [ ] The table should have been emptied :: That would have made it worse.
+- [ ] The table should have been emptied so that nobody sees old rows :: That would have made it worse.
 - [ ] The job should retry forever :: Repeating does not help without an alarm.
 
 ? match: Match each situation to the extraction pattern
@@ -144,7 +144,7 @@ The pattern is fine, the time is not. Ask for the same export to run a second ti
 > Take the simplest pattern that serves the decision.
 
 ? single: In week 9 you find that a status code has been misinterpreted. What saves you?
-- [ ] A good data model :: The model contains the error.
+- [ ] A good data model, agreed with all departments in advance :: The model contains the error.
 - [x] The raw data, stored unchanged with its time of receipt :: You rebuild everything with the right rule.
 - [ ] The watermark :: It only points to the latest state.
 - [ ] A larger server :: No.

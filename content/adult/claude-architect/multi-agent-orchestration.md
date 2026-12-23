@@ -117,11 +117,11 @@ They are running one after another. Instruct the coordinator to make all four ca
 ? single: What does a subagent know when it starts?
 - [ ] The coordinator's entire history :: No, it begins empty.
 - [x] Only its own instructions and the task passed to it :: So everything necessary must be in it.
-- [ ] The results of the other subagents :: Only if the coordinator passes them on.
+- [ ] The results of the other subagents that ran before it :: Only if the coordinator passes them on.
 - [ ] The user's last message :: Only if it is passed on.
 
 ? single: A report on "renewable energy" only covers sun and wind. All subagents worked without error. Where do you look first?
-- [ ] At the search agent, which should have found more :: It did what it was told.
+- [ ] At the search agent, which should have extended its search to all the other sources of energy :: It did what it was told.
 - [ ] At the agent that wrote the report :: It had no material.
 - [x] At the coordinator's division: hydropower and geothermal were never commissioned :: Gaps arise in the plan.
 - [ ] At the context window :: No sign of this.
@@ -129,7 +129,7 @@ They are running one after another. Instruct the coordinator to make all four ca
 ? single: How do you make independent subagents run in parallel?
 - [ ] By asking them to hurry :: No.
 - [x] By having the coordinator make several `Task` calls in a single answer :: Then they run at the same time.
-- [ ] By giving them a common context :: Not possible, and not needed.
+- [ ] By giving them a common context, so that they notice each other's work and overlap :: Not possible, and not needed.
 - [ ] With the batch interface :: It is for something else and allows no tool loop.
 
 ? single: The coordinator never delegates, though subagents are defined. What do you check first?
@@ -146,7 +146,7 @@ They are running one after another. Instruct the coordinator to make all four ca
 - [x] Limits: what is not part of it :: Avoids overlap.
 
 ? single: Why does all communication run through the coordinator?
-- [ ] Subagents may not have a network :: They may.
+- [ ] Subagents have no network of their own, so they could not reach each other anyway :: They may.
 - [x] One place for observation, error handling and control of information :: The advantage of hub and spoke.
 - [ ] It is faster :: Rather slower than direct contact.
 - [ ] The API permits nothing else :: No.
@@ -159,7 +159,7 @@ They are running one after another. Instruct the coordinator to make all four ca
 > A fork takes the history with it, a subagent does not.
 
 ? single: Four subagents return prose. In the final report the sources are missing. What is the best measure?
-- [ ] Ask the final agent to look up sources again :: Expensive and unreliable.
+- [ ] Ask the final agent to look up a suitable source again for each statement in the finished report :: Expensive and unreliable.
 - [x] Require subagents to return claim, source, date and quote as separate fields, and pass these on :: Provenance is carried through the whole chain.
 - [ ] A larger context window :: The sources were not lost for lack of space.
 - [ ] Omit sources :: No.

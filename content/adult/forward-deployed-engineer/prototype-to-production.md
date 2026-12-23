@@ -105,7 +105,7 @@ You have agreed: above 40 % for two days means stop. Switch it off, as arranged,
 > Each step adds risk only after the previous one has produced evidence.
 
 ? single: What does shadow mode reveal that a replay cannot?
-- [ ] Whether the logic is correct on past data :: That is the replay.
+- [ ] Whether the logic of the suggestions is correct on past data :: That is the replay.
 - [x] Whether data arrives on time and the system bears the live load :: Live conditions without live consequences.
 - [ ] Whether users like the interface :: They do not see it.
 - [ ] Whether the contract is valid :: No.
@@ -114,7 +114,7 @@ You have agreed: above 40 % for two days means stop. Switch it off, as arranged,
 - [ ] Show suggestions as usual :: Confidently wrong.
 - [ ] Show an error page :: Planners are left with nothing.
 - [x] Say so, and show the plain list used before :: Honest degradation with a fallback.
-- [ ] Guess the missing bookings :: Inventing data destroys trust.
+- [ ] Estimate the missing bookings from last week's :: Inventing data destroys trust.
 
 ? multi: What makes a good release plan?
 - [x] A limited scope :: One block, one shift.
@@ -127,13 +127,13 @@ You have agreed: above 40 % for two days means stop. Switch it off, as arranged,
 - [ ] The tool saves 30 % :: Volume explains part of it.
 - [ ] The tool has no effect :: That does not follow either.
 - [x] You cannot separate the effects without a comparison, such as blocks not yet using it :: Staggered introduction provides just that.
-- [ ] Ships should be ignored :: They are the main factor.
+- [ ] Ships should be ignored, since the number of moves per container already takes their size into account :: They are the main factor.
 
 ? single: How do you test whether everything needed is in version control?
 - [ ] Read the repository carefully :: You will overlook what you know by heart.
 - [x] Let a customer engineer build a second copy from it without your help :: Every question they ask is a gap.
 - [ ] Count the files :: Says nothing.
-- [ ] Ask the team whether it is complete :: They believe it is.
+- [ ] Ask the team whether it is complete, and have each member sign it :: They believe it is.
 
 ? type: The agreed limit was "rejections above 40 % for 2 days". The figures are 46 % and 44 %. One word: what do you do?
 = stop | switch it off | turn it off | stop it

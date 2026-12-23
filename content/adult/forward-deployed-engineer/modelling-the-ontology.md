@@ -97,7 +97,7 @@ Who uses it, for which decision? Which definition does A have? Is "empty" the sa
 ? single: What does an ontology have that a classical data model lacks?
 - [ ] Tables :: Those belong to storage.
 - [x] Actions, with rules about who may do what :: So it can carry software and not only reports.
-- [ ] Primary keys :: Both have them.
+- [ ] Primary keys and foreign keys for every table :: Both have them.
 - [ ] Data types :: Both have them.
 
 ? match: Match each "thing" to its "occurrence"
@@ -114,7 +114,7 @@ Who uses it, for which decision? Which definition does A have? Is "empty" the sa
 - [ ] Use the average :: A number that corresponds to nothing.
 
 ? single: How should the first version of an ontology be bounded?
-- [ ] All systems, for completeness :: A model of everything without a user.
+- [ ] All tables of all source systems, for completeness :: A model of everything without a user.
 - [x] Four to eight objects derived from one decision :: Grow by one decision at a time.
 - [ ] One object per source table :: You would only rename the tables.
 - [ ] As many as fit on a poster :: Not a criterion.
@@ -123,13 +123,13 @@ Who uses it, for which decision? Which definition does A have? Is "empty" the sa
 - [ ] Events use less storage :: They use more.
 - [x] State can be calculated from events, but not the reverse :: The past cannot be recovered from the present.
 - [ ] Databases prefer events :: No.
-- [ ] Users ask only about the past :: They ask about both.
+- [ ] Users ask only about the past, never about the current state :: They ask about both.
 
 ? single: Your backtest with today's booking data gives superb results. In practice the tool disappoints. The likely cause:
 - [ ] Planners are sabotaging it :: Look for the simpler explanation first.
 - [x] Leakage: the test used information that was not known at the time of the decision :: Bookings were changed afterwards.
 - [ ] The computer is too slow :: Speed does not alter quality.
-- [ ] Too many objects in the ontology :: Unrelated.
+- [ ] Overfitting: there were too many objects and properties in the ontology for so few past ships :: Unrelated.
 
 ? multi: What does each property in the ontology need?
 - [x] A definition in one sentence :: If you need "or", there are two properties.

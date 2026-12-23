@@ -104,10 +104,10 @@ Validation asks whether it works *in the eyes of their users*. The answer is cur
 - [ ] The component that others depend on :: Building by dependency postpones the biggest risks.
 - [x] The assumption that would make everything else worthless if false :: Order by risk.
 - [ ] The part the team knows best :: Comfortable, but it teaches nothing.
-- [ ] The user interface, since it is visible :: Only if user acceptance is the greatest risk, and a sheet of paper may do.
+- [ ] The user interface, since it is visible and convinces the sponsor early on :: Only if user acceptance is the greatest risk, and a sheet of paper may do.
 
 ? single: Which is a usable kill criterion?
-- [ ] We stop if stakeholders lose interest :: Not observable, and without a date.
+- [ ] We stop if important stakeholders lose interest or if the results are not convincing enough overall :: Not observable, and without a date.
 - [ ] We stop if quality is insufficient :: "Insufficient" needs a number.
 - [x] If planners reject more than half of the suggestions in week 6, we stop and review the approach :: Observable, dated, with a consequence.
 - [ ] We never stop, we adapt :: Then the pilot never ends.
@@ -126,7 +126,7 @@ Validation asks whether it works *in the eyes of their users*. The answer is cur
 - [x] When we stop :: It protects both parties.
 
 ? single: The scoping phase should end with:
-- [ ] a signed specification of all features :: You do not know enough to write one.
+- [ ] a signed specification of all features and a fixed date for each :: You do not know enough to write one.
 - [ ] a finished data model :: That comes later, slice by slice.
 - [x] a named decision, a named owner and one real extract of data :: Problem, person and access proven.
 - [ ] a price for the full roll-out :: That depends on validation.
@@ -139,7 +139,7 @@ Validation asks whether it works *in the eyes of their users*. The answer is cur
 - [ ] The contract requires it :: Perhaps, but it is a poor reason.
 - [ ] It proves that we are working :: Results do that.
 - [x] It is read by people you never meet, and it leaves a record of what was known when :: Decisions about your project are often made in rooms you are not in.
-- [ ] It replaces meetings with users :: Nothing replaces those.
+- [ ] It replaces meetings with users, who can read there what has been decided for them :: Nothing replaces those.
 
 @cards
 Four phases of an engagement | Scoping, validation, delivery, exit

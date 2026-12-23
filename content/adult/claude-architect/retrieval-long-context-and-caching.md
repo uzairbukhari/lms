@@ -111,7 +111,7 @@ Leave out retrieval altogether: 180 pages are roughly 100,000 tokens. Load every
 > A change to the tools therefore invalidates everything after them.
 
 ? single: `cache_read_input_tokens` is always 0. The system prompt begins with "Today is 14 March, 10:42:17". What do you do?
-- [ ] Keep the cache for longer :: The text changes every second.
+- [ ] Keep the cache for longer, for example for one hour :: The text changes every second.
 - [x] Move the time into the last message, or leave it out :: The prefix becomes stable.
 - [ ] Set more breakpoints :: They all come after the change.
 - [ ] Use a larger model :: No.
@@ -121,7 +121,7 @@ Leave out retrieval altogether: 180 pages are roughly 100,000 tokens. Load every
 > 1.25 + 0.1 = 1.35, against 2.0 without a cache.
 
 ? single: A RAG system answers badly. What do you measure first?
-- [ ] The length of the answers :: A side issue.
+- [ ] The length of the answers compared with last month :: A side issue.
 - [x] Whether the right passage was among those found :: It separates a search problem from an answer problem.
 - [ ] The number of vectors :: No.
 - [ ] User satisfaction :: Important, but does not locate the fault.
@@ -130,7 +130,7 @@ Leave out retrieval altogether: 180 pages are roughly 100,000 tokens. Load every
 - [ ] The database cannot store it :: It can.
 - [x] Sentences lose their context: "It amounts to 30 days" says nothing by itself :: Split by meaning and add the origin.
 - [ ] 500 is an even number :: No.
-- [ ] Vectors need at least 1,000 characters :: No.
+- [ ] Vectors need at least 1,000 characters each before they can be compared with one another :: No.
 
 ? multi: What destroys the cache unnoticed?
 - [x] Tools in changing order :: They stand at the very front.

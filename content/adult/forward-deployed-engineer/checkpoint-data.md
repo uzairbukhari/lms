@@ -29,7 +29,7 @@ The fastest reaction is to type a list by hand. Do this for Rosa if she needs on
 @quiz
 ? single: Raw holds readings up to 07:00, staged only up to Saturday 23:45. Where do you look?
 - [ ] At the meters :: They deliver, as raw is current.
-- [ ] At the transfer of files :: Files are arriving.
+- [ ] At the transfer of the files by FTP :: Files are arriving.
 - [x] At the step from raw to staged :: This is where the data stops.
 - [ ] At the ranking model :: It is only starved.
 
@@ -37,10 +37,10 @@ The fastest reaction is to type a list by hand. Do this for Rosa if she needs on
 - [ ] A faster server :: Not a question of speed.
 - [x] A check of freshness and row count that turns the job red :: Silence looked like success.
 - [ ] A second staging job :: It would have failed in the same way.
-- [ ] A manual check by Rosa :: She did find it, but should not have had to.
+- [ ] A manual check by Rosa each morning before the list goes out :: She did find it, but should not have had to.
 
 ? single: The cause: on Sunday the meter vendor added a column. What should the load have done?
-- [ ] Ignore unknown columns silently :: Convenient until a column is renamed rather than added.
+- [ ] Ignore unknown columns silently so that the job always runs to the end :: Convenient until a column is renamed rather than added.
 - [x] Notice the changed shape, keep the raw file, and raise an alarm :: Shape is one of the four checks, and raw allows a rerun.
 - [ ] Delete the file :: Then the data would be lost.
 - [ ] Guess the meaning of the column :: Plausible errors are the most expensive.
@@ -54,7 +54,7 @@ The fastest reaction is to type a list by hand. Do this for Rosa if she needs on
 ? single: The two repaired streets: Maximo contains the repair with status `COMP`, but your rule looks for `CLOSE`. Farah's counterpart says "COMP means the hole is filled, CLOSE means the invoice is paid". What do you learn?
 - [ ] Maximo is wrong :: It records two real events.
 - [x] Two events shared the word "finished" in your model: name them separately :: `repaired_at` and `invoiced_at`. The ranking needs the first.
-- [ ] Use CLOSE and wait for the invoice :: Then Rosa's list would be weeks out of date.
+- [ ] Use CLOSE for everything, and wait for the invoice before a repair counts as finished :: Then Rosa's list would be weeks out of date.
 - [ ] Remove repairs from the model :: They are essential.
 
 ? type: A leak detector made 80 alerts. 52 were real leaks. What is its precision? Give a decimal with two places.
@@ -69,7 +69,7 @@ The fastest reaction is to type a list by hand. Do this for Rosa if she needs on
 - [ ] Maximise precision in any case :: That may leave more leaks unseen.
 - [ ] Maximise recall in any case :: The crews would dig in vain.
 - [x] Compare the cost of a wasted half night with that of six weeks of lost water, and set the threshold accordingly :: The use decides which error is worse.
-- [ ] Hide the figures from her so as not to confuse her :: It is her decision.
+- [ ] Raise the threshold until no more false alarms occur, since each wasted night costs the crews' trust in the list :: It is her decision.
 
 ? match: Match each failure to the protection
 - a work order is created twice => idempotency key

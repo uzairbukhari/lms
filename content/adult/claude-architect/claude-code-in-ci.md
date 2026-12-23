@@ -105,13 +105,13 @@ Give it the existing test files as context, and describe in CLAUDE.md what a val
 > `--json-schema`.
 
 ? single: After every push the same comments appear. The best measure:
-- [ ] Run the review only once per pull request :: New problems would be missed.
+- [ ] Run the review only once per pull request, at the time it is opened :: New problems would be missed.
 - [x] Pass earlier findings and only have new or still open ones reported :: Continuity without repetition.
 - [ ] Delete old comments :: Hides discussions.
 - [ ] Limit to three comments :: Arbitrary.
 
 ? single: Who should review code written by Claude?
-- [ ] The same session, asked to be critical :: It retains its reasoning.
+- [ ] The same session, since it already knows the code :: It retains its reasoning.
 - [x] A new instance with the diff and the criteria :: Independent view.
 - [ ] The same session with more thinking :: More of the same.
 - [ ] Nobody, provided the tests pass :: Tests do not see everything.
@@ -137,7 +137,7 @@ Give it the existing test files as context, and describe in CLAUDE.md what a val
 - [ ] A stronger model :: No guarantee.
 
 ? single: Should the new review bot block merges from day one?
-- [ ] Yes, otherwise nobody reads it :: Breeds resistance.
+- [ ] Yes: a review that cannot block is ignored, so let it block from the first day in all categories :: Breeds resistance.
 - [x] No: first comment, measure acceptance by category, then let reliable categories block :: Trust with evidence.
 - [ ] Yes, but only on Fridays :: Please not.
 - [ ] It should never block :: Reliable categories may.

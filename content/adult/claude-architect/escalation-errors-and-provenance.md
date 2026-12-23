@@ -96,7 +96,7 @@ At the transition from findings to report: the final stage chose silently. Preve
 
 ? single: The policy covers price matching with your own shop only. A customer wants it for a competitor. What does the agent do?
 - [ ] Refuse, since it is not mentioned :: It would invent a prohibition.
-- [ ] Agree, since the customer is annoyed :: It would invent a permission.
+- [ ] Agree, since the customer is annoyed and the sum is small :: It would invent a permission.
 - [x] Hand over, since the policy is silent on this :: A gap in the rules is a reason for escalation.
 - [ ] Offer half :: Free invention.
 
@@ -110,7 +110,7 @@ At the transition from findings to report: the final stage chose silently. Preve
 - [ ] Nothing, 97 % is enough :: Averages hide weak groups.
 - [x] Break accuracy down by document type and field :: You find the handwritten amendments with 71 %.
 - [ ] Buy a better model :: Diagnose first.
-- [ ] Increase checks to 100 % :: Without a reason.
+- [ ] Increase human checks to 100 % of documents for a month :: Without a reason.
 
 ? single: Why check a random sample of the "safe" cases as well?
 - [ ] To keep employees busy :: No.
@@ -120,7 +120,7 @@ At the transition from findings to report: the final stage chose silently. Preve
 
 ? single: Two reliable sources give 4 % and 12 %. What is in the report?
 - [ ] 8 % :: A number nobody measured.
-- [ ] 12 %, as it is more recent :: Perhaps, but then with a reason and both values.
+- [ ] 12 %, as it is more recent, with a footnote that older figures were different :: Perhaps, but then with a reason and both values.
 - [x] Both values, with source, date and the presumed reason for the difference :: Name contradictions and do not decide them silently.
 - [ ] Nothing about growth :: Withholds knowledge.
 

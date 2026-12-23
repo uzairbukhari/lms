@@ -111,7 +111,7 @@ If the first field is `"decision": "reject"`, the reasoning comes too late. Put 
 - [ ] The model is too small :: Even large ones obey a schema.
 - [x] The field is required and may not be null :: The schema forces an invention.
 - [ ] The prompt is too long :: Unlikely.
-- [ ] The documents are scanned :: A missing date is still missing.
+- [ ] The documents are scanned and hard to read :: A missing date is still missing.
 
 ? single: According to the guide: documents of unknown type, three extraction tools, and it must be certain that one is called. Which `tool_choice`?
 - [ ] `auto` :: The model may answer in text.
@@ -129,7 +129,7 @@ If the first field is `"decision": "reject"`, the reasoning comes too late. Put 
 ? single: Why should `evidence` stand before `decision` in the schema?
 - [ ] Alphabetical order :: No, and it would be the other way round.
 - [x] Fields are written in order, so the reasoning can influence the decision :: Afterwards it would only be a justification.
-- [ ] The API requires it :: No.
+- [ ] The API requires free text before every enumerated value in a schema :: No.
 - [ ] It saves tokens :: No.
 
 ? type: Which field of the response do you check before parsing, to notice truncation?

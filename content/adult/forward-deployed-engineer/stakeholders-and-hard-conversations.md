@@ -87,7 +87,7 @@ Probably they first heard of you when you needed something, with a date attached
 - [ ] The CEO, to secure backing :: Useful, but not the most urgent.
 - [x] The person who built the existing tool :: They know the traps, and can become an opponent or your best source.
 - [ ] The vendor's sales team :: No.
-- [ ] Nobody, so as not to raise fears :: Silence raises more.
+- [ ] Nobody, so as not to raise fears too early :: Silence raises more.
 
 ? order: Put the bad-news message in order
 = what happened | what it means for you | what we know and do not know | options and recommendation | when you hear from me next
@@ -97,7 +97,7 @@ Probably they first heard of you when you needed something, with a date attached
 - [ ] "Sure, no problem." :: A commitment without a price.
 - [ ] "That is out of scope." :: Correct and unhelpful.
 - [x] "Yes, in about a week, which would move the alerts to April. Which matters more?" :: The owner of the priorities decides and sees the cost.
-- [ ] "I will ask my manager." :: You postpone without informing.
+- [ ] "Certainly, we will manage that as well. I'll tell the team that it is urgent." :: You postpone without informing.
 
 ? single: Why is a ranking of planners by acceptance rate harmful even if it is legal?
 - [ ] It is technically difficult :: It is a simple query.
@@ -115,7 +115,7 @@ Probably they first heard of you when you needed something, with a date attached
 ? single: What does the IT security lead typically fear?
 - [ ] New technology :: Usually not.
 - [x] Being held responsible for an incident you caused :: So give early and complete information.
-- [ ] That the project succeeds :: No.
+- [ ] That the project succeeds and makes their own team look slow :: No.
 - [ ] Losing budget :: Rarely the central point.
 
 ? match: Match each stakeholder to what they most need from you
@@ -129,7 +129,7 @@ Probably they first heard of you when you needed something, with a date attached
 - [ ] "Do you support the project?" :: Everybody says yes.
 - [x] "What should I be careful about?" :: It invites people to share warnings.
 - [ ] "Who is in charge here?" :: Sounds like an inspection.
-- [ ] "How much budget do you have?" :: Not in a first conversation.
+- [ ] "How much budget do you have for this?" :: Not in a first conversation.
 
 @cards
 Rule for bad news | Early, complete, with options

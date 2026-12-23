@@ -44,14 +44,14 @@ Because it answers no decision. Everyone already knows that the hospital is full
 
 @quiz
 ? single: What is Joan's daily telephone call?
-- [ ] An unauthorised favour that should be stopped :: Then the best ward would lose its advantage.
+- [ ] An unauthorised favour that should be reported and stopped at once :: Then the best ward would lose its advantage.
 - [x] A workaround that has already tested the solution :: Ward 7 is two hours faster.
 - [ ] A sign that the pharmacy works badly :: It has no information about urgency.
 - [ ] An irrelevant detail :: It is the key to the whole case.
 
 ? single: What does the pharmacy lack?
 - [ ] More staff :: Perhaps, but this has not been shown.
-- [ ] A new system :: The present one processes what it receives.
+- [ ] A new pharmacy system that shows every prescription in the hospital :: The present one processes what it receives.
 - [x] Knowledge of which prescription would free a bed this morning :: It works through by arrival, since nothing else is known.
 - [ ] Motivation :: Nothing suggests this.
 
@@ -66,7 +66,7 @@ Because it answers no decision. Everyone already knows that the hospital is full
 - [ ] That it must be at least ten :: No basis.
 
 ? single: Whom do you visit first after learning how the news reached them?
-- [ ] The supplier of the screens :: No.
+- [ ] The supplier of the screens, who knows how such lists have been installed in other hospitals :: No.
 - [x] Mr Osei, information security, with a data flow diagram and a request for advice :: Gatekeepers belong in the first week, and you have some ground to recover.
 - [ ] The press office :: No.
 - [ ] The transport firm :: Out of scope.
@@ -79,12 +79,12 @@ Because it answers no decision. Everyone already knows that the hospital is full
 - [ ] It decides whether the patient can leave :: Never: that is a clinical decision.
 - [x] It extracts "medically fit", "afternoon" and "medication requested" and shows the original text beside them :: Understanding language, with the source visible.
 - [ ] It orders the medication :: That is an action with responsibility, for a professional.
-- [ ] Nowhere, as abbreviations are impossible for a model :: They can be tested on labelled examples.
+- [ ] Nowhere, as abbreviations and typing errors in clinical notes make it impossible for a model to extract anything :: They can be tested on labelled examples.
 
 ? single: Two ward managers disagree on whether "home w/ son pm" means *this afternoon* or *once the son is available*. What follows for the evaluation set?
 - [ ] Drop the example :: It is one of the most instructive.
 - [x] Agree a rule, or permit "unclear, ask the ward" as a correct answer :: "Correct" must be agreed before it is measured.
-- [ ] Take the majority of three models :: Models cannot settle an unclear custom.
+- [ ] Ask three models and take the answer of the majority as correct :: Models cannot settle an unclear custom.
 - [ ] Let the pharmacist guess :: No.
 
 ? match: Match each object to why it is needed in the model
@@ -104,7 +104,7 @@ Because it answers no decision. Everyone already knows that the hospital is full
 - [ ] Replace the pharmacy system :: Years.
 - [ ] Read its database directly without asking :: No.
 - [x] Ask for the same export every 15 minutes between 8 and 13 :: A change in the schedule and not a new interface.
-- [ ] Let the wards type prescriptions a second time :: Double entry fails within a week.
+- [ ] Let the wards type every prescription a second time into our page :: Double entry fails within a week.
 
 ? multi: Which checks must run before the list is shown at 9:30?
 - [x] How old is the newest prescription? :: Freshness.
@@ -116,16 +116,16 @@ Because it answers no decision. Everyone already knows that the hospital is full
 - [ ] Wait until day 15 and then report :: The sponsor would lose two days in which she could help.
 - [x] Write to Dr Nair: the date is at risk, why, and which one telephone call from her would help :: Early, with an option.
 - [ ] Quietly change the criterion to day 25 :: Then it is no criterion.
-- [ ] Begin with the command centre meanwhile :: Out of scope and without a decision.
+- [ ] Say nothing to Dr Nair for now, and begin with the command centre until the access finally arrives :: Out of scope and without a decision.
 
 ? single: In week 5, two trial wards are enthusiastic. Ward 12 has sent no list for four days. The best next step is:
-- [ ] Remove Ward 12 from the figures :: You would hide the most instructive case.
+- [ ] Remove Ward 12 from the figures as an outlier :: You would hide the most instructive case.
 - [ ] Ask Dr Nair to instruct them :: Pressure produces empty lists.
 - [x] Be there tomorrow at 9:00 and watch the morning :: Perhaps the ward round begins at 9:15 and nobody can send anything at 9:30.
 - [ ] Send a reminder by email :: It will join the other 60.
 
 ? single: How do you measure the effect most convincingly?
-- [ ] Compare this month with the previous one :: Flu, holidays and staffing vary.
+- [ ] Compare this month with the previous one for the whole hospital, and attribute the difference to the list :: Flu, holidays and staffing vary.
 - [x] Introduce wards in a staggered order and compare them with those still waiting, in the same weeks :: The order can even be drawn by lot.
 - [ ] Ask the wards whether it has improved :: Useful in addition, not as proof.
 - [ ] Count how often the page is opened :: Use, not effect.
@@ -139,7 +139,7 @@ Because it answers no decision. Everyone already knows that the hospital is full
 ? single: The duty pharmacist wants to follow the list automatically without looking at it. Is that desirable?
 - [ ] Yes, it saves time :: And responsibility disappears.
 - [x] Not yet: the pharmacist also sees interactions and shortages that the list does not know :: Loosen control with evidence and with the consent of clinical safety.
-- [ ] Yes, provided the model is large enough :: Size does not confer responsibility.
+- [ ] Yes, provided the model is large enough and its suggestions were right in 95 % of the past cases :: Size does not confer responsibility.
 - [ ] Only at weekends :: No.
 
 ? order: Order the last eight weeks
@@ -150,7 +150,7 @@ Because it answers no decision. Everyone already knows that the hospital is full
 - [ ] The project has failed :: The figures decide that, and they are still good.
 - [ ] They should be banned :: Then the information would move into someone's pocket.
 - [x] The board does something our page does not: perhaps everyone sees it while walking past :: A workaround is a tested requirement. Ask Joan.
-- [ ] Nurses do not like technology :: A prejudice, not an observation.
+- [ ] Nurses do not like technology, and the board should be removed so that they have to use the page :: A prejudice, not an observation.
 
 ? single: Three hospitals later: which part goes into the product?
 - [ ] The rule that the list is due at 9:30 :: Differs from hospital to hospital.

@@ -26,13 +26,13 @@ The field is required, and the schema offers no way of saying "not present", so 
 ? single: The extraction returns invalid JSON in 0.4 % of cases, although the prompt demands valid JSON. The most effective measure:
 - [ ] Repeat the instruction at the end :: The rate falls but remains above zero.
 - [x] Define a tool with a JSON schema, or use structured outputs, and read the result from it :: Syntax errors are excluded.
-- [ ] Repair brackets with a regular expression :: Symptom.
+- [ ] Repair missing brackets and commas with a regular expression before the result is parsed :: Symptom.
 - [ ] Use a larger model :: No guarantee.
 
 ? single: For `payment_terms`, the enumeration knows "30 days", "60 days" and "90 days". For contracts with "45 days", "30 days" appears. What do you change?
 - [ ] Add "45 days" :: Until "50 days" comes along.
 - [x] Add `other` with a free-text field for the original wording :: Open to the unforeseen.
-- [ ] Ask the model to be more accurate :: It had no correct option.
+- [ ] Ask the model to be more accurate and to choose the closest category every time :: It had no correct option.
 - [ ] Remove the field :: Purchasing needs it.
 
 ? single: Validation finds that the partial amounts do not match the total. What do you do?
@@ -42,7 +42,7 @@ The field is required, and the schema offers no way of saying "not present", so 
 - [ ] Set both to null :: Throws away data.
 
 ? single: The delivery date is missing in the extract. The contract says: "as per Annex C". Annex C was not sent. Three retries follow. What is right?
-- [ ] A fourth retry with a stronger model :: The information is not there.
+- [ ] A fourth retry with a stronger model and a sterner note about the missing amount :: The information is not there.
 - [ ] Take the contract date plus 30 days :: Invention.
 - [x] No retry: obtain Annex C, or set the field to null and hand it to a person :: A retry cannot find what is missing.
 - [ ] Increase `max_tokens` :: No truncation.
@@ -54,7 +54,7 @@ The field is required, and the schema offers no way of saying "not present", so 
 - [ ] Forbid informal measures :: Suppliers write as they wish.
 
 ? single: 60,000 old contracts are to be processed by the end of the month. How?
-- [ ] Synchronously with 200 parallel connections :: Possible, but twice as expensive for no benefit.
+- [ ] Synchronously with 200 parallel connections, so that errors show at once :: Possible, but twice as expensive for no benefit.
 - [x] As batches with `custom_id`, after testing the prompt on a sample :: Nobody is waiting, and errors do not multiply.
 - [ ] In a single request with one million tokens :: Too much, and attention suffers.
 - [ ] By hand :: No.
@@ -63,7 +63,7 @@ The field is required, and the schema offers no way of saying "not present", so 
 - [ ] Submit the complete batch again :: You pay for 4,963 twice.
 - [x] Identify the 37 by `custom_id`, divide the documents, and resubmit only these :: Targeted.
 - [ ] Ignore them, as it is under 1 % :: 37 contracts would be missing.
-- [ ] Shorten all documents to be on the safe side :: Harms the good ones.
+- [ ] Shorten all the documents to be on the safe side and submit the entire batch again :: Harms the good ones.
 
 ? single: Overall accuracy is 97 %. Management wants to do without human checks from tomorrow. What do you check first?
 - [ ] The cost :: Not the risk.
@@ -72,7 +72,7 @@ The field is required, and the schema offers no way of saying "not present", so 
 - [ ] The response time :: No.
 
 ? single: An agent has `search_contracts` ("Searches contracts") and `search_documents` ("Searches documents") and mixes them up. What first?
-- [ ] A preceding request that decides which to use :: Extra cost, and the cause remains.
+- [ ] A preceding request to a small model that decides which of the tools is to be used :: Extra cost, and the cause remains.
 - [x] State clearly in names and descriptions what each covers and what it does not :: Cause.
 - [ ] Remove one at random :: No.
 - [ ] Set a lower temperature :: No.
@@ -80,13 +80,13 @@ The field is required, and the schema offers no way of saying "not present", so 
 ? single: The supplier register does not respond. The tool returns `[]`. The agent tells purchasing: "This supplier is not registered." What needs to change?
 - [ ] The prompt: "Check twice" :: The second time gives `[]` too.
 - [x] The tool: on failure return an error with category and retry hint, and an empty list only after a successful search :: Separate empty from failed.
-- [ ] The agent should never give information about suppliers :: No.
+- [ ] The agent should be instructed never to give information about suppliers that it has not looked up twice :: No.
 - [ ] A longer timeout only :: Reduces frequency, and confusion remains.
 
 ? single: A team wants to give the extraction agent web search, email and calendar as well, "in case it is useful". Your answer:
 - [ ] Yes, more abilities do no harm :: They make choice harder and invite misuse.
 - [x] No, only tools that its role needs :: Small, suitable tool sets.
-- [ ] Yes, but forbid use in the prompt :: Then why provide them?
+- [ ] Yes, but forbid use of the others in the prompt :: Then why provide them?
 - [ ] Only the calendar :: No reason.
 
 ? multi: Which measures suit the goal "reduce invention in extraction"?

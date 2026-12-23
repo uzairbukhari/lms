@@ -106,7 +106,7 @@ Two cases from the same industry support "yard planning for ports" at most, not 
 ? single: What do yard planning, leak detection and form reading have in common?
 - [ ] Nothing :: As applications, but not one level deeper.
 - [x] A suggestion with a reason that a person accepts or rejects, giving a reason :: A primitive.
-- [ ] The same database :: By chance at most.
+- [ ] The same database and the same names for tables, since both customers have containers or beds :: By chance at most.
 - [ ] The same users :: No.
 
 ? order: Put the five parts of useful field feedback in order
@@ -120,7 +120,7 @@ Two cases from the same industry support "yard planning for ports" at most, not 
 - [ ] The number of engineers per customer rises :: The sign of the services trap.
 
 ? single: One customer brings 40 % of revenue and wants a special function. The best approach is:
-- [ ] Put it into the core so that it is well maintained :: Everybody then pays in complexity.
+- [ ] Put it into the core so that it is well maintained by the product team :: Everybody then pays in complexity.
 - [ ] Refuse on principle :: Risks a good relationship without need.
 - [x] Build it beside the product, separated, with a price and an end date :: The costs stay visible.
 - [ ] Build it in secret :: No.
@@ -139,7 +139,7 @@ Two cases from the same industry support "yard planning for ports" at most, not 
 - [ ] it is negative :: Tone is not the problem.
 - [x] it names no observation, no frequency and no workaround :: The product team can neither check nor prioritise it.
 - [ ] it is too short :: A short note with facts would be fine.
-- [ ] product teams do not like integration :: Irrelevant.
+- [ ] product teams do not like integration and prefer to build new features :: Irrelevant.
 
 @cards
 Services trap | Income grows only with the number of engineers per customer

@@ -1,3 +1,4 @@
+/// <reference types="node" />
 // Every built-in course must parse without a single problem and meet a floor for depth. The authoring floor is what
 // keeps a stub from being merged by accident; it says nothing about quality by itself (see ARABIC_COURSE_AUDIT.md).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -52,4 +53,17 @@ it("the generated list of files is up to date", async () => {
   expect(existsSync(script)).toBe(true);
   const { render } = (await import(/* @vite-ignore */ script.pathname)) as { render: () => string };
   expect(readFileSync(new URL("../../../../worker/src/adult/builtin.ts", import.meta.url), "utf8")).toBe(render());
+});
+
+/** Length must not give the answer away: the right option may be the single longest one only about as often as chance allows. */
+describe.each(courses)("$slug answer length", ({ files, manifest }) => {
+  const { course } = parseCourse(manifest, files);
+  it("does not make the right answer the longest", () => {
+    const singles = Object.values(course!.lessons).flatMap((l) => l.questions).filter((q) => q.type === "single");
+    const longest = singles.filter((q) => {
+      const right = q.options!.find((o) => o.correct)!.text.length;
+      return q.options!.every((o) => o.correct || o.text.length < right);
+    });
+    expect(longest.length / singles.length).toBeLessThan(0.45);
+  });
 });

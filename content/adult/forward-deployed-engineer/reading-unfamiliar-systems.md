@@ -127,14 +127,14 @@ The manual describes the product as delivered. The snapshot shows this installat
 ? single: What do you do before your first query on a customer's production system?
 - [ ] Copy all tables so you can work in peace :: That is the heaviest possible query, and a data protection problem.
 - [x] Get a read-only account of your own, use a replica if possible, set timeouts and limits :: Protect the running operation first.
-- [ ] Ask for administrator rights to avoid delays :: More than you need, and more than you should want.
+- [ ] Ask for administrator rights at the outset, so that no further requests delay the work later on :: More than you need, and more than you should want.
 - [ ] Nothing, since reading is harmless :: Long reads can block writers or exhaust resources.
 
 ? single: 1,400 tables. Which approach finds the important ones fastest?
 - [ ] Read them alphabetically :: Weeks of work.
 - [ ] Rely on table names :: Names lie, and `ZZ_TMP3` may be vital.
 - [x] Compare the write statistics at two points in time :: Activity shows what is alive.
-- [ ] Ask the vendor for the data model :: Try it, but it describes the product, not this installation.
+- [ ] Ask the vendor for the documented data model :: Try it, but it describes the product, not this installation.
 
 ? order: Order the "make the system explain itself" technique
 = snapshot the rows | perform one action in the test system | compare the rows
@@ -144,7 +144,7 @@ The manual describes the product as delivered. The snapshot shows this installat
 - [ ] The table is corrupt :: Repetition is legitimate here.
 - [x] The container number is not a key for visits :: Containers come back, so joins on it would multiply rows.
 - [ ] The query is wrong :: It does exactly what it should.
-- [ ] The duplicates should be deleted :: You would delete history.
+- [ ] The duplicates should be deleted before you go on :: You would delete history.
 
 ? multi: Where can business logic hide outside the tables?
 - [x] Triggers and stored procedures :: They react to writes.
@@ -154,7 +154,7 @@ The manual describes the product as delivered. The snapshot shows this installat
 - [ ] The database licence :: No logic there.
 
 ? single: Your count is 9,214, the screen shows 8,977. What is the professional reaction?
-- [ ] Add filters until the numbers match :: You would hide the reason.
+- [ ] Add filters until the two numbers match exactly :: You would hide the reason.
 - [ ] Report that the screen is wrong :: You do not know that yet.
 - [x] Examine what the 237 extra rows have in common :: The difference teaches you a rule or reveals an error.
 - [ ] Accept 3 % deviation :: Users will find exactly those 237.
@@ -167,7 +167,7 @@ The manual describes the product as delivered. The snapshot shows this installat
 
 ? single: What is the best place for your field guide?
 - [ ] Your personal notes :: Lost when you leave.
-- [ ] Your company's internal wiki only :: The customer owns the system and needs it more.
+- [ ] Your own company's internal wiki, so that colleagues benefit :: The customer owns the system and needs it more.
 - [x] The customer's own wiki, updated as you learn :: It helps handover from the first week and builds goodwill.
 - [ ] A final report at the end :: Too late, and half forgotten.
 

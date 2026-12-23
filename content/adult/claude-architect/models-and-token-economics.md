@@ -95,7 +95,7 @@ Input: 50,000 × 1,000 = 50 million tokens. Output: 1 million. Haiku: 50 × $0.1
 > Factor five. Short, precise outputs are a cost lever.
 
 ? single: Why does an agent's cost grow faster than its number of turns?
-- [ ] Later turns use a larger model :: No.
+- [ ] Later turns are moved to a larger model automatically :: No.
 - [x] Every turn sends the complete history again as input :: The sum grows roughly with the square of the turns.
 - [ ] Tools are billed separately :: Not the main effect.
 - [ ] The price per token rises :: It is constant within a price tier.
@@ -105,7 +105,7 @@ Input: 50,000 × 1,000 = 50 million tokens. Output: 1 million. Haiku: 50 × $0.1
 > The free gains first.
 
 ? single: Model A costs $0.002 and is 82 % correct, model B $0.03 and 97 %. A correction costs $1.50. Which is cheaper?
-- [ ] A, because it costs a fifteenth :: Corrections dominate.
+- [ ] A, because it costs a fifteenth per call and most tasks succeed :: Corrections dominate.
 - [x] B: $0.075 against $0.272 per finished task :: Count cost per correct result.
 - [ ] Equal :: No.
 - [ ] It cannot be calculated :: It can, as above.
@@ -114,7 +114,7 @@ Input: 50,000 × 1,000 = 50 million tokens. Output: 1 million. Haiku: 50 × $0.1
 - [ ] With the smallest model, to save money :: If it fails, you do not know why.
 - [x] With the strongest, to see whether it can be solved, then go down with an evaluation set :: Separate feasibility from cost.
 - [ ] With a cascade of three models :: Complexity before knowledge.
-- [ ] With the average model, as a compromise :: It answers neither question.
+- [ ] With the average model, as a compromise between price and quality, and change it only on complaints :: It answers neither question.
 
 ? type: What discount does the batch interface give? Answer in per cent.
 = 50 | 50% | 50 % | half
@@ -128,7 +128,7 @@ Input: 50,000 × 1,000 = 50 million tokens. Output: 1 million. Haiku: 50 × $0.1
 
 ? single: What is the most reliable way to determine token counts?
 - [ ] Divide characters by four :: A rough guide, wrong for other scripts.
-- [ ] The tokeniser of another vendor :: It splits differently.
+- [ ] The open tokeniser of another vendor, corrected by a fixed factor of 1.3 :: It splits differently.
 - [x] The API's token counting endpoint and the `usage` field in the response :: Measured, not estimated.
 - [ ] Count words :: No.
 

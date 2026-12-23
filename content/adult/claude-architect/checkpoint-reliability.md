@@ -27,7 +27,7 @@ When the search agent summarises without giving URLs. When the synthesis combine
 - [ ] An empty list marked "success" :: Swallows the error.
 - [ ] Only "search unavailable" :: Too little for a decision.
 - [x] Type of failure, what was attempted, partial results and alternatives :: The coordinator can decide.
-- [ ] It throws an exception that ends the whole run :: Disproportionate.
+- [ ] It throws an exception that ends the whole run, so that nobody relies on it :: Disproportionate.
 
 ? single: Two official statistics contradict each other. The document agent should:
 - [ ] take the more recent one :: Decides without authority.
@@ -38,11 +38,11 @@ When the search agent summarises without giving URLs. When the synthesis combine
 ? single: The synthesis receives 80,000 tokens from three agents and overlooks findings in the middle. What is most effective?
 - [ ] Use a model with an even larger window :: Attention, not space.
 - [x] Overview of key findings at the top, clear headings, and structured and shorter deliveries :: Arranged for attention.
-- [ ] "Read everything carefully" in the prompt :: Vague.
+- [ ] "Read everything carefully" at the start of the prompt, together with a model that has a larger window :: Vague.
 - [ ] Repeat the text twice :: Even more dilution.
 
 ? single: In the report it says "studies show that …" without sources, though the search agent had delivered URLs. Where do you intervene?
-- [ ] At the report agent: search for sources afterwards :: Reconstructs instead of preserving.
+- [ ] At the report agent: have it search for a suitable source for each claim afterwards :: Reconstructs instead of preserving.
 - [x] In the handover format: claim and source are inseparable, and the synthesis must keep them :: Cause.
 - [ ] At the search agent: more URLs :: It delivered.
 - [ ] Leave as is :: Worthless to the authority.
@@ -55,7 +55,7 @@ When the search agent summarises without giving URLs. When the synthesis combine
 
 ? single: A run with 40 parts crashes after 31. How do you continue best?
 - [ ] From the beginning, for safety :: 31 parts for nothing.
-- [ ] Resume the old conversation and hope :: Tool results may be incomplete.
+- [ ] Resume the old conversation and let the coordinator recall what is missing :: Tool results may be incomplete.
 - [x] Load the manifest of saved states and commission the nine missing parts :: Structured recovery.
 - [ ] Deliver the 31 parts as complete :: Deceptive.
 
@@ -66,7 +66,7 @@ When the search agent summarises without giving URLs. When the synthesis combine
 - [ ] Merge both :: No.
 
 ? single: Extraction: the model gives a confidence for each field. How do you make it usable?
-- [ ] Set the threshold at 0.9, as that sounds high :: Arbitrary.
+- [ ] Set the threshold at 0.9 for every field, since a model that is that sure of itself is very rarely mistaken :: Arbitrary.
 - [x] Compare with labelled cases to see how often values above a threshold are really right, and set thresholds by field :: Calibration.
 - [ ] Average across all fields :: Hides weak ones.
 - [ ] Ask the model to be more honest :: No.

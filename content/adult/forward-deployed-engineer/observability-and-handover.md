@@ -105,17 +105,17 @@ No, a finding. They need something your tool does not offer. Ask to see it: perh
 ? single: Which alert is worth waking someone for?
 - [ ] Processor above 80 % :: Nobody is harmed, and the action is unclear.
 - [x] Bookings are 95 minutes old, suggestions will stop in 2.5 hours, steps in the runbook :: Harm, action and explanation.
-- [ ] A planner has not logged in today :: Can wait for the morning.
+- [ ] One planner has not logged in today, and the server's processor was at 70 % for a few minutes in the night :: Can wait for the morning.
 - [ ] A new version is available :: No.
 
 ? single: An alert has been acknowledged ten times without any action. What do you do?
 - [ ] Make it louder :: It will be ignored more loudly.
 - [x] Delete it, or fix its cause :: Noise teaches people to look away.
-- [ ] Send it to more people :: Then everyone ignores it.
+- [ ] Send it to more people so that somebody reacts :: Then everyone ignores it.
 - [ ] Leave it, just in case :: That is how the important ones get lost.
 
 ? single: How do you test a runbook?
-- [ ] Have it proofread by the author :: The author fills gaps unconsciously.
+- [ ] Have it proofread by its author, and then signed by the heads of both the departments involved :: The author fills gaps unconsciously.
 - [x] Let someone who does not know the system fix a deliberate fault with it, without help :: Each question is a missing sentence.
 - [ ] Compare it with a template :: Form is not content.
 - [ ] Wait for the first incident :: Too late.
@@ -132,7 +132,7 @@ No, a finding. They need something your tool does not offer. Ask to see it: perh
 - [ ] Rewritten the system :: Not necessary.
 
 ? single: Halfway through, there is still no named owner. What is the right reaction?
-- [ ] Write more detailed documentation :: Nobody will read it.
+- [ ] Write more detailed documentation so that anyone could take over later :: Nobody will read it.
 - [ ] Offer to stay for longer :: That is the hero trap.
 - [x] Tell the sponsor in writing and recommend not going live without an owner :: It is a decision for the customer, and it needs to be visible.
 - [ ] Choose someone yourself :: You cannot assign their time.
@@ -140,7 +140,7 @@ No, a finding. They need something your tool does not offer. Ask to see it: perh
 ? single: Everything technical is green, but Block D has decided no suggestions since Tuesday. What does this mean?
 - [ ] All is well :: The most important signal is red.
 - [x] The tool is not being used there, and someone should go and find out why :: Use is a signal of its own.
-- [ ] Block D has no containers :: Easy to check, but unlikely.
+- [ ] Block D has had no containers since then, so the alert can be switched off :: Easy to check, but unlikely.
 - [ ] The monitoring is broken :: Possible. You will know after a visit.
 
 @cards

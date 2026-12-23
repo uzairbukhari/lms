@@ -89,7 +89,7 @@ On Friday, Claude analysed 30 files. Over the weekend a colleague restructured h
 
 @quiz
 ? single: "Restructure our monolith into microservices." How do you begin?
-- [ ] Directly, and plan when difficulties arise :: The complexity is already in the task.
+- [ ] Directly, file by file, and switch to planning once difficulties arise :: The complexity is already in the task.
 - [x] In plan mode: explore, clarify dependencies, choose boundaries :: Decisions before changes.
 - [ ] Directly with very detailed instructions :: Assumes you already know the right structure.
 - [ ] With a new library :: No.
@@ -104,7 +104,7 @@ On Friday, Claude analysed 30 files. Over the weekend a colleague restructured h
 ? single: Edit reports that the text occurs several times. What now?
 - [ ] Give up :: No.
 - [x] Include more surrounding text, or read the file and write it in full :: As the guide recommends.
-- [ ] Use sed for all occurrences :: Would also change wrong places.
+- [ ] Use sed to change all occurrences and then undo the ones that were not meant :: Would also change wrong places.
 - [ ] Rename the file :: No.
 
 ? single: Your verbal description is interpreted differently every time. What helps most?
@@ -120,7 +120,7 @@ On Friday, Claude analysed 30 files. Over the weekend a colleague restructured h
 - [ ] As a screenshot without text :: Lacks precision.
 
 ? single: On Monday half of the files analysed on Friday have been changed. What is best?
-- [ ] Resume and say nothing :: Claude trusts outdated results.
+- [ ] Resume the old session and say nothing about the changes :: Claude trusts outdated results.
 - [x] A new session with a short summary of what still holds :: Stale tool results mislead.
 - [ ] Fork the session :: Takes the stale history along.
 - [ ] Undo the changes :: No.

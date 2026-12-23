@@ -86,7 +86,7 @@ Report at once, even if it is embarrassing and you are not certain. Contain (loc
 
 @quiz
 ? single: Which access request is best?
-- [ ] "Admin on everything, we'll reduce it later" :: Later never comes.
+- [ ] "Admin on everything for now, and we'll reduce it before going live" :: Later never comes.
 - [ ] "The same rights as Farah" :: Far more than needed.
 - [x] "Read access to these four tables, own account, until 30 June" :: Least privilege, attributable, limited in time.
 - [ ] "Farah's login, that is quicker" :: Nobody could tell who did what.
@@ -105,7 +105,7 @@ Report at once, even if it is embarrassing and you are not certain. Contain (loc
 - [ ] The search is slow :: Not the main risk.
 - [x] Users receive content they are not permitted to see :: Search must apply the rights of the person asking.
 - [ ] The documents are changed :: It only reads.
-- [ ] Too few documents are found :: Rather too many.
+- [ ] Too few documents are found, as the index is incomplete :: Rather too many.
 
 ? multi: Which three together form the dangerous combination?
 - [x] Access to private data :: What could be stolen.
@@ -115,7 +115,7 @@ Report at once, even if it is embarrassing and you are not certain. Contain (loc
 - [ ] A large model :: Size does not matter.
 
 ? single: Masked data contains no names, but date, gate and lorry number plate. Is it anonymous?
-- [ ] Yes, as the names are missing :: The plate alone can identify a driver.
+- [ ] Yes, as the names and addresses have been removed :: The plate alone can identify a driver.
 - [x] No: combinations of details can identify a person :: Treat it as personal data.
 - [ ] Only on weekdays :: No.
 - [ ] Yes, if the file is encrypted :: Encryption protects transport, not anonymity.
@@ -125,7 +125,7 @@ Report at once, even if it is embarrassing and you are not certain. Contain (loc
 > 72 hours after becoming aware of it. So report internally at once.
 
 ? single: When is the best time to talk to the security team?
-- [ ] After the prototype has succeeded :: You are then presenting finished facts.
+- [ ] After the prototype has succeeded, when there is something finished to be examined :: You are then presenting finished facts.
 - [ ] When they get in touch :: Too late.
 - [x] In the first week, asking for advice and bringing a diagram of data flows :: They become advisers instead of a barrier.
 - [ ] On the day before go-live :: The classic cause of a postponed launch.

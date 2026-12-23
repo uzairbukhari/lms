@@ -119,7 +119,7 @@ In `.claude/agents/reviewer.md` you define a subagent with a description, tools 
 - [ ] A CLAUDE.md in each directory :: 50 copies to be maintained.
 - [ ] Everything in the main CLAUDE.md :: Loaded always, even without tests.
 - [x] A file in `.claude/rules/` with `paths: ["**/*.test.*"]` :: Applies by type and only when needed.
-- [ ] A skill that everyone has to call :: Conventions should apply automatically.
+- [ ] A skill that everyone has to call before they write a test :: Conventions should apply automatically.
 
 ? match: Match each content to its place
 - "We use pnpm" => project CLAUDE.md
@@ -141,7 +141,7 @@ In `.claude/agents/reviewer.md` you define a subagent with a description, tools 
 ? single: Why do a hundred skills hardly burden the context?
 - [ ] They are compressed :: No.
 - [x] At first only name and description are loaded, and the content only when used :: Loading in stages.
-- [ ] They are stored on another server :: No.
+- [ ] They are stored on another server, which charges nothing for them :: No.
 - [ ] They do burden it heavily :: Only when they are used.
 
 ? multi: Which statements about settings are correct?
@@ -151,7 +151,7 @@ In `.claude/agents/reviewer.md` you define a subagent with a description, tools 
 - [ ] CLAUDE.md can cancel a `deny` :: Instructions do not alter permissions.
 
 ? single: You would like your own version of a team skill without affecting others. How?
-- [ ] Change the file in `.claude/skills/` in the project :: It would change for all.
+- [ ] Change the file in `.claude/skills/` in the project and commit it :: It would change for all.
 - [x] Create a skill with a different name under `~/.claude/skills/` :: Personal, no conflict.
 - [ ] Delete the team skill :: No.
 - [ ] Rewrite CLAUDE.md :: The wrong place.

@@ -93,7 +93,7 @@ Do not decide who is right. Go and count, or ask the planner to name the five. P
 > A cross-section, then depth, then the rules that really matter.
 
 ? single: Which question will produce the most reliable answer?
-- [ ] "Would you use a tool that suggested moves?" :: Hypothetical: people are polite.
+- [ ] "Would you use a tool that suggested the best moves to you?" :: Hypothetical: people are polite.
 - [ ] "How do you usually plan?" :: General: you will hear the official process.
 - [x] "Show me what you did with the last lorry that came early." :: Past and specific.
 - [ ] "Is planning difficult?" :: Invites an opinion.
@@ -124,11 +124,11 @@ Do not decide who is right. Go and count, or ask the planner to name the five. P
 ? single: Why read your map aloud to the people it describes?
 - [ ] To obtain a formal sign-off :: It is not a contract.
 - [x] To be corrected, which improves the map and builds trust :: You will be wrong in some places.
-- [ ] To train them in process modelling :: Not your purpose.
+- [ ] To train them in process modelling so that they can maintain it :: Not your purpose.
 - [ ] To show how much you have learnt :: The aim is the opposite.
 
 ? single: Which finding from day 2 is most valuable?
-- [ ] The planner likes the colour of the current screen :: Taste.
+- [ ] The planner says that the current screen is good, but that it could be faster :: Taste.
 - [ ] The planner has worked here for 11 years :: Context.
 - [x] At 16:20 every day the planner phones the gate to ask which lorries are late :: A regular input that no system provides.
 - [ ] The planner's computer is slow :: Annoying, but rarely the core of the decision.

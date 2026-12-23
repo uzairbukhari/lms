@@ -103,7 +103,7 @@ Whoever changes a prompt after a single striking case, without checking the othe
 
 @quiz
 ? single: "Only report findings with high confidence" barely reduces false alarms. Why?
-- [ ] The model cannot understand the sentence :: It does.
+- [ ] The model cannot understand the sentence, since it is too short for a system prompt :: It does.
 - [x] Confidence is not the same as relevance, and no category is defined :: The bot is sure of trivialities as well.
 - [ ] The instruction should be at the end :: Position is not the cause.
 - [ ] The temperature is too high :: No.
@@ -111,7 +111,7 @@ Whoever changes a prompt after a single striking case, without checking the othe
 ? single: One category of findings is wrong 60 % of the time, and developers now ignore all of them. The best immediate measure:
 - [ ] Ask developers to look more closely :: Trust does not return on request.
 - [x] Switch off this category for now and improve its prompt separately :: The reliable ones regain credibility.
-- [ ] Show the confidence for each finding :: Shifts the work to the reader.
+- [ ] Show the model's confidence next to each finding so that readers can judge :: Shifts the work to the reader.
 - [ ] Report everything twice :: No.
 
 ? multi: What makes good few-shot examples?
@@ -133,7 +133,7 @@ Whoever changes a prompt after a single striking case, without checking the othe
 ? single: "Never use abbreviations, because the text is read aloud." Why is the reason useful?
 - [ ] It sounds more polite :: That is not the effect.
 - [x] The model can transfer the intention to cases you did not mention, such as symbols :: Reasons generalise.
-- [ ] It makes the rule binding in all cases :: Prompts remain probabilistic.
+- [ ] It makes the rule binding in all cases, since a reason removes any freedom of interpretation :: Prompts remain probabilistic.
 - [ ] It saves tokens :: It costs a few.
 
 ? single: After a single striking error you change the prompt and it now works. What is missing?

@@ -31,7 +31,7 @@ The coordinator makes one Task call per turn and not three in the same answer.
 - [ ] Always run at least three turns :: Arbitrary.
 
 ? single: (A) In 12 % of cases `process_refund` is called without prior verification. The most effective measure:
-- [ ] Emphasise in the prompt that verification is mandatory :: Remains probabilistic.
+- [ ] Emphasise in the system prompt that verification is mandatory, and give two worked examples of the order :: Remains probabilistic.
 - [ ] Examples with the correct order :: Likewise.
 - [x] Block `lookup_order` and `process_refund` in code until `get_customer` has returned a verified ID :: Guarantee.
 - [ ] A classifier for each message :: Misses the problem.
@@ -39,7 +39,7 @@ The coordinator makes one Task call per turn and not three in the same answer.
 ? single: (A) The three systems return dates in three formats, and the agent miscalculates deadlines. What is best?
 - [ ] Explain the formats in the prompt :: Costs thinking and tokens each time.
 - [x] A `PostToolUse` hook that converts all dates into one format :: Reliable, before the model sees them.
-- [ ] A tool `convert_date` that the agent calls when needed :: Extra step, easily forgotten.
+- [ ] A tool `convert_date` that the agent calls whenever it meets an unfamiliar format :: Extra step, easily forgotten.
 - [ ] Ask the customer for the date :: No.
 
 ? single: (A) A customer writes: "I want to speak to a person now." The agent could solve the matter. What does it do?
@@ -64,7 +64,7 @@ The coordinator makes one Task call per turn and not three in the same answer.
 - [ ] In the main CLAUDE.md :: Always loaded.
 - [x] In `.claude/rules/react.md` with `paths: ["apps/web/**/*.tsx"]` :: Loaded on demand.
 - [ ] In a skill `/react` :: Someone would have to call it.
-- [ ] In each developer's `~/.claude/CLAUDE.md` :: Not shared.
+- [ ] In each developer's `~/.claude/CLAUDE.md`, under a heading for React :: Not shared.
 
 ? single: (B) A command `/review` should be available to all nine after cloning. Where is it stored?
 - [x] In `.claude/commands/` or `.claude/skills/` in the repository :: Shared by Git.
@@ -75,7 +75,7 @@ The coordinator makes one Task call per turn and not three in the same answer.
 ? single: (B) "Migrate from library X to Y, about 45 files, two ways of integrating are possible." How do you begin?
 - [ ] Directly, file by file :: The way of integrating is still undecided.
 - [x] In plan mode, compare the two ways, then implement :: There is something to decide.
-- [ ] Nine people, five files each :: Nine different solutions.
+- [ ] Distribute the files among nine people and combine the results afterwards :: Nine different solutions.
 - [ ] As a nightly batch :: No tool loop in batches.
 
 ? single: (B) A skill that explores the architecture leaves 400 lines in the conversation, and later answers get worse. What do you add?
@@ -112,4 +112,4 @@ The coordinator makes one Task call per turn and not three in the same answer.
 - [ ] Good idea, more thinking finds more :: It remains within its own reasoning.
 - [x] Better a new instance with only the diff and the criteria :: An independent view finds what the author overlooks.
 - [ ] Checking is superfluous if tests pass :: No.
-- [ ] Rather three times in the same session :: The same view three times.
+- [ ] Rather three passes in the same session, each asked to be more critical :: The same view three times.

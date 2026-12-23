@@ -100,7 +100,7 @@ For business errors, a customer-friendly explanation helps, since the model may 
 > Only the first is worth repeating unchanged.
 
 ? single: A search in the order database finds nothing. What should the tool return?
-- [ ] `is_error: true` with "nothing found" :: The search was successful.
+- [ ] `is_error: true` with "nothing found" and a note that a retry is not worthwhile :: The search was successful.
 - [x] A successful result with an empty list and a note that the search worked :: Empty is an answer.
 - [ ] Nothing at all :: The model would have to guess.
 - [ ] A made-up example :: No.
@@ -113,7 +113,7 @@ For business errors, a customer-friendly explanation helps, since the model may 
 
 ? single: Where should a brief network fault be handled?
 - [x] Locally, in the tool or subagent, by repeating it a few times :: The coordinator only hears of what cannot be solved.
-- [ ] In the coordinator, always :: Overloads it with details.
+- [ ] In the coordinator, always, since only it has the overview of all agents :: Overloads it with details.
 - [ ] By the user :: No.
 - [ ] In the system prompt :: Prompts do not repair networks.
 
@@ -130,7 +130,7 @@ For business errors, a customer-friendly explanation helps, since the model may 
 
 ? single: One of ten research sources fails for good. What is the best behaviour?
 - [ ] Cancel the entire research :: Disproportionate.
-- [ ] Say nothing, as nine are enough :: The reader is deceived.
+- [ ] Finish with nine and say nothing about it, as nine sources are enough for a report :: The reader is deceived.
 - [x] Finish with nine and state in the report which area is thinly covered :: Useful and honest.
 - [ ] Repeat without end :: No.
 
@@ -138,7 +138,7 @@ For business errors, a customer-friendly explanation helps, since the model may 
 - [ ] It makes the answer shorter :: No.
 - [x] It prevents useless repetitions and points to another way :: The limit does not change on the fifth attempt.
 - [ ] The API requires it :: It is your convention, not a field of the API.
-- [ ] It hides the error from the customer :: The opposite: you explain it.
+- [ ] It hides the error from the customer until an employee has looked at it :: The opposite: you explain it.
 
 @cards
 Four contents of a good error | Category, retry worthwhile?, what happened, next step

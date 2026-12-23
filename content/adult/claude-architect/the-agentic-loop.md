@@ -113,13 +113,13 @@ The tool calls and perhaps results are missing from the history. The model sees 
 > Then it starts again.
 
 ? single: An answer contains three `tool_use` blocks. What do you send back?
-- [ ] Only the first result, the others later :: Each call needs its result in the next message.
+- [ ] Only the first result, and the others in the messages that follow :: Each call needs its result in the next message.
 - [x] One message with three `tool_result` blocks and the matching IDs :: Also in case of errors.
 - [ ] Three messages in succession :: This teaches the model not to work in parallel.
 - [ ] A summary as text :: The assignment would be lost.
 
 ? single: What role does `max_turns` have?
-- [ ] It is the normal end :: The normal end is `end_turn`.
+- [ ] It is the normal end of the loop: each task is planned for exactly this number of turns :: The normal end is `end_turn`.
 - [x] A safety net against endless loops, whose application is reported as incomplete :: Not a goal but a brake.
 - [ ] It improves quality :: No.
 - [ ] It is superfluous :: Without it, a mistake can become expensive.
@@ -135,7 +135,7 @@ The tool calls and perhaps results are missing from the history. The model sees 
 - [ ] Good, since it is predictable :: "I do NOT want a refund" also matches.
 - [x] It replaces the model's judgement with keywords. Better: let the model choose and secure hard rules in code :: Decision to the model, guarantee to the code.
 - [ ] Good, as it saves tokens :: At the expense of correctness.
-- [ ] Only the keyword is badly chosen :: The principle is the problem.
+- [ ] Only the keyword is badly chosen. Better: a longer list of keywords, maintained by the support team and checked weekly :: The principle is the problem.
 
 ? type: Which value of `stop_reason` means "the model regards its task as finished"?
 = end_turn | end turn

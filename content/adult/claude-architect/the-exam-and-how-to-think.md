@@ -99,7 +99,7 @@ Principle 4 and 5 together: information that is not passed on explicitly is lost
 ? single: What does a passing score of 720 out of 1,000 mean?
 - [ ] 72 % of the questions must be right :: The scale is not a percentage.
 - [x] A scaled score whose relation to correct answers may vary slightly between versions :: So aim for a margin in practice.
-- [ ] 720 points of 60 questions at 12 each :: Invented arithmetic.
+- [ ] 720 correct points out of 1,000, that is, exactly 72 per cent of the questions answered correctly :: Invented arithmetic.
 - [ ] Each domain must reach 72 % :: The total counts.
 
 ? match: Match each domain to its weight
@@ -133,13 +133,13 @@ Principle 4 and 5 together: information that is not passed on explicitly is lost
 - [ ] JSON schemas :: Domain 4.
 
 ? single: You read "the prompt already contains the instruction, yet it is ignored in 8 % of cases". What does the question hint at?
-- [ ] The instruction needs more emphasis :: The symptom is treated again.
+- [ ] The instruction needs more emphasis; look for the option with capitals or examples :: The symptom is treated again.
 - [x] A prompt is not sufficient here; look for the option that enforces the rule :: A typical construction.
 - [ ] The model is too small :: Rarely the intended cause.
 - [ ] The figure is within tolerance :: Then it would not be a question.
 
 ? single: The guide teaches something that current models handle differently. What do you do?
-- [ ] Answer in the exam by the newest documentation :: The exam tests the guide.
+- [ ] Answer in both places by the newest documentation, since the guide is only a draft :: The exam tests the guide.
 - [x] Answer by the guide in the exam, and by the current documentation at work :: Know both and keep them apart.
 - [ ] Skip the question :: Costs points for no reason.
 - [ ] Ignore the guide :: No.

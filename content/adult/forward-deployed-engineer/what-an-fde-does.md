@@ -83,14 +83,14 @@ The architect: a validated design, a reference implementation and a list of risk
 @quiz
 ? single: What best marks the finish line of forward deployed work?
 - [ ] The software has been deployed to production :: Necessary, but unused software in production has changed nothing.
-- [ ] The customer has signed the acceptance document :: That is the finish line of a contract.
+- [ ] The customer has signed the acceptance document without reservations :: That is the finish line of a contract.
 - [x] The way people work has changed because they rely on it :: Use and outcome are the definition of done.
 - [ ] The engineer has left the site :: Presence is a means. Leaving too early or too late are both failures.
 
 ? single: Why did AI companies in particular revive the role?
 - [ ] Models are too slow to run remotely :: Speed is not the reason.
 - [x] A general model needs private context, evaluation and trust to create specific value :: These are found only at the customer's side.
-- [ ] Customers have no engineers of their own :: Many have excellent ones. They lack knowledge of the new technology and the time to explore it.
+- [ ] Customers have no engineers of their own, so somebody has to write the code for them :: Many have excellent ones. They lack knowledge of the new technology and the time to explore it.
 - [ ] Sales teams needed technical presenters :: That is the work of solutions engineers.
 
 ? match: Match each role to its main output
@@ -117,7 +117,7 @@ The architect: a validated design, a reference implementation and a list of risk
 - [ ] That FDEs are cheaper than product engineers :: They are usually more expensive per customer.
 - [x] That repeated bespoke work should be observed and turned into product :: As the platform matured, the balance shifted away from custom work.
 - [ ] That products are unnecessary if engineers are good :: The reverse: the product took over what engineers had repeated.
-- [ ] That government customers cannot use standard software :: They later did.
+- [ ] That government customers can never use standard software and always need code of their own :: They later did.
 
 ? type: Internally Palantir called the role by a letter of the Greek alphabet. Which one?
 = Delta

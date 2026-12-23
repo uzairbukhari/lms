@@ -32,17 +32,17 @@ One district, next Monday: take last week's night flow from the working meters, 
 ? single: What is the decision to be improved?
 - [ ] Whether to replace all iron pipes :: A decision over decades, not in reach.
 - [x] Which streets the crews walk next week :: Frequent, reversible, one decider, visible result.
-- [ ] Whether to pay the regulator's fine :: A consequence, not a decision.
+- [ ] Whether to pay the regulator's fine or to contest it :: A consequence, not a decision.
 - [ ] Which AI vendor to select :: The solution before the problem.
 
 ? single: Whom do you visit before showing any ranking of your own?
 - [ ] The regulator :: Not at this stage.
 - [x] Tom, who built the 2019 spreadsheet :: He has solved part of the problem and knows why it was not adopted.
-- [ ] The marketing department :: No.
+- [ ] The marketing department, which will announce the project :: No.
 - [ ] The meter manufacturer :: Later, perhaps, about the silent meters.
 
 ? single: What is the riskiest assumption?
-- [ ] That a map can be drawn in a browser :: Solved many times.
+- [ ] That a map of all the districts can be drawn quickly enough in a browser :: Solved many times.
 - [x] That flow data points to leaks better than Rosa's current choice :: If false, the rest is worthless.
 - [ ] That the crews own telephones :: Easily checked.
 - [ ] That the database is PostgreSQL :: A detail.
@@ -55,7 +55,7 @@ One district, next Monday: take last week's night flow from the working meters, 
 - [x] Decider: Rosa :: The user you must convince.
 
 ? single: Which kill criterion is best?
-- [ ] We stop if the AI is not good enough :: Not observable.
+- [ ] We stop if, in the opinion of the team, the AI turns out not to be good enough for work of this kind :: Not observable.
 - [ ] We stop when the budget is used up :: Then the money has gone.
 - [x] If after six weekly rounds our streets yield no more leaks per kilometre than Rosa's, we stop and review :: Observable, dated, with a consequence.
 - [ ] We stop if Rosa objects :: Her objection would be information, not an end.
@@ -68,7 +68,7 @@ One district, next Monday: take last week's night flow from the working meters, 
 - [ ] The table becomes too large :: The opposite.
 - [x] Missing data is read as zero flow, and an area with a leak looks perfect :: Absence of data is not evidence of absence.
 - [ ] The dashboard loads slowly :: Unimportant.
-- [ ] The other meters become less accurate :: They are independent.
+- [ ] The other meters in the area become less accurate as a result :: They are independent.
 
 ? single: The Director wants to announce "AI finds our leaks" at a press conference in three weeks. You have results from one district. What do you say?
 - [ ] "Great idea, that will motivate the team." :: You create a promise you may not be able to keep.
@@ -81,7 +81,7 @@ One district, next Monday: take last week's night flow from the working meters, 
 > Observe, learn from what exists, check the data, then test the riskiest assumption.
 
 ? single: Value: reducing losses from 21 % to 18 % avoids a fine of 4 million pounds. Your tool might contribute a third of the reduction. How do you present it?
-- [ ] "Our tool is worth 4 million pounds." :: It claims the whole for a part.
+- [ ] "Our tool is worth 4 million pounds a year, because that is the fine you will no longer have to pay once it has been introduced everywhere." :: It claims the whole for a part.
 - [x] "Avoiding the fine is worth 4 million. We believe we can contribute about a third of what is needed, and here is how we will measure it." :: Honest share, with a way to check.
 - [ ] "The value cannot be quantified." :: It can, within limits.
 - [ ] "1.33 million, guaranteed." :: The fine is all or nothing, and nothing is guaranteed.
@@ -90,7 +90,7 @@ One district, next Monday: take last week's night flow from the working meters, 
 - [ ] Assure them verbally that it won't :: A start, but it does not last.
 - [x] Agree with their manager what is recorded, put it in writing, and do not collect individual speed at all :: What is not collected cannot be misused.
 - [ ] Collect the data but do not mention it :: A breach of trust, and possibly of law.
-- [ ] Tell them to discuss it with their manager :: You leave the decisive people alone.
+- [ ] Tell them that the data is only used for good purposes, and that they should discuss it with their manager :: You leave the decisive people alone.
 
 ? match: Match each finding to its type
 - Tom's spreadsheet => a workaround, that is, a tested requirement

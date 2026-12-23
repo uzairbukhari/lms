@@ -104,16 +104,16 @@ A server in the company that accesses the ticket system with an administrator to
 - [x] In `.mcp.json` in the repository, with the token as an environment variable :: Shared, versioned, without a secret.
 - [ ] In each person's `~/.claude.json` :: Private, and everyone would have to repeat it.
 - [ ] In CLAUDE.md :: That is for instructions, not for servers.
-- [ ] In `.mcp.json` with the token written out :: The secret would be in the history.
+- [ ] In `.mcp.json` in the repository, with the token written out so that it works at once :: The secret would be in the history.
 
 ? single: An agent makes many exploratory calls just to learn which tables exist. The best measure is:
 - [ ] A larger context window :: Does not avoid the calls.
 - [x] Offer the schema overview as an MCP resource :: Visible without searching.
-- [ ] Forbid exploring in the prompt :: Then it guesses.
+- [ ] Forbid exploratory calls in the system prompt :: Then it guesses.
 - [ ] One tool for each table :: Makes the choice harder.
 
 ? single: For Jira there is a well-maintained server. You need standard functions. What do you do?
-- [ ] Build your own for full control :: Effort without benefit.
+- [ ] Build your own, since only then do you have full control over descriptions and errors :: Effort without benefit.
 - [x] Use the existing one, and build your own only for processes peculiar to the team :: As recommended by the guide.
 - [ ] Do without MCP and use curl :: You would lose descriptions and checks.
 - [ ] Combine both for safety :: Duplicate tools confuse.
@@ -131,13 +131,13 @@ A server in the company that accesses the ticket system with an administrator to
 ? single: A powerful MCP search is hardly used, and Claude prefers Grep. What do you do first?
 - [ ] Remove Grep :: It is needed for other things.
 - [x] State in the description what the search does better, and when to prefer it :: The model decides by the description.
-- [ ] Mention the search in each request :: Tedious.
+- [ ] Mention the search by name in each request, or switch off Grep for the entire project :: Tedious.
 - [ ] Rename the server :: No.
 
 ? single: An internal server uses an administrator token for all users. What is the danger?
 - [ ] The token expires sooner :: No.
 - [x] Every user indirectly gets administrator rights :: The server has to act in the name of the person asking.
-- [ ] The answers become slower :: No.
+- [ ] The answers become slower, as rights have to be checked :: No.
 - [ ] MCP does not permit this :: Technically it does.
 
 @cards

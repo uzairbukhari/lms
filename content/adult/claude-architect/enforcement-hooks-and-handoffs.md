@@ -136,7 +136,7 @@ Examples lower the rate but leave a remainder, and each remaining case is a data
 - [ ] It looks tidier :: Not the reason.
 - [x] It is reliable, costs no thinking and no tokens in each turn :: Work for ordinary code.
 - [ ] The model may not see dates :: It may.
-- [ ] Prompts cannot mention dates :: They can.
+- [ ] Prompts cannot mention dates, whereas hooks are permitted to :: They can.
 
 ? type: With which exit code does a `PreToolUse` script in Claude Code block a call?
 = 2 | exit 2 | exit code 2
@@ -156,13 +156,13 @@ Examples lower the rate but leave a remainder, and each remaining case is a data
 - [ ] A second agent for each sentence :: Disproportionate.
 
 ? single: You block the command `DROP TABLE` in Bash by a hook. What remains the more reliable protection?
-- [ ] A second hook for lower case :: Always one step behind.
+- [ ] A second hook that also recognises the command in lower case :: Always one step behind.
 - [x] A database account without the right to delete :: Rights limit all paths, including those you did not foresee.
 - [ ] A sentence in CLAUDE.md :: Probabilistic.
 - [ ] Trust in the model :: No.
 
 ? single: A message contains three concerns, and the agent answers only the first. The best measure is:
-- [ ] Ask customers to send only one concern per message :: Shifts the burden.
+- [ ] Ask customers to send only one concern per message, so that each conversation stays focused and brief :: Shifts the burden.
 - [x] Instruct and show by example: divide up concerns, investigate each, answer in one message :: Judgement by examples.
 - [ ] Always hand over to a person :: Unnecessary.
 - [ ] Three separate agents for all messages :: Over-engineered.
