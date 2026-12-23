@@ -67,8 +67,10 @@ const common = (prompt, o = {}) => ({ prompt, ...(o.hint ? { hint: o.hint } : {}
 
 /** Single choice. `correct` is the right text, `wrongs` the others. Options are placed in a repeatable mixed order. */
 export function mc(prompt, correct, wrongs, o) {
-  const all = shuffle([correct, ...wrongs], prompt);
-  const options = all.map((text, i) => ({ id: L[i], text }));
+  // A wrong choice can be [text, feedback]: the feedback tells the child why that choice is not right.
+  const why = new Map(wrongs.filter(Array.isArray));
+  const all = shuffle([correct, ...wrongs.map((w) => (Array.isArray(w) ? w[0] : w))], prompt);
+  const options = all.map((text, i) => ({ id: L[i], text, ...(why.has(text) ? { feedback: why.get(text) } : {}) }));
   return { type: "multiple_choice", ...common(prompt, o), options, answer: [L[all.indexOf(correct)]] };
 }
 export function ms(prompt, rights, wrongs, o) {

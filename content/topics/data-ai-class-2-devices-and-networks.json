@@ -1,0 +1,2888 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-2-devices-and-networks",
+  "subject": "data-ai",
+  "title": "Devices and Networks",
+  "summary": "Devices with input and output, how networks share, how messages travel in packets and staying safe.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Computer networks",
+  "learning_objectives": [
+   "Sort inputs and outputs",
+   "Explain how devices connect",
+   "Say how messages travel",
+   "Stay safe online"
+  ],
+  "tags": [
+   "topic",
+   "topic-1"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-2-topics",
+   "semester": 1,
+   "topic": 1
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-NI-04",
+    "text": "Model how information is broken down into packets and transmitted through devices"
+   },
+   {
+    "framework": "csta",
+    "code": "1B-CS-02",
+    "text": "Model how computer hardware and software work together to accomplish tasks"
+   }
+  ],
+  "success_criteria": [
+   "I can name inputs and outputs",
+   "I can explain what a network is",
+   "I can say what a packet is",
+   "I can keep my details private"
+  ],
+  "real_life": "Your family phones, printer and wi-fi all share information at home.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "Which can you use to type?",
+    "hint": "It has letters.",
+    "explanation": "Keyboard.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Spoon",
+      "feedback": "A spoon is not for typing."
+     },
+     {
+      "id": "b",
+      "text": "Keyboard"
+     },
+     {
+      "id": "c",
+      "text": "Ball",
+      "feedback": "A ball is not for typing."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "What shows pictures on a computer?",
+    "hint": "You look at it.",
+    "explanation": "Screen.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Speaker",
+      "feedback": "Speakers play sound."
+     },
+     {
+      "id": "b",
+      "text": "Mouse",
+      "feedback": "A mouse points."
+     },
+     {
+      "id": "c",
+      "text": "Screen"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "A computer needs electricity or a battery.",
+    "hint": "Think of charging.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "devices",
+   "kind": "learn",
+   "title": "What is a device?",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Devices all around"
+    },
+    {
+     "type": "text",
+     "markdown": "A **device** is a machine that does a job.",
+     "say": "A laptop, a phone and a speaker are devices. A device can take information in. It can also give information out."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-devices-and-networks-2-2713e655.jpg",
+     "alt": "A laptop and speaker on a wooden desk",
+     "caption": "A laptop and a speaker.",
+     "credit": "Photo by Minh Pham on Unsplash",
+     "say": "A laptop and a speaker are two devices on a desk."
+    },
+    {
+     "type": "explainer",
+     "title": "In and out",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Input",
+       "say": "A keyboard sends your typing in.",
+       "items": [
+        {
+         "id": "6y01e6n_1",
+         "emoji": "⌨️",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "in"
+        },
+        {
+         "id": "7tt1e6n_1",
+         "emoji": "➡️",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qwr_1",
+         "emoji": "💻",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Output",
+       "say": "A screen shows the words out.",
+       "items": [
+        {
+         "id": "2qwr_1",
+         "emoji": "💻",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7tt1e6n_1",
+         "emoji": "➡️",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r391e6n_1",
+         "emoji": "🖥️",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "out"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is an input?",
+      "hint": "You type into it.",
+      "explanation": "The keyboard.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Speaker",
+        "feedback": "A speaker sends sound out."
+       },
+       {
+        "id": "b",
+        "text": "Keyboard"
+       },
+       {
+        "id": "c",
+        "text": "Screen",
+        "feedback": "A screen shows things out."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "More than one input"
+    },
+    {
+     "type": "text",
+     "markdown": "A **device** can have many inputs and outputs.",
+     "say": "A phone takes in touch and your voice. It gives out pictures and sound. So it has two inputs and two outputs."
+    },
+    {
+     "type": "explainer",
+     "title": "A phone",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "In",
+       "say": "Your finger and voice go in.",
+       "items": [
+        {
+         "id": "2qti_1",
+         "emoji": "👆",
+         "x": 25,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qp0_1",
+         "emoji": "🎤",
+         "x": 25,
+         "y": 70,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qy9_1",
+         "emoji": "📱",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Out",
+       "say": "Pictures and sound come out.",
+       "items": [
+        {
+         "id": "2qy9_1",
+         "emoji": "📱",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r3w1e6n_1",
+         "emoji": "🖼️",
+         "x": 70,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qyy_1",
+         "emoji": "🔊",
+         "x": 70,
+         "y": 70,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A device can only ever have one input.",
+      "hint": "Think of a phone.",
+      "explanation": "It has several.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Adam's message goes on a trip",
+     "asset": "clip-data-ai-class-2-devices-and-networks-c78d844d.mp4",
+     "poster": "clip-data-ai-class-2-devices-and-networks-c78d844d.webp",
+     "seconds": 41,
+     "transcript": "Adam takes a photo of his cat for Nani. The phone sends it to the wi-fi. The photo splits into small packets. Each packet has Nani's address. A switch sends each one the right way. At Nani's, the packets join up again. Nani sees the cat and laughs.",
+     "caption": "Adam follows a photo across a network."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Devices do jobs with electricity",
+      "Input goes in",
+      "Output comes out"
+     ],
+     "say": "Remember. Devices do jobs with electricity. Input goes in. Output comes out."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "device",
+       "meaning": "A machine that uses electricity to do a job."
+      },
+      {
+       "term": "input",
+       "meaning": "Information that goes into a device."
+      },
+      {
+       "term": "output",
+       "meaning": "Information that comes out of a device."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is an output?",
+     "hint": "It plays sound.",
+     "explanation": "The speaker.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Microphone",
+       "feedback": "A microphone takes sound in."
+      },
+      {
+       "id": "b",
+       "text": "Speaker"
+      },
+      {
+       "id": "c",
+       "text": "Mouse",
+       "feedback": "A mouse sends your moves in."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "What does a camera do?",
+     "hint": "It sees.",
+     "explanation": "Camera is input.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Plays music",
+       "feedback": "That is a speaker."
+      },
+      {
+       "id": "b",
+       "text": "Takes a picture in"
+      },
+      {
+       "id": "c",
+       "text": "Prints paper",
+       "feedback": "That is a printer."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A printer is an output device.",
+     "hint": "It puts words on paper.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "kind": "try",
+   "title": "Connect devices",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Joining up"
+    },
+    {
+     "type": "text",
+     "markdown": "A **network** joins devices so they can share.",
+     "say": "At school, many computers can share one printer. They are joined by a network. Some use cables, and some use wi-fi."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-devices-and-networks-1-ce1f1c5d.jpg",
+     "alt": "Blue network cables plugged into a switch",
+     "caption": "Blue network cables.",
+     "credit": "Photo by Scott Rodgerson on Unsplash",
+     "say": "These blue cables carry signals between devices."
+    },
+    {
+     "type": "explainer",
+     "title": "Share a printer",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Join",
+       "say": "Three computers join to a switch.",
+       "items": [
+        {
+         "id": "2qwr_1",
+         "emoji": "💻",
+         "x": 20,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qwr_2",
+         "emoji": "💻",
+         "x": 20,
+         "y": 70,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qyo_1",
+         "emoji": "🔀",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "switch"
+        }
+       ]
+      },
+      {
+       "caption": "Share",
+       "say": "The printer is shared by everyone.",
+       "items": [
+        {
+         "id": "2qyo_1",
+         "emoji": "🔀",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r3c1e6n_1",
+         "emoji": "🖨️",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What joins many devices together?",
+      "hint": "It sits in the middle.",
+      "explanation": "A switch.",
+      "options": [
+       {
+        "id": "a",
+        "text": "A pencil",
+        "feedback": "A pencil cannot join devices."
+       },
+       {
+        "id": "b",
+        "text": "A chair",
+        "feedback": "A chair cannot carry signals."
+       },
+       {
+        "id": "c",
+        "text": "A switch"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Do devices touch each other?"
+    },
+    {
+     "type": "text",
+     "markdown": "Devices often connect through a **switch**.",
+     "say": "In a network, computers do not all wire to each other. That would need too many wires. They each join a switch in the middle."
+    },
+    {
+     "type": "image",
+     "emoji": "💻🔀💻",
+     "alt": "A switch sits in the middle.",
+     "caption": "A switch sits in the middle.",
+     "say": "Every computer joins one box in the middle."
+    },
+    {
+     "type": "activity",
+     "title": "String network",
+     "materials": [
+      "String",
+      "Three people",
+      "A grown-up"
+     ],
+     "instructions": [
+      "One person is the switch.",
+      "Each other person holds a string to the switch.",
+      "Pass a note through the switch."
+     ],
+     "say": "Be a network with your family and some string."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Every computer must be wired directly to every other.",
+      "hint": "Think of the switch.",
+      "explanation": "They join through a switch.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Networks let devices share",
+      "Switches join devices",
+      "Cables or wi-fi connect"
+     ],
+     "say": "Remember. Networks let devices share. Switches join devices. Cables or wi-fi connect."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "network",
+       "meaning": "Devices joined so they can share."
+      },
+      {
+       "term": "switch",
+       "meaning": "A box that joins many devices in a network."
+      },
+      {
+       "term": "cable",
+       "meaning": "A wire that carries signals."
+      },
+      {
+       "term": "wi-fi",
+       "meaning": "A wireless way to connect."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which connects without wires?",
+     "hint": "No wire.",
+     "explanation": "Wi-fi.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Cable",
+       "feedback": "A cable is a wire."
+      },
+      {
+       "id": "b",
+       "text": "Wi-fi"
+      },
+      {
+       "id": "c",
+       "text": "Plug",
+       "feedback": "A plug gives power."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multi_select",
+     "prompt": "Which can be shared on a network? Pick two.",
+     "hint": "Things computers use.",
+     "explanation": "Printers and files.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Files"
+      },
+      {
+       "id": "b",
+       "text": "Chair"
+      },
+      {
+       "id": "c",
+       "text": "Shoes"
+      },
+      {
+       "id": "d",
+       "text": "Printer"
+      }
+     ],
+     "answer": [
+      "d",
+      "a"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A network is devices joined together.",
+     "hint": "Think of a team.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "kind": "play",
+   "title": "Messages in pieces",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Break it up"
+    },
+    {
+     "type": "text",
+     "markdown": "A message is split into small **packets**.",
+     "say": "A big picture is not sent in one lump. It is cut into packets. Each packet has an address. Then they are put back together."
+    },
+    {
+     "type": "image",
+     "emoji": "🧩📬",
+     "alt": "Pieces travel, then join up.",
+     "caption": "Pieces travel, then join up.",
+     "say": "A puzzle can be posted in pieces."
+    },
+    {
+     "type": "explainer",
+     "title": "Packets on the way",
+     "backdrop": "space",
+     "scenes": [
+      {
+       "caption": "Split",
+       "say": "The photo is cut into three packets.",
+       "items": [
+        {
+         "id": "2qxy_1",
+         "emoji": "📦",
+         "x": 20,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1"
+        },
+        {
+         "id": "2qxy_2",
+         "emoji": "📦",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        },
+        {
+         "id": "2qxy_3",
+         "emoji": "📦",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3"
+        }
+       ]
+      },
+      {
+       "caption": "Join",
+       "say": "At the end, they are put back in order.",
+       "items": [
+        {
+         "id": "2r3w1e6n_1",
+         "emoji": "🖼️",
+         "x": 50,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "whole"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A message travels as...",
+      "hint": "Puzzle pieces.",
+      "explanation": "Packets.",
+      "options": [
+       {
+        "id": "a",
+        "text": "colours only",
+        "feedback": "Data is more than colour."
+       },
+       {
+        "id": "b",
+        "text": "small packets"
+       },
+       {
+        "id": "c",
+        "text": "one giant lump",
+        "feedback": "Big things are split up."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Right address"
+    },
+    {
+     "type": "text",
+     "markdown": "Every **packet** has an **address**.",
+     "say": "Like a letter, a packet needs to know where to go. The address makes sure it gets to the right device."
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Network pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "📦",
+      "🏠",
+      "💻",
+      "📶",
+      "🖨️",
+      "🔀"
+     ],
+     "say": "Put the pieces in order in your mind."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A packet needs an address to arrive.",
+      "hint": "Like a letter.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Messages split into packets",
+      "Packets carry an address",
+      "Pieces are joined in order"
+     ],
+     "say": "Remember. Messages split into packets. Packets carry an address. Pieces are joined in order."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "data",
+       "meaning": "Information a computer uses."
+      },
+      {
+       "term": "packet",
+       "meaning": "A small piece of a message."
+      },
+      {
+       "term": "address",
+       "meaning": "Where a message must go."
+      },
+      {
+       "term": "order",
+       "meaning": "The way things are lined up."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "What is a packet?",
+     "hint": "Small part.",
+     "explanation": "Data piece.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A type of screen",
+       "feedback": "A screen shows things."
+      },
+      {
+       "id": "b",
+       "text": "A small piece of a message"
+      },
+      {
+       "id": "c",
+       "text": "A box of sweets",
+       "feedback": "That is not data."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Why add an address to a packet?",
+     "hint": "Post needs this.",
+     "explanation": "To arrive.",
+     "options": [
+      {
+       "id": "a",
+       "text": "To make it pretty",
+       "feedback": "Looks do not matter here."
+      },
+      {
+       "id": "b",
+       "text": "To make it bigger",
+       "feedback": "Addresses help it arrive."
+      },
+      {
+       "id": "c",
+       "text": "So it gets to the right place"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "All packets are sent as one big piece.",
+     "hint": "Think of the puzzle.",
+     "explanation": "They are small pieces.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "kind": "use",
+   "title": "Using networks safely",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Is every device online?"
+    },
+    {
+     "type": "text",
+     "markdown": "Some devices work without the internet.",
+     "say": "A calculator works with no internet. A network can be small, at home or school. The internet joins many networks across the world."
+    },
+    {
+     "type": "image",
+     "emoji": "🧮",
+     "alt": "Not every device is online.",
+     "caption": "Not every device is online.",
+     "say": "A calculator needs no internet at all."
+    },
+    {
+     "type": "explainer",
+     "title": "Small and big",
+     "backdrop": "map",
+     "scenes": [
+      {
+       "caption": "Home network",
+       "say": "Your home has a small network.",
+       "items": [
+        {
+         "id": "2qqo_1",
+         "emoji": "🏠",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qye_1",
+         "emoji": "📶",
+         "x": 65,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "The internet",
+       "say": "The internet links networks worldwide.",
+       "items": [
+        {
+         "id": "2qkt_1",
+         "emoji": "🌍",
+         "x": 55,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qzb_1",
+         "emoji": "🔗",
+         "x": 30,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Every device needs the internet to work.",
+      "hint": "Think of a calculator.",
+      "explanation": "Many work without it.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Keep private"
+    },
+    {
+     "type": "text",
+     "markdown": "Keep your **password** and address secret.",
+     "say": "Never tell strangers your name, school or home. If something online worries you, tell a grown-up straight away."
+    },
+    {
+     "type": "image",
+     "emoji": "🔒",
+     "alt": "Keep your password secret.",
+     "caption": "Keep your password secret.",
+     "say": "A lock keeps your secret things safe."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Who should you tell if something online worries you?",
+      "hint": "Someone you trust.",
+      "explanation": "A grown-up.",
+      "options": [
+       {
+        "id": "a",
+        "text": "A stranger online",
+        "feedback": "Strangers are not safe to share with."
+       },
+       {
+        "id": "b",
+        "text": "A trusted grown-up"
+       },
+       {
+        "id": "c",
+        "text": "Nobody",
+        "feedback": "Telling an adult helps you stay safe."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Some devices need no internet",
+      "Keep passwords secret",
+      "Tell a grown-up if worried"
+     ],
+     "say": "Remember. Some devices need no internet. Keep passwords secret. Tell a grown-up if worried."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "online",
+       "meaning": "Connected to the internet."
+      },
+      {
+       "term": "password",
+       "meaning": "A secret word that keeps you safe."
+      },
+      {
+       "term": "personal information",
+       "meaning": "Details about you, like your address."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is personal information?",
+     "hint": "About you.",
+     "explanation": "Address.",
+     "options": [
+      {
+       "id": "a",
+       "text": "The sky colour",
+       "feedback": "That is not about you."
+      },
+      {
+       "id": "b",
+       "text": "A cat fact",
+       "feedback": "That is not private."
+      },
+      {
+       "id": "c",
+       "text": "Your home address"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "It is fine to share your password with a stranger.",
+     "hint": "Would you give your key?",
+     "explanation": "Keep it secret.",
+     "answer": [
+      false
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "What joins networks around the world?",
+     "hint": "World wide.",
+     "explanation": "The internet.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A mouse",
+       "feedback": "That is an input."
+      },
+      {
+       "id": "b",
+       "text": "The internet"
+      },
+      {
+       "id": "c",
+       "text": "A printer",
+       "feedback": "That prints."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "A device is...",
+    "hint": "It uses electricity.",
+    "explanation": "A machine.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a type of weather",
+      "feedback": "Weather is not a machine."
+     },
+     {
+      "id": "b",
+      "text": "a machine that does a job"
+     },
+     {
+      "id": "c",
+      "text": "a kind of fruit",
+      "feedback": "Fruit grows on trees."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "device.what",
+    "sub_lesson": "devices",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Which sends information in?",
+    "hint": "You speak into it.",
+    "explanation": "Microphone.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Speaker",
+      "feedback": "Speakers send out."
+     },
+     {
+      "id": "b",
+      "text": "Microphone"
+     },
+     {
+      "id": "c",
+      "text": "Screen",
+      "feedback": "Screens show out."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "device.input",
+    "sub_lesson": "devices",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "Which gives information out?",
+    "hint": "It makes paper copies.",
+    "explanation": "Printer.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Keyboard",
+      "feedback": "It takes typing in."
+     },
+     {
+      "id": "b",
+      "text": "Printer"
+     },
+     {
+      "id": "c",
+      "text": "Camera",
+      "feedback": "It takes pictures in."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "device.output",
+    "sub_lesson": "devices",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "match",
+    "prompt": "Match each to input or output.",
+    "hint": "Does it take in or give out?",
+    "explanation": "Keyboard in, speaker out, camera in.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Keyboard"
+     },
+     {
+      "id": "l2",
+      "text": "Speaker"
+     },
+     {
+      "id": "l3",
+      "text": "Camera"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "Input too"
+     },
+     {
+      "id": "r1",
+      "text": "Input"
+     },
+     {
+      "id": "r2",
+      "text": "Output"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "device.sort",
+    "sub_lesson": "devices",
+    "depth": "apply"
+   },
+   {
+    "ref": "q5",
+    "type": "hotspot",
+    "prompt": "Tap an input device.",
+    "hint": "Takes your moves.",
+    "explanation": "Mouse.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🖱️",
+       "label": "mouse",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🖨️",
+       "label": "printer",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🔊",
+       "label": "speaker",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "device.tap",
+    "sub_lesson": "devices",
+    "depth": "apply"
+   },
+   {
+    "ref": "q6",
+    "type": "multi_select",
+    "prompt": "Which are outputs? Pick two.",
+    "hint": "They give out.",
+    "explanation": "Speaker and screen.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Screen"
+     },
+     {
+      "id": "b",
+      "text": "Mouse"
+     },
+     {
+      "id": "c",
+      "text": "Keyboard"
+     },
+     {
+      "id": "d",
+      "text": "Speaker"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "device.pick",
+    "sub_lesson": "devices",
+    "depth": "apply"
+   },
+   {
+    "ref": "q7",
+    "type": "short_text",
+    "prompt": "Type the word for devices joined to share.",
+    "hint": "Starts with net.",
+    "explanation": "Network.",
+    "answer": {
+     "accepted": [
+      "network",
+      "a network"
+     ]
+    },
+    "skill_tag": "network.word",
+    "sub_lesson": "network",
+    "depth": "recall"
+   },
+   {
+    "ref": "q8",
+    "type": "true_false",
+    "prompt": "A cable can connect devices.",
+    "hint": "A wire carries signals.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "network.connect",
+    "sub_lesson": "network",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "hotspot",
+    "prompt": "Tap the part that joins computers.",
+    "hint": "In the middle.",
+    "explanation": "Switch.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔀",
+       "label": "switch",
+       "x": 30,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🖨️",
+       "label": "printer",
+       "x": 55,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🔊",
+       "label": "speaker",
+       "x": 80,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "network.hot",
+    "sub_lesson": "network",
+    "depth": "apply"
+   },
+   {
+    "ref": "q10",
+    "type": "multi_select",
+    "prompt": "Why use a network? Pick two.",
+    "hint": "Computers working together.",
+    "explanation": "Share things.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Make lunch"
+     },
+     {
+      "id": "b",
+      "text": "Grow plants"
+     },
+     {
+      "id": "c",
+      "text": "Share files"
+     },
+     {
+      "id": "d",
+      "text": "Share a printer"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "network.share",
+    "sub_lesson": "network",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "short_text",
+    "prompt": "Type the word for a small piece of a message.",
+    "hint": "Starts with pack.",
+    "explanation": "Packet.",
+    "answer": {
+     "accepted": [
+      "packet",
+      "a packet",
+      "packets"
+     ]
+    },
+    "skill_tag": "packet.word",
+    "sub_lesson": "travel",
+    "depth": "recall"
+   },
+   {
+    "ref": "q12",
+    "type": "order",
+    "prompt": "Put the steps of sending a photo in order.",
+    "hint": "First split.",
+    "explanation": "Split, send, join.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Join back together"
+     },
+     {
+      "id": "i1",
+      "text": "Split into packets"
+     },
+     {
+      "id": "i2",
+      "text": "Send across the network"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "packet.order",
+    "sub_lesson": "travel",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "number",
+    "prompt": "A message has 3 packets. 2 have arrived. How many are left?",
+    "hint": "Three take away two.",
+    "explanation": "1.",
+    "answer": {
+     "value": 1,
+     "tolerance": 0
+    },
+    "skill_tag": "packet.count",
+    "sub_lesson": "travel",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "slider",
+    "prompt": "Slide to show how many packets: red, blue and green.",
+    "hint": "Count them.",
+    "explanation": "3.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 6
+    },
+    "answer": {
+     "value": 3,
+     "tolerance": 0
+    },
+    "skill_tag": "packet.slider",
+    "sub_lesson": "travel",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "fill_blank",
+    "prompt": "Fill the gaps.",
+    "hint": "Network parts.",
+    "explanation": "Switch and cable.",
+    "points": 2,
+    "text": "A {b1} joins computers. A {b2} carries signals.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "spoon"
+       },
+       {
+        "id": "b",
+        "text": "switch"
+       },
+       {
+        "id": "c",
+        "text": "shoe"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "cake"
+       },
+       {
+        "id": "b",
+        "text": "kite"
+       },
+       {
+        "id": "c",
+        "text": "cable"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "network.fill",
+    "sub_lesson": "network",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "multi_select",
+    "prompt": "Which should you keep private? Pick two.",
+    "hint": "Things about you.",
+    "explanation": "Password and address.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Favourite colour"
+     },
+     {
+      "id": "b",
+      "text": "A cartoon"
+     },
+     {
+      "id": "c",
+      "text": "Home address"
+     },
+     {
+      "id": "d",
+      "text": "Password"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "safe.share",
+    "sub_lesson": "safe",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "The internet joins networks around the world.",
+    "hint": "Think of a map.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "safe.tf",
+    "sub_lesson": "safe",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "order",
+    "prompt": "Order what to do if something online worries you.",
+    "hint": "Stop first.",
+    "explanation": "Stop, tell, help.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Tell a grown-up"
+     },
+     {
+      "id": "i3",
+      "text": "Let them help"
+     },
+     {
+      "id": "i1",
+      "text": "Stop looking"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "safe.order",
+    "sub_lesson": "safe",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "match",
+    "prompt": "Match each to the right idea.",
+    "hint": "Think about safety.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Password"
+     },
+     {
+      "id": "l2",
+      "text": "Stranger"
+     },
+     {
+      "id": "l3",
+      "text": "Grown-up"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "Do not share with"
+     },
+     {
+      "id": "r3",
+      "text": "Tell if worried"
+     },
+     {
+      "id": "r1",
+      "text": "Keeps you safe"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "safe.match",
+    "sub_lesson": "safe",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "fill_blank",
+    "prompt": "Complete the sentence.",
+    "hint": "Puzzle and post.",
+    "explanation": "Packets, address.",
+    "points": 2,
+    "text": "A message is split into {b1} with an {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "apples"
+       },
+       {
+        "id": "b",
+        "text": "doors"
+       },
+       {
+        "id": "c",
+        "text": "packets"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "orange"
+       },
+       {
+        "id": "b",
+        "text": "address"
+       },
+       {
+        "id": "c",
+        "text": "engine"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "packet.fill",
+    "sub_lesson": "travel",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "multiple_choice",
+    "prompt": "Why is a phone both input and output?",
+    "hint": "In and out.",
+    "explanation": "Both ways.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is heavy",
+      "feedback": "Weight does not matter."
+     },
+     {
+      "id": "b",
+      "text": "It is small",
+      "feedback": "Size is not the reason."
+     },
+     {
+      "id": "c",
+      "text": "It takes touch in and shows pictures out"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.phone",
+    "sub_lesson": "devices",
+    "depth": "reason"
+   },
+   {
+    "ref": "q22",
+    "type": "multiple_choice",
+    "prompt": "Why use a switch in a network?",
+    "hint": "Think of many wires.",
+    "explanation": "Fewer links.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So devices can eat",
+      "feedback": "Devices do not eat."
+     },
+     {
+      "id": "b",
+      "text": "So screens get brighter",
+      "feedback": "A switch joins devices."
+     },
+     {
+      "id": "c",
+      "text": "So each device needs only one link"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.switch",
+    "sub_lesson": "network",
+    "depth": "reason"
+   },
+   {
+    "ref": "q23",
+    "type": "multiple_choice",
+    "prompt": "Why can a calculator work with no internet?",
+    "hint": "Does it need other devices?",
+    "explanation": "No.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It has wi-fi inside",
+      "feedback": "Many calculators do not."
+     },
+     {
+      "id": "b",
+      "text": "It asks a friend",
+      "feedback": "It works alone."
+     },
+     {
+      "id": "c",
+      "text": "It does its job on its own"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.internet",
+    "sub_lesson": "safe",
+    "depth": "reason"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "Why keep a password secret?",
+    "hint": "It is like a key.",
+    "explanation": "Protection.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So it types faster",
+      "feedback": "It does not."
+     },
+     {
+      "id": "b",
+      "text": "So others cannot get into your things"
+     },
+     {
+      "id": "c",
+      "text": "So the computer sleeps",
+      "feedback": "Passwords protect."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.password",
+    "sub_lesson": "safe",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "Why split a big photo into packets?",
+    "hint": "A sofa through a door.",
+    "explanation": "Easier to move.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To change the picture",
+      "feedback": "It stays the same."
+     },
+     {
+      "id": "b",
+      "text": "Small pieces travel more easily"
+     },
+     {
+      "id": "c",
+      "text": "To lose some pieces",
+      "feedback": "We want them all to arrive."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.packets",
+    "sub_lesson": "travel",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Why can one printer serve many computers?",
+    "hint": "Think of school.",
+    "explanation": "Network.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The printer walks to each",
+      "feedback": "It stays put."
+     },
+     {
+      "id": "b",
+      "text": "They are joined in a network"
+     },
+     {
+      "id": "c",
+      "text": "Each has its own copy of the printer",
+      "feedback": "They share one."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.share",
+    "sub_lesson": "network",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Why does a printer not count as input?",
+    "hint": "Paper comes out.",
+    "explanation": "Output.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It takes pictures",
+      "feedback": "A camera does."
+     },
+     {
+      "id": "b",
+      "text": "It gives information out"
+     },
+     {
+      "id": "c",
+      "text": "It takes typing in",
+      "feedback": "It does not."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.sense",
+    "sub_lesson": "devices",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multiple_choice",
+    "prompt": "A stranger online asks your school name. What is best and why?",
+    "hint": "Private info.",
+    "explanation": "Keep it private.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Share it, as it is polite",
+      "feedback": "Private details keep you safe."
+     },
+     {
+      "id": "b",
+      "text": "Make up a rude reply",
+      "feedback": "Ignore and tell a grown-up."
+     },
+     {
+      "id": "c",
+      "text": "Do not share it, because it is private"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.safe",
+    "sub_lesson": "safe",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "Slide to show how many inputs: camera, screen and speaker.",
+    "hint": "Only the camera takes in.",
+    "explanation": "1.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 4
+    },
+    "answer": {
+     "value": 1,
+     "tolerance": 0
+    },
+    "skill_tag": "device.count",
+    "sub_lesson": "devices",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "true_false",
+    "prompt": "A network lets devices share information.",
+    "hint": "Sharing.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "network.tf",
+    "sub_lesson": "network",
+    "depth": "recall"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Which is a device?",
+    "hint": "It uses power.",
+    "explanation": "Tablet.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Apple",
+      "feedback": "Food is not a device."
+     },
+     {
+      "id": "b",
+      "text": "Tablet"
+     },
+     {
+      "id": "c",
+      "text": "Cloud",
+      "feedback": "Clouds are weather."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "device.what",
+    "sub_lesson": "devices",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Which takes input?",
+    "hint": "You move it.",
+    "explanation": "Mouse.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Printer",
+      "feedback": "Printers give out."
+     },
+     {
+      "id": "b",
+      "text": "Headphones",
+      "feedback": "Headphones give sound."
+     },
+     {
+      "id": "c",
+      "text": "Mouse"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "device.input",
+    "sub_lesson": "devices",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "Which plays sound out?",
+    "hint": "Music comes out.",
+    "explanation": "Speaker.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Camera",
+      "feedback": "It takes pictures in."
+     },
+     {
+      "id": "b",
+      "text": "Speaker"
+     },
+     {
+      "id": "c",
+      "text": "Mouse",
+      "feedback": "It takes moves in."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "device.output",
+    "sub_lesson": "devices",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "match",
+    "prompt": "Match each to what it does.",
+    "hint": "Think about each.",
+    "explanation": "Printer, microphone, screen.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Printer"
+     },
+     {
+      "id": "l2",
+      "text": "Microphone"
+     },
+     {
+      "id": "l3",
+      "text": "Screen"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "Shows pictures"
+     },
+     {
+      "id": "r1",
+      "text": "Puts words on paper"
+     },
+     {
+      "id": "r2",
+      "text": "Hears your voice"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "device.sort",
+    "sub_lesson": "devices",
+    "depth": "apply",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "hotspot",
+    "prompt": "Tap an output device.",
+    "hint": "Shows things.",
+    "explanation": "Screen.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🎤",
+       "label": "microphone",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "📷",
+       "label": "camera",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🖥️",
+       "label": "screen",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "device.tap",
+    "sub_lesson": "devices",
+    "depth": "apply",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multi_select",
+    "prompt": "Which are inputs? Pick two.",
+    "hint": "They take in.",
+    "explanation": "Camera and microphone.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Microphone"
+     },
+     {
+      "id": "b",
+      "text": "Printer"
+     },
+     {
+      "id": "c",
+      "text": "Speaker"
+     },
+     {
+      "id": "d",
+      "text": "Camera"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "device.pick",
+    "sub_lesson": "devices",
+    "depth": "apply",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "short_text",
+    "prompt": "Type the box that joins many devices.",
+    "hint": "Starts with sw.",
+    "explanation": "Switch.",
+    "answer": {
+     "accepted": [
+      "switch",
+      "a switch"
+     ]
+    },
+    "skill_tag": "network.word",
+    "sub_lesson": "network",
+    "depth": "recall",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "true_false",
+    "prompt": "Wi-fi uses no wires.",
+    "hint": "Wireless.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "network.connect",
+    "sub_lesson": "network",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "hotspot",
+    "prompt": "Tap the wireless signal.",
+    "hint": "Curved bars.",
+    "explanation": "Wi-fi.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📶",
+       "label": "wi-fi",
+       "x": 30,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔌",
+       "label": "plug",
+       "x": 55,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🧶",
+       "label": "string",
+       "x": 80,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "network.hot",
+    "sub_lesson": "network",
+    "depth": "apply",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multi_select",
+    "prompt": "Which help connect devices? Pick two.",
+    "hint": "They carry signals.",
+    "explanation": "Cables and switch.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Switch"
+     },
+     {
+      "id": "b",
+      "text": "Pencils"
+     },
+     {
+      "id": "c",
+      "text": "Forks"
+     },
+     {
+      "id": "d",
+      "text": "Cables"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "network.share",
+    "sub_lesson": "network",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "short_text",
+    "prompt": "Type what a packet needs to reach the right place.",
+    "hint": "Like a letter.",
+    "explanation": "Address.",
+    "answer": {
+     "accepted": [
+      "address",
+      "an address"
+     ]
+    },
+    "skill_tag": "packet.word",
+    "sub_lesson": "travel",
+    "depth": "recall",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "order",
+    "prompt": "Order a message journey.",
+    "hint": "You start it.",
+    "explanation": "Send, travel, see.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Packets travel"
+     },
+     {
+      "id": "i1",
+      "text": "You press send"
+     },
+     {
+      "id": "i3",
+      "text": "Friend sees the message"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "packet.order",
+    "sub_lesson": "travel",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "number",
+    "prompt": "A photo is cut into 4 packets and 4 arrive. How many are missing?",
+    "hint": "All arrived.",
+    "explanation": "0.",
+    "answer": {
+     "value": 0,
+     "tolerance": 0
+    },
+    "skill_tag": "packet.count",
+    "sub_lesson": "travel",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "slider",
+    "prompt": "Slide to show packets left after 5 send and 3 arrive.",
+    "hint": "5 take away 3.",
+    "explanation": "2.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 6
+    },
+    "answer": {
+     "value": 2,
+     "tolerance": 0
+    },
+    "skill_tag": "packet.slider",
+    "sub_lesson": "travel",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "fill_blank",
+    "prompt": "Complete.",
+    "hint": "Wireless.",
+    "explanation": "Wires.",
+    "points": 1,
+    "text": "Wi-fi connects with no {b1}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "screens"
+       },
+       {
+        "id": "b",
+        "text": "walls"
+       },
+       {
+        "id": "c",
+        "text": "wires"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c"
+    },
+    "skill_tag": "network.fill",
+    "sub_lesson": "network",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "multi_select",
+    "prompt": "Which are safe choices? Pick two.",
+    "hint": "Stay safe.",
+    "explanation": "Secret password and telling.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Share your address"
+     },
+     {
+      "id": "b",
+      "text": "Chat with strangers"
+     },
+     {
+      "id": "c",
+      "text": "Tell a grown-up if worried"
+     },
+     {
+      "id": "d",
+      "text": "Keep a secret password"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "safe.share",
+    "sub_lesson": "safe",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "You should keep your password secret.",
+    "hint": "Like a key.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "safe.tf",
+    "sub_lesson": "safe",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "order",
+    "prompt": "Order how to stay safe at sign-up.",
+    "hint": "Ask first.",
+    "explanation": "Ask, pick, keep.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Pick a secret password"
+     },
+     {
+      "id": "i3",
+      "text": "Keep it private"
+     },
+     {
+      "id": "i1",
+      "text": "Ask a grown-up"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "safe.order",
+    "sub_lesson": "safe",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "match",
+    "prompt": "Join the words.",
+    "hint": "Small and big.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Home"
+     },
+     {
+      "id": "l2",
+      "text": "Internet"
+     },
+     {
+      "id": "l3",
+      "text": "Switch"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "Joins the world"
+     },
+     {
+      "id": "r1",
+      "text": "Has a small network"
+     },
+     {
+      "id": "r3",
+      "text": "Joins devices"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "safe.match",
+    "sub_lesson": "safe",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "fill_blank",
+    "prompt": "Choose the right words.",
+    "hint": "After the journey.",
+    "explanation": "Joined, end.",
+    "points": 2,
+    "text": "Packets are {b1} back together at the {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "eaten"
+       },
+       {
+        "id": "b",
+        "text": "joined"
+       },
+       {
+        "id": "c",
+        "text": "thrown"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "start"
+       },
+       {
+        "id": "b",
+        "text": "end"
+       },
+       {
+        "id": "c",
+        "text": "roof"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "packet.fill",
+    "sub_lesson": "travel",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "multiple_choice",
+    "prompt": "Why is a microphone not an output?",
+    "hint": "Which way does sound go?",
+    "explanation": "In.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It has no plug",
+      "feedback": "Plugs do not decide."
+     },
+     {
+      "id": "b",
+      "text": "It takes sound in and does not play it"
+     },
+     {
+      "id": "c",
+      "text": "It is too small",
+      "feedback": "Size is not the reason."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.phone",
+    "sub_lesson": "devices",
+    "depth": "reason",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "multiple_choice",
+    "prompt": "Why not wire every computer to every other one?",
+    "hint": "Count links.",
+    "explanation": "Too many.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Computers hate wires",
+      "feedback": "They use them well."
+     },
+     {
+      "id": "b",
+      "text": "It would need far too many wires"
+     },
+     {
+      "id": "c",
+      "text": "Wires are illegal",
+      "feedback": "They are not."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.switch",
+    "sub_lesson": "network",
+    "depth": "reason",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "multiple_choice",
+    "prompt": "Saad says all devices need internet. Why is that wrong?",
+    "hint": "Think of a clock.",
+    "explanation": "A clock needs none.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The internet is a device",
+      "feedback": "The internet is a network of networks."
+     },
+     {
+      "id": "b",
+      "text": "Some devices work on their own"
+     },
+     {
+      "id": "c",
+      "text": "Only toys work offline",
+      "feedback": "Many things work offline."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.internet",
+    "sub_lesson": "safe",
+    "depth": "reason",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "Why tell a grown-up about a worry online?",
+    "hint": "Who helps you?",
+    "explanation": "An adult.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They will take your toys",
+      "feedback": "They are there to help."
+     },
+     {
+      "id": "b",
+      "text": "It deletes the internet",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "They can help keep you safe"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.password",
+    "sub_lesson": "safe",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "Why number packets?",
+    "hint": "Puzzle pieces.",
+    "explanation": "Order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So they look nice",
+      "feedback": "Looks do not matter."
+     },
+     {
+      "id": "b",
+      "text": "So they get bigger",
+      "feedback": "Numbers do not grow them."
+     },
+     {
+      "id": "c",
+      "text": "So they can be put back in order"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.packets",
+    "sub_lesson": "travel",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "Why join computers in a school?",
+    "hint": "Sharing.",
+    "explanation": "Share.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To save chairs",
+      "feedback": "Chairs are not related."
+     },
+     {
+      "id": "b",
+      "text": "So they can share files and printers"
+     },
+     {
+      "id": "c",
+      "text": "To stop electricity",
+      "feedback": "Networks use power."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.share",
+    "sub_lesson": "network",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "Ali speaks to a voice helper. Why is that input?",
+    "hint": "Which way?",
+    "explanation": "In.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Sound comes out of Ali's ears",
+      "feedback": "Ears are not the device."
+     },
+     {
+      "id": "b",
+      "text": "The device prints it",
+      "feedback": "Not needed."
+     },
+     {
+      "id": "c",
+      "text": "His words go into the device"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.sense",
+    "sub_lesson": "devices",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multiple_choice",
+    "prompt": "Why is your home address private?",
+    "hint": "Where you live.",
+    "explanation": "Safety.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is too long to type",
+      "feedback": "Length is not the point."
+     },
+     {
+      "id": "b",
+      "text": "Addresses change daily",
+      "feedback": "They do not."
+     },
+     {
+      "id": "c",
+      "text": "It could tell strangers where you live"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.safe",
+    "sub_lesson": "safe",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "Slide to show how many inputs: keyboard, mouse and screen.",
+    "hint": "Keyboard and mouse.",
+    "explanation": "2.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 4
+    },
+    "answer": {
+     "value": 2,
+     "tolerance": 0
+    },
+    "skill_tag": "device.count",
+    "sub_lesson": "devices",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "true_false",
+    "prompt": "A switch is used to cook food.",
+    "hint": "It joins devices.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "network.tf",
+    "sub_lesson": "network",
+    "depth": "recall",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

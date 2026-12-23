@@ -1,0 +1,2820 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-5-computer-systems",
+  "subject": "data-ai",
+  "title": "Computer Systems Around Us",
+  "summary": "What a system is, input, process and output, sensors and decisions, and how systems affect society.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Introduction to computer systems",
+  "learning_objectives": [
+   "Define a system",
+   "Trace input, process and output",
+   "Design a simple rule",
+   "Weigh benefits and risks"
+  ],
+  "tags": [
+   "topic",
+   "topic-1"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-5-topics",
+   "semester": 1,
+   "topic": 1
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-CS-01",
+    "text": "Describe how internal and external parts of computing devices function to form a system"
+   },
+   {
+    "framework": "csta",
+    "code": "1B-IC-18",
+    "text": "Discuss computing technologies that have changed the world and express how those technologies influence cultural practices"
+   }
+  ],
+  "success_criteria": [
+   "I can explain what a system is",
+   "I can spot input, process and output",
+   "I can write an if-then rule",
+   "I can name a benefit and a risk"
+  ],
+  "real_life": "Automatic doors, bank machines and traffic lights in your city are all computer systems.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "What is an input device?",
+    "hint": "It takes information in.",
+    "explanation": "Keyboard.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Printer",
+      "feedback": "That is output."
+     },
+     {
+      "id": "b",
+      "text": "Keyboard"
+     },
+     {
+      "id": "c",
+      "text": "Speaker",
+      "feedback": "That is output."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "What is a program?",
+    "hint": "Steps.",
+    "explanation": "Instructions.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A wire",
+      "feedback": "That is hardware."
+     },
+     {
+      "id": "b",
+      "text": "Instructions for a computer"
+     },
+     {
+      "id": "c",
+      "text": "A screen",
+      "feedback": "That is hardware."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "A search engine finds web pages.",
+    "hint": "Class 4 topic.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "systems",
+   "kind": "learn",
+   "title": "What makes a system?",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Parts that work together"
+    },
+    {
+     "type": "text",
+     "markdown": "A **system** is many parts working together.",
+     "say": "A traffic light is a system. It has lights, a timer and wires. No single part does the job alone."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-computer-systems-2-a6ec978f.jpg",
+     "alt": "A lit traffic light in a city at night",
+     "caption": "A lit traffic light at night.",
+     "credit": "Photo by Birk Enwald on Unsplash",
+     "say": "A traffic light is a system made of several parts."
+    },
+    {
+     "type": "explainer",
+     "title": "Input, process, output",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Input",
+       "say": "A button press goes in.",
+       "items": [
+        {
+         "id": "2qti_1",
+         "emoji": "👆",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "press"
+        }
+       ]
+      },
+      {
+       "caption": "Process",
+       "say": "The system decides what to do.",
+       "items": [
+        {
+         "id": "7mh1e6n_1",
+         "emoji": "⚙️",
+         "x": 50,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "think"
+        }
+       ]
+      },
+      {
+       "caption": "Output",
+       "say": "The lights change.",
+       "items": [
+        {
+         "id": "2rae_1",
+         "emoji": "🚦",
+         "x": 75,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "change"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is the best meaning of a system?",
+      "hint": "Think of many parts.",
+      "explanation": "Parts together.",
+      "options": [
+       {
+        "id": "a",
+        "text": "A kind of food",
+        "feedback": "Food is not a system."
+       },
+       {
+        "id": "b",
+        "text": "Parts working together"
+       },
+       {
+        "id": "c",
+        "text": "One single screw",
+        "feedback": "One part alone is not a system."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "The three steps"
+    },
+    {
+     "type": "text",
+     "markdown": "Systems take **input**, **process** it and give **output**.",
+     "say": "A vending machine takes coins, checks them and gives a snack. Input, process and output. Many machines follow this pattern."
+    },
+    {
+     "type": "explainer",
+     "title": "Vending machine",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Input",
+       "say": "You put in a coin.",
+       "items": [
+        {
+         "id": "2s2h_1",
+         "emoji": "🪙",
+         "x": 30,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "coin"
+        }
+       ]
+      },
+      {
+       "caption": "Process",
+       "say": "The machine checks the amount.",
+       "items": [
+        {
+         "id": "7mh1e6n_1",
+         "emoji": "⚙️",
+         "x": 50,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "check"
+        }
+       ]
+      },
+      {
+       "caption": "Output",
+       "say": "A snack drops.",
+       "items": [
+        {
+         "id": "2qnf_1",
+         "emoji": "🍫",
+         "x": 72,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "snack"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "In a vending machine, the snack is the...",
+      "hint": "It comes out.",
+      "explanation": "Output.",
+      "options": [
+       {
+        "id": "a",
+        "text": "process",
+        "feedback": "Processing is the checking."
+       },
+       {
+        "id": "b",
+        "text": "output"
+       },
+       {
+        "id": "c",
+        "text": "input",
+        "feedback": "You put coins in, not snacks."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Rayan and the smart fan",
+     "asset": "clip-data-ai-class-5-computer-systems-3b2aec9b.mp4",
+     "poster": "clip-data-ai-class-5-computer-systems-3b2aec9b.webp",
+     "seconds": 45,
+     "transcript": "Rayan is hot and sticky at home in Karachi. He dreams of a fan that turns itself on. A sensor measures the temperature. A program asks, is it above thirty degrees? Yes it is, so the fan switches on. He adds an off button, just in case it breaks. Rayan and his sister enjoy the breeze.",
+     "caption": "Rayan builds a rule for a hot day."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "A system has parts working together",
+      "Input goes in, then it is processed",
+      "Output comes out"
+     ],
+     "say": "Remember. A system has parts working together. Input goes in, then it is processed. Output comes out."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "system",
+       "meaning": "Parts that work together to do a job."
+      },
+      {
+       "term": "input",
+       "meaning": "Information going into a system."
+      },
+      {
+       "term": "process",
+       "meaning": "Working on the information."
+      },
+      {
+       "term": "output",
+       "meaning": "Information or action coming out."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "In a calculator, typing 2 + 2 is the...",
+     "hint": "It goes in.",
+     "explanation": "Input.",
+     "options": [
+      {
+       "id": "a",
+       "text": "process",
+       "feedback": "Adding is the process."
+      },
+      {
+       "id": "b",
+       "text": "input"
+      },
+      {
+       "id": "c",
+       "text": "output",
+       "feedback": "The answer is the output."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Showing the answer 4 is the...",
+     "hint": "It comes out.",
+     "explanation": "Output.",
+     "options": [
+      {
+       "id": "a",
+       "text": "input",
+       "feedback": "The keys are input."
+      },
+      {
+       "id": "b",
+       "text": "process",
+       "feedback": "Adding is the process."
+      },
+      {
+       "id": "c",
+       "text": "output"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A system needs parts that work together.",
+     "hint": "Think of a traffic light.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "around",
+   "kind": "try",
+   "title": "Systems around us",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Systems in daily life"
+    },
+    {
+     "type": "text",
+     "markdown": "Many **automatic** systems help every day.",
+     "say": "Automatic doors open when a sensor detects a person. A washing machine follows a program. A bank machine gives out money."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-computer-systems-1-9a6e9366.jpg",
+     "alt": "A laptop open on a wooden desk",
+     "caption": "A laptop on a desk.",
+     "credit": "Photo by Justin Morgan on Unsplash",
+     "say": "A laptop is a computer system on a desk."
+    },
+    {
+     "type": "explainer",
+     "title": "Sensor door",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Detect",
+       "say": "A sensor notices someone near.",
+       "items": [
+        {
+         "id": "2rau_1",
+         "emoji": "🚶",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qxt_1",
+         "emoji": "📡",
+         "x": 55,
+         "y": 35,
+         "size": 3,
+         "anim": "none",
+         "label": "sensor"
+        }
+       ]
+      },
+      {
+       "caption": "Act",
+       "say": "The program opens the door.",
+       "items": [
+        {
+         "id": "2rai_1",
+         "emoji": "🚪",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "open"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What tells an automatic door someone is there?",
+      "hint": "It detects.",
+      "explanation": "A sensor.",
+      "options": [
+       {
+        "id": "a",
+        "text": "A sticker",
+        "feedback": "A sticker detects nothing."
+       },
+       {
+        "id": "b",
+        "text": "A lock",
+        "feedback": "A lock only holds."
+       },
+       {
+        "id": "c",
+        "text": "A sensor"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "People in the system"
+    },
+    {
+     "type": "text",
+     "markdown": "People design, use and look after systems.",
+     "say": "Systems do not build themselves. People write programs and repair parts. Some systems also need a person to make decisions."
+    },
+    {
+     "type": "image",
+     "emoji": "👩‍🔧⚙️👨‍💻",
+     "alt": "People are part of the story.",
+     "caption": "People are part of the story.",
+     "say": "Engineers build and fix systems."
+    },
+    {
+     "type": "activity",
+     "title": "System hunt",
+     "materials": [
+      "A grown-up",
+      "A notebook"
+     ],
+     "instructions": [
+      "Find a system such as a washing machine.",
+      "Name its input.",
+      "Name its output."
+     ],
+     "say": "Hunt for three systems at home."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Computer systems never need people.",
+      "hint": "Who fixes them?",
+      "explanation": "People do.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Sensors detect things",
+      "Programs give instructions",
+      "People design and maintain systems"
+     ],
+     "say": "Remember. Sensors detect things. Programs give instructions. People design and maintain systems."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "sensor",
+       "meaning": "A part that detects something."
+      },
+      {
+       "term": "program",
+       "meaning": "Instructions a computer follows."
+      },
+      {
+       "term": "automatic",
+       "meaning": "Working without a person each time."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "What is a program?",
+     "hint": "A list of steps.",
+     "explanation": "Instructions.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A part that detects light",
+       "feedback": "That is a sensor."
+      },
+      {
+       "id": "b",
+       "text": "Instructions a computer follows"
+      },
+      {
+       "id": "c",
+       "text": "A type of screen",
+       "feedback": "That is an output."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A washing machine that fills and spins by itself is...",
+     "hint": "Self-working.",
+     "explanation": "Automatic.",
+     "options": [
+      {
+       "id": "a",
+       "text": "manual",
+       "feedback": "Manual needs you each step."
+      },
+      {
+       "id": "b",
+       "text": "broken",
+       "feedback": "It is working well."
+      },
+      {
+       "id": "c",
+       "text": "automatic"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A sensor can detect temperature.",
+     "hint": "Thermostats use them.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "kind": "play",
+   "title": "Design a system",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Rules and choices"
+    },
+    {
+     "type": "text",
+     "markdown": "An **algorithm** is a set of clear steps.",
+     "say": "A smart fan could follow this. If the room is hot, turn on. If it is cool, turn off. That is a decision based on a condition."
+    },
+    {
+     "type": "image",
+     "emoji": "🌡️🌀",
+     "alt": "If hot, then on.",
+     "caption": "If hot, then on.",
+     "say": "Too hot? The fan switches on by itself."
+    },
+    {
+     "type": "explainer",
+     "title": "Decide",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Check",
+       "say": "Is the room hotter than 30 degrees?",
+       "items": [
+        {
+         "id": "2qld1e6n_1",
+         "emoji": "🌡️",
+         "x": 45,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "30?"
+        }
+       ]
+      },
+      {
+       "caption": "Yes",
+       "say": "The fan turns on.",
+       "items": [
+        {
+         "id": "2qkg_1",
+         "emoji": "🌀",
+         "x": 68,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "on"
+        }
+       ]
+      },
+      {
+       "caption": "No",
+       "say": "The fan stays off.",
+       "items": [
+        {
+         "id": "7o4_1",
+         "emoji": "⛔",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "off"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "In the rule, if the room is 35 degrees, what happens?",
+      "hint": "Compare to 30.",
+      "explanation": "It turns on.",
+      "options": [
+       {
+        "id": "a",
+        "text": "The lights go out",
+        "feedback": "The rule is about the fan."
+       },
+       {
+        "id": "b",
+        "text": "The fan turns on"
+       },
+       {
+        "id": "c",
+        "text": "The fan stays off",
+        "feedback": "35 is hotter than 30."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Build your own"
+    },
+    {
+     "type": "text",
+     "markdown": "Each **condition** can be true or false.",
+     "say": "A night light can turn on when it is dark. The sensor checks darkness. True means on. False means off."
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "System parts",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "📡",
+      "⚙️",
+      "💡",
+      "🌡️",
+      "🌀",
+      "🚦"
+     ],
+     "say": "Match the pairs to keep your mind sharp."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A condition can be true or false.",
+      "hint": "Is it dark?",
+      "explanation": "Yes or no.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Algorithms are clear steps",
+      "Conditions are true or false",
+      "Decisions depend on conditions"
+     ],
+     "say": "Remember. Algorithms are clear steps. Conditions are true or false. Decisions depend on conditions."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "algorithm",
+       "meaning": "A clear set of steps to solve a problem."
+      },
+      {
+       "term": "decision",
+       "meaning": "A choice based on a condition."
+      },
+      {
+       "term": "condition",
+       "meaning": "Something that can be true or false."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "If dark, turn on. It is bright. The light is...",
+     "hint": "Is it dark?",
+     "explanation": "Off.",
+     "options": [
+      {
+       "id": "a",
+       "text": "on",
+       "feedback": "The condition is false."
+      },
+      {
+       "id": "b",
+       "text": "flashing",
+       "feedback": "No rule says that."
+      },
+      {
+       "id": "c",
+       "text": "off"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is an algorithm?",
+     "hint": "Steps in order.",
+     "explanation": "Clear steps.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A single cup",
+       "feedback": "A cup has no steps."
+      },
+      {
+       "id": "b",
+       "text": "Clear steps to make tea"
+      },
+      {
+       "id": "c",
+       "text": "A colour",
+       "feedback": "Colour has no steps."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Conditions help systems decide.",
+     "hint": "If, then.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "impact",
+   "kind": "use",
+   "title": "Systems and society",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Good and bad effects"
+    },
+    {
+     "type": "text",
+     "markdown": "Systems bring **benefits** and **risks**.",
+     "say": "Hospital systems help doctors. Bank machines save time. But a system can break or be misused, so people make back-ups."
+    },
+    {
+     "type": "image",
+     "emoji": "🏥💓",
+     "alt": "Systems can help people.",
+     "caption": "Systems can help people.",
+     "say": "A hospital monitor helps the nurse watch a patient."
+    },
+    {
+     "type": "explainer",
+     "title": "Balance",
+     "backdrop": "map",
+     "scenes": [
+      {
+       "caption": "Benefit",
+       "say": "Fast, helpful and available day and night.",
+       "items": [
+        {
+         "id": "7ph_1",
+         "emoji": "✅",
+         "x": 30,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "good"
+        }
+       ]
+      },
+      {
+       "caption": "Risk",
+       "say": "It can fail or be misused.",
+       "items": [
+        {
+         "id": "7mo1e6n_1",
+         "emoji": "⚠️",
+         "x": 70,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "care"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is a risk of relying on one system?",
+      "hint": "What if it breaks?",
+      "explanation": "People may be stuck.",
+      "options": [
+       {
+        "id": "a",
+        "text": "It never changes",
+        "feedback": "Systems get updates."
+       },
+       {
+        "id": "b",
+        "text": "If it fails, people may be stuck"
+       },
+       {
+        "id": "c",
+        "text": "It is always free",
+        "feedback": "Cost is not the risk here."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Think carefully"
+    },
+    {
+     "type": "text",
+     "markdown": "A **back-up** protects against loss.",
+     "say": "A school keeps a copy of important files. If a computer fails, the copy saves the day."
+    },
+    {
+     "type": "image",
+     "emoji": "💾🔑",
+     "alt": "Keep spares safe.",
+     "caption": "Keep spares safe.",
+     "say": "A spare copy is like a spare key."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A back-up is a spare copy of information.",
+      "hint": "Think of a spare key.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Systems help people",
+      "Systems can fail",
+      "Back-ups protect information"
+     ],
+     "say": "Remember. Systems help people. Systems can fail. Back-ups protect information."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "society",
+       "meaning": "People living together."
+      },
+      {
+       "term": "benefit",
+       "meaning": "A good effect."
+      },
+      {
+       "term": "risk",
+       "meaning": "Something that could go wrong."
+      },
+      {
+       "term": "back-up",
+       "meaning": "A spare copy kept safe."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Why keep a back-up?",
+     "hint": "Lost files.",
+     "explanation": "A spare.",
+     "options": [
+      {
+       "id": "a",
+       "text": "To fill the screen",
+       "feedback": "That is not useful."
+      },
+      {
+       "id": "b",
+       "text": "In case the first copy is lost"
+      },
+      {
+       "id": "c",
+       "text": "To make it slower",
+       "feedback": "Speed is not the reason."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multi_select",
+     "prompt": "Which are benefits of bank machines? Pick two.",
+     "hint": "What helps people?",
+     "explanation": "Night cash and speed.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Free snacks"
+      },
+      {
+       "id": "b",
+       "text": "Longer queues always"
+      },
+      {
+       "id": "c",
+       "text": "Quick service"
+      },
+      {
+       "id": "d",
+       "text": "Cash at night"
+      }
+     ],
+     "answer": [
+      "d",
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Computer systems can have risks.",
+     "hint": "They can fail.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "A system is...",
+    "hint": "Many parts.",
+    "explanation": "Together.",
+    "options": [
+     {
+      "id": "a",
+      "text": "one part on its own",
+      "feedback": "A single part is not a system."
+     },
+     {
+      "id": "b",
+      "text": "a type of food",
+      "feedback": "Not related."
+     },
+     {
+      "id": "c",
+      "text": "parts that work together for a job"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "system.meaning",
+    "sub_lesson": "systems",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Which order is right?",
+    "hint": "In, work, out.",
+    "explanation": "Input, process, output.",
+    "options": [
+     {
+      "id": "a",
+      "text": "output, input, process",
+      "feedback": "Output is last."
+     },
+     {
+      "id": "b",
+      "text": "process, output, input",
+      "feedback": "Input comes first."
+     },
+     {
+      "id": "c",
+      "text": "input, process, output"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "system.steps",
+    "sub_lesson": "systems",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "match",
+    "prompt": "Match each part of a vending machine.",
+    "hint": "In, work, out.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Coin in"
+     },
+     {
+      "id": "l2",
+      "text": "Checking money"
+     },
+     {
+      "id": "l3",
+      "text": "Snack drops"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "Process"
+     },
+     {
+      "id": "r1",
+      "text": "Input"
+     },
+     {
+      "id": "r3",
+      "text": "Output"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "system.trace",
+    "sub_lesson": "systems",
+    "depth": "apply"
+   },
+   {
+    "ref": "q4",
+    "type": "hotspot",
+    "prompt": "Tap the output of a calculator.",
+    "hint": "It comes out.",
+    "explanation": "The answer.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔢",
+       "label": "typing",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⚙️",
+       "label": "adding",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📟",
+       "label": "answer on screen",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "system.hot",
+    "sub_lesson": "systems",
+    "depth": "apply"
+   },
+   {
+    "ref": "q5",
+    "type": "short_text",
+    "prompt": "Type the word for a part that detects something.",
+    "hint": "Starts with sen.",
+    "explanation": "Sensor.",
+    "answer": {
+     "accepted": [
+      "sensor",
+      "a sensor"
+     ]
+    },
+    "skill_tag": "around.sensor",
+    "sub_lesson": "around",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multi_select",
+    "prompt": "Which use sensors? Pick two.",
+    "hint": "They detect things.",
+    "explanation": "Door and fan.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Thermostat fan"
+     },
+     {
+      "id": "b",
+      "text": "Paper book"
+     },
+     {
+      "id": "c",
+      "text": "Wooden spoon"
+     },
+     {
+      "id": "d",
+      "text": "Automatic door"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "around.pick",
+    "sub_lesson": "around",
+    "depth": "apply"
+   },
+   {
+    "ref": "q7",
+    "type": "order",
+    "prompt": "Order how an automatic door works.",
+    "hint": "Detect first.",
+    "explanation": "Detect, decide, open.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Program decides to open"
+     },
+     {
+      "id": "i1",
+      "text": "Sensor detects a person"
+     },
+     {
+      "id": "i3",
+      "text": "Door slides open"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "around.order",
+    "sub_lesson": "around",
+    "depth": "apply"
+   },
+   {
+    "ref": "q8",
+    "type": "fill_blank",
+    "prompt": "Complete the facts.",
+    "hint": "Detect, instruct.",
+    "explanation": "Sensor, program.",
+    "points": 2,
+    "text": "A {b1} detects and a {b2} gives instructions.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "cable"
+       },
+       {
+        "id": "b",
+        "text": "screen"
+       },
+       {
+        "id": "c",
+        "text": "sensor"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "plug"
+       },
+       {
+        "id": "b",
+        "text": "paint"
+       },
+       {
+        "id": "c",
+        "text": "program"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "around.fill",
+    "sub_lesson": "around",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "short_text",
+    "prompt": "Type the word for a clear set of steps.",
+    "hint": "Starts with algo.",
+    "explanation": "Algorithm.",
+    "answer": {
+     "accepted": [
+      "algorithm",
+      "an algorithm"
+     ]
+    },
+    "skill_tag": "design.word",
+    "sub_lesson": "design",
+    "depth": "recall"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "Rule: if above 30 degrees, fan on. It is 25. The fan is...",
+    "hint": "Compare.",
+    "explanation": "Off.",
+    "options": [
+     {
+      "id": "a",
+      "text": "on",
+      "feedback": "25 is not above 30."
+     },
+     {
+      "id": "b",
+      "text": "off"
+     },
+     {
+      "id": "c",
+      "text": "broken",
+      "feedback": "Nothing is broken."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "design.run",
+    "sub_lesson": "design",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "slider",
+    "prompt": "Rule: fan on above 30. Slide to the lowest whole temperature that turns it on.",
+    "hint": "Above 30.",
+    "explanation": "31.",
+    "range": {
+     "step": 1,
+     "min": 20,
+     "max": 40
+    },
+    "answer": {
+     "value": 31,
+     "tolerance": 0
+    },
+    "skill_tag": "design.sld",
+    "sub_lesson": "design",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "number",
+    "prompt": "Rule: alarm when more than 5 people enter. How many people set it off first?",
+    "hint": "More than 5.",
+    "explanation": "6.",
+    "answer": {
+     "value": 6,
+     "tolerance": 0
+    },
+    "skill_tag": "design.num",
+    "sub_lesson": "design",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "order",
+    "prompt": "Order the steps of a smart fan.",
+    "hint": "Read first.",
+    "explanation": "Read, compare, act.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Turn fan on or off"
+     },
+     {
+      "id": "i1",
+      "text": "Read temperature"
+     },
+     {
+      "id": "i2",
+      "text": "Compare with 30"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "design.order",
+    "sub_lesson": "design",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which are benefits of computer systems? Pick two.",
+    "hint": "Good effects.",
+    "explanation": "Time and doctors.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Helping doctors"
+     },
+     {
+      "id": "b",
+      "text": "Never breaking"
+     },
+     {
+      "id": "c",
+      "text": "Costing nothing"
+     },
+     {
+      "id": "d",
+      "text": "Saving time"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "impact.benefit",
+    "sub_lesson": "impact",
+    "depth": "recall"
+   },
+   {
+    "ref": "q15",
+    "type": "hotspot",
+    "prompt": "Tap the back-up.",
+    "hint": "A spare.",
+    "explanation": "Spare copy.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "💻",
+       "label": "main file",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "💾",
+       "label": "spare copy",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🗑️",
+       "label": "bin",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "impact.tap",
+    "sub_lesson": "impact",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "A back-up is a spare copy.",
+    "hint": "Spare key.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "impact.tf",
+    "sub_lesson": "impact",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "fill_blank",
+    "prompt": "Complete.",
+    "hint": "Good and bad.",
+    "explanation": "Benefit, risk.",
+    "points": 2,
+    "text": "A {b1} is a good effect and a {b2} is something that could go wrong.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "button"
+       },
+       {
+        "id": "b",
+        "text": "battery"
+       },
+       {
+        "id": "c",
+        "text": "benefit"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "ring"
+       },
+       {
+        "id": "b",
+        "text": "rope"
+       },
+       {
+        "id": "c",
+        "text": "risk"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "impact.fill",
+    "sub_lesson": "impact",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "number",
+    "prompt": "A traffic system uses lights, a timer and a button. How many input parts?",
+    "hint": "Only the button takes information in.",
+    "explanation": "1.",
+    "answer": {
+     "value": 1,
+     "tolerance": 0
+    },
+    "skill_tag": "system.parts",
+    "sub_lesson": "systems",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "true_false",
+    "prompt": "A washing machine can follow a program.",
+    "hint": "Think of its settings.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "around.tf",
+    "sub_lesson": "around",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "true_false",
+    "prompt": "An algorithm is a clear set of steps.",
+    "hint": "Recipe.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "design.tf2",
+    "sub_lesson": "design",
+    "depth": "recall"
+   },
+   {
+    "ref": "q21",
+    "type": "multiple_choice",
+    "prompt": "Why does a school keep back-ups?",
+    "hint": "What if it breaks?",
+    "explanation": "Safe work.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To slow computers down",
+      "feedback": "Speed is not the aim."
+     },
+     {
+      "id": "b",
+      "text": "So work is safe if a computer fails"
+     },
+     {
+      "id": "c",
+      "text": "To use more electricity",
+      "feedback": "Not the aim."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.backup",
+    "sub_lesson": "impact",
+    "depth": "reason"
+   },
+   {
+    "ref": "q22",
+    "type": "multiple_choice",
+    "prompt": "Why is a single wheel not a system on its own?",
+    "hint": "Parts together.",
+    "explanation": "Needs others.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is round",
+      "feedback": "Shape is not the reason."
+     },
+     {
+      "id": "b",
+      "text": "It is small",
+      "feedback": "Size is not the reason."
+     },
+     {
+      "id": "c",
+      "text": "It cannot do the whole job alone"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.system",
+    "sub_lesson": "systems",
+    "depth": "reason"
+   },
+   {
+    "ref": "q23",
+    "type": "multiple_choice",
+    "prompt": "Why do people still matter in automatic systems?",
+    "hint": "Who built the door?",
+    "explanation": "Engineers.",
+    "options": [
+     {
+      "id": "a",
+      "text": "People are the sensors only",
+      "feedback": "People do much more."
+     },
+     {
+      "id": "b",
+      "text": "They design, program and repair them"
+     },
+     {
+      "id": "c",
+      "text": "Systems are alive",
+      "feedback": "They are not."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.people",
+    "sub_lesson": "around",
+    "depth": "reason"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "Why must a fan rule state a number like 30?",
+    "hint": "Computers are exact.",
+    "explanation": "Clear condition.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Numbers look nicer",
+      "feedback": "Looks are not the point."
+     },
+     {
+      "id": "b",
+      "text": "It makes the fan bigger",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "A computer needs a clear condition"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.rule",
+    "sub_lesson": "design",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "In a calculator, why is adding not the output?",
+    "hint": "In, work, out.",
+    "explanation": "Process.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Adding is input",
+      "feedback": "Keys are input."
+     },
+     {
+      "id": "b",
+      "text": "Adding happens after the screen",
+      "feedback": "The screen shows the result."
+     },
+     {
+      "id": "c",
+      "text": "Adding is the processing step"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.process",
+    "sub_lesson": "systems",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Why might a bank machine help a shopkeeper?",
+    "hint": "Night or day.",
+    "explanation": "Always open.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It makes rice",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It removes all money",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "Cash is available at any time"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.society",
+    "sub_lesson": "impact",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Why does a smart fan need a sensor?",
+    "hint": "How does it know?",
+    "explanation": "Sensor.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To print paper",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "To know the temperature"
+     },
+     {
+      "id": "c",
+      "text": "To make noise",
+      "feedback": "Noise is not the point."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.sensor",
+    "sub_lesson": "around",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multiple_choice",
+    "prompt": "Why does the order of steps matter in an algorithm?",
+    "hint": "Try socks after shoes.",
+    "explanation": "Order matters.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Order never matters",
+      "feedback": "It often does."
+     },
+     {
+      "id": "b",
+      "text": "Computers like variety",
+      "feedback": "They follow exactly."
+     },
+     {
+      "id": "c",
+      "text": "Doing steps wrongly gives the wrong result"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.order",
+    "sub_lesson": "design",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "match",
+    "prompt": "Match the system to its job.",
+    "hint": "Think of each.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Traffic lights"
+     },
+     {
+      "id": "l2",
+      "text": "Bank machine"
+     },
+     {
+      "id": "l3",
+      "text": "Thermostat"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "Gives out cash"
+     },
+     {
+      "id": "r1",
+      "text": "Control road crossings"
+     },
+     {
+      "id": "r3",
+      "text": "Keeps a room at a set warmth"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "around.match",
+    "sub_lesson": "around",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "slider",
+    "prompt": "Slide to show how many steps: input, process and output.",
+    "hint": "Count them.",
+    "explanation": "3.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 6
+    },
+    "answer": {
+     "value": 3,
+     "tolerance": 0
+    },
+    "skill_tag": "system.slider",
+    "sub_lesson": "systems",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Which is a system?",
+    "hint": "Parts together.",
+    "explanation": "A bus.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A pebble",
+      "feedback": "It does no job."
+     },
+     {
+      "id": "b",
+      "text": "A bus with engine, wheels and driver"
+     },
+     {
+      "id": "c",
+      "text": "A single bolt",
+      "feedback": "One part only."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "system.meaning",
+    "sub_lesson": "systems",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "What happens between input and output?",
+    "hint": "Working on it.",
+    "explanation": "Process.",
+    "options": [
+     {
+      "id": "a",
+      "text": "charging",
+      "feedback": "That is power."
+     },
+     {
+      "id": "b",
+      "text": "processing"
+     },
+     {
+      "id": "c",
+      "text": "printing",
+      "feedback": "That is one output."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "system.steps",
+    "sub_lesson": "systems",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "match",
+    "prompt": "Match each part of a doorbell.",
+    "hint": "In, work, out.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Pressing the button"
+     },
+     {
+      "id": "l2",
+      "text": "Signal is handled"
+     },
+     {
+      "id": "l3",
+      "text": "Chime sounds"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "Output"
+     },
+     {
+      "id": "r1",
+      "text": "Input"
+     },
+     {
+      "id": "r2",
+      "text": "Process"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "system.trace",
+    "sub_lesson": "systems",
+    "depth": "apply",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "hotspot",
+    "prompt": "Tap the input of a calculator.",
+    "hint": "It goes in.",
+    "explanation": "Typing.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔢",
+       "label": "typing",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⚙️",
+       "label": "adding",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📟",
+       "label": "answer on screen",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "system.hot",
+    "sub_lesson": "systems",
+    "depth": "apply",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "short_text",
+    "prompt": "Type the word for instructions a computer follows.",
+    "hint": "Starts with pro.",
+    "explanation": "Program.",
+    "answer": {
+     "accepted": [
+      "program",
+      "a program"
+     ]
+    },
+    "skill_tag": "around.sensor",
+    "sub_lesson": "around",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multi_select",
+    "prompt": "Which are computer systems? Pick two.",
+    "hint": "They follow programs.",
+    "explanation": "Both.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Washing machine with program"
+     },
+     {
+      "id": "b",
+      "text": "Stone"
+     },
+     {
+      "id": "c",
+      "text": "Broom"
+     },
+     {
+      "id": "d",
+      "text": "Bank machine"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "around.pick",
+    "sub_lesson": "around",
+    "depth": "apply",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "order",
+    "prompt": "Order how a smart light works.",
+    "hint": "Notice first.",
+    "explanation": "Notice, switch, bright.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Room becomes bright"
+     },
+     {
+      "id": "i1",
+      "text": "Sensor notices darkness"
+     },
+     {
+      "id": "i2",
+      "text": "Program switches it on"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "around.order",
+    "sub_lesson": "around",
+    "depth": "apply",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "fill_blank",
+    "prompt": "Fill the gaps.",
+    "hint": "No one pressing.",
+    "explanation": "Person, time.",
+    "points": 2,
+    "text": "Automatic systems work without a {b1} each {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "pencil"
+       },
+       {
+        "id": "b",
+        "text": "person"
+       },
+       {
+        "id": "c",
+        "text": "plate"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "colour"
+       },
+       {
+        "id": "b",
+        "text": "table"
+       },
+       {
+        "id": "c",
+        "text": "time"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "around.fill",
+    "sub_lesson": "around",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "short_text",
+    "prompt": "Type the word for something that is true or false.",
+    "hint": "Starts with con.",
+    "explanation": "Condition.",
+    "answer": {
+     "accepted": [
+      "condition",
+      "a condition"
+     ]
+    },
+    "skill_tag": "design.word",
+    "sub_lesson": "design",
+    "depth": "recall",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "Rule: if dark, light on. It is dark. The light is...",
+    "hint": "Is it dark?",
+    "explanation": "On.",
+    "options": [
+     {
+      "id": "a",
+      "text": "off",
+      "feedback": "The condition is true."
+     },
+     {
+      "id": "b",
+      "text": "on"
+     },
+     {
+      "id": "c",
+      "text": "dim only",
+      "feedback": "No rule says dim."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "design.run",
+    "sub_lesson": "design",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "slider",
+    "prompt": "Rule: heater on below 18. Slide to the highest whole temperature that turns it on.",
+    "hint": "Below 18.",
+    "explanation": "17.",
+    "range": {
+     "step": 1,
+     "min": 10,
+     "max": 25
+    },
+    "answer": {
+     "value": 17,
+     "tolerance": 0
+    },
+    "skill_tag": "design.sld",
+    "sub_lesson": "design",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "number",
+    "prompt": "Rule: bell rings every 4 minutes. How many rings in 12 minutes?",
+    "hint": "12 divided by 4.",
+    "explanation": "3.",
+    "answer": {
+     "value": 3,
+     "tolerance": 0
+    },
+    "skill_tag": "design.num",
+    "sub_lesson": "design",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "order",
+    "prompt": "Order a night light.",
+    "hint": "Check first.",
+    "explanation": "Check, decide, switch.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Decide on or off"
+     },
+     {
+      "id": "i1",
+      "text": "Check for darkness"
+     },
+     {
+      "id": "i3",
+      "text": "Switch the lamp"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "design.order",
+    "sub_lesson": "design",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which are risks? Pick two.",
+    "hint": "What could go wrong?",
+    "explanation": "Fail and misuse.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They always help"
+     },
+     {
+      "id": "b",
+      "text": "They cannot break"
+     },
+     {
+      "id": "c",
+      "text": "They can be misused"
+     },
+     {
+      "id": "d",
+      "text": "They can fail"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "impact.benefit",
+    "sub_lesson": "impact",
+    "depth": "recall",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "hotspot",
+    "prompt": "Tap the risk symbol.",
+    "hint": "A warning.",
+    "explanation": "Risk.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "✅",
+       "label": "benefit",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⚠️",
+       "label": "risk",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📦",
+       "label": "parcel",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "impact.tap",
+    "sub_lesson": "impact",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "Computer systems never go wrong.",
+    "hint": "Think of crashes.",
+    "explanation": "They can.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "impact.tf",
+    "sub_lesson": "impact",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "fill_blank",
+    "prompt": "Complete the idea.",
+    "hint": "Spare.",
+    "explanation": "Back-up, lost.",
+    "points": 2,
+    "text": "Keep a {b1} of important files in case one is {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "bicycle"
+       },
+       {
+        "id": "b",
+        "text": "back-up"
+       },
+       {
+        "id": "c",
+        "text": "banana"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "green"
+       },
+       {
+        "id": "b",
+        "text": "lost"
+       },
+       {
+        "id": "c",
+        "text": "happy"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "impact.fill",
+    "sub_lesson": "impact",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "number",
+    "prompt": "A robot has 2 sensors and 1 motor. How many sensors give input?",
+    "hint": "Sensors.",
+    "explanation": "2.",
+    "answer": {
+     "value": 2,
+     "tolerance": 0
+    },
+    "skill_tag": "system.parts",
+    "sub_lesson": "systems",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "true_false",
+    "prompt": "Automatic doors need a person to push each time.",
+    "hint": "Sensors.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "around.tf",
+    "sub_lesson": "around",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "true_false",
+    "prompt": "Decisions use conditions.",
+    "hint": "If, then.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "design.tf2",
+    "sub_lesson": "design",
+    "depth": "recall",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "multiple_choice",
+    "prompt": "Why should a hospital plan for a system failing?",
+    "hint": "People first.",
+    "explanation": "Care goes on.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Failure is impossible",
+      "feedback": "Systems can fail."
+     },
+     {
+      "id": "b",
+      "text": "Patients still need care"
+     },
+     {
+      "id": "c",
+      "text": "Screens look nicer",
+      "feedback": "Looks are not the point."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.backup",
+    "sub_lesson": "impact",
+    "depth": "reason",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "multiple_choice",
+    "prompt": "Why is a bus a system?",
+    "hint": "Engine, wheels, driver.",
+    "explanation": "Teamwork.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is big",
+      "feedback": "Size is not the reason."
+     },
+     {
+      "id": "b",
+      "text": "Its parts work together to carry people"
+     },
+     {
+      "id": "c",
+      "text": "It is red",
+      "feedback": "Colour is not the reason."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.system",
+    "sub_lesson": "systems",
+    "depth": "reason",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "multiple_choice",
+    "prompt": "Ayaan says bank machines run with no humans at all. Why is that wrong?",
+    "hint": "Who loads cash?",
+    "explanation": "People.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They never need cash",
+      "feedback": "Cash must be loaded."
+     },
+     {
+      "id": "b",
+      "text": "People program them, fill them and fix them"
+     },
+     {
+      "id": "c",
+      "text": "Bank machines are robots that are alive",
+      "feedback": "They are not alive."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.people",
+    "sub_lesson": "around",
+    "depth": "reason",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "Why is 'if quite hot' a weak rule?",
+    "hint": "Exact.",
+    "explanation": "Vague.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is too short",
+      "feedback": "Length is not the issue."
+     },
+     {
+      "id": "b",
+      "text": "A computer cannot tell what quite hot means"
+     },
+     {
+      "id": "c",
+      "text": "Fans dislike it",
+      "feedback": "Fans do not have opinions."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.rule",
+    "sub_lesson": "design",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "Why is the button on a traffic crossing an input?",
+    "hint": "Which way?",
+    "explanation": "In.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It lights up",
+      "feedback": "That is output."
+     },
+     {
+      "id": "b",
+      "text": "It is red",
+      "feedback": "Colour does not matter."
+     },
+     {
+      "id": "c",
+      "text": "It sends information into the system"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.process",
+    "sub_lesson": "systems",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "Why is it good to weigh benefits and risks?",
+    "hint": "Both sides.",
+    "explanation": "Wise use.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So we can ignore risks",
+      "feedback": "Risks matter."
+     },
+     {
+      "id": "b",
+      "text": "So we use systems wisely"
+     },
+     {
+      "id": "c",
+      "text": "So we never use any",
+      "feedback": "Balance, not stop."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.society",
+    "sub_lesson": "impact",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "Why does an automatic tap not waste water?",
+    "hint": "Hands gone.",
+    "explanation": "Off.",
+    "options": [
+     {
+      "id": "a",
+      "text": "People cannot reach it",
+      "feedback": "They can."
+     },
+     {
+      "id": "b",
+      "text": "A sensor turns it off when hands leave"
+     },
+     {
+      "id": "c",
+      "text": "It has no water",
+      "feedback": "It does."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.sensor",
+    "sub_lesson": "around",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multiple_choice",
+    "prompt": "Why test a rule with hot and cool temperatures?",
+    "hint": "Both cases.",
+    "explanation": "Check both.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To break the fan",
+      "feedback": "Testing is careful."
+     },
+     {
+      "id": "b",
+      "text": "To check both answers work"
+     },
+     {
+      "id": "c",
+      "text": "To skip the sensor",
+      "feedback": "Sensor is needed."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.order",
+    "sub_lesson": "design",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "match",
+    "prompt": "Match the part to its job.",
+    "hint": "Think of each.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Sensor"
+     },
+     {
+      "id": "l2",
+      "text": "Program"
+     },
+     {
+      "id": "l3",
+      "text": "Screen"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "Gives instructions"
+     },
+     {
+      "id": "r1",
+      "text": "Detects something"
+     },
+     {
+      "id": "r3",
+      "text": "Shows results"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "around.match",
+    "sub_lesson": "around",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "slider",
+    "prompt": "A light system has one button and two lamps. How many outputs?",
+    "hint": "Lamps give out light.",
+    "explanation": "2.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 6
+    },
+    "answer": {
+     "value": 2,
+     "tolerance": 0
+    },
+    "skill_tag": "system.slider",
+    "sub_lesson": "systems",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

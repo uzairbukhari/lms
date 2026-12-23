@@ -49,7 +49,7 @@ export function topicLesson(spec) {
     schema_version: "3.0",
     lesson: {
       slug, subject, title, summary,
-      age_band: cls === 1 ? "7-8" : "9-10",
+      age_band: cls <= 2 ? "7-8" : "9-10",
       difficulty, estimated_minutes: 60, unit,
       learning_objectives: objectives,
       tags: ["topic", `topic-${topic}`],
@@ -67,8 +67,22 @@ export function topicLesson(spec) {
       ],
     },
   };
+  if (spec.worksheet) file.worksheet = spec.worksheet;
   audit(file);
+  if (cls === 2 || cls === 5) auditLevelUp(file);
   return file;
+}
+
+/** Extra rules for Class 2 and Class 5: every wrong choice says why it is wrong, and Class 2 text blocks stay at 15 words or fewer. */
+function auditLevelUp(file) {
+  const errs = [];
+  const questions = [...file.sub_lessons.flatMap((s) => [...s.blocks.filter((b) => b.type === "check").map((b) => b.question), ...s.mini_quiz]), ...file.quiz.questions];
+  for (const q of questions) if (q.type === "multiple_choice") for (const o of q.options) if (!q.answer.includes(o.id) && !o.feedback) errs.push(`"${q.prompt.slice(0, 50)}": wrong choice "${o.text.slice(0, 30)}" has no feedback`);
+  if (file.lesson.age_band === "7-8") for (const s of file.sub_lessons) for (const b of s.blocks) if (b.type === "text") {
+    const n = b.markdown.split(/\s+/).filter((w) => /\p{L}{2}/u.test(w)).length;
+    if (n > 15) errs.push(`sub-lesson ${s.id}: a text block has ${n} words (max 15): "${b.markdown.slice(0, 50)}"`);
+  }
+  if (errs.length) throw new Error(`Topic ${file.lesson.slug} breaks the Class 2 and 5 rules:\n - ${errs.join("\n - ")}`);
 }
 
 export function audit(file) {

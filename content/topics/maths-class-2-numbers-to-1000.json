@@ -1,0 +1,3000 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "maths-class-2-numbers-to-1000",
+  "subject": "maths",
+  "title": "Numbers to 1,000",
+  "summary": "Hundreds, tens and ones: build, split, compare and count with three-digit numbers.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Numbers to 1,000",
+  "learning_objectives": [
+   "Read and write numbers to 1,000",
+   "Say what each digit is worth",
+   "Compare and order numbers",
+   "Count on in 10s and 100s"
+  ],
+  "tags": [
+   "topic",
+   "topic-1"
+  ],
+  "curriculum": {
+   "course": "maths-class-2-topics",
+   "semester": 1,
+   "topic": 1
+  },
+  "standards": [
+   {
+    "framework": "nc_england",
+    "code": "Y3 number and place value",
+    "text": "Read, write, compare and order numbers up to 1,000; find 10 or 100 more or less"
+   }
+  ],
+  "success_criteria": [
+   "I can say what each digit is worth",
+   "I can split a number into hundreds, tens and ones",
+   "I can say which number is bigger",
+   "I can jump on 10 or 100"
+  ],
+  "real_life": "House numbers, page numbers and prices in rupees often go into the hundreds.",
+  "warm_up": [
+   {
+    "type": "number",
+    "prompt": "What is 40 + 7?",
+    "hint": "Tens then ones.",
+    "explanation": "4 tens and 7 ones.",
+    "answer": {
+     "value": 47,
+     "tolerance": 0
+    }
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "Which is bigger, 38 or 83?",
+    "hint": "Look at the tens.",
+    "explanation": "8 tens beats 3 tens.",
+    "options": [
+     {
+      "id": "a",
+      "text": "38",
+      "feedback": "Compare the tens: 3 is less than 8."
+     },
+     {
+      "id": "b",
+      "text": "83"
+     },
+     {
+      "id": "c",
+      "text": "They are equal",
+      "feedback": "The digits are swapped, so the value changes."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "number",
+    "prompt": "What is 10 more than 62?",
+    "hint": "Add one ten.",
+    "explanation": "62 + 10 = 72.",
+    "answer": {
+     "value": 72,
+     "tolerance": 0
+    }
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "hundreds",
+   "kind": "learn",
+   "title": "Meet the hundreds",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Ten tens make a hundred"
+    },
+    {
+     "type": "text",
+     "markdown": "Ten **tens** make one **hundred**.",
+     "say": "In Class 1 you counted to one hundred. Today we go much further. Ten tens make one hundred. Ten hundreds make one thousand."
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-2-numbers-to-1000-1-1c6582e2.jpg",
+     "alt": "A big pile of small coloured wooden beads",
+     "caption": "Big groups are hard to count one by one.",
+     "credit": "Photo by Catrin Johnson on Unsplash",
+     "say": "Look at all these beads. Could you count them one by one? Grouping them makes it quick."
+    },
+    {
+     "type": "explainer",
+     "title": "Building a hundred",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "1 ten",
+       "say": "Here is one ten. It is ten ones joined together.",
+       "items": [
+        {
+         "id": "base_ten_1",
+         "prop": {
+          "kind": "base_ten",
+          "tens": 1,
+          "ones": 0
+         },
+         "x": 50,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "10"
+        }
+       ]
+      },
+      {
+       "caption": "9 tens",
+       "say": "Nine tens make ninety. One more ten is coming.",
+       "items": [
+        {
+         "id": "base_ten_1",
+         "prop": {
+          "kind": "base_ten",
+          "tens": 9,
+          "ones": 0
+         },
+         "x": 50,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "90"
+        }
+       ]
+      },
+      {
+       "caption": "10 tens = 100",
+       "say": "Ten tens make one hundred. We write it 100.",
+       "items": [
+        {
+         "id": "2qwf_1",
+         "emoji": "💯",
+         "x": 50,
+         "y": 40,
+         "size": 3,
+         "anim": "none",
+         "label": "100"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "How many tens make one hundred?",
+      "hint": "Count in tens up to 100.",
+      "explanation": "Ten tens make one hundred.",
+      "options": [
+       {
+        "id": "a",
+        "text": "100",
+        "feedback": "That is how many ones make a hundred."
+       },
+       {
+        "id": "b",
+        "text": "1",
+        "feedback": "One ten is only 10."
+       },
+       {
+        "id": "c",
+        "text": "10"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Three places"
+    },
+    {
+     "type": "text",
+     "markdown": "A three-digit number has **hundreds**, tens and ones.",
+     "say": "A big number has three digits. Each digit has its own place. In 347, the 3 means three hundreds. The 4 means four tens. The 7 means seven ones."
+    },
+    {
+     "type": "explainer",
+     "title": "Inside 347",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "3 hundreds = 300",
+       "say": "Three hundreds. That is three hundred.",
+       "items": [
+        {
+         "id": "2qwf_1",
+         "emoji": "💯",
+         "x": 20,
+         "y": 40,
+         "size": 3,
+         "anim": "none",
+         "label": "100"
+        },
+        {
+         "id": "2qwf_2",
+         "emoji": "💯",
+         "x": 45,
+         "y": 40,
+         "size": 3,
+         "anim": "none",
+         "label": "100"
+        },
+        {
+         "id": "2qwf_3",
+         "emoji": "💯",
+         "x": 70,
+         "y": 40,
+         "size": 3,
+         "anim": "none",
+         "label": "100"
+        }
+       ]
+      },
+      {
+       "caption": "4 tens = 40",
+       "say": "Four tens. That is forty.",
+       "items": [
+        {
+         "id": "base_ten_1",
+         "prop": {
+          "kind": "base_ten",
+          "tens": 4,
+          "ones": 0
+         },
+         "x": 50,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "40"
+        }
+       ]
+      },
+      {
+       "caption": "7 ones = 7",
+       "say": "Seven ones. Together we say three hundred and forty-seven.",
+       "items": [
+        {
+         "id": "base_ten_1",
+         "prop": {
+          "kind": "base_ten",
+          "tens": 0,
+          "ones": 7
+         },
+         "x": 50,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What is the 5 worth in 352?",
+      "hint": "Which place is the 5 in?",
+      "explanation": "The 5 is in the tens place, so it is worth 50.",
+      "options": [
+       {
+        "id": "a",
+        "text": "500",
+        "feedback": "The hundreds digit is 3, not 5."
+       },
+       {
+        "id": "b",
+        "text": "50"
+       },
+       {
+        "id": "c",
+        "text": "5",
+        "feedback": "The 5 is in the tens place, not the ones."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Sami the shopkeeper counts beads",
+     "asset": "clip-maths-class-2-numbers-to-1000-dd499fdd.mp4",
+     "poster": "clip-maths-class-2-numbers-to-1000-dd499fdd.webp",
+     "seconds": 63,
+     "transcript": "Sami has a huge box of beads. Counting one by one is slow. So he puts ten beads in every bag. Ten bags fill one box. That is one hundred beads. Today he has two boxes, three bags and four loose beads. Two hundred, thirty and four make two hundred and thirty-four. Next day he has three boxes and five beads. No bags at all! He writes 305. The zero shows there are no tens. Grouping makes big numbers easy. Shukriya, Sami!",
+     "caption": "Sami packs beads into hundreds, tens and ones."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Ten tens make one hundred",
+      "Three digits mean hundreds, tens and ones",
+      "Ten hundreds make one thousand"
+     ],
+     "say": "Remember. Ten tens make one hundred. Three digits mean hundreds, tens and ones. Ten hundreds make one thousand."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "tens",
+       "meaning": "Groups of ten."
+      },
+      {
+       "term": "hundred",
+       "meaning": "Ten tens."
+      },
+      {
+       "term": "digit",
+       "meaning": "One of the figures 0 to 9."
+      },
+      {
+       "term": "place",
+       "meaning": "Where a digit sits. It tells what it is worth."
+      },
+      {
+       "term": "thousand",
+       "meaning": "Ten hundreds."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "number",
+     "prompt": "How many ones make one hundred?",
+     "hint": "Think of ten tens.",
+     "explanation": "Ten tens are 100 ones.",
+     "answer": {
+      "value": 100,
+      "tolerance": 0
+     }
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which number is three hundred and six?",
+     "hint": "Are there any tens?",
+     "explanation": "3 hundreds, 0 tens and 6 ones is 306.",
+     "options": [
+      {
+       "id": "a",
+       "text": "36",
+       "feedback": "That is thirty-six. It has no hundreds."
+      },
+      {
+       "id": "b",
+       "text": "360",
+       "feedback": "That is three hundred and sixty."
+      },
+      {
+       "id": "c",
+       "text": "306"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "number",
+     "prompt": "What number is 6 hundreds, 2 tens and 9 ones?",
+     "hint": "Write hundreds, then tens, then ones.",
+     "explanation": "600 + 20 + 9 = 629.",
+     "answer": {
+      "value": 629,
+      "tolerance": 0
+     }
+    },
+    {
+     "type": "true_false",
+     "prompt": "Ten hundreds make one thousand.",
+     "hint": "Count in hundreds.",
+     "explanation": "Ten hundreds is 1,000.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "partition",
+   "kind": "try",
+   "title": "Build and split numbers",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Split the number"
+    },
+    {
+     "type": "text",
+     "markdown": "We can **partition** 258 into 200 and 50 and 8.",
+     "say": "To partition means to split into parts. Two hundred and fifty-eight splits into two hundred, fifty and eight. Put the parts back and you get 258."
+    },
+    {
+     "type": "explainer",
+     "title": "Partition 258",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "258",
+       "say": "Here is the whole number, two hundred and fifty-eight.",
+       "items": [
+        {
+         "id": "2qzm_1",
+         "emoji": "🔢",
+         "x": 50,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "258"
+        }
+       ]
+      },
+      {
+       "caption": "200 + 50 + 8",
+       "say": "Now it splits into hundreds, tens and ones.",
+       "items": [
+        {
+         "id": "2qwf_1",
+         "emoji": "💯",
+         "x": 20,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "200"
+        },
+        {
+         "id": "base_ten_1",
+         "prop": {
+          "kind": "base_ten",
+          "tens": 5,
+          "ones": 0
+         },
+         "x": 52,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "50"
+        },
+        {
+         "id": "base_ten_2",
+         "prop": {
+          "kind": "base_ten",
+          "tens": 0,
+          "ones": 8
+         },
+         "x": 82,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "manipulative",
+     "title": "Share the ones",
+     "goal": "134 is 1 hundred, 3 tens and 4 ones. Share 4 sweets fairly.",
+     "emoji": "🍬",
+     "count": 4,
+     "zones": [
+      "Plate 1",
+      "Plate 2"
+     ],
+     "say": "Make 134. Use the sweets for the ones and share them. Say the number out loud."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "number",
+      "prompt": "What is 400 + 30 + 2?",
+      "hint": "Hundreds first.",
+      "explanation": "4 hundreds, 3 tens, 2 ones is 432.",
+      "answer": {
+       "value": 432,
+       "tolerance": 0
+      }
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Watch out for zero"
+    },
+    {
+     "type": "text",
+     "markdown": "**Zero** holds a place when there are none.",
+     "say": "Look at 405. It has four hundreds, no tens and five ones. The zero holds the tens place. Without it we would read 45."
+    },
+    {
+     "type": "explainer",
+     "title": "The hidden zero",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "405",
+       "say": "Four hundreds, zero tens, five ones.",
+       "items": [
+        {
+         "id": "2qwf_1",
+         "emoji": "💯",
+         "x": 15,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "400"
+        },
+        {
+         "id": "1c1e6n6hv_1",
+         "emoji": "0️⃣",
+         "x": 50,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "0 tens"
+        },
+        {
+         "id": "base_ten_1",
+         "prop": {
+          "kind": "base_ten",
+          "tens": 0,
+          "ones": 5
+         },
+         "x": 82,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "5"
+        }
+       ]
+      },
+      {
+       "caption": "45 is not 405",
+       "say": "If we lose the zero, we get forty-five. That is much smaller.",
+       "items": [
+        {
+         "id": "7rg_1",
+         "emoji": "❌",
+         "x": 30,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "45"
+        },
+        {
+         "id": "7ph_1",
+         "emoji": "✅",
+         "x": 70,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "405"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "activity",
+     "title": "Make a number",
+     "materials": [
+      "3 cups",
+      "Small things like pasta or buttons"
+     ],
+     "instructions": [
+      "Label the cups hundreds, tens and ones.",
+      "A grown-up says a number, like 230.",
+      "Put that many things in each cup. Remember: 0 means an empty cup."
+     ],
+     "say": "Now you build numbers with things at home."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which number has 7 hundreds and 8 ones?",
+      "hint": "What goes in the tens place?",
+      "explanation": "There are no tens, so write 0: 708.",
+      "options": [
+       {
+        "id": "a",
+        "text": "78",
+        "feedback": "You lost the zero in the tens place."
+       },
+       {
+        "id": "b",
+        "text": "780",
+        "feedback": "That has 8 tens, not 8 ones."
+       },
+       {
+        "id": "c",
+        "text": "708"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Partition means split into parts",
+      "Zero holds an empty place"
+     ],
+     "say": "Remember. Partition means split into parts. Zero holds an empty place."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "partition",
+       "meaning": "To split a number into parts."
+      },
+      {
+       "term": "zero",
+       "meaning": "The digit that means none in that place."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is 500 + 9?",
+     "hint": "Is there a ten?",
+     "explanation": "No tens, so 509.",
+     "options": [
+      {
+       "id": "a",
+       "text": "590",
+       "feedback": "That would be 500 + 90."
+      },
+      {
+       "id": "b",
+       "text": "509"
+      },
+      {
+       "id": "c",
+       "text": "59",
+       "feedback": "That forgets the zero in the tens place."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "number",
+     "prompt": "What is the tens digit in 381?",
+     "hint": "The middle digit.",
+     "explanation": "3 hundreds, 8 tens, 1 one.",
+     "answer": {
+      "value": 8,
+      "tolerance": 0
+     }
+    },
+    {
+     "type": "fill_blank",
+     "prompt": "Split 764.",
+     "hint": "6 is in the tens place.",
+     "explanation": "764 = 700 + 60 + 4.",
+     "points": 2,
+     "text": "764 = 700 + {b1} + {b2}",
+     "blanks": [
+      {
+       "id": "b1",
+       "options": [
+        {
+         "id": "a",
+         "text": "600"
+        },
+        {
+         "id": "b",
+         "text": "60"
+        },
+        {
+         "id": "c",
+         "text": "6"
+        }
+       ]
+      },
+      {
+       "id": "b2",
+       "options": [
+        {
+         "id": "a",
+         "text": "40"
+        },
+        {
+         "id": "b",
+         "text": "400"
+        },
+        {
+         "id": "c",
+         "text": "4"
+        }
+       ]
+      }
+     ],
+     "answer": {
+      "b1": "b",
+      "b2": "c"
+     }
+    },
+    {
+     "type": "true_false",
+     "prompt": "In 250 there are no ones.",
+     "hint": "Look at the last digit.",
+     "explanation": "The last digit is 0.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "kind": "play",
+   "title": "Which is bigger?",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Hundreds first"
+    },
+    {
+     "type": "text",
+     "markdown": "To **compare**, look at the hundreds first.",
+     "say": "Which is bigger, 512 or 489? Check the hundreds. Five hundreds beat four hundreds. So 512 is bigger."
+    },
+    {
+     "type": "explainer",
+     "title": "Big number battle",
+     "backdrop": "sky",
+     "scenes": [
+      {
+       "caption": "512 and 489",
+       "say": "Two numbers stand side by side.",
+       "items": [
+        {
+         "id": "2rja_1",
+         "emoji": "🟦",
+         "x": 30,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "512"
+        },
+        {
+         "id": "2rj9_1",
+         "emoji": "🟥",
+         "x": 70,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "489"
+        }
+       ]
+      },
+      {
+       "caption": "5 hundreds > 4 hundreds",
+       "say": "Five hundreds is more than four hundreds. 512 wins!",
+       "items": [
+        {
+         "id": "2qpy_1",
+         "emoji": "🏆",
+         "x": 30,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "512"
+        },
+        {
+         "id": "2rj9_1",
+         "emoji": "🟥",
+         "x": 70,
+         "y": 42,
+         "size": 3,
+         "anim": "none",
+         "label": "489"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "remember_order",
+     "title": "Copy the order",
+     "goal": "Watch, then tap in the same order.",
+     "emojis": [
+      "1️⃣",
+      "2️⃣",
+      "3️⃣",
+      "4️⃣",
+      "5️⃣"
+     ],
+     "say": "Now a brain break. Watch the order, then copy it."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is bigger, 603 or 360?",
+      "hint": "Compare the hundreds.",
+      "explanation": "6 hundreds is more than 3 hundreds.",
+      "options": [
+       {
+        "id": "a",
+        "text": "360",
+        "feedback": "Look at hundreds first: 3 is less than 6."
+       },
+       {
+        "id": "b",
+        "text": "603"
+       },
+       {
+        "id": "c",
+        "text": "They are equal",
+        "feedback": "Same digits in different places make different numbers."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Order three numbers"
+    },
+    {
+     "type": "text",
+     "markdown": "Put numbers in **order**: hundreds, then tens, then ones.",
+     "say": "Order 345, 354 and 254. First find the fewest hundreds. 254 is smallest. Then look at the tens. 345 comes before 354."
+    },
+    {
+     "type": "image",
+     "emoji": "🐭🐰🐘",
+     "alt": "Smallest first, biggest last.",
+     "caption": "Smallest first, biggest last.",
+     "say": "Smallest to biggest. Like standing in a line by height."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is the smallest: 421, 412 or 142?",
+      "hint": "Look for the fewest hundreds.",
+      "explanation": "142 has only 1 hundred.",
+      "options": [
+       {
+        "id": "a",
+        "text": "412",
+        "feedback": "It has 4 hundreds. One number has only 1."
+       },
+       {
+        "id": "b",
+        "text": "142"
+       },
+       {
+        "id": "c",
+        "text": "421",
+        "feedback": "It has 4 hundreds. One number has only 1."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Compare hundreds first",
+      "If they match, compare tens, then ones"
+     ],
+     "say": "Remember. Compare hundreds first. If they match, compare tens, then ones."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "compare",
+       "meaning": "To look at two numbers and see which is bigger."
+      },
+      {
+       "term": "order",
+       "meaning": "To put numbers from smallest to biggest, or the other way."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "true_false",
+     "prompt": "709 is bigger than 790.",
+     "hint": "Same hundreds. Check the tens.",
+     "explanation": "9 tens is more than 0 tens, so 790 is bigger.",
+     "answer": [
+      false
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which sign goes in 234 ☐ 243?",
+     "hint": "Is 234 bigger or smaller?",
+     "explanation": "234 is less than 243.",
+     "options": [
+      {
+       "id": "a",
+       "text": "=",
+       "feedback": "They are not the same number."
+      },
+      {
+       "id": "b",
+       "text": "<"
+      },
+      {
+       "id": "c",
+       "text": ">",
+       "feedback": "234 is smaller, so the point faces 234."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "order",
+     "prompt": "Line these up, smallest first.",
+     "hint": "Count the digits and hundreds.",
+     "explanation": "99 has no hundreds, 199 has 1, 901 has 9.",
+     "points": 2,
+     "items": [
+      {
+       "id": "i3",
+       "text": "901"
+      },
+      {
+       "id": "i1",
+       "text": "99"
+      },
+      {
+       "id": "i2",
+       "text": "199"
+      }
+     ],
+     "answer": [
+      "i1",
+      "i2",
+      "i3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "kind": "use",
+   "title": "Number lines and jumps",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Jumps of 10 and 100"
+    },
+    {
+     "type": "text",
+     "markdown": "A **jump** of 100 changes only the hundreds.",
+     "say": "Start at 320. Jump on 100 and land on 420. Only the hundreds changed. Jump on 10 from 320 and land on 330."
+    },
+    {
+     "type": "chart",
+     "kind": "number_line",
+     "title": "Counting in hundreds",
+     "from": 0,
+     "to": 1000,
+     "step": 100,
+     "marks": [
+      320,
+      420
+     ],
+     "caption": "A jump of 100 from 320 lands on 420."
+    },
+    {
+     "type": "explainer",
+     "title": "Frog jumps",
+     "backdrop": "pond",
+     "scenes": [
+      {
+       "caption": "Start at 320",
+       "say": "The frog sits on 320.",
+       "items": [
+        {
+         "id": "2qt4_1",
+         "emoji": "🐸",
+         "x": 25,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "320"
+        }
+       ]
+      },
+      {
+       "caption": "+100 = 420",
+       "say": "One big jump of 100. Now the frog is on 420.",
+       "items": [
+        {
+         "id": "2qt4_1",
+         "emoji": "🐸",
+         "x": 70,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "420"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "number",
+      "prompt": "What is 100 more than 560?",
+      "hint": "Only the hundreds change.",
+      "explanation": "5 hundreds becomes 6 hundreds.",
+      "answer": {
+       "value": 660,
+       "tolerance": 0
+      }
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Nearest hundred"
+    },
+    {
+     "type": "text",
+     "markdown": "To **round**, find the closest hundred.",
+     "say": "Where does 280 live on a number line? Between 200 and 300. It is closer to 300. So 280 rounds to 300."
+    },
+    {
+     "type": "chart",
+     "kind": "number_line",
+     "title": "Where is 280?",
+     "from": 200,
+     "to": 300,
+     "step": 10,
+     "marks": [
+      280
+     ],
+     "caption": "280 is near 300."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which hundred is 430 closest to?",
+      "hint": "Is 430 before or after 450?",
+      "explanation": "430 is before halfway, so it is closest to 400.",
+      "options": [
+       {
+        "id": "a",
+        "text": "500",
+        "feedback": "430 is only 30 from 400 but 70 from 500."
+       },
+       {
+        "id": "b",
+        "text": "300",
+        "feedback": "430 is past 400, so 300 is far away."
+       },
+       {
+        "id": "c",
+        "text": "400"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Jumps of 100 change the hundreds",
+      "Number lines help you find the nearest hundred"
+     ],
+     "say": "Remember. Jumps of 100 change the hundreds. Number lines help you find the nearest hundred."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "number line",
+       "meaning": "A line with numbers in order."
+      },
+      {
+       "term": "round",
+       "meaning": "To find the nearest ten or hundred."
+      },
+      {
+       "term": "jump",
+       "meaning": "Counting on by the same amount."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "number",
+     "prompt": "What is 10 less than 700?",
+     "hint": "Count back one ten.",
+     "explanation": "700 - 10 = 690.",
+     "answer": {
+      "value": 690,
+      "tolerance": 0
+     }
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Count in 100s: 300, 400, 500, ...",
+     "hint": "Add one more hundred.",
+     "explanation": "500 + 100 = 600.",
+     "options": [
+      {
+       "id": "a",
+       "text": "501",
+       "feedback": "That is a jump of 1."
+      },
+      {
+       "id": "b",
+       "text": "600"
+      },
+      {
+       "id": "c",
+       "text": "510",
+       "feedback": "That is a jump of 10."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "number",
+     "prompt": "What is 100 less than 915?",
+     "hint": "Take one hundred away.",
+     "explanation": "Only the hundreds digit changes.",
+     "answer": {
+      "value": 815,
+      "tolerance": 0
+     }
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "Ten tens are the same as...",
+    "hint": "Count in tens.",
+    "explanation": "10 x 10 = 100.",
+    "options": [
+     {
+      "id": "a",
+      "text": "one ten",
+      "feedback": "Ten tens are ten times bigger than one ten."
+     },
+     {
+      "id": "b",
+      "text": "one hundred"
+     },
+     {
+      "id": "c",
+      "text": "one thousand",
+      "feedback": "That is ten hundreds."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "place.hundred",
+    "sub_lesson": "hundreds",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "number",
+    "prompt": "Write the number: 3 hundreds, 0 tens, 7 ones.",
+    "hint": "Keep a zero for the tens.",
+    "explanation": "307.",
+    "answer": {
+     "value": 307,
+     "tolerance": 0
+    },
+    "skill_tag": "place.zero",
+    "sub_lesson": "partition",
+    "depth": "apply"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "In 586, the 8 is worth...",
+    "hint": "Which place is it in?",
+    "explanation": "8 tens = 80.",
+    "options": [
+     {
+      "id": "a",
+      "text": "8",
+      "feedback": "The 8 is in the tens place."
+     },
+     {
+      "id": "b",
+      "text": "80"
+     },
+     {
+      "id": "c",
+      "text": "800",
+      "feedback": "The hundreds digit is 5."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "place.digit",
+    "sub_lesson": "hundreds",
+    "depth": "apply"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "Which number is the biggest?",
+    "hint": "Look at the hundreds.",
+    "explanation": "7 hundreds is the most.",
+    "options": [
+     {
+      "id": "a",
+      "text": "172",
+      "feedback": "It has only 1 hundred."
+     },
+     {
+      "id": "b",
+      "text": "712"
+     },
+     {
+      "id": "c",
+      "text": "271",
+      "feedback": "It has only 2 hundreds."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "compare.hundreds",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q5",
+    "type": "fill_blank",
+    "prompt": "Split the number.",
+    "hint": "Hundreds, tens, ones.",
+    "explanation": "842 = 800 + 40 + 2.",
+    "points": 3,
+    "text": "842 = {b1} + {b2} + {b3}",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "80"
+       },
+       {
+        "id": "b",
+        "text": "800"
+       },
+       {
+        "id": "c",
+        "text": "8"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "4"
+       },
+       {
+        "id": "b",
+        "text": "40"
+       },
+       {
+        "id": "c",
+        "text": "400"
+       }
+      ]
+     },
+     {
+      "id": "b3",
+      "options": [
+       {
+        "id": "a",
+        "text": "200"
+       },
+       {
+        "id": "b",
+        "text": "2"
+       },
+       {
+        "id": "c",
+        "text": "20"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b",
+     "b3": "b"
+    },
+    "skill_tag": "place.partition",
+    "sub_lesson": "partition",
+    "depth": "apply"
+   },
+   {
+    "ref": "q6",
+    "type": "match",
+    "prompt": "Match each number to its parts.",
+    "hint": "Check where the zero is.",
+    "explanation": "The zero shows the empty place.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "205"
+     },
+     {
+      "id": "l2",
+      "text": "250"
+     },
+     {
+      "id": "l3",
+      "text": "25"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "2 hundreds 5 tens"
+     },
+     {
+      "id": "r1",
+      "text": "2 hundreds 5 ones"
+     },
+     {
+      "id": "r3",
+      "text": "2 tens 5 ones"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "place.match",
+    "sub_lesson": "partition",
+    "depth": "recall"
+   },
+   {
+    "ref": "q7",
+    "type": "hotspot",
+    "prompt": "Tap the picture that shows 320.",
+    "hint": "320 has no ones.",
+    "explanation": "3 hundreds and 2 tens is 320.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🟥",
+       "label": "3 hundreds 2 tens",
+       "x": 20,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🟦",
+       "label": "3 hundreds 2 ones",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🟩",
+       "label": "3 tens 2 ones",
+       "x": 80,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "place.pictures",
+    "sub_lesson": "hundreds",
+    "depth": "apply"
+   },
+   {
+    "ref": "q8",
+    "type": "order",
+    "prompt": "Order from smallest to biggest.",
+    "hint": "Hundreds first, then tens.",
+    "explanation": "138, 318, 381, 813.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "381"
+     },
+     {
+      "id": "i4",
+      "text": "813"
+     },
+     {
+      "id": "i2",
+      "text": "318"
+     },
+     {
+      "id": "i1",
+      "text": "138"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3",
+     "i4"
+    ],
+    "skill_tag": "compare.order",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "true_false",
+    "prompt": "456 < 465 is true.",
+    "hint": "Same hundreds. Check tens.",
+    "explanation": "5 tens is less than 6 tens.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "compare.signs",
+    "sub_lesson": "compare",
+    "depth": "recall"
+   },
+   {
+    "ref": "q10",
+    "type": "number",
+    "prompt": "What is 100 more than 274?",
+    "hint": "Change the hundreds.",
+    "explanation": "2 hundreds becomes 3.",
+    "answer": {
+     "value": 374,
+     "tolerance": 0
+    },
+    "skill_tag": "count.hundreds",
+    "sub_lesson": "lines",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "number",
+    "prompt": "What is 10 more than 456?",
+    "hint": "Change the tens.",
+    "explanation": "5 tens becomes 6 tens.",
+    "answer": {
+     "value": 466,
+     "tolerance": 0
+    },
+    "skill_tag": "count.tens",
+    "sub_lesson": "lines",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "number",
+    "prompt": "What is 10 more than 195?",
+    "hint": "9 tens and one more ten make a new hundred.",
+    "explanation": "195 + 10 = 205.",
+    "answer": {
+     "value": 205,
+     "tolerance": 0
+    },
+    "skill_tag": "count.cross",
+    "sub_lesson": "lines",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "slider",
+    "prompt": "Slide to show 700 on the line.",
+    "hint": "Count in hundreds.",
+    "explanation": "700 is seven hundreds along.",
+    "range": {
+     "step": 50,
+     "min": 0,
+     "max": 1000
+    },
+    "answer": {
+     "value": 700,
+     "tolerance": 0
+    },
+    "skill_tag": "line.position",
+    "sub_lesson": "lines",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "slider",
+    "prompt": "Slide to where 90 goes.",
+    "hint": "Just before 100.",
+    "explanation": "90 is ten less than 100.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 200
+    },
+    "answer": {
+     "value": 90,
+     "tolerance": 0
+    },
+    "skill_tag": "line.estimate",
+    "sub_lesson": "lines",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "hotspot",
+    "prompt": "Tap the number that rounds to 700.",
+    "hint": "Which is past 650 and before 750?",
+    "explanation": "670 is closest to 700.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🎈",
+       "label": "670",
+       "x": 20,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🎈",
+       "label": "610",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🎈",
+       "label": "760",
+       "x": 80,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "round.hundred",
+    "sub_lesson": "lines",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "fill_blank",
+    "prompt": "Continue the counting.",
+    "hint": "What is added each time?",
+    "explanation": "Each step adds 100.",
+    "points": 2,
+    "text": "250, 350, 450, {b1}, {b2}",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "460"
+       },
+       {
+        "id": "b",
+        "text": "550"
+       },
+       {
+        "id": "c",
+        "text": "451"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "551"
+       },
+       {
+        "id": "b",
+        "text": "650"
+       },
+       {
+        "id": "c",
+        "text": "560"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "count.sequence",
+    "sub_lesson": "lines",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "number",
+    "prompt": "A box holds 100 pencils. There are 4 full boxes and 6 loose pencils. How many pencils?",
+    "hint": "4 hundreds and 6 ones.",
+    "explanation": "400 + 6 = 406.",
+    "answer": {
+     "value": 406,
+     "tolerance": 0
+    },
+    "skill_tag": "place.build",
+    "sub_lesson": "partition",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "multi_select",
+    "prompt": "Which numbers are bigger than 500? Pick two.",
+    "hint": "Check the hundreds.",
+    "explanation": "501 and 950 have 5 or more hundreds and are above 500.",
+    "options": [
+     {
+      "id": "a",
+      "text": "950"
+     },
+     {
+      "id": "b",
+      "text": "150"
+     },
+     {
+      "id": "c",
+      "text": "499"
+     },
+     {
+      "id": "d",
+      "text": "501"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "compare.select",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "multi_select",
+    "prompt": "Which show 640? Pick two.",
+    "hint": "640 has no ones.",
+    "explanation": "Both ways make 640.",
+    "options": [
+     {
+      "id": "a",
+      "text": "6 hundreds and 4 tens"
+     },
+     {
+      "id": "b",
+      "text": "600 + 4"
+     },
+     {
+      "id": "c",
+      "text": "60 + 4"
+     },
+     {
+      "id": "d",
+      "text": "600 + 40"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "place.ms",
+    "sub_lesson": "partition",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "true_false",
+    "prompt": "The number 999 is one less than 1,000.",
+    "hint": "Count on one.",
+    "explanation": "999 + 1 = 1,000.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "place.tf",
+    "sub_lesson": "hundreds",
+    "depth": "recall"
+   },
+   {
+    "ref": "q21",
+    "type": "match",
+    "prompt": "Match each number to the nearest hundred.",
+    "hint": "Which hundred is closest?",
+    "explanation": "Look at the tens digit.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "190"
+     },
+     {
+      "id": "l2",
+      "text": "310"
+     },
+     {
+      "id": "l3",
+      "text": "480"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "300"
+     },
+     {
+      "id": "r3",
+      "text": "500"
+     },
+     {
+      "id": "r1",
+      "text": "200"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "compare.match",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "multiple_choice",
+    "prompt": "Sana says 98 is bigger than 102 because 9 is bigger than 1. Is she right?",
+    "hint": "Count the digits.",
+    "explanation": "102 has 1 hundred, so it is bigger.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Yes, 9 is bigger than 1",
+      "feedback": "She compared different places. 9 is tens, 1 is a hundred."
+     },
+     {
+      "id": "b",
+      "text": "They are equal",
+      "feedback": "102 is four more than 98."
+     },
+     {
+      "id": "c",
+      "text": "No. 102 has a hundred and 98 has none"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.compare",
+    "sub_lesson": "compare",
+    "depth": "reason"
+   },
+   {
+    "ref": "q23",
+    "type": "multiple_choice",
+    "prompt": "Omar writes four hundred and three as 43. What went wrong?",
+    "hint": "What holds an empty place?",
+    "explanation": "403 needs a zero in the tens place.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Nothing, 43 is right",
+      "feedback": "43 has no hundreds at all."
+     },
+     {
+      "id": "b",
+      "text": "He forgot the zero for the tens"
+     },
+     {
+      "id": "c",
+      "text": "He needs a second 4",
+      "feedback": "A second 4 would change the number."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.zero",
+    "sub_lesson": "partition",
+    "depth": "reason"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "Zara says the 7 in 723 is worth 7. Why is she wrong?",
+    "hint": "Where does the 7 sit?",
+    "explanation": "7 hundreds is 700.",
+    "options": [
+     {
+      "id": "a",
+      "text": "She is right",
+      "feedback": "A 7 in the hundreds place is much bigger."
+     },
+     {
+      "id": "b",
+      "text": "It is in the hundreds place, so it is 700"
+     },
+     {
+      "id": "c",
+      "text": "It is worth 70",
+      "feedback": "70 would be in the tens place."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.value",
+    "sub_lesson": "hundreds",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "Mira adds 100 to 345 and gets 355. What did she do?",
+    "hint": "Which digit should change?",
+    "explanation": "Adding 100 changes the hundreds.",
+    "options": [
+     {
+      "id": "a",
+      "text": "She added 1",
+      "feedback": "That would give 346."
+     },
+     {
+      "id": "b",
+      "text": "She is right",
+      "feedback": "100 more than 345 is 445."
+     },
+     {
+      "id": "c",
+      "text": "She added 10, not 100"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.jump",
+    "sub_lesson": "lines",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Which number is between 450 and 500?",
+    "hint": "It starts with 4.",
+    "explanation": "478 is between them.",
+    "options": [
+     {
+      "id": "a",
+      "text": "508",
+      "feedback": "508 is past 500."
+     },
+     {
+      "id": "b",
+      "text": "478"
+     },
+     {
+      "id": "c",
+      "text": "487 is wrong, it is 387",
+      "feedback": "387 is below 450."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.order",
+    "sub_lesson": "compare",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Ben says 450 is exactly halfway between 400 and 500. Is he right?",
+    "hint": "Find both gaps.",
+    "explanation": "450 - 400 = 50 and 500 - 450 = 50.",
+    "options": [
+     {
+      "id": "a",
+      "text": "No, it is nearer 500",
+      "feedback": "Both gaps are 50."
+     },
+     {
+      "id": "b",
+      "text": "Yes. It is 50 from both"
+     },
+     {
+      "id": "c",
+      "text": "No, it is nearer 400",
+      "feedback": "450 is 50 away from 400 and also 50 from 500."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.round",
+    "sub_lesson": "lines",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multiple_choice",
+    "prompt": "Which is another way to make 360?",
+    "hint": "Add each pair.",
+    "explanation": "200 + 160 = 360.",
+    "options": [
+     {
+      "id": "a",
+      "text": "30 + 60",
+      "feedback": "That makes 90."
+     },
+     {
+      "id": "b",
+      "text": "200 + 160"
+     },
+     {
+      "id": "c",
+      "text": "300 + 6",
+      "feedback": "That makes 306."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.split",
+    "sub_lesson": "partition",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "order",
+    "prompt": "Order these jumps of 100.",
+    "hint": "Add 100 each time.",
+    "explanation": "150, 250, 350, 450.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "350"
+     },
+     {
+      "id": "i4",
+      "text": "450"
+     },
+     {
+      "id": "i2",
+      "text": "250"
+     },
+     {
+      "id": "i1",
+      "text": "150"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3",
+     "i4"
+    ],
+    "skill_tag": "count.order",
+    "sub_lesson": "lines",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "multiple_choice",
+    "prompt": "Which is more: 3 hundreds or 25 tens?",
+    "hint": "Change both to numbers.",
+    "explanation": "3 hundreds = 300. 25 tens = 250.",
+    "options": [
+     {
+      "id": "a",
+      "text": "25 tens",
+      "feedback": "25 tens is 250, which is less than 300."
+     },
+     {
+      "id": "b",
+      "text": "3 hundreds"
+     },
+     {
+      "id": "c",
+      "text": "They are equal",
+      "feedback": "300 and 250 are different."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.count",
+    "sub_lesson": "hundreds",
+    "depth": "reason"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Ten hundreds are the same as...",
+    "hint": "Count in hundreds.",
+    "explanation": "10 hundreds = 1,000.",
+    "options": [
+     {
+      "id": "a",
+      "text": "one hundred",
+      "feedback": "That is only ten tens."
+     },
+     {
+      "id": "b",
+      "text": "one thousand"
+     },
+     {
+      "id": "c",
+      "text": "ten thousand",
+      "feedback": "That is far bigger."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "place.hundred",
+    "sub_lesson": "hundreds",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "number",
+    "prompt": "Write the number: 6 hundreds, 0 tens, 2 ones.",
+    "hint": "Keep a zero for the tens.",
+    "explanation": "602.",
+    "answer": {
+     "value": 602,
+     "tolerance": 0
+    },
+    "skill_tag": "place.zero",
+    "sub_lesson": "partition",
+    "depth": "apply",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "In 219, the 2 is worth...",
+    "hint": "Which place is it in?",
+    "explanation": "2 hundreds = 200.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2",
+      "feedback": "The 2 is in the hundreds place."
+     },
+     {
+      "id": "b",
+      "text": "20",
+      "feedback": "20 would be a tens digit."
+     },
+     {
+      "id": "c",
+      "text": "200"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "place.digit",
+    "sub_lesson": "hundreds",
+    "depth": "apply",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "Which number is the smallest?",
+    "hint": "Look at the hundreds.",
+    "explanation": "2 hundreds is the fewest.",
+    "options": [
+     {
+      "id": "a",
+      "text": "932",
+      "feedback": "It has 9 hundreds."
+     },
+     {
+      "id": "b",
+      "text": "239"
+     },
+     {
+      "id": "c",
+      "text": "392",
+      "feedback": "It has 3 hundreds."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "compare.hundreds",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "fill_blank",
+    "prompt": "Break it apart.",
+    "hint": "Hundreds, tens, ones.",
+    "explanation": "519 = 500 + 10 + 9.",
+    "points": 3,
+    "text": "519 = {b1} + {b2} + {b3}",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "50"
+       },
+       {
+        "id": "b",
+        "text": "500"
+       },
+       {
+        "id": "c",
+        "text": "5"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "100"
+       },
+       {
+        "id": "b",
+        "text": "10"
+       },
+       {
+        "id": "c",
+        "text": "1"
+       }
+      ]
+     },
+     {
+      "id": "b3",
+      "options": [
+       {
+        "id": "a",
+        "text": "90"
+       },
+       {
+        "id": "b",
+        "text": "9"
+       },
+       {
+        "id": "c",
+        "text": "900"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b",
+     "b3": "b"
+    },
+    "skill_tag": "place.partition",
+    "sub_lesson": "partition",
+    "depth": "apply",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "match",
+    "prompt": "Join each number to its words.",
+    "hint": "Check where the zero is.",
+    "explanation": "Each place changes the value.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "108"
+     },
+     {
+      "id": "l2",
+      "text": "180"
+     },
+     {
+      "id": "l3",
+      "text": "18"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "eighteen"
+     },
+     {
+      "id": "r1",
+      "text": "one hundred and eight"
+     },
+     {
+      "id": "r2",
+      "text": "one hundred and eighty"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "place.match",
+    "sub_lesson": "partition",
+    "depth": "recall",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "hotspot",
+    "prompt": "Tap the picture that shows 405.",
+    "hint": "405 has no tens.",
+    "explanation": "4 hundreds and 5 ones is 405.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🟥",
+       "label": "4 hundreds 5 tens",
+       "x": 20,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🟦",
+       "label": "4 tens 5 ones",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🟩",
+       "label": "4 hundreds 5 ones",
+       "x": 80,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "place.pictures",
+    "sub_lesson": "hundreds",
+    "depth": "apply",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "order",
+    "prompt": "Put these in order, smallest first.",
+    "hint": "Hundreds first, then tens.",
+    "explanation": "204, 240, 402, 420.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "240"
+     },
+     {
+      "id": "i4",
+      "text": "420"
+     },
+     {
+      "id": "i3",
+      "text": "402"
+     },
+     {
+      "id": "i1",
+      "text": "204"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3",
+     "i4"
+    ],
+    "skill_tag": "compare.order",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "true_false",
+    "prompt": "810 < 801 is true.",
+    "hint": "Same hundreds. Check tens.",
+    "explanation": "1 ten is more than 0 tens.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "compare.signs",
+    "sub_lesson": "compare",
+    "depth": "recall",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "number",
+    "prompt": "What is 100 more than 805?",
+    "hint": "Change the hundreds.",
+    "explanation": "8 hundreds becomes 9.",
+    "answer": {
+     "value": 905,
+     "tolerance": 0
+    },
+    "skill_tag": "count.hundreds",
+    "sub_lesson": "lines",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "number",
+    "prompt": "What is 10 less than 372?",
+    "hint": "Change the tens.",
+    "explanation": "7 tens becomes 6 tens.",
+    "answer": {
+     "value": 362,
+     "tolerance": 0
+    },
+    "skill_tag": "count.tens",
+    "sub_lesson": "lines",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "number",
+    "prompt": "What is 10 more than 594?",
+    "hint": "9 tens and one more ten make a new hundred.",
+    "explanation": "594 + 10 = 604.",
+    "answer": {
+     "value": 604,
+     "tolerance": 0
+    },
+    "skill_tag": "count.cross",
+    "sub_lesson": "lines",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "slider",
+    "prompt": "Slide to show 250 on the line.",
+    "hint": "Halfway between 200 and 300.",
+    "explanation": "250 is in the middle.",
+    "range": {
+     "step": 50,
+     "min": 0,
+     "max": 1000
+    },
+    "answer": {
+     "value": 250,
+     "tolerance": 0
+    },
+    "skill_tag": "line.position",
+    "sub_lesson": "lines",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "slider",
+    "prompt": "Slide to where 160 goes.",
+    "hint": "Past 150.",
+    "explanation": "160 is past 150.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 200
+    },
+    "answer": {
+     "value": 160,
+     "tolerance": 0
+    },
+    "skill_tag": "line.estimate",
+    "sub_lesson": "lines",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "hotspot",
+    "prompt": "Tap the number that rounds to 300.",
+    "hint": "Which is between 250 and 350?",
+    "explanation": "320 is closest to 300.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🎈",
+       "label": "230",
+       "x": 20,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🎈",
+       "label": "320",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🎈",
+       "label": "380",
+       "x": 80,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "round.hundred",
+    "sub_lesson": "lines",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "fill_blank",
+    "prompt": "Keep counting.",
+    "hint": "What is taken each time?",
+    "explanation": "Each step takes away 10.",
+    "points": 2,
+    "text": "430, 420, 410, {b1}, {b2}",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "409"
+       },
+       {
+        "id": "b",
+        "text": "310"
+       },
+       {
+        "id": "c",
+        "text": "400"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "399"
+       },
+       {
+        "id": "b",
+        "text": "390"
+       },
+       {
+        "id": "c",
+        "text": "300"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "count.sequence",
+    "sub_lesson": "lines",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "number",
+    "prompt": "A bag holds 10 marbles. There are 2 big boxes of 100 and 3 bags. How many marbles?",
+    "hint": "2 hundreds and 3 tens.",
+    "explanation": "200 + 30 = 230.",
+    "answer": {
+     "value": 230,
+     "tolerance": 0
+    },
+    "skill_tag": "place.build",
+    "sub_lesson": "partition",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "multi_select",
+    "prompt": "Which numbers are smaller than 300? Pick two.",
+    "hint": "Check the hundreds.",
+    "explanation": "299 and 103 are below 300.",
+    "options": [
+     {
+      "id": "a",
+      "text": "103"
+     },
+     {
+      "id": "b",
+      "text": "930"
+     },
+     {
+      "id": "c",
+      "text": "301"
+     },
+     {
+      "id": "d",
+      "text": "299"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "compare.select",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "multi_select",
+    "prompt": "Which show 208? Pick two.",
+    "hint": "208 has no tens.",
+    "explanation": "Both ways make 208.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2 hundreds and 8 ones"
+     },
+     {
+      "id": "b",
+      "text": "20 + 8"
+     },
+     {
+      "id": "c",
+      "text": "200 + 80"
+     },
+     {
+      "id": "d",
+      "text": "200 + 8"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "place.ms",
+    "sub_lesson": "partition",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "true_false",
+    "prompt": "The number 100 has three digits.",
+    "hint": "Count them.",
+    "explanation": "1, 0 and 0.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "place.tf",
+    "sub_lesson": "hundreds",
+    "depth": "recall",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "match",
+    "prompt": "Join each number to the nearest hundred.",
+    "hint": "Which hundred is closest?",
+    "explanation": "Look at the tens digit.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "110"
+     },
+     {
+      "id": "l2",
+      "text": "590"
+     },
+     {
+      "id": "l3",
+      "text": "720"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "600"
+     },
+     {
+      "id": "r3",
+      "text": "700"
+     },
+     {
+      "id": "r1",
+      "text": "100"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "compare.match",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "multiple_choice",
+    "prompt": "Ali says 89 is bigger than 120 because 8 is bigger than 1. Is he right?",
+    "hint": "Count the digits.",
+    "explanation": "Three digits beat two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Yes, 8 is bigger than 1",
+      "feedback": "He compared tens with hundreds."
+     },
+     {
+      "id": "b",
+      "text": "They are equal",
+      "feedback": "120 is much more than 89."
+     },
+     {
+      "id": "c",
+      "text": "No. 120 has a hundred and 89 has none"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.compare",
+    "sub_lesson": "compare",
+    "depth": "reason",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "multiple_choice",
+    "prompt": "Hina writes five hundred and six as 56. What went wrong?",
+    "hint": "What holds an empty place?",
+    "explanation": "506 needs a zero.",
+    "options": [
+     {
+      "id": "a",
+      "text": "She should write 65",
+      "feedback": "That changes the digits."
+     },
+     {
+      "id": "b",
+      "text": "She forgot the zero for the tens"
+     },
+     {
+      "id": "c",
+      "text": "Nothing, 56 is right",
+      "feedback": "56 has no hundreds at all."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.zero",
+    "sub_lesson": "partition",
+    "depth": "reason",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "Yusuf says the 4 in 148 is worth 4. Why is he wrong?",
+    "hint": "Where does the 4 sit?",
+    "explanation": "4 tens is 40.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is worth 400",
+      "feedback": "400 would be in the hundreds place."
+     },
+     {
+      "id": "b",
+      "text": "He is right",
+      "feedback": "A 4 in the tens place is 40."
+     },
+     {
+      "id": "c",
+      "text": "It is in the tens place, so it is 40"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.value",
+    "sub_lesson": "hundreds",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "Hamza adds 10 to 281 and gets 381. What did he do?",
+    "hint": "Which digit should change?",
+    "explanation": "Adding 10 changes the tens.",
+    "options": [
+     {
+      "id": "a",
+      "text": "He is right",
+      "feedback": "10 more than 281 is 291."
+     },
+     {
+      "id": "b",
+      "text": "He added 100, not 10"
+     },
+     {
+      "id": "c",
+      "text": "He added 1",
+      "feedback": "That would give 282."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.jump",
+    "sub_lesson": "lines",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "Which number is between 600 and 650?",
+    "hint": "It starts with 6.",
+    "explanation": "625 is between them.",
+    "options": [
+     {
+      "id": "a",
+      "text": "562",
+      "feedback": "562 is below 600."
+     },
+     {
+      "id": "b",
+      "text": "625"
+     },
+     {
+      "id": "c",
+      "text": "675",
+      "feedback": "675 is past 650."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.order",
+    "sub_lesson": "compare",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "Ruby says 750 is exactly halfway between 700 and 800. Is she right?",
+    "hint": "Find both gaps.",
+    "explanation": "Both gaps are 50.",
+    "options": [
+     {
+      "id": "a",
+      "text": "No, it is nearer 800",
+      "feedback": "Both gaps are 50."
+     },
+     {
+      "id": "b",
+      "text": "Yes. It is 50 from both"
+     },
+     {
+      "id": "c",
+      "text": "No, it is nearer 700",
+      "feedback": "Both gaps are 50."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.round",
+    "sub_lesson": "lines",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multiple_choice",
+    "prompt": "Which is another way to make 420?",
+    "hint": "Add each pair.",
+    "explanation": "300 + 120 = 420.",
+    "options": [
+     {
+      "id": "a",
+      "text": "400 + 2",
+      "feedback": "That makes 402."
+     },
+     {
+      "id": "b",
+      "text": "40 + 20",
+      "feedback": "That makes 60."
+     },
+     {
+      "id": "c",
+      "text": "300 + 120"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.split",
+    "sub_lesson": "partition",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "order",
+    "prompt": "Count down in tens.",
+    "hint": "Take 10 each time.",
+    "explanation": "530, 520, 510, 500.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "520"
+     },
+     {
+      "id": "i4",
+      "text": "500"
+     },
+     {
+      "id": "i3",
+      "text": "510"
+     },
+     {
+      "id": "i1",
+      "text": "530"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3",
+     "i4"
+    ],
+    "skill_tag": "count.order",
+    "sub_lesson": "lines",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "multiple_choice",
+    "prompt": "Which is more: 45 tens or 4 hundreds?",
+    "hint": "Change both to numbers.",
+    "explanation": "45 tens = 450.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They are equal",
+      "feedback": "450 and 400 are different."
+     },
+     {
+      "id": "b",
+      "text": "45 tens"
+     },
+     {
+      "id": "c",
+      "text": "4 hundreds",
+      "feedback": "45 tens is 450, which is more than 400."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.count",
+    "sub_lesson": "hundreds",
+    "depth": "reason",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

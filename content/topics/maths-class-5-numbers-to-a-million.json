@@ -1,0 +1,2783 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "maths-class-5-numbers-to-a-million",
+  "subject": "maths",
+  "title": "Numbers to a Million",
+  "summary": "Read, write, partition, compare and round numbers up to one million.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Place value",
+  "learning_objectives": [
+   "Read and write numbers to 1,000,000",
+   "Partition and use place value",
+   "Compare and order large numbers",
+   "Round to any power of ten"
+  ],
+  "tags": [
+   "topic",
+   "topic-1"
+  ],
+  "curriculum": {
+   "course": "maths-class-5-topics",
+   "semester": 1,
+   "topic": 1
+  },
+  "standards": [
+   {
+    "framework": "nc_england",
+    "code": "5N1",
+    "text": "Read, write, order and compare numbers to at least 1,000,000 and determine the value of each digit"
+   },
+   {
+    "framework": "nc_england",
+    "code": "5N4",
+    "text": "Round any number up to 1,000,000 to the nearest 10, 100, 1,000, 10,000 and 100,000"
+   }
+  ],
+  "success_criteria": [
+   "I can read a 7-digit number",
+   "I can partition big numbers",
+   "I can order big numbers",
+   "I can round to the nearest 100,000"
+  ],
+  "real_life": "News reports about city populations and budgets use numbers in the millions.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "What is 6,000 + 400 + 5?",
+    "hint": "Place each part.",
+    "explanation": "6,405.",
+    "options": [
+     {
+      "id": "a",
+      "text": "6,450",
+      "feedback": "Five is units, not tens."
+     },
+     {
+      "id": "b",
+      "text": "6,405"
+     },
+     {
+      "id": "c",
+      "text": "645",
+      "feedback": "You lost the thousands."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "Which is bigger?",
+    "hint": "Hundreds first.",
+    "explanation": "4,900.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4,090",
+      "feedback": "Compare hundreds."
+     },
+     {
+      "id": "b",
+      "text": "4,900"
+     },
+     {
+      "id": "c",
+      "text": "940",
+      "feedback": "Fewer digits."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "number",
+    "prompt": "What is 100 x 10?",
+    "hint": "Add a zero.",
+    "explanation": "1,000.",
+    "answer": {
+     "value": 1000,
+     "tolerance": 0
+    }
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "places",
+   "kind": "learn",
+   "title": "Places up to a million",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "What is a million?"
+    },
+    {
+     "type": "text",
+     "markdown": "A **million** is a thousand thousands.",
+     "say": "Big numbers are built from columns. Each column is ten times the one on its right. Ten hundred thousands make one million."
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-5-numbers-to-a-million-1-4500c888.jpg",
+     "alt": "A city skyline at night with thousands of lit windows",
+     "caption": "A city skyline lit up at night.",
+     "credit": "Photo by Colin Lloyd on Unsplash",
+     "say": "A big city can have more than a million people."
+    },
+    {
+     "type": "explainer",
+     "title": "Ten times bigger",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Thousands",
+       "say": "One thousand is ten hundreds.",
+       "items": [
+        {
+         "id": "2qzj_1",
+         "emoji": "🔟",
+         "x": 30,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "x10"
+        },
+        {
+         "id": "1d1e6n6hv_1",
+         "emoji": "1️⃣",
+         "x": 65,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "1,000"
+        }
+       ]
+      },
+      {
+       "caption": "A million",
+       "say": "One thousand thousands make one million.",
+       "items": [
+        {
+         "id": "2qqh1e6n_1",
+         "emoji": "🏙️",
+         "x": 50,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "1,000,000"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "How many thousands make one million?",
+      "hint": "A thousand thousands.",
+      "explanation": "1,000 thousands.",
+      "options": [
+       {
+        "id": "a",
+        "text": "100",
+        "feedback": "100 thousands is 100,000."
+       },
+       {
+        "id": "b",
+        "text": "1,000"
+       },
+       {
+        "id": "c",
+        "text": "10",
+        "feedback": "10 thousands is only 10,000."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Read it in groups"
+    },
+    {
+     "type": "text",
+     "markdown": "Group digits in threes from the right. Zero can be a **placeholder**.",
+     "say": "Write 406072. Group from the right: 406,072. Say four hundred and six thousand and seventy two. The zeros hold places."
+    },
+    {
+     "type": "explainer",
+     "title": "Grouping",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "From the right",
+       "say": "Count three digits from the right, then put a comma.",
+       "items": [
+        {
+         "id": "2qzm_1",
+         "emoji": "🔢",
+         "x": 45,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "406,072"
+        }
+       ]
+      },
+      {
+       "caption": "Zero holds a place",
+       "say": "Zeros keep the other digits in the right columns.",
+       "items": [
+        {
+         "id": "1c1e6n6hv_1",
+         "emoji": "0️⃣",
+         "x": 45,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is correct for forty thousand and fifty?",
+      "hint": "Keep a zero in empty places.",
+      "explanation": "40,050.",
+      "options": [
+       {
+        "id": "a",
+        "text": "4,050",
+        "feedback": "That is four thousand and fifty."
+       },
+       {
+        "id": "b",
+        "text": "40,500",
+        "feedback": "That has five hundred, not fifty."
+       },
+       {
+        "id": "c",
+        "text": "40,050"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Ibrahim counts to a million",
+     "asset": "clip-maths-class-5-numbers-to-a-million-093ed79d.mp4",
+     "poster": "clip-maths-class-5-numbers-to-a-million-093ed79d.webp",
+     "seconds": 50,
+     "transcript": "Ibrahim asks, how big is a million? Ten ones make ten. Ten tens make a hundred. Ten hundreds make a thousand. It keeps growing by ten. A thousand thousands finally make one million. Group the digits in threes, and read each group. To talk about crowds, round to the nearest ten thousand. Ibrahim looks up and says, that is a lot of stars!",
+     "caption": "Ibrahim wonders how big a million really is."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "A million is 1,000 thousands",
+      "Group digits in threes from the right",
+      "Zeros hold empty places"
+     ],
+     "say": "Remember. A million is 1,000 thousands. Group digits in threes from the right. Zeros hold empty places."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "million",
+       "meaning": "One thousand thousands, written 1,000,000."
+      },
+      {
+       "term": "digit",
+       "meaning": "One of the symbols 0 to 9."
+      },
+      {
+       "term": "place value",
+       "meaning": "What a digit is worth because of its position."
+      },
+      {
+       "term": "placeholder",
+       "meaning": "A zero that holds an empty place."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "What is the 7 worth in 372,540?",
+     "hint": "It is in the ten thousands column.",
+     "explanation": "70,000.",
+     "options": [
+      {
+       "id": "a",
+       "text": "7,000",
+       "feedback": "Count places from the right again."
+      },
+      {
+       "id": "b",
+       "text": "70,000"
+      },
+      {
+       "id": "c",
+       "text": "700,000",
+       "feedback": "That needs one more column."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "1,000,000 has six zeros.",
+     "hint": "Count them.",
+     "explanation": "Six zeros.",
+     "answer": [
+      true
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which number is three hundred thousand and nine?",
+     "hint": "Fill empty columns with zero.",
+     "explanation": "300,009.",
+     "options": [
+      {
+       "id": "a",
+       "text": "3,009",
+       "feedback": "That is three thousand and nine."
+      },
+      {
+       "id": "b",
+       "text": "300,009"
+      },
+      {
+       "id": "c",
+       "text": "300,900",
+       "feedback": "That has nine hundred."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "kind": "try",
+   "title": "Build and break numbers",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Partition big numbers"
+    },
+    {
+     "type": "text",
+     "markdown": "**Partition** a number into its place values.",
+     "say": "Take 254,381. It is 200,000 plus 50,000 plus 4,000 plus 300 plus 80 plus 1. This is expanded form."
+    },
+    {
+     "type": "explainer",
+     "title": "Split it",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "Whole",
+       "say": "Here is 254,381.",
+       "items": [
+        {
+         "id": "2qzm_1",
+         "emoji": "🔢",
+         "x": 45,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "254,381"
+        }
+       ]
+      },
+      {
+       "caption": "Parts",
+       "say": "200,000 and 50,000 and 4,000 and 381.",
+       "items": [
+        {
+         "id": "2rja_1",
+         "emoji": "🟦",
+         "x": 20,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "200,000"
+        },
+        {
+         "id": "2rjd_1",
+         "emoji": "🟩",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "50,000"
+        },
+        {
+         "id": "2rjc_1",
+         "emoji": "🟨",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4,381"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What is 600,000 + 2,000 + 40?",
+      "hint": "Fill each column.",
+      "explanation": "602,040.",
+      "options": [
+       {
+        "id": "a",
+        "text": "62,040",
+        "feedback": "600,000 needs six digits."
+       },
+       {
+        "id": "b",
+        "text": "602,040"
+       },
+       {
+        "id": "c",
+        "text": "602,400",
+        "feedback": "40 is forty, not four hundred."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Ten times and ten times smaller"
+    },
+    {
+     "type": "text",
+     "markdown": "Each step left is ten times bigger.",
+     "say": "Move a digit one place left and it grows ten times. 4,000 becomes 40,000. Move right and it becomes ten times smaller."
+    },
+    {
+     "type": "image",
+     "emoji": "⬅️🔢",
+     "alt": "Left means ten times bigger.",
+     "caption": "Left means ten times bigger.",
+     "say": "Picture digits hopping left, growing ten times."
+    },
+    {
+     "type": "activity",
+     "title": "Digit slider",
+     "materials": [
+      "Card",
+      "A pencil",
+      "A grown-up"
+     ],
+     "instructions": [
+      "Draw columns up to millions.",
+      "Write 7 on a small card.",
+      "Slide it left and say the new value."
+     ],
+     "say": "Make a place value slider out of card."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "10,000 is ten times bigger than 1,000.",
+      "hint": "Count zeros.",
+      "explanation": "One more zero.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Partition numbers into place values",
+      "Left is ten times bigger",
+      "Right is ten times smaller"
+     ],
+     "say": "Remember. Partition numbers into place values. Left is ten times bigger. Right is ten times smaller."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "partition",
+       "meaning": "To split a number into parts."
+      },
+      {
+       "term": "expanded form",
+       "meaning": "A number written as a sum of its place values."
+      },
+      {
+       "term": "exchange",
+       "meaning": "To swap ten of one column for one of the next."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "What is ten times 3,500?",
+     "hint": "Every digit moves left once.",
+     "explanation": "35,000.",
+     "options": [
+      {
+       "id": "a",
+       "text": "3,510",
+       "feedback": "Add a place, not ten."
+      },
+      {
+       "id": "b",
+       "text": "350,000",
+       "feedback": "That is one hundred times."
+      },
+      {
+       "id": "c",
+       "text": "35,000"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is the expanded form of 50,208?",
+     "hint": "Check each column.",
+     "explanation": "50,000 + 200 + 8.",
+     "options": [
+      {
+       "id": "a",
+       "text": "5,000 + 200 + 8",
+       "feedback": "That gives 5,208."
+      },
+      {
+       "id": "b",
+       "text": "50,000 + 200 + 8"
+      },
+      {
+       "id": "c",
+       "text": "50,000 + 20 + 8",
+       "feedback": "That gives 50,028."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "9 tens of thousands is 90,000.",
+     "hint": "Nine lots of 10,000.",
+     "explanation": "90,000.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "kind": "play",
+   "title": "Compare and order",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Start from the biggest column"
+    },
+    {
+     "type": "text",
+     "markdown": "**Compare** the highest columns first.",
+     "say": "Look at 345,900 and 354,100. Both start with 3 hundred thousands. Then compare ten thousands. Five beats four."
+    },
+    {
+     "type": "image",
+     "emoji": "🏁🔢",
+     "alt": "Compare from the left.",
+     "caption": "Compare from the left.",
+     "say": "Like a race: check the front digit first."
+    },
+    {
+     "type": "explainer",
+     "title": "Who is bigger?",
+     "backdrop": "space",
+     "scenes": [
+      {
+       "caption": "Same start",
+       "say": "Both have 3 hundred thousands.",
+       "items": [
+        {
+         "id": "2q9c1e6n_1",
+         "emoji": "🅰️",
+         "x": 30,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "345,900"
+        },
+        {
+         "id": "2q9d1e6n_1",
+         "emoji": "🅱️",
+         "x": 70,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "354,100"
+        }
+       ]
+      },
+      {
+       "caption": "Ten thousands",
+       "say": "Five ten thousands beats four.",
+       "items": [
+        {
+         "id": "2qpy_1",
+         "emoji": "🏆",
+         "x": 70,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2q9d1e6n_1",
+         "emoji": "🅱️",
+         "x": 70,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is larger?",
+      "hint": "Count digits, then compare.",
+      "explanation": "708,200.",
+      "options": [
+       {
+        "id": "a",
+        "text": "78,200",
+        "feedback": "It has fewer digits."
+       },
+       {
+        "id": "b",
+        "text": "708,200"
+       },
+       {
+        "id": "c",
+        "text": "700,820",
+        "feedback": "Look at the thousands column."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Ordering"
+    },
+    {
+     "type": "text",
+     "markdown": "**Ascending** goes up. **Descending** goes down.",
+     "say": "Put populations in order by checking digits, then each column. Ascending climbs like stairs."
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Number match",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "1️⃣",
+      "2️⃣",
+      "3️⃣",
+      "4️⃣",
+      "5️⃣",
+      "6️⃣"
+     ],
+     "say": "Put the number cards in order in your head."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Ascending order starts with the smallest number.",
+      "hint": "Going up stairs.",
+      "explanation": "Smallest first.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Compare the highest column first",
+      "More digits means a bigger whole number",
+      "Ascending goes up"
+     ],
+     "say": "Remember. Compare the highest column first. More digits means a bigger whole number. Ascending goes up."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "compare",
+       "meaning": "To see which is bigger or smaller."
+      },
+      {
+       "term": "ascending",
+       "meaning": "From smallest to largest."
+      },
+      {
+       "term": "descending",
+       "meaning": "From largest to smallest."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is smallest?",
+     "hint": "Count digits.",
+     "explanation": "99,999.",
+     "options": [
+      {
+       "id": "a",
+       "text": "100,001",
+       "feedback": "Six digits beats five."
+      },
+      {
+       "id": "b",
+       "text": "110,000",
+       "feedback": "Six digits beats five."
+      },
+      {
+       "id": "c",
+       "text": "99,999"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which list is ascending?",
+     "hint": "Smallest first.",
+     "explanation": "4,500, 45,000, 450,000.",
+     "options": [
+      {
+       "id": "a",
+       "text": "45,000, 4,500, 450,000",
+       "feedback": "Not in order."
+      },
+      {
+       "id": "b",
+       "text": "4,500, 45,000, 450,000"
+      },
+      {
+       "id": "c",
+       "text": "450,000, 45,000, 4,500",
+       "feedback": "That goes down."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A 7-digit number is bigger than any 6-digit whole number.",
+     "hint": "1,000,000 vs 999,999.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rounding",
+   "kind": "use",
+   "title": "Rounding big numbers",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Find the two neighbours"
+    },
+    {
+     "type": "text",
+     "markdown": "**Round** to the nearest **multiple**.",
+     "say": "To round 47,800 to the nearest 10,000, find 40,000 and 50,000. The midpoint is 45,000. 47,800 is past it."
+    },
+    {
+     "type": "explainer",
+     "title": "Number line",
+     "backdrop": "meadow",
+     "scenes": [
+      {
+       "caption": "Two posts",
+       "say": "40,000 and 50,000 are the neighbours.",
+       "items": [
+        {
+         "id": "2qx9_1",
+         "emoji": "📍",
+         "x": 15,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "40,000"
+        },
+        {
+         "id": "2qx9_2",
+         "emoji": "📍",
+         "x": 85,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "50,000"
+        }
+       ]
+      },
+      {
+       "caption": "Where are we?",
+       "say": "47,800 sits past the midpoint.",
+       "items": [
+        {
+         "id": "2r0a_1",
+         "emoji": "🔺",
+         "x": 50,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "45,000"
+        },
+        {
+         "id": "8k0_1",
+         "emoji": "⭐",
+         "x": 72,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "47,800"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Round 47,800 to the nearest 10,000.",
+      "hint": "Look at the midpoint.",
+      "explanation": "50,000.",
+      "options": [
+       {
+        "id": "a",
+        "text": "40,000",
+        "feedback": "47,800 is past 45,000."
+       },
+       {
+        "id": "b",
+        "text": "50,000"
+       },
+       {
+        "id": "c",
+        "text": "48,000",
+        "feedback": "That is to the nearest 1,000."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Rounding in real life"
+    },
+    {
+     "type": "text",
+     "markdown": "News often uses **round** numbers.",
+     "say": "A stadium might hold 62,370 people. A reporter may say about 60,000. Halfway rounds up."
+    },
+    {
+     "type": "image",
+     "emoji": "🏟️👥",
+     "alt": "About 60,000 people.",
+     "caption": "About 60,000 people.",
+     "say": "Picture a packed stadium."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Halfway numbers round up.",
+      "hint": "45 to nearest ten.",
+      "explanation": "Up to 50.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Find the two neighbour multiples",
+      "Check the midpoint",
+      "Halfway rounds up"
+     ],
+     "say": "Remember. Find the two neighbour multiples. Check the midpoint. Halfway rounds up."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "round",
+       "meaning": "To swap a number for a nearby, easier one."
+      },
+      {
+       "term": "multiple",
+       "meaning": "A number you get by counting in steps."
+      },
+      {
+       "term": "midpoint",
+       "meaning": "The number halfway between two multiples."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Round 263,400 to the nearest 100,000.",
+     "hint": "Midpoint is 250,000.",
+     "explanation": "300,000.",
+     "options": [
+      {
+       "id": "a",
+       "text": "260,000",
+       "feedback": "That is to the nearest 10,000."
+      },
+      {
+       "id": "b",
+       "text": "300,000"
+      },
+      {
+       "id": "c",
+       "text": "200,000",
+       "feedback": "263,400 is past 250,000."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "What is the midpoint between 30,000 and 40,000?",
+     "hint": "Halfway.",
+     "explanation": "35,000.",
+     "options": [
+      {
+       "id": "a",
+       "text": "34,000",
+       "feedback": "Halfway is five thousand along."
+      },
+      {
+       "id": "b",
+       "text": "35,000"
+      },
+      {
+       "id": "c",
+       "text": "39,000",
+       "feedback": "That is near 40,000."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "8,449 rounds to 8,000 to the nearest 1,000.",
+     "hint": "Below 8,500.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "A million is the same as...",
+    "hint": "Think of the columns.",
+    "explanation": "1,000 thousands.",
+    "options": [
+     {
+      "id": "a",
+      "text": "one hundred thousands",
+      "feedback": "That is 100,000."
+     },
+     {
+      "id": "b",
+      "text": "ten thousands",
+      "feedback": "That is 10,000."
+     },
+     {
+      "id": "c",
+      "text": "one thousand thousands"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "place.million",
+    "sub_lesson": "places",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Write three hundred and five thousand and twenty.",
+    "hint": "Watch empty columns.",
+    "explanation": "305,020.",
+    "options": [
+     {
+      "id": "a",
+      "text": "35,020",
+      "feedback": "Keep a zero in the ten thousands."
+     },
+     {
+      "id": "b",
+      "text": "305,200",
+      "feedback": "Twenty, not two hundred."
+     },
+     {
+      "id": "c",
+      "text": "305,020"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "place.write",
+    "sub_lesson": "places",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "short_text",
+    "prompt": "Type the digit in the ten thousands place of 372,540.",
+    "hint": "Count columns from the right.",
+    "explanation": "7.",
+    "answer": {
+     "accepted": [
+      "7",
+      "seven"
+     ]
+    },
+    "skill_tag": "place.group",
+    "sub_lesson": "places",
+    "depth": "apply"
+   },
+   {
+    "ref": "q4",
+    "type": "number",
+    "prompt": "What is the value of 6 in 162,394?",
+    "hint": "Ten thousands column.",
+    "explanation": "60,000.",
+    "answer": {
+     "value": 60000,
+     "tolerance": 0
+    },
+    "skill_tag": "place.value",
+    "sub_lesson": "places",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "fill_blank",
+    "prompt": "Complete: 431,000 = {b1} + 31,000.",
+    "hint": "Hundred thousands first.",
+    "explanation": "400,000.",
+    "points": 1,
+    "text": "431,000 = {b1} + 31,000",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "40,000"
+       },
+       {
+        "id": "b",
+        "text": "4,000"
+       },
+       {
+        "id": "c",
+        "text": "400,000"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c"
+    },
+    "skill_tag": "partition.sum",
+    "sub_lesson": "build",
+    "depth": "apply"
+   },
+   {
+    "ref": "q6",
+    "type": "match",
+    "prompt": "Match number to expanded form.",
+    "hint": "Look at the columns.",
+    "explanation": "300, 3,000, 30.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "40,300"
+     },
+     {
+      "id": "l2",
+      "text": "43,000"
+     },
+     {
+      "id": "l3",
+      "text": "40,030"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "40,000 + 3,000"
+     },
+     {
+      "id": "r1",
+      "text": "40,000 + 300"
+     },
+     {
+      "id": "r3",
+      "text": "40,000 + 30"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "partition.match",
+    "sub_lesson": "build",
+    "depth": "apply"
+   },
+   {
+    "ref": "q7",
+    "type": "number",
+    "prompt": "What is 100 times 4,200?",
+    "hint": "Move two places left.",
+    "explanation": "420,000.",
+    "answer": {
+     "value": 420000,
+     "tolerance": 0
+    },
+    "skill_tag": "ten.times",
+    "sub_lesson": "build",
+    "depth": "apply"
+   },
+   {
+    "ref": "q8",
+    "type": "order",
+    "prompt": "Put in ascending order.",
+    "hint": "Smallest first.",
+    "explanation": "98,000, 980,000, 1,000,000.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "1,000,000"
+     },
+     {
+      "id": "i1",
+      "text": "98,000"
+     },
+     {
+      "id": "i2",
+      "text": "980,000"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "order.asc",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "order",
+    "prompt": "Put in descending order.",
+    "hint": "Largest first.",
+    "explanation": "900,000, 90,900, 9,999.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "9,999"
+     },
+     {
+      "id": "i1",
+      "text": "900,000"
+     },
+     {
+      "id": "i2",
+      "text": "90,900"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "order.desc",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q10",
+    "type": "true_false",
+    "prompt": "507,000 is greater than 570,000.",
+    "hint": "Compare ten thousands.",
+    "explanation": "570,000 is bigger.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "compare.tf",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "multi_select",
+    "prompt": "Which are greater than 500,000? Pick two.",
+    "hint": "Compare hundred thousands.",
+    "explanation": "505,000 and 600,001.",
+    "options": [
+     {
+      "id": "a",
+      "text": "600,001"
+     },
+     {
+      "id": "b",
+      "text": "99,999"
+     },
+     {
+      "id": "c",
+      "text": "490,000"
+     },
+     {
+      "id": "d",
+      "text": "505,000"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "compare.pick",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which round to 70,000 (nearest 10,000)? Pick two.",
+    "hint": "Midpoints are 65,000 and 75,000.",
+    "explanation": "72,000 and 65,000.",
+    "options": [
+     {
+      "id": "a",
+      "text": "65,000"
+     },
+     {
+      "id": "b",
+      "text": "64,999"
+     },
+     {
+      "id": "c",
+      "text": "76,000"
+     },
+     {
+      "id": "d",
+      "text": "72,000"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "round.pick",
+    "sub_lesson": "rounding",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "slider",
+    "prompt": "Slide to where 47,000 rounds to (nearest 10,000).",
+    "hint": "Past the midpoint?",
+    "explanation": "50,000.",
+    "range": {
+     "step": 5000,
+     "min": 40000,
+     "max": 50000
+    },
+    "answer": {
+     "value": 50000,
+     "tolerance": 0
+    },
+    "skill_tag": "round.line",
+    "sub_lesson": "rounding",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "slider",
+    "prompt": "Slide to show 750,000 on a line from 0 to 1,000,000.",
+    "hint": "Three quarters.",
+    "explanation": "750,000.",
+    "range": {
+     "step": 50000,
+     "min": 0,
+     "max": 1000000
+    },
+    "answer": {
+     "value": 750000,
+     "tolerance": 0
+    },
+    "skill_tag": "place.slider",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "hotspot",
+    "prompt": "Tap the hundred thousands digit.",
+    "hint": "The number is 739,100. Start at the left.",
+    "explanation": "7.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "7️⃣",
+       "label": "seven",
+       "x": 20,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "3️⃣",
+       "label": "three",
+       "x": 40,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "9️⃣",
+       "label": "nine",
+       "x": 60,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h4",
+       "emoji": "1️⃣",
+       "label": "one",
+       "x": 80,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "place.hot",
+    "sub_lesson": "places",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "hotspot",
+    "prompt": "Tap the midpoint between 20,000 and 30,000.",
+    "hint": "Halfway.",
+    "explanation": "25,000.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📍",
+       "label": "22,000",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⭐",
+       "label": "25,000",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📌",
+       "label": "28,000",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "round.hot",
+    "sub_lesson": "rounding",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "multiple_choice",
+    "prompt": "Round 83,500 to the nearest 10,000.",
+    "hint": "Midpoint 85,000.",
+    "explanation": "80,000.",
+    "options": [
+     {
+      "id": "a",
+      "text": "90,000",
+      "feedback": "83,500 is below 85,000."
+     },
+     {
+      "id": "b",
+      "text": "84,000",
+      "feedback": "That is to the nearest 1,000."
+     },
+     {
+      "id": "c",
+      "text": "80,000"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "round.10k",
+    "sub_lesson": "rounding",
+    "depth": "recall"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Round 999,600 to the nearest 1,000.",
+    "hint": "Past 999,500.",
+    "explanation": "1,000,000.",
+    "answer": {
+     "accepted": [
+      "1,000,000",
+      "1000000"
+     ]
+    },
+    "skill_tag": "round.type",
+    "sub_lesson": "rounding",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "fill_blank",
+    "prompt": "Fill the sign.",
+    "hint": "Count digits.",
+    "explanation": "<.",
+    "points": 1,
+    "text": "65,000 {b1} 650,000",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "="
+       },
+       {
+        "id": "b",
+        "text": "<"
+       },
+       {
+        "id": "c",
+        "text": ">"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b"
+    },
+    "skill_tag": "compare.fill",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "multiple_choice",
+    "prompt": "Why can you not drop the zero in 405,000?",
+    "hint": "Compare with 45,000.",
+    "explanation": "Without it the digits shift.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is worth ten",
+      "feedback": "Zero is worth nothing on its own."
+     },
+     {
+      "id": "b",
+      "text": "It holds the ten thousands place"
+     },
+     {
+      "id": "c",
+      "text": "It makes it look longer",
+      "feedback": "Zeros change value."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.zero",
+    "sub_lesson": "places",
+    "depth": "reason"
+   },
+   {
+    "ref": "q21",
+    "type": "multiple_choice",
+    "prompt": "Ali writes 62,45 for 6,245. What went wrong?",
+    "hint": "Count from the right.",
+    "explanation": "6,245.",
+    "options": [
+     {
+      "id": "a",
+      "text": "He should not use commas",
+      "feedback": "Commas help in threes."
+     },
+     {
+      "id": "b",
+      "text": "Grouping should be in threes from the right"
+     },
+     {
+      "id": "c",
+      "text": "He needs a zero",
+      "feedback": "No zero is missing."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.right",
+    "sub_lesson": "places",
+    "depth": "reason"
+   },
+   {
+    "ref": "q22",
+    "type": "multiple_choice",
+    "prompt": "Why is 100,000 bigger than 99,999?",
+    "hint": "Look at places.",
+    "explanation": "Higher place.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It has more zeros",
+      "feedback": "Zeros alone do not decide."
+     },
+     {
+      "id": "b",
+      "text": "It has one more digit in a higher place"
+     },
+     {
+      "id": "c",
+      "text": "Its first digit is 1",
+      "feedback": "First digit alone is not enough."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.digits",
+    "sub_lesson": "compare",
+    "depth": "reason"
+   },
+   {
+    "ref": "q23",
+    "type": "multiple_choice",
+    "prompt": "How do you compare 345,900 and 354,100?",
+    "hint": "Biggest column first.",
+    "explanation": "Ten thousands.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Add the digits",
+      "feedback": "Adding digits loses place value."
+     },
+     {
+      "id": "b",
+      "text": "Check each column from the left until digits differ"
+     },
+     {
+      "id": "c",
+      "text": "Check the last digit first",
+      "feedback": "Start with the biggest place."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.compare",
+    "sub_lesson": "compare",
+    "depth": "reason"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "Why does 45,000 round to 50,000?",
+    "hint": "Look at the rule.",
+    "explanation": "Halfway up.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is odd",
+      "feedback": "Parity is not used."
+     },
+     {
+      "id": "b",
+      "text": "Halfway numbers round up"
+     },
+     {
+      "id": "c",
+      "text": "It is nearer 50,000",
+      "feedback": "It is exactly halfway."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.round",
+    "sub_lesson": "rounding",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "Why does a digit grow when it moves left?",
+    "hint": "Think of 1, 10, 100.",
+    "explanation": "Times ten.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It gets bigger ink",
+      "feedback": "Value comes from position."
+     },
+     {
+      "id": "b",
+      "text": "The number gets longer",
+      "feedback": "Length follows the place."
+     },
+     {
+      "id": "c",
+      "text": "Each column is ten times the one on its right"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.ten",
+    "sub_lesson": "build",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Which builds 205,060?",
+    "hint": "Read each column.",
+    "explanation": "Right.",
+    "options": [
+     {
+      "id": "a",
+      "text": "200,000 + 500 + 6",
+      "feedback": "Wrong columns."
+     },
+     {
+      "id": "b",
+      "text": "200,000 + 5,000 + 60"
+     },
+     {
+      "id": "c",
+      "text": "20,000 + 5,000 + 60",
+      "feedback": "First part is too small."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.build",
+    "sub_lesson": "build",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Which is read as two hundred and four thousand?",
+    "hint": "Count the digits.",
+    "explanation": "204,000.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2,004,000",
+      "feedback": "That is two million and four thousand."
+     },
+     {
+      "id": "b",
+      "text": "240,000",
+      "feedback": "That is two hundred and forty thousand."
+     },
+     {
+      "id": "c",
+      "text": "204,000"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "place.read",
+    "sub_lesson": "places",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "true_false",
+    "prompt": "A million has seven digits.",
+    "hint": "Count 1,000,000.",
+    "explanation": "Seven.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "place.tf",
+    "sub_lesson": "places",
+    "depth": "recall"
+   },
+   {
+    "ref": "q29",
+    "type": "match",
+    "prompt": "Match each number to its nearest 10,000.",
+    "hint": "Check midpoints.",
+    "explanation": "10,000, 30,000, 50,000.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "14,600"
+     },
+     {
+      "id": "l2",
+      "text": "27,100"
+     },
+     {
+      "id": "l3",
+      "text": "52,000"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "30,000"
+     },
+     {
+      "id": "r3",
+      "text": "50,000"
+     },
+     {
+      "id": "r1",
+      "text": "10,000"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "round.match",
+    "sub_lesson": "rounding",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "multiple_choice",
+    "prompt": "Why might a news report say about 2,000 people, not 1,987?",
+    "hint": "Think about listening.",
+    "explanation": "Easier to grasp.",
+    "options": [
+     {
+      "id": "a",
+      "text": "1,987 is wrong",
+      "feedback": "It is exact and correct."
+     },
+     {
+      "id": "b",
+      "text": "A rounded number is easier to picture"
+     },
+     {
+      "id": "c",
+      "text": "Big numbers cannot be exact",
+      "feedback": "They can be exact."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.estimate",
+    "sub_lesson": "rounding",
+    "depth": "reason"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Which number is one million?",
+    "hint": "Six zeros.",
+    "explanation": "1,000,000.",
+    "options": [
+     {
+      "id": "a",
+      "text": "100,000",
+      "feedback": "That is one hundred thousand."
+     },
+     {
+      "id": "b",
+      "text": "1,000,000"
+     },
+     {
+      "id": "c",
+      "text": "10,000",
+      "feedback": "That is ten thousand."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "place.million",
+    "sub_lesson": "places",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Write eighty thousand and seven.",
+    "hint": "Fill gaps with zeros.",
+    "explanation": "80,007.",
+    "options": [
+     {
+      "id": "a",
+      "text": "8,007",
+      "feedback": "Eighty thousand needs five digits."
+     },
+     {
+      "id": "b",
+      "text": "80,700",
+      "feedback": "Seven, not seven hundred."
+     },
+     {
+      "id": "c",
+      "text": "80,007"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "place.write",
+    "sub_lesson": "places",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "short_text",
+    "prompt": "Type the digit in the hundred thousands place of 508,231.",
+    "hint": "The first digit on the left.",
+    "explanation": "5.",
+    "answer": {
+     "accepted": [
+      "5",
+      "five"
+     ]
+    },
+    "skill_tag": "place.group",
+    "sub_lesson": "places",
+    "depth": "apply",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "number",
+    "prompt": "What is the value of 8 in 285,041?",
+    "hint": "Ten thousands column.",
+    "explanation": "80,000.",
+    "answer": {
+     "value": 80000,
+     "tolerance": 0
+    },
+    "skill_tag": "place.value",
+    "sub_lesson": "places",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "fill_blank",
+    "prompt": "Complete: 728,500 = 700,000 + {b1} + 500.",
+    "hint": "What is left?",
+    "explanation": "28,000.",
+    "points": 1,
+    "text": "700,000 + {b1} + 500 = 728,500",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "208,000"
+       },
+       {
+        "id": "b",
+        "text": "28,000"
+       },
+       {
+        "id": "c",
+        "text": "2,800"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b"
+    },
+    "skill_tag": "partition.sum",
+    "sub_lesson": "build",
+    "depth": "apply",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "match",
+    "prompt": "Match each to its value.",
+    "hint": "Count the zeros.",
+    "explanation": "500,000, 50,000, 5,000.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "5 hundred thousands"
+     },
+     {
+      "id": "l2",
+      "text": "5 ten thousands"
+     },
+     {
+      "id": "l3",
+      "text": "5 thousands"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "50,000"
+     },
+     {
+      "id": "r3",
+      "text": "5,000"
+     },
+     {
+      "id": "r1",
+      "text": "500,000"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "partition.match",
+    "sub_lesson": "build",
+    "depth": "apply",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "number",
+    "prompt": "What is 650,000 divided by 10?",
+    "hint": "Move one place right.",
+    "explanation": "65,000.",
+    "answer": {
+     "value": 65000,
+     "tolerance": 0
+    },
+    "skill_tag": "ten.times",
+    "sub_lesson": "build",
+    "depth": "apply",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "order",
+    "prompt": "Order these from smallest to largest.",
+    "hint": "Compare thousands.",
+    "explanation": "405,100, 450,100, 451,000.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "451,000"
+     },
+     {
+      "id": "i1",
+      "text": "405,100"
+     },
+     {
+      "id": "i2",
+      "text": "450,100"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "order.asc",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "order",
+    "prompt": "Order these from largest to smallest.",
+    "hint": "Largest first.",
+    "explanation": "620,000, 602,000, 260,000.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "602,000"
+     },
+     {
+      "id": "i3",
+      "text": "260,000"
+     },
+     {
+      "id": "i1",
+      "text": "620,000"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "order.desc",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "true_false",
+    "prompt": "1,000,000 is greater than 999,999.",
+    "hint": "One more.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "compare.tf",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multi_select",
+    "prompt": "Which are less than 100,000? Pick two.",
+    "hint": "Count digits.",
+    "explanation": "98,765 and 9,999.",
+    "options": [
+     {
+      "id": "a",
+      "text": "101,000"
+     },
+     {
+      "id": "b",
+      "text": "110,000"
+     },
+     {
+      "id": "c",
+      "text": "9,999"
+     },
+     {
+      "id": "d",
+      "text": "98,765"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "compare.pick",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which round to 300,000 (nearest 100,000)? Pick two.",
+    "hint": "250,000 to 349,999.",
+    "explanation": "250,000 and 340,000.",
+    "options": [
+     {
+      "id": "a",
+      "text": "350,000"
+     },
+     {
+      "id": "b",
+      "text": "249,000"
+     },
+     {
+      "id": "c",
+      "text": "340,000"
+     },
+     {
+      "id": "d",
+      "text": "250,000"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "round.pick",
+    "sub_lesson": "rounding",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "slider",
+    "prompt": "Slide to where 43,200 rounds to.",
+    "hint": "Below 45,000.",
+    "explanation": "40,000.",
+    "range": {
+     "step": 5000,
+     "min": 40000,
+     "max": 50000
+    },
+    "answer": {
+     "value": 40000,
+     "tolerance": 0
+    },
+    "skill_tag": "round.line",
+    "sub_lesson": "rounding",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "slider",
+    "prompt": "Slide to show 200,000.",
+    "hint": "One fifth.",
+    "explanation": "200,000.",
+    "range": {
+     "step": 50000,
+     "min": 0,
+     "max": 1000000
+    },
+    "answer": {
+     "value": 200000,
+     "tolerance": 0
+    },
+    "skill_tag": "place.slider",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "hotspot",
+    "prompt": "Tap the thousands digit in 739,100.",
+    "hint": "Third from the left.",
+    "explanation": "9.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "7️⃣",
+       "label": "seven",
+       "x": 20,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "3️⃣",
+       "label": "three",
+       "x": 40,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "9️⃣",
+       "label": "nine",
+       "x": 60,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h4",
+       "emoji": "1️⃣",
+       "label": "one",
+       "x": 80,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "place.hot",
+    "sub_lesson": "places",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "hotspot",
+    "prompt": "Tap the number that rounds to 30,000.",
+    "hint": "At least 25,000.",
+    "explanation": "26,000.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📍",
+       "label": "24,000",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⭐",
+       "label": "26,000",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📌",
+       "label": "14,000",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "round.hot",
+    "sub_lesson": "rounding",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "multiple_choice",
+    "prompt": "Round 186,000 to the nearest 100,000.",
+    "hint": "Midpoint 150,000.",
+    "explanation": "200,000.",
+    "options": [
+     {
+      "id": "a",
+      "text": "190,000",
+      "feedback": "That is nearest 10,000."
+     },
+     {
+      "id": "b",
+      "text": "200,000"
+     },
+     {
+      "id": "c",
+      "text": "100,000",
+      "feedback": "186,000 is past 150,000."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "round.10k",
+    "sub_lesson": "rounding",
+    "depth": "recall",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Round 45,499 to the nearest 1,000.",
+    "hint": "Below 45,500.",
+    "explanation": "45,000.",
+    "answer": {
+     "accepted": [
+      "45,000",
+      "45000"
+     ]
+    },
+    "skill_tag": "round.type",
+    "sub_lesson": "rounding",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "fill_blank",
+    "prompt": "Choose the correct sign.",
+    "hint": "Compare hundreds.",
+    "explanation": ">.",
+    "points": 1,
+    "text": "400,400 {b1} 400,040",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "<"
+       },
+       {
+        "id": "b",
+        "text": ">"
+       },
+       {
+        "id": "c",
+        "text": "="
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b"
+    },
+    "skill_tag": "compare.fill",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "multiple_choice",
+    "prompt": "Why is 30,020 different from 3,002?",
+    "hint": "Count digits.",
+    "explanation": "Place changes value.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They are the same",
+      "feedback": "The size differs a lot."
+     },
+     {
+      "id": "b",
+      "text": "The zeros keep 3 in the ten thousands place"
+     },
+     {
+      "id": "c",
+      "text": "3,002 has more zeros",
+      "feedback": "Count digits."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.zero",
+    "sub_lesson": "places",
+    "depth": "reason",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "multiple_choice",
+    "prompt": "Why start grouping from the right?",
+    "hint": "Read 1000.",
+    "explanation": "Right side first.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So the first group is three",
+      "feedback": "The first group can be shorter."
+     },
+     {
+      "id": "b",
+      "text": "So zeros vanish",
+      "feedback": "Zeros stay."
+     },
+     {
+      "id": "c",
+      "text": "So each group is a full set of three places"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.right",
+    "sub_lesson": "places",
+    "depth": "reason",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "multiple_choice",
+    "prompt": "Zara says 8,900 is bigger than 12,000 because 8 beats 1. Why is that wrong?",
+    "hint": "Line up places.",
+    "explanation": "12,000 is larger.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Zeros decide",
+      "feedback": "Zeros do not decide."
+     },
+     {
+      "id": "b",
+      "text": "12,000 has a ten thousands digit"
+     },
+     {
+      "id": "c",
+      "text": "8 is smaller than 1",
+      "feedback": "8 is bigger than 1."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.digits",
+    "sub_lesson": "compare",
+    "depth": "reason",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "multiple_choice",
+    "prompt": "Why does adding the digits not compare numbers?",
+    "hint": "1,000 and 4.",
+    "explanation": "Place matters.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It takes too long",
+      "feedback": "Speed is not the issue."
+     },
+     {
+      "id": "b",
+      "text": "It ignores place value"
+     },
+     {
+      "id": "c",
+      "text": "It only works for odd numbers",
+      "feedback": "It never works."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.compare",
+    "sub_lesson": "compare",
+    "depth": "reason",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "Which number best matches: about 60,000 people?",
+    "hint": "Nearest ten thousand.",
+    "explanation": "62,370.",
+    "options": [
+     {
+      "id": "a",
+      "text": "66,900",
+      "feedback": "That rounds to 70,000."
+     },
+     {
+      "id": "b",
+      "text": "62,370"
+     },
+     {
+      "id": "c",
+      "text": "54,000",
+      "feedback": "That rounds to 50,000."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.round",
+    "sub_lesson": "rounding",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "How does 3,500 x 100 change the digits?",
+    "hint": "Two zeros.",
+    "explanation": "Two places.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Digits move right",
+      "feedback": "Right means smaller."
+     },
+     {
+      "id": "b",
+      "text": "Each digit moves two places left"
+     },
+     {
+      "id": "c",
+      "text": "Add 100",
+      "feedback": "Adding is different."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.ten",
+    "sub_lesson": "build",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "Why check 702,040 by partitioning?",
+    "hint": "Think of parts.",
+    "explanation": "Exact parts.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It changes the number",
+      "feedback": "It stays equal."
+     },
+     {
+      "id": "b",
+      "text": "It shows the value of each digit"
+     },
+     {
+      "id": "c",
+      "text": "It rounds it",
+      "feedback": "Partitioning keeps exact value."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.build",
+    "sub_lesson": "build",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "Which number has a 5 in the hundred thousands?",
+    "hint": "Look at the first digit.",
+    "explanation": "512,300.",
+    "options": [
+     {
+      "id": "a",
+      "text": "152,300",
+      "feedback": "The 5 is in the ten thousands."
+     },
+     {
+      "id": "b",
+      "text": "512,300"
+     },
+     {
+      "id": "c",
+      "text": "125,300",
+      "feedback": "The 5 is in the thousands."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "place.read",
+    "sub_lesson": "places",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "true_false",
+    "prompt": "100,000 is read one million.",
+    "hint": "Count zeros.",
+    "explanation": "It is one hundred thousand.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "place.tf",
+    "sub_lesson": "places",
+    "depth": "recall",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "match",
+    "prompt": "Match each number to its nearest 100,000.",
+    "hint": "Midpoints end in 50,000.",
+    "explanation": "100,000, 300,000, 500,000.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "140,000"
+     },
+     {
+      "id": "l2",
+      "text": "265,000"
+     },
+     {
+      "id": "l3",
+      "text": "480,000"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "500,000"
+     },
+     {
+      "id": "r1",
+      "text": "100,000"
+     },
+     {
+      "id": "r2",
+      "text": "300,000"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "round.match",
+    "sub_lesson": "rounding",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "multiple_choice",
+    "prompt": "Why is rounding 49,999 to 50,000 sensible?",
+    "hint": "How far is it?",
+    "explanation": "One away.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Nines always go down",
+      "feedback": "49,999 is past the midpoint."
+     },
+     {
+      "id": "b",
+      "text": "It is only one away from 50,000"
+     },
+     {
+      "id": "c",
+      "text": "It is odd",
+      "feedback": "Parity is not used."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.estimate",
+    "sub_lesson": "rounding",
+    "depth": "reason",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}
