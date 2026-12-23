@@ -1,0 +1,2771 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-2-loops-that-save-time",
+  "subject": "data-ai",
+  "title": "Loops That Save Time",
+  "summary": "Spot repeats, use count loops, fix bugs and make patterns.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Programming",
+  "learning_objectives": [
+   "Recognise repetition",
+   "Use a count in a loop",
+   "Debug a loop",
+   "Make patterns"
+  ],
+  "tags": [
+   "topic",
+   "topic-7"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-2-topics",
+   "semester": 1,
+   "topic": 7
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-AP-10",
+    "text": "Create programs that include sequences, events, loops, and conditionals"
+   },
+   {
+    "framework": "csta",
+    "code": "1B-AP-15",
+    "text": "Test and debug a program or algorithm to ensure it runs as intended"
+   }
+  ],
+  "success_criteria": [
+   "I can spot a repeat",
+   "I can use a loop count",
+   "I can fix a bug",
+   "I can continue a pattern"
+  ],
+  "real_life": "Washing machines and lights use loops.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "A heading goes at the...",
+    "hint": "Last topic.",
+    "explanation": "top.",
+    "options": [
+     {
+      "id": "a",
+      "text": "side only",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "top"
+     },
+     {
+      "id": "c",
+      "text": "bottom",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "An algorithm has...",
+    "hint": "Steps.",
+    "explanation": "steps.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a tail",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "steps"
+     },
+     {
+      "id": "c",
+      "text": "petals",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Computers follow instructions.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "repeat",
+   "kind": "learn",
+   "title": "Again and again",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Spot the pattern"
+    },
+    {
+     "type": "text",
+     "markdown": "A **loop** tells us to **repeat** steps.",
+     "say": "Clap, clap, clap. That is a loop of claps."
+    },
+    {
+     "type": "explainer",
+     "title": "Clap pattern",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "One",
+       "say": "Clap once.",
+       "items": [
+        {
+         "id": "2qtr_1",
+         "emoji": "👏",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Again",
+       "say": "Clap again.",
+       "items": [
+        {
+         "id": "2qtr_1",
+         "emoji": "👏",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qtr_2",
+         "emoji": "👏",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Again",
+       "say": "And again.",
+       "items": [
+        {
+         "id": "2qtr_1",
+         "emoji": "👏",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qtr_2",
+         "emoji": "👏",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qtr_3",
+         "emoji": "👏",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A loop means to...",
+      "hint": "Again.",
+      "explanation": "Repeat.",
+      "options": [
+       {
+        "id": "a",
+        "text": "stop forever",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "repeat steps"
+       },
+       {
+        "id": "c",
+        "text": "skip steps",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "In real life"
+    },
+    {
+     "type": "text",
+     "markdown": "We repeat steps every day.",
+     "say": "Brushing teeth moves up and down again and again."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-loops-that-save-time-1-2bdbbcf9.jpg",
+     "alt": "A big wheel in the sky",
+     "caption": "A spinning fairground wheel.",
+     "credit": "Photo by Max van den Oetelaar on Unsplash",
+     "say": "A wheel goes round and round."
+    },
+    {
+     "type": "image",
+     "emoji": "⏰",
+     "alt": "Repeats.",
+     "caption": "Repeats.",
+     "say": "A tick tock clock."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A clock ticking is a repeat.",
+      "hint": "Again.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Bilal's robot walk",
+     "asset": "clip-data-ai-class-2-loops-that-save-time-cf6e4731.mp4",
+     "poster": "clip-data-ai-class-2-loops-that-save-time-cf6e4731.webp",
+     "seconds": 34,
+     "transcript": "Bilal pretends to be a robot. Forward three big steps. Turn right on the spot. Do it four times. Oops, only three sides! He changes three to four. Now he walks a full square.",
+     "caption": "Bilal teaches a robot to walk a square."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Loops repeat",
+      "Algorithms are steps",
+      "Life has patterns"
+     ],
+     "say": "Remember. Loops repeat. Algorithms are steps. Life has patterns."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "loop",
+       "meaning": "Steps that repeat."
+      },
+      {
+       "term": "algorithm",
+       "meaning": "A list of steps to do a job."
+      },
+      {
+       "term": "repeat",
+       "meaning": "Do it again."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is a repeat?",
+     "hint": "Same.",
+     "explanation": "jumps.",
+     "options": [
+      {
+       "id": "a",
+       "text": "jump, sit, eat",
+       "feedback": "All different."
+      },
+      {
+       "id": "b",
+       "text": "sleep once",
+       "feedback": "Once only."
+      },
+      {
+       "id": "c",
+       "text": "jump, jump, jump"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "An algorithm is...",
+     "hint": "Steps.",
+     "explanation": "steps.",
+     "options": [
+      {
+       "id": "a",
+       "text": "a fruit",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "a list of steps"
+      },
+      {
+       "id": "c",
+       "text": "a song only",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Loops can save writing.",
+     "hint": "Shorter.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "kind": "try",
+   "title": "Count the loop",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "How many times?"
+    },
+    {
+     "type": "text",
+     "markdown": "A loop can have a **count**.",
+     "say": "Repeat 4: step forward. You take four steps."
+    },
+    {
+     "type": "explainer",
+     "title": "Walk the square",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Side",
+       "say": "Walk forward.",
+       "items": [
+        {
+         "id": "2rau_1",
+         "emoji": "🚶",
+         "x": 30,
+         "y": 70,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Turn",
+       "say": "Turn right.",
+       "items": [
+        {
+         "id": "6ne1e6n_1",
+         "emoji": "↪️",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Repeat",
+       "say": "Do it four times.",
+       "items": [
+        {
+         "id": "2rja_1",
+         "emoji": "🟦",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "x4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Repeat 3: clap. How many claps?",
+      "hint": "Three.",
+      "explanation": "3.",
+      "options": [
+       {
+        "id": "a",
+        "text": "1",
+        "feedback": "Loop says 3."
+       },
+       {
+        "id": "b",
+        "text": "6",
+        "feedback": "Too many."
+       },
+       {
+        "id": "c",
+        "text": "3"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Write it short"
+    },
+    {
+     "type": "text",
+     "markdown": "Short **command** lists are easier.",
+     "say": "Repeat 4: forward, turn draws a square."
+    },
+    {
+     "type": "activity",
+     "title": "Robot walk",
+     "materials": [
+      "Open floor",
+      "Paper cards"
+     ],
+     "instructions": [
+      "Make a card: forward.",
+      "Make a card: turn.",
+      "Repeat four times.",
+      "Did you make a square?"
+     ],
+     "say": "Act a robot with a grown-up."
+    },
+    {
+     "type": "image",
+     "emoji": "🔲",
+     "alt": "4 sides.",
+     "caption": "4 sides.",
+     "say": "A square path."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A square needs 4 equal moves and turns.",
+      "hint": "Four.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Count tells how many",
+      "Loops shorten code",
+      "Square needs four"
+     ],
+     "say": "Remember. Count tells how many. Loops shorten code. Square needs four."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "count",
+       "meaning": "How many times."
+      },
+      {
+       "term": "command",
+       "meaning": "An instruction you give."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A square has how many sides?",
+     "hint": "Corners.",
+     "explanation": "4.",
+     "options": [
+      {
+       "id": "a",
+       "text": "3",
+       "feedback": "Triangle."
+      },
+      {
+       "id": "b",
+       "text": "6",
+       "feedback": "Hexagon."
+      },
+      {
+       "id": "c",
+       "text": "4"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Repeat 5: jump. You jump...",
+     "hint": "Five.",
+     "explanation": "5.",
+     "options": [
+      {
+       "id": "a",
+       "text": "once",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "10 times",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "5 times"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Commands are instructions.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bugs",
+   "kind": "play",
+   "title": "Fix the loop",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Find the mistake"
+    },
+    {
+     "type": "text",
+     "markdown": "A **bug** can hide in a loop.",
+     "say": "If the robot walks 3 times, a square is not finished."
+    },
+    {
+     "type": "explainer",
+     "title": "Missing side",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Three",
+       "say": "Only three sides.",
+       "items": [
+        {
+         "id": "2qxc_1",
+         "emoji": "📐",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Fix",
+       "say": "Change 3 to 4.",
+       "items": [
+        {
+         "id": "2qzr_1",
+         "emoji": "🔧",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Done",
+       "say": "Square complete.",
+       "items": [
+        {
+         "id": "2r02_1",
+         "emoji": "🔲",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Loop pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🔁",
+      "👏",
+      "🚶",
+      "🔲",
+      "⭐",
+      "🎵"
+     ],
+     "say": "Match the loops to the results."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Repeat 3 for a square is...",
+      "hint": "Count.",
+      "explanation": "bug.",
+      "options": [
+       {
+        "id": "a",
+        "text": "perfect",
+        "feedback": "It needs 4."
+       },
+       {
+        "id": "b",
+        "text": "a bug"
+       },
+       {
+        "id": "c",
+        "text": "a song",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Debug it"
+    },
+    {
+     "type": "text",
+     "markdown": "**Debug** means look, then fix.",
+     "say": "Test again after a change."
+    },
+    {
+     "type": "image",
+     "emoji": "🔍",
+     "alt": "Check.",
+     "caption": "Check.",
+     "say": "A magnifying glass."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Testing again is a good idea.",
+      "hint": "Check.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Bugs are mistakes",
+      "Debug to fix",
+      "Test again"
+     ],
+     "say": "Remember. Bugs are mistakes. Debug to fix. Test again."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "bug",
+       "meaning": "A mistake in steps."
+      },
+      {
+       "term": "debug",
+       "meaning": "Find and fix a mistake."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Debug means...",
+     "hint": "Fix.",
+     "explanation": "fix.",
+     "options": [
+      {
+       "id": "a",
+       "text": "delete the computer",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "find and fix mistakes"
+      },
+      {
+       "id": "c",
+       "text": "add more bugs",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "After a fix you should...",
+     "hint": "Check.",
+     "explanation": "Test.",
+     "options": [
+      {
+       "id": "a",
+       "text": "walk away",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "test again"
+      },
+      {
+       "id": "c",
+       "text": "hide it",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A bug is a mistake.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make",
+   "kind": "use",
+   "title": "Loops make art",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Patterns"
+    },
+    {
+     "type": "text",
+     "markdown": "Loops can make a **pattern**.",
+     "say": "Red, blue, red, blue repeats."
+    },
+    {
+     "type": "explainer",
+     "title": "Bead necklace",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Red",
+       "say": "Red bead.",
+       "items": [
+        {
+         "id": "2r04_1",
+         "emoji": "🔴",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Blue",
+       "say": "Blue bead.",
+       "items": [
+        {
+         "id": "2r04_1",
+         "emoji": "🔴",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Loop",
+       "say": "Repeat the pair.",
+       "items": [
+        {
+         "id": "2r04_1",
+         "emoji": "🔴",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r04_2",
+         "emoji": "🔴",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r05_2",
+         "emoji": "🔵",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What comes next: red, blue, red, ...?",
+      "hint": "Pair.",
+      "explanation": "blue.",
+      "options": [
+       {
+        "id": "a",
+        "text": "green",
+        "feedback": "Not in the pattern."
+       },
+       {
+        "id": "b",
+        "text": "red",
+        "feedback": "Alternates."
+       },
+       {
+        "id": "c",
+        "text": "blue"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Art with loops"
+    },
+    {
+     "type": "text",
+     "markdown": "Many tiles repeat in Islamic art.",
+     "say": "Loops help us draw designs."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-loops-that-save-time-2-123f4608.jpg",
+     "alt": "A patterned tile wall",
+     "caption": "A patterned tiled wall.",
+     "credit": "Photo by Andrew Ridley on Unsplash",
+     "say": "Repeating tiles make beautiful art."
+    },
+    {
+     "type": "image",
+     "emoji": "✴️",
+     "alt": "Repeat.",
+     "caption": "Repeat.",
+     "say": "A star pattern."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Art can use repeating shapes.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Patterns repeat",
+      "Art uses loops",
+      "Plan a design"
+     ],
+     "say": "Remember. Patterns repeat. Art uses loops. Plan a design."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "pattern",
+       "meaning": "Something that repeats."
+      },
+      {
+       "term": "design",
+       "meaning": "A plan for how something looks."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A pattern is something that...",
+     "hint": "Again.",
+     "explanation": "repeats.",
+     "options": [
+      {
+       "id": "a",
+       "text": "vanishes",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "never changes size",
+       "feedback": "Not the point."
+      },
+      {
+       "id": "c",
+       "text": "repeats"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which continues A B A B?",
+     "hint": "Turns.",
+     "explanation": "A.",
+     "options": [
+      {
+       "id": "a",
+       "text": "C",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "A"
+      },
+      {
+       "id": "c",
+       "text": "B",
+       "feedback": "After B comes A."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Loops can draw patterns.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "Steps that repeat are called a...",
+    "hint": "Again.",
+    "explanation": "loop.",
+    "options": [
+     {
+      "id": "a",
+      "text": "list only",
+      "feedback": "Loop repeats."
+     },
+     {
+      "id": "b",
+      "text": "loop"
+     },
+     {
+      "id": "c",
+      "text": "bug",
+      "feedback": "Mistake."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "repeat",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "The number of times a loop runs is the...",
+    "hint": "How many.",
+    "explanation": "count.",
+    "options": [
+     {
+      "id": "a",
+      "text": "colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "count"
+     },
+     {
+      "id": "c",
+      "text": "cost",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "c.fact",
+    "sub_lesson": "count",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "A mistake in steps is a...",
+    "hint": "Error.",
+    "explanation": "bug.",
+    "options": [
+     {
+      "id": "a",
+      "text": "bee",
+      "feedback": "An insect."
+     },
+     {
+      "id": "b",
+      "text": "bag",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "bug"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "b.fact",
+    "sub_lesson": "bugs",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "Something that repeats is a...",
+    "hint": "Again.",
+    "explanation": "pattern.",
+    "options": [
+     {
+      "id": "a",
+      "text": "puddle",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "pattern"
+     },
+     {
+      "id": "c",
+      "text": "poem only",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "m.fact",
+    "sub_lesson": "make",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "Repeat means to...",
+    "hint": "Again.",
+    "explanation": "again.",
+    "options": [
+     {
+      "id": "a",
+      "text": "stop",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "do it again"
+     },
+     {
+      "id": "c",
+      "text": "forget",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.fact2",
+    "sub_lesson": "repeat",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why use a loop for 10 claps?",
+    "hint": "Short.",
+    "explanation": "Short.",
+    "options": [
+     {
+      "id": "a",
+      "text": "computers dislike claps",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "it is shorter than writing 10 times"
+     },
+     {
+      "id": "c",
+      "text": "claps are quiet",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.short",
+    "sub_lesson": "repeat",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Why repeat 4 for a square?",
+    "hint": "Sides.",
+    "explanation": "4 sides.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4 is lucky",
+      "feedback": "Not the reason."
+     },
+     {
+      "id": "b",
+      "text": "it has four equal sides"
+     },
+     {
+      "id": "c",
+      "text": "squares are round",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.square",
+    "sub_lesson": "count",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "A robot walks only 3 sides. What is the fix?",
+    "hint": "Count.",
+    "explanation": "4.",
+    "options": [
+     {
+      "id": "a",
+      "text": "remove the turn",
+      "feedback": "Breaks more."
+     },
+     {
+      "id": "b",
+      "text": "walk backwards",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "change count to 4"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.miss",
+    "sub_lesson": "bugs",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "The robot goes straight and never turns. Why?",
+    "hint": "Missing.",
+    "explanation": "turn.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the loop is too kind",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "the square is small",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "the turn step is missing"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.turn",
+    "sub_lesson": "bugs",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "Which comes next: circle, square, circle, ...?",
+    "hint": "Turns.",
+    "explanation": "square.",
+    "options": [
+     {
+      "id": "a",
+      "text": "triangle",
+      "feedback": "Not in pattern."
+     },
+     {
+      "id": "b",
+      "text": "circle",
+      "feedback": "Alternates."
+     },
+     {
+      "id": "c",
+      "text": "square"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.next",
+    "sub_lesson": "make",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multiple_choice",
+    "prompt": "Why do artists repeat shapes?",
+    "hint": "Beauty.",
+    "explanation": "Pattern.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to make it noisy",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to make a pleasing pattern"
+     },
+     {
+      "id": "c",
+      "text": "to use less colour",
+      "feedback": "Not the reason."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.art",
+    "sub_lesson": "make",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which are loops in real life? Pick two.",
+    "hint": "Repeat.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "eating one bite"
+     },
+     {
+      "id": "b",
+      "text": "reading a title"
+     },
+     {
+      "id": "c",
+      "text": "brushing up and down"
+     },
+     {
+      "id": "d",
+      "text": "a wheel turning"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "r.pick",
+    "sub_lesson": "repeat",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which make 4 steps? Pick two.",
+    "hint": "Four.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "step, step, step, step"
+     },
+     {
+      "id": "b",
+      "text": "Repeat 5: step"
+     },
+     {
+      "id": "c",
+      "text": "Repeat 2: step"
+     },
+     {
+      "id": "d",
+      "text": "Repeat 4: step"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "c.pick",
+    "sub_lesson": "count",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which help debug? Pick two.",
+    "hint": "Fix.",
+    "explanation": "read, test.",
+    "options": [
+     {
+      "id": "a",
+      "text": "test again"
+     },
+     {
+      "id": "b",
+      "text": "shout"
+     },
+     {
+      "id": "c",
+      "text": "give up"
+     },
+     {
+      "id": "d",
+      "text": "read the steps"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "bugs",
+    "depth": "reason"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "A loop repeats steps.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "repeat",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "Repeat 6: clap makes six claps.",
+    "hint": "6.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "count",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "A bug can be fixed.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "bugs",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Repeat 3: jump. Type the number of jumps.",
+    "hint": "3.",
+    "explanation": "3.",
+    "answer": {
+     "accepted": [
+      "3"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "count",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "short_text",
+    "prompt": "Type the word for steps that repeat.",
+    "hint": "l...",
+    "explanation": "loop.",
+    "answer": {
+     "accepted": [
+      "loop"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "repeat",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "short_text",
+    "prompt": "Type the word for a mistake in steps.",
+    "hint": "b...",
+    "explanation": "bug.",
+    "answer": {
+     "accepted": [
+      "bug"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "bugs",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Finish the square loop.",
+    "hint": "Square.",
+    "explanation": "4, turn.",
+    "points": 2,
+    "text": "Repeat {b1}: forward, {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "2"
+       },
+       {
+        "id": "b",
+        "text": "4"
+       },
+       {
+        "id": "c",
+        "text": "3"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "stop"
+       },
+       {
+        "id": "b",
+        "text": "sleep"
+       },
+       {
+        "id": "c",
+        "text": "turn"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "count",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "fill_blank",
+    "prompt": "Continue the colours.",
+    "hint": "Turns.",
+    "explanation": "blue.",
+    "points": 1,
+    "text": "Red, blue, red, {b1}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "red"
+       },
+       {
+        "id": "b",
+        "text": "blue"
+       },
+       {
+        "id": "c",
+        "text": "pink"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "make",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Match the loop to the claps.",
+    "hint": "Count.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Repeat 2"
+     },
+     {
+      "id": "l2",
+      "text": "Repeat 3"
+     },
+     {
+      "id": "l3",
+      "text": "Repeat 4"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "3 claps"
+     },
+     {
+      "id": "r1",
+      "text": "2 claps"
+     },
+     {
+      "id": "r3",
+      "text": "4 claps"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "count",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "match",
+    "prompt": "Match the word.",
+    "hint": "Words.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "loop"
+     },
+     {
+      "id": "l2",
+      "text": "bug"
+     },
+     {
+      "id": "l3",
+      "text": "command"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "mistake"
+     },
+     {
+      "id": "r3",
+      "text": "instruction"
+     },
+     {
+      "id": "r1",
+      "text": "repeats"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "repeat",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order how to debug.",
+    "hint": "Run first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Fix and test"
+     },
+     {
+      "id": "i1",
+      "text": "Run it"
+     },
+     {
+      "id": "i2",
+      "text": "Find the mistake"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "bugs",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "order",
+    "prompt": "Order by steps, fewest first.",
+    "hint": "Small first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Repeat 4: hop"
+     },
+     {
+      "id": "i1",
+      "text": "Repeat 2: hop"
+     },
+     {
+      "id": "i3",
+      "text": "Repeat 6: hop"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "count",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap the next bead.",
+    "hint": "Red, blue, red, blue, ?",
+    "explanation": "red.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔴",
+       "label": "red",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔵",
+       "label": "blue",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🟢",
+       "label": "green",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "make",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "hotspot",
+    "prompt": "Tap the loop symbol.",
+    "hint": "Arrows.",
+    "explanation": "repeat.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔁",
+       "label": "repeat",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⏹️",
+       "label": "stop",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "repeat",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "Slide to claps for Repeat 7: clap.",
+    "hint": "7.",
+    "explanation": "7.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 12
+    },
+    "answer": {
+     "value": 7,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "count",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "slider",
+    "prompt": "Red, blue pair repeated 4 times. Slide to beads.",
+    "hint": "4×2.",
+    "explanation": "8.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 12
+    },
+    "answer": {
+     "value": 8,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "make",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "A list of steps for a job is an...",
+    "hint": "Steps.",
+    "explanation": "algorithm.",
+    "options": [
+     {
+      "id": "a",
+      "text": "arrow",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "algorithm"
+     },
+     {
+      "id": "c",
+      "text": "apple",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "repeat",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "An instruction you give is a...",
+    "hint": "Tell.",
+    "explanation": "command.",
+    "options": [
+     {
+      "id": "a",
+      "text": "cup",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "command"
+     },
+     {
+      "id": "c",
+      "text": "comment",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "c.fact",
+    "sub_lesson": "count",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "To find and fix a mistake is to...",
+    "hint": "Fix.",
+    "explanation": "debug.",
+    "options": [
+     {
+      "id": "a",
+      "text": "print",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "debug"
+     },
+     {
+      "id": "c",
+      "text": "delete",
+      "feedback": "Not fix."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "b.fact",
+    "sub_lesson": "bugs",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "A plan for how something looks is a...",
+    "hint": "Plan.",
+    "explanation": "design.",
+    "options": [
+     {
+      "id": "a",
+      "text": "desk",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "dot",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "design"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "m.fact",
+    "sub_lesson": "make",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "Which shows repetition?",
+    "hint": "Again.",
+    "explanation": "clock.",
+    "options": [
+     {
+      "id": "a",
+      "text": "one jump",
+      "feedback": "Once."
+     },
+     {
+      "id": "b",
+      "text": "a ticking clock"
+     },
+     {
+      "id": "c",
+      "text": "a single word",
+      "feedback": "Once."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.fact2",
+    "sub_lesson": "repeat",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Which is shorter but same result?",
+    "hint": "Four.",
+    "explanation": "4.",
+    "options": [
+     {
+      "id": "a",
+      "text": "hop, hop, hop, hop, hop",
+      "feedback": "Five."
+     },
+     {
+      "id": "b",
+      "text": "Repeat 2: hop",
+      "feedback": "Two."
+     },
+     {
+      "id": "c",
+      "text": "Repeat 4: hop"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.short",
+    "sub_lesson": "repeat",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Which count draws a triangle?",
+    "hint": "Corners.",
+    "explanation": "3.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4",
+      "feedback": "Square."
+     },
+     {
+      "id": "b",
+      "text": "3"
+     },
+     {
+      "id": "c",
+      "text": "6",
+      "feedback": "Hexagon."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.square",
+    "sub_lesson": "count",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "Why test after fixing?",
+    "hint": "Check.",
+    "explanation": "Check.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to add bugs",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to make it slower",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "to check the bug is gone"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.miss",
+    "sub_lesson": "bugs",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "A clap loop says 2 but you want 3. What do you change?",
+    "hint": "Number.",
+    "explanation": "count.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the clap",
+      "feedback": "Keep clap."
+     },
+     {
+      "id": "b",
+      "text": "the room",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "the count"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.turn",
+    "sub_lesson": "bugs",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "Which comes next: 1, 2, 1, 2, ...?",
+    "hint": "Turns.",
+    "explanation": "1.",
+    "options": [
+     {
+      "id": "a",
+      "text": "3",
+      "feedback": "Not in pattern."
+     },
+     {
+      "id": "b",
+      "text": "1"
+     },
+     {
+      "id": "c",
+      "text": "2",
+      "feedback": "Just came."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.next",
+    "sub_lesson": "make",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multiple_choice",
+    "prompt": "A tile repeats four times. How can a program draw it?",
+    "hint": "Repeat.",
+    "explanation": "loop.",
+    "options": [
+     {
+      "id": "a",
+      "text": "draw by hand only",
+      "feedback": "Loops help."
+     },
+     {
+      "id": "b",
+      "text": "use a loop"
+     },
+     {
+      "id": "c",
+      "text": "delete it",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.art",
+    "sub_lesson": "make",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which use repeats? Pick two.",
+    "hint": "Again.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a washing machine"
+     },
+     {
+      "id": "b",
+      "text": "one knock"
+     },
+     {
+      "id": "c",
+      "text": "a single sneeze"
+     },
+     {
+      "id": "d",
+      "text": "a clock"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "r.pick",
+    "sub_lesson": "repeat",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which draw a square? Pick two.",
+    "hint": "4.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "forward, turn x4"
+     },
+     {
+      "id": "b",
+      "text": "forward once"
+     },
+     {
+      "id": "c",
+      "text": "Repeat 3: forward, turn"
+     },
+     {
+      "id": "d",
+      "text": "Repeat 4: forward, turn"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "c.pick",
+    "sub_lesson": "count",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which are bugs? Pick two.",
+    "hint": "Errors.",
+    "explanation": "count, turn.",
+    "options": [
+     {
+      "id": "a",
+      "text": "missing turn"
+     },
+     {
+      "id": "b",
+      "text": "a neat square"
+     },
+     {
+      "id": "c",
+      "text": "working loop"
+     },
+     {
+      "id": "d",
+      "text": "wrong count"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "bugs",
+    "depth": "reason",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "A loop is always a mistake.",
+    "hint": "Useful.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "repeat",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "Repeat 2: hop makes five hops.",
+    "hint": "Two.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "count",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "You never need to test again.",
+    "hint": "Test.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "bugs",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Repeat 5: tap. Type the number of taps.",
+    "hint": "5.",
+    "explanation": "5.",
+    "answer": {
+     "accepted": [
+      "5"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "count",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "short_text",
+    "prompt": "Type the word for a list of steps.",
+    "hint": "a...",
+    "explanation": "algorithm.",
+    "answer": {
+     "accepted": [
+      "algorithm"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "repeat",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "short_text",
+    "prompt": "Type the word for finding and fixing it.",
+    "hint": "d...",
+    "explanation": "debug.",
+    "answer": {
+     "accepted": [
+      "debug"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "bugs",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Finish the triangle loop.",
+    "hint": "Triangle.",
+    "explanation": "3, forward.",
+    "points": 2,
+    "text": "Repeat {b1}: {b2}, turn.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "5"
+       },
+       {
+        "id": "b",
+        "text": "3"
+       },
+       {
+        "id": "c",
+        "text": "4"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "hide"
+       },
+       {
+        "id": "b",
+        "text": "forward"
+       },
+       {
+        "id": "c",
+        "text": "sing"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "count",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "fill_blank",
+    "prompt": "Continue the shapes.",
+    "hint": "Turns.",
+    "explanation": "moon.",
+    "points": 1,
+    "text": "Star, moon, star, {b1}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "star"
+       },
+       {
+        "id": "b",
+        "text": "sun"
+       },
+       {
+        "id": "c",
+        "text": "moon"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "make",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match the shape to loop count.",
+    "hint": "Sides.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "triangle"
+     },
+     {
+      "id": "l2",
+      "text": "square"
+     },
+     {
+      "id": "l3",
+      "text": "hexagon"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "6"
+     },
+     {
+      "id": "r1",
+      "text": "3"
+     },
+     {
+      "id": "r2",
+      "text": "4"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "count",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "match",
+    "prompt": "Match the action.",
+    "hint": "Repeat.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "clock"
+     },
+     {
+      "id": "l2",
+      "text": "drum"
+     },
+     {
+      "id": "l3",
+      "text": "wheel"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "turn"
+     },
+     {
+      "id": "r1",
+      "text": "tick"
+     },
+     {
+      "id": "r2",
+      "text": "beat"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "repeat",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order a square robot.",
+    "hint": "Move then turn.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "turn"
+     },
+     {
+      "id": "i3",
+      "text": "repeat"
+     },
+     {
+      "id": "i1",
+      "text": "forward"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "bugs",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "order",
+    "prompt": "Order by sides.",
+    "hint": "3, 4, 6.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "square"
+     },
+     {
+      "id": "i3",
+      "text": "hexagon"
+     },
+     {
+      "id": "i1",
+      "text": "triangle"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "count",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap the repeating pattern.",
+    "hint": "Again.",
+    "explanation": "AB.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔁",
+       "label": "AB AB AB",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "❓",
+       "label": "A C F Z",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "make",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "hotspot",
+    "prompt": "Tap the stop symbol.",
+    "hint": "Square.",
+    "explanation": "stop.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔁",
+       "label": "repeat",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⏹️",
+       "label": "stop",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "repeat",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "Repeat 3: clap, clap. Slide to claps.",
+    "hint": "3×2.",
+    "explanation": "6.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 12
+    },
+    "answer": {
+     "value": 6,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "count",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "slider",
+    "prompt": "Three stars in a loop of 3. Slide to stars.",
+    "hint": "3×3.",
+    "explanation": "9.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 12
+    },
+    "answer": {
+     "value": 9,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "make",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

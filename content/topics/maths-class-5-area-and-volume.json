@@ -1,0 +1,2776 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "maths-class-5-area-and-volume",
+  "subject": "maths",
+  "title": "Area and Volume",
+  "summary": "Find the area of rectangles and compound shapes and the volume of cuboids.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Measurement",
+  "learning_objectives": [
+   "Calculate area of rectangles",
+   "Split compound shapes",
+   "Estimate irregular areas",
+   "Calculate volume of cuboids"
+  ],
+  "tags": [
+   "topic",
+   "topic-7"
+  ],
+  "curriculum": {
+   "course": "maths-class-5-topics",
+   "semester": 1,
+   "topic": 7
+  },
+  "standards": [
+   {
+    "framework": "nc_england",
+    "code": "5M5",
+    "text": "Calculate and compare the area of rectangles and estimate the area of irregular shapes"
+   },
+   {
+    "framework": "nc_england",
+    "code": "5M7",
+    "text": "Estimate volume and capacity"
+   }
+  ],
+  "success_criteria": [
+   "I can use length times width",
+   "I can split an L shape",
+   "I can find volume",
+   "I can choose units"
+  ],
+  "real_life": "Builders tile floors and pack boxes using area and volume.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "What is 7 × 8?",
+    "hint": "Tables.",
+    "explanation": "56.",
+    "options": [
+     {
+      "id": "a",
+      "text": "54",
+      "feedback": "7×8."
+     },
+     {
+      "id": "b",
+      "text": "56"
+     },
+     {
+      "id": "c",
+      "text": "64",
+      "feedback": "8×8."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "What is 84 ÷ 4?",
+    "hint": "Last topic.",
+    "explanation": "21.",
+    "options": [
+     {
+      "id": "a",
+      "text": "12",
+      "feedback": "Too small."
+     },
+     {
+      "id": "b",
+      "text": "21"
+     },
+     {
+      "id": "c",
+      "text": "24",
+      "feedback": "Check 4×24."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "A rectangle has four right angles.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "area",
+   "kind": "learn",
+   "title": "Area of rectangles",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Count squares"
+    },
+    {
+     "type": "text",
+     "markdown": "**Area** is the space inside a flat shape.",
+     "say": "We measure it in **square centimetre** units. A 4 by 3 rectangle holds 12."
+    },
+    {
+     "type": "explainer",
+     "title": "Tile a floor",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Row",
+       "say": "Four tiles in a row.",
+       "items": [
+        {
+         "id": "2rja_1",
+         "emoji": "🟦",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rja_2",
+         "emoji": "🟦",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rja_3",
+         "emoji": "🟦",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rja_4",
+         "emoji": "🟦",
+         "x": 60,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Rows",
+       "say": "Three rows of four.",
+       "items": [
+        {
+         "id": "2rja_1",
+         "emoji": "🟦",
+         "x": 30,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rja_2",
+         "emoji": "🟦",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rja_3",
+         "emoji": "🟦",
+         "x": 30,
+         "y": 70,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rja_4",
+         "emoji": "🟦",
+         "x": 60,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Total",
+       "say": "Twelve tiles.",
+       "items": [
+        {
+         "id": "2qzm_1",
+         "emoji": "🔢",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A rectangle is 5 cm by 2 cm. Area?",
+      "hint": "Multiply.",
+      "explanation": "10.",
+      "options": [
+       {
+        "id": "a",
+        "text": "14 cm",
+        "feedback": "That is perimeter."
+       },
+       {
+        "id": "b",
+        "text": "10 cm²"
+       },
+       {
+        "id": "c",
+        "text": "7 cm²",
+        "feedback": "Multiply, do not add."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "The formula"
+    },
+    {
+     "type": "text",
+     "markdown": "The **formula** is length times width.",
+     "say": "A room 8 m by 6 m has area 48 square metres."
+    },
+    {
+     "type": "image",
+     "emoji": "🧱",
+     "alt": "L × W.",
+     "caption": "L × W.",
+     "say": "A rectangle of squares."
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-5-area-and-volume-1-0ee8fa41.jpg",
+     "alt": "Square floor tiles",
+     "caption": "Square tiles on a floor.",
+     "credit": "Photo by note thanun on Unsplash",
+     "say": "Floor tiles make area easy to see."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Area of a square with side 4 cm is 16 cm².",
+      "hint": "4 × 4.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Hassan builds a box",
+     "asset": "clip-maths-class-5-area-and-volume-d21ce0eb.mp4",
+     "poster": "clip-maths-class-5-area-and-volume-d21ce0eb.webp",
+     "seconds": 36,
+     "transcript": "Hassan has a gift box. Its floor is four by three. Twelve cubes make one layer. The box is two layers tall. Twenty four cubes fill it. He packs dates and sweets. He gives it to his neighbour.",
+     "caption": "Hassan packs cubes into a gift box."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Area is space inside",
+      "Count squares",
+      "Length times width"
+     ],
+     "say": "Remember. Area is space inside. Count squares. Length times width."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "area",
+       "meaning": "The amount of space inside a flat shape."
+      },
+      {
+       "term": "square centimetre",
+       "meaning": "A square with 1 cm sides."
+      },
+      {
+       "term": "formula",
+       "meaning": "A rule written with symbols or words."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which unit suits area?",
+     "hint": "Squared.",
+     "explanation": "cm².",
+     "options": [
+      {
+       "id": "a",
+       "text": "kg",
+       "feedback": "That is mass."
+      },
+      {
+       "id": "b",
+       "text": "cm²"
+      },
+      {
+       "id": "c",
+       "text": "cm",
+       "feedback": "That is length."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A 9 by 9 square has area...",
+     "hint": "9 × 9.",
+     "explanation": "81.",
+     "options": [
+      {
+       "id": "a",
+       "text": "36",
+       "feedback": "That is perimeter."
+      },
+      {
+       "id": "b",
+       "text": "81"
+      },
+      {
+       "id": "c",
+       "text": "18",
+       "feedback": "That adds."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Area and perimeter are the same thing.",
+     "hint": "Inside or around.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "odd",
+   "kind": "try",
+   "title": "Compound shapes",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Split it"
+    },
+    {
+     "type": "text",
+     "markdown": "Cut a **compound shape** into rectangles.",
+     "say": "Find each area, then add them."
+    },
+    {
+     "type": "explainer",
+     "title": "Cut an L",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Shape",
+       "say": "An L shaped floor plan.",
+       "items": [
+        {
+         "id": "2rjd_1",
+         "emoji": "🟩",
+         "x": 35,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rjd_2",
+         "emoji": "🟩",
+         "x": 35,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rjd_3",
+         "emoji": "🟩",
+         "x": 55,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Split",
+       "say": "Two rectangles.",
+       "items": [
+        {
+         "id": "2rjd_1",
+         "emoji": "🟩",
+         "x": 35,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rjc_1",
+         "emoji": "🟨",
+         "x": 55,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Add",
+       "say": "Sum the two areas.",
+       "items": [
+        {
+         "id": "7th_1",
+         "emoji": "➕",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "An L splits into areas 12 and 6. Total?",
+      "hint": "Add.",
+      "explanation": "18.",
+      "options": [
+       {
+        "id": "a",
+        "text": "72",
+        "feedback": "Do not multiply."
+       },
+       {
+        "id": "b",
+        "text": "18"
+       },
+       {
+        "id": "c",
+        "text": "6",
+        "feedback": "Add both."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Estimate"
+    },
+    {
+     "type": "text",
+     "markdown": "For curved shapes, **estimate** with squares.",
+     "say": "Count whole squares and pair up half squares."
+    },
+    {
+     "type": "image",
+     "emoji": "🍃",
+     "alt": "About...",
+     "caption": "About...",
+     "say": "A leaf on squared paper."
+    },
+    {
+     "type": "activity",
+     "title": "Area estimate",
+     "materials": [
+      "Squared paper",
+      "Pencil"
+     ],
+     "instructions": [
+      "Trace your hand.",
+      "Count whole squares.",
+      "Pair up halves.",
+      "Write an estimate."
+     ],
+     "say": "Draw shapes on squared paper with a grown-up."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Estimates help with irregular shapes.",
+      "hint": "Rough.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Split into rectangles",
+      "Add the areas",
+      "Estimate curves with squares"
+     ],
+     "say": "Remember. Split into rectangles. Add the areas. Estimate curves with squares."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "compound shape",
+       "meaning": "A shape made of simpler shapes joined together."
+      },
+      {
+       "term": "estimate",
+       "meaning": "A sensible rough answer."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "First step for a compound shape?",
+     "hint": "Split.",
+     "explanation": "Rectangles.",
+     "options": [
+      {
+       "id": "a",
+       "text": "measure the weight",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "split it into rectangles"
+      },
+      {
+       "id": "c",
+       "text": "colour it",
+       "feedback": "Not needed."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Areas 20 and 15 give total...",
+     "hint": "Add.",
+     "explanation": "35.",
+     "options": [
+      {
+       "id": "a",
+       "text": "5",
+       "feedback": "Add."
+      },
+      {
+       "id": "b",
+       "text": "300",
+       "feedback": "Do not multiply."
+      },
+      {
+       "id": "c",
+       "text": "35"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Half squares can be combined.",
+     "hint": "Two halves.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "volume",
+   "kind": "play",
+   "title": "Volume of cuboids",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Stack cubes"
+    },
+    {
+     "type": "text",
+     "markdown": "**Volume** counts **cubic centimetre** blocks in a **cuboid**.",
+     "say": "A layer of 3 by 2 has 6 cubes. Four layers make 24."
+    },
+    {
+     "type": "explainer",
+     "title": "Build a box",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Layer",
+       "say": "One layer of six.",
+       "items": [
+        {
+         "id": "2rwq_1",
+         "emoji": "🧊",
+         "x": 40,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rwq_2",
+         "emoji": "🧊",
+         "x": 50,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rwq_3",
+         "emoji": "🧊",
+         "x": 60,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "More",
+       "say": "Four layers.",
+       "items": [
+        {
+         "id": "2rwq_1",
+         "emoji": "🧊",
+         "x": 50,
+         "y": 35,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rwq_2",
+         "emoji": "🧊",
+         "x": 50,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rwq_3",
+         "emoji": "🧊",
+         "x": 50,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Total",
+       "say": "Twenty four cubes.",
+       "items": [
+        {
+         "id": "2qzm_1",
+         "emoji": "🔢",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "24"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Box pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "📦",
+      "🧊",
+      "🎁",
+      "🧱",
+      "🗄️",
+      "📚"
+     ],
+     "say": "Match the box pictures."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A 3 by 2 by 4 cuboid has volume...",
+      "hint": "Multiply.",
+      "explanation": "24 cm³.",
+      "options": [
+       {
+        "id": "a",
+        "text": "9 cm³",
+        "feedback": "That adds."
+       },
+       {
+        "id": "b",
+        "text": "24 cm²",
+        "feedback": "Volume is cubed."
+       },
+       {
+        "id": "c",
+        "text": "24 cm³"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Multiply three"
+    },
+    {
+     "type": "text",
+     "markdown": "Volume is length × width × height.",
+     "say": "A cube with side 2 has volume 8."
+    },
+    {
+     "type": "image",
+     "emoji": "🧊",
+     "alt": "2 × 2 × 2.",
+     "caption": "2 × 2 × 2.",
+     "say": "A small cube."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A cube of side 3 cm has volume 27 cm³.",
+      "hint": "3×3×3.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Volume fills space",
+      "Layers of cubes",
+      "Multiply three lengths"
+     ],
+     "say": "Remember. Volume fills space. Layers of cubes. Multiply three lengths."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "volume",
+       "meaning": "The amount of space a solid takes up."
+      },
+      {
+       "term": "cuboid",
+       "meaning": "A box shape with six rectangle faces."
+      },
+      {
+       "term": "cubic centimetre",
+       "meaning": "A cube with 1 cm edges."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which unit suits volume?",
+     "hint": "Cubed.",
+     "explanation": "cm³.",
+     "options": [
+      {
+       "id": "a",
+       "text": "cm",
+       "feedback": "Length."
+      },
+      {
+       "id": "b",
+       "text": "cm³"
+      },
+      {
+       "id": "c",
+       "text": "cm²",
+       "feedback": "Area."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A cube of side 5 has volume...",
+     "hint": "5×5×5.",
+     "explanation": "125.",
+     "options": [
+      {
+       "id": "a",
+       "text": "25",
+       "feedback": "That is area of a face."
+      },
+      {
+       "id": "b",
+       "text": "15",
+       "feedback": "That adds."
+      },
+      {
+       "id": "c",
+       "text": "125"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Volume is about flat space only.",
+     "hint": "Solid.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "kind": "use",
+   "title": "Plan a garden",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Use it"
+    },
+    {
+     "type": "text",
+     "markdown": "Area tells how much grass or paint you need.",
+     "say": "A garden 6 m by 5 m needs 30 square metres."
+    },
+    {
+     "type": "explainer",
+     "title": "Garden plan",
+     "backdrop": "farm",
+     "scenes": [
+      {
+       "caption": "Draw",
+       "say": "Draw the garden.",
+       "items": [
+        {
+         "id": "2rjd_1",
+         "emoji": "🟩",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "6×5"
+        }
+       ]
+      },
+      {
+       "caption": "Buy",
+       "say": "Buy 30 square metres.",
+       "items": [
+        {
+         "id": "2qlt_1",
+         "emoji": "🌱",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "30"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "6 m by 5 m of grass. How much to buy?",
+      "hint": "6 × 5.",
+      "explanation": "30.",
+      "options": [
+       {
+        "id": "a",
+        "text": "11 m²",
+        "feedback": "That adds."
+       },
+       {
+        "id": "b",
+        "text": "30 m²"
+       },
+       {
+        "id": "c",
+        "text": "22 m",
+        "feedback": "That is perimeter."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Containers"
+    },
+    {
+     "type": "text",
+     "markdown": "**Capacity** is how much a container holds.",
+     "say": "A 10 cm cube holds one **litre**."
+    },
+    {
+     "type": "image",
+     "emoji": "🧃",
+     "alt": "1000 cm³.",
+     "caption": "1000 cm³.",
+     "say": "A litre box."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "1 litre is 1000 cubic centimetres.",
+      "hint": "10×10×10.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Area buys materials",
+      "Volume fills containers",
+      "Check the units"
+     ],
+     "say": "Remember. Area buys materials. Volume fills containers. Check the units."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "capacity",
+       "meaning": "How much a container can hold."
+      },
+      {
+       "term": "litre",
+       "meaning": "A unit for measuring liquids."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which needs area?",
+     "hint": "Flat.",
+     "explanation": "Tiling.",
+     "options": [
+      {
+       "id": "a",
+       "text": "weighing flour",
+       "feedback": "Mass."
+      },
+      {
+       "id": "b",
+       "text": "tiling a floor"
+      },
+      {
+       "id": "c",
+       "text": "filling a jug",
+       "feedback": "That is capacity."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which needs volume?",
+     "hint": "Solid.",
+     "explanation": "Box.",
+     "options": [
+      {
+       "id": "a",
+       "text": "fencing",
+       "feedback": "Perimeter."
+      },
+      {
+       "id": "b",
+       "text": "painting",
+       "feedback": "Area."
+      },
+      {
+       "id": "c",
+       "text": "filling a box with cubes"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Always write the units.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "The space inside a flat shape is its...",
+    "hint": "Inside.",
+    "explanation": "area.",
+    "options": [
+     {
+      "id": "a",
+      "text": "perimeter",
+      "feedback": "Round the edge."
+     },
+     {
+      "id": "b",
+      "text": "area"
+     },
+     {
+      "id": "c",
+      "text": "volume",
+      "feedback": "Solid."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "a.fact",
+    "sub_lesson": "area",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "A shape made of simpler shapes is a...",
+    "hint": "Joined.",
+    "explanation": "compound.",
+    "options": [
+     {
+      "id": "a",
+      "text": "cuboid",
+      "feedback": "A box."
+     },
+     {
+      "id": "b",
+      "text": "circle",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "compound shape"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "o.fact",
+    "sub_lesson": "odd",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "Volume is measured in...",
+    "hint": "Cubed.",
+    "explanation": "cubic.",
+    "options": [
+     {
+      "id": "a",
+      "text": "plain units",
+      "feedback": "Length."
+     },
+     {
+      "id": "b",
+      "text": "cubic units"
+     },
+     {
+      "id": "c",
+      "text": "square units",
+      "feedback": "Area."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "v.fact",
+    "sub_lesson": "volume",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "How much a container holds is its...",
+    "hint": "Holds.",
+    "explanation": "capacity.",
+    "options": [
+     {
+      "id": "a",
+      "text": "angle",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "capacity"
+     },
+     {
+      "id": "c",
+      "text": "area",
+      "feedback": "Flat."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "u.fact",
+    "sub_lesson": "use",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "A square's area is side times...",
+    "hint": "Twice.",
+    "explanation": "side.",
+    "options": [
+     {
+      "id": "a",
+      "text": "four",
+      "feedback": "That is perimeter."
+     },
+     {
+      "id": "b",
+      "text": "side"
+     },
+     {
+      "id": "c",
+      "text": "two",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "a.fact2",
+    "sub_lesson": "area",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why multiply to find area?",
+    "hint": "Rows.",
+    "explanation": "Repeated addition.",
+    "options": [
+     {
+      "id": "a",
+      "text": "it gives perimeter",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "there are equal rows of squares"
+     },
+     {
+      "id": "c",
+      "text": "adding is banned",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.mult",
+    "sub_lesson": "area",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Two shapes have area 16. Must they have the same perimeter?",
+    "hint": "Compare.",
+    "explanation": "16 and 20.",
+    "options": [
+     {
+      "id": "a",
+      "text": "yes, always",
+      "feedback": "Check 4×4 and 2×8."
+     },
+     {
+      "id": "b",
+      "text": "no, shapes can differ"
+     },
+     {
+      "id": "c",
+      "text": "only if square",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.per",
+    "sub_lesson": "area",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "Why split an L shape?",
+    "hint": "Easier.",
+    "explanation": "Simple parts.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to change the area",
+      "feedback": "It stays."
+     },
+     {
+      "id": "b",
+      "text": "to make it prettier",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "rectangles are easy to measure"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.split",
+    "sub_lesson": "odd",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "How can you estimate a leaf's area?",
+    "hint": "Squares.",
+    "explanation": "Count.",
+    "options": [
+     {
+      "id": "a",
+      "text": "weigh it",
+      "feedback": "Mass."
+     },
+     {
+      "id": "b",
+      "text": "count squares and pair halves"
+     },
+     {
+      "id": "c",
+      "text": "measure its colour",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.curve",
+    "sub_lesson": "odd",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "Why does volume use three numbers?",
+    "hint": "3-D.",
+    "explanation": "Three.",
+    "options": [
+     {
+      "id": "a",
+      "text": "colour, size, weight",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "area, perimeter, angle",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "length, width and height"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.layer",
+    "sub_lesson": "volume",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multiple_choice",
+    "prompt": "Why is a cube's volume side × side × side?",
+    "hint": "Equal.",
+    "explanation": "All equal.",
+    "options": [
+     {
+      "id": "a",
+      "text": "it is small",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "all edges are equal"
+     },
+     {
+      "id": "c",
+      "text": "it has six colours",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.cube",
+    "sub_lesson": "volume",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which need area? Pick two.",
+    "hint": "Surface.",
+    "explanation": "Carpet, paint.",
+    "options": [
+     {
+      "id": "a",
+      "text": "filling a tank"
+     },
+     {
+      "id": "b",
+      "text": "fencing a field"
+     },
+     {
+      "id": "c",
+      "text": "painting a wall"
+     },
+     {
+      "id": "d",
+      "text": "carpeting a room"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "u.pick",
+    "sub_lesson": "use",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which have area 24 cm²? Pick two.",
+    "hint": "Multiply.",
+    "explanation": "24.",
+    "options": [
+     {
+      "id": "a",
+      "text": "8 by 3"
+     },
+     {
+      "id": "b",
+      "text": "12 by 4"
+     },
+     {
+      "id": "c",
+      "text": "5 by 5"
+     },
+     {
+      "id": "d",
+      "text": "6 by 4"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "a.pick",
+    "sub_lesson": "area",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which have volume 24? Pick two.",
+    "hint": "Multiply.",
+    "explanation": "24.",
+    "options": [
+     {
+      "id": "a",
+      "text": "1×4×6"
+     },
+     {
+      "id": "b",
+      "text": "3×3×3"
+     },
+     {
+      "id": "c",
+      "text": "2×2×5"
+     },
+     {
+      "id": "d",
+      "text": "2×3×4"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "v.pick",
+    "sub_lesson": "volume",
+    "depth": "reason"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "A 7 by 5 rectangle has area 35.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "area",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "Compound area is the sum of parts.",
+    "hint": "Add.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "odd",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "A 1×1×1 cube has volume 1 cm³.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "d.tf",
+    "sub_lesson": "volume",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Type the area of a 9 m by 3 m room in m².",
+    "hint": "×.",
+    "explanation": "27.",
+    "answer": {
+     "accepted": [
+      "27"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "area",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "short_text",
+    "prompt": "Type the volume of a 4×5×2 cuboid.",
+    "hint": "×.",
+    "explanation": "40.",
+    "answer": {
+     "accepted": [
+      "40"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "volume",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "short_text",
+    "prompt": "Areas 24 and 18. Type the total.",
+    "hint": "Add.",
+    "explanation": "42.",
+    "answer": {
+     "accepted": [
+      "42"
+     ]
+    },
+    "skill_tag": "g.st",
+    "sub_lesson": "odd",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Finish the area rule.",
+    "hint": "Times.",
+    "explanation": "×.",
+    "points": 1,
+    "text": "Area = length {b1} width.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "+"
+       },
+       {
+        "id": "b",
+        "text": "−"
+       },
+       {
+        "id": "c",
+        "text": "×"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "area",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "fill_blank",
+    "prompt": "Finish the volume rule.",
+    "hint": "Third.",
+    "explanation": "height.",
+    "points": 1,
+    "text": "Volume = length × width × {b1}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "angle"
+       },
+       {
+        "id": "b",
+        "text": "height"
+       },
+       {
+        "id": "c",
+        "text": "weight"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b"
+    },
+    "skill_tag": "i.fill",
+    "sub_lesson": "volume",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Match rectangles to areas.",
+    "hint": "×.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "3 by 7"
+     },
+     {
+      "id": "l2",
+      "text": "5 by 8"
+     },
+     {
+      "id": "l3",
+      "text": "9 by 4"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "40"
+     },
+     {
+      "id": "r3",
+      "text": "36"
+     },
+     {
+      "id": "r1",
+      "text": "21"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "area",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "match",
+    "prompt": "Match cuboids to volumes.",
+    "hint": "×.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "2×3×2"
+     },
+     {
+      "id": "l2",
+      "text": "5×2×2"
+     },
+     {
+      "id": "l3",
+      "text": "3×3×3"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "20"
+     },
+     {
+      "id": "r1",
+      "text": "12"
+     },
+     {
+      "id": "r3",
+      "text": "27"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "k.match",
+    "sub_lesson": "volume",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order the compound area steps.",
+    "hint": "Split first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Find each area"
+     },
+     {
+      "id": "i3",
+      "text": "Add them"
+     },
+     {
+      "id": "i1",
+      "text": "Split the shape"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "odd",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "order",
+    "prompt": "Order the floor job.",
+    "hint": "Measure first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Work out area"
+     },
+     {
+      "id": "i3",
+      "text": "Buy tiles"
+     },
+     {
+      "id": "i1",
+      "text": "Measure the room"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "m.order",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap the biggest area.",
+    "hint": "25.",
+    "explanation": "5×5.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🟦",
+       "label": "5×5",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🟦",
+       "label": "6×4",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🟦",
+       "label": "8×2",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "area",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "hotspot",
+    "prompt": "Tap the cube.",
+    "hint": "Equal sides.",
+    "explanation": "cube.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🧊",
+       "label": "2×2×2",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "📦",
+       "label": "4×2×1",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "o.hot",
+    "sub_lesson": "volume",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "Garden 7 m by 4 m. Slide to the area.",
+    "hint": "7×4.",
+    "explanation": "28.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 50
+    },
+    "answer": {
+     "value": 28,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "slider",
+    "prompt": "An L of 15 and 9. Slide to the total.",
+    "hint": "15+9.",
+    "explanation": "24.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 40
+    },
+    "answer": {
+     "value": 24,
+     "tolerance": 0
+    },
+    "skill_tag": "q.slider",
+    "sub_lesson": "odd",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Area of a rectangle is length...",
+    "hint": "×.",
+    "explanation": "times.",
+    "options": [
+     {
+      "id": "a",
+      "text": "plus width",
+      "feedback": "Adds."
+     },
+     {
+      "id": "b",
+      "text": "times width"
+     },
+     {
+      "id": "c",
+      "text": "minus width",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "a.fact",
+    "sub_lesson": "area",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "A sensible rough answer is an...",
+    "hint": "About.",
+    "explanation": "estimate.",
+    "options": [
+     {
+      "id": "a",
+      "text": "exact value",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "estimate"
+     },
+     {
+      "id": "c",
+      "text": "edge",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "o.fact",
+    "sub_lesson": "odd",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "A box shape is a...",
+    "hint": "Box.",
+    "explanation": "cuboid.",
+    "options": [
+     {
+      "id": "a",
+      "text": "sphere",
+      "feedback": "Ball."
+     },
+     {
+      "id": "b",
+      "text": "cuboid"
+     },
+     {
+      "id": "c",
+      "text": "cone",
+      "feedback": "Point."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "v.fact",
+    "sub_lesson": "volume",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "A litre is how many cm³?",
+    "hint": "Big.",
+    "explanation": "1000.",
+    "options": [
+     {
+      "id": "a",
+      "text": "10",
+      "feedback": "Too small."
+     },
+     {
+      "id": "b",
+      "text": "1000"
+     },
+     {
+      "id": "c",
+      "text": "100",
+      "feedback": "Too small."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "u.fact",
+    "sub_lesson": "use",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "A square with 1 m sides has area of one...",
+    "hint": "Flat.",
+    "explanation": "m².",
+    "options": [
+     {
+      "id": "a",
+      "text": "metre",
+      "feedback": "Length."
+     },
+     {
+      "id": "b",
+      "text": "cubic metre",
+      "feedback": "Volume."
+     },
+     {
+      "id": "c",
+      "text": "square metre"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "a.fact2",
+    "sub_lesson": "area",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "A 6 by 4 and an 8 by 3 rectangle have...",
+    "hint": "24 each.",
+    "explanation": "Same.",
+    "options": [
+     {
+      "id": "a",
+      "text": "different areas",
+      "feedback": "Both 24."
+     },
+     {
+      "id": "b",
+      "text": "the same area"
+     },
+     {
+      "id": "c",
+      "text": "different units only",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.mult",
+    "sub_lesson": "area",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Which has the larger perimeter for area 12?",
+    "hint": "Long thin.",
+    "explanation": "26.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2 by 6",
+      "feedback": "16."
+     },
+     {
+      "id": "b",
+      "text": "1 by 12"
+     },
+     {
+      "id": "c",
+      "text": "3 by 4",
+      "feedback": "14."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.per",
+    "sub_lesson": "area",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "Does splitting differently give a different total?",
+    "hint": "Same.",
+    "explanation": "Same.",
+    "options": [
+     {
+      "id": "a",
+      "text": "yes, always",
+      "feedback": "Same shape."
+     },
+     {
+      "id": "b",
+      "text": "only for big shapes",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "no, the area is the same"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.split",
+    "sub_lesson": "odd",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "Why is an estimate not exact?",
+    "hint": "Halves.",
+    "explanation": "Approximate.",
+    "options": [
+     {
+      "id": "a",
+      "text": "squares move",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "part squares are approximated"
+     },
+     {
+      "id": "c",
+      "text": "counting is wrong",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.curve",
+    "sub_lesson": "odd",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "A cuboid doubles in height. Its volume...",
+    "hint": "Layers.",
+    "explanation": "Doubles.",
+    "options": [
+     {
+      "id": "a",
+      "text": "stays",
+      "feedback": "It grows."
+     },
+     {
+      "id": "b",
+      "text": "doubles"
+     },
+     {
+      "id": "c",
+      "text": "halves",
+      "feedback": "Opposite."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.layer",
+    "sub_lesson": "volume",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multiple_choice",
+    "prompt": "Which box holds more: 2×2×5 or 3×3×2?",
+    "hint": "Work out.",
+    "explanation": "20.",
+    "options": [
+     {
+      "id": "a",
+      "text": "3×3×2",
+      "feedback": "18 is less than 20."
+     },
+     {
+      "id": "b",
+      "text": "equal",
+      "feedback": "20 and 18."
+     },
+     {
+      "id": "c",
+      "text": "2×2×5"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.cube",
+    "sub_lesson": "volume",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which need volume or capacity? Pick two.",
+    "hint": "Fill.",
+    "explanation": "Jug, pack.",
+    "options": [
+     {
+      "id": "a",
+      "text": "packing cubes"
+     },
+     {
+      "id": "b",
+      "text": "tiling"
+     },
+     {
+      "id": "c",
+      "text": "framing a picture"
+     },
+     {
+      "id": "d",
+      "text": "filling a jug"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "u.pick",
+    "sub_lesson": "use",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which have area 36 cm²? Pick two.",
+    "hint": "Multiply.",
+    "explanation": "36.",
+    "options": [
+     {
+      "id": "a",
+      "text": "5 by 7"
+     },
+     {
+      "id": "b",
+      "text": "3 by 9"
+     },
+     {
+      "id": "c",
+      "text": "4 by 9"
+     },
+     {
+      "id": "d",
+      "text": "6 by 6"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "a.pick",
+    "sub_lesson": "area",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which have volume 8? Pick two.",
+    "hint": "Multiply.",
+    "explanation": "8.",
+    "options": [
+     {
+      "id": "a",
+      "text": "1×1×8"
+     },
+     {
+      "id": "b",
+      "text": "4×4×1"
+     },
+     {
+      "id": "c",
+      "text": "3×2×1"
+     },
+     {
+      "id": "d",
+      "text": "2×2×2"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "v.pick",
+    "sub_lesson": "volume",
+    "depth": "reason",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "A 10 by 4 rectangle has area 28.",
+    "hint": "40.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "area",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "You multiply part areas to get the total.",
+    "hint": "Add.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "odd",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "Volume is measured in cm².",
+    "hint": "cm³.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "d.tf",
+    "sub_lesson": "volume",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Type the area of a 12 by 5 rectangle.",
+    "hint": "×.",
+    "explanation": "60.",
+    "answer": {
+     "accepted": [
+      "60"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "area",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "short_text",
+    "prompt": "Type the volume of a 6×2×3 cuboid.",
+    "hint": "×.",
+    "explanation": "36.",
+    "answer": {
+     "accepted": [
+      "36"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "volume",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "short_text",
+    "prompt": "A 10 by 8 shape with a 2 by 3 bite. Type the area left.",
+    "hint": "80 − 6.",
+    "explanation": "74.",
+    "answer": {
+     "accepted": [
+      "74"
+     ]
+    },
+    "skill_tag": "g.st",
+    "sub_lesson": "odd",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Finish the area unit.",
+    "hint": "Squared.",
+    "explanation": "m².",
+    "points": 1,
+    "text": "Area of a room is measured in {b1}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "m³"
+       },
+       {
+        "id": "b",
+        "text": "m²"
+       },
+       {
+        "id": "c",
+        "text": "m"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "area",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "fill_blank",
+    "prompt": "Finish the cube fact.",
+    "hint": "4×4×4.",
+    "explanation": "64.",
+    "points": 1,
+    "text": "A cube of side 4 has volume {b1}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "16"
+       },
+       {
+        "id": "b",
+        "text": "64"
+       },
+       {
+        "id": "c",
+        "text": "12"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b"
+    },
+    "skill_tag": "i.fill",
+    "sub_lesson": "volume",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match the measure to its unit.",
+    "hint": "Units.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "perimeter"
+     },
+     {
+      "id": "l2",
+      "text": "area"
+     },
+     {
+      "id": "l3",
+      "text": "volume"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "cm³"
+     },
+     {
+      "id": "r1",
+      "text": "cm"
+     },
+     {
+      "id": "r2",
+      "text": "cm²"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "area",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "match",
+    "prompt": "Match the shape to its description.",
+    "hint": "Shapes.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "cube"
+     },
+     {
+      "id": "l2",
+      "text": "cuboid"
+     },
+     {
+      "id": "l3",
+      "text": "rectangle"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "box"
+     },
+     {
+      "id": "r1",
+      "text": "all edges equal"
+     },
+     {
+      "id": "r3",
+      "text": "flat shape"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "k.match",
+    "sub_lesson": "volume",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order by area, smallest first.",
+    "hint": "6, 16, 30.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "4 by 4"
+     },
+     {
+      "id": "i3",
+      "text": "5 by 6"
+     },
+     {
+      "id": "i1",
+      "text": "2 by 3"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "odd",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "order",
+    "prompt": "Order by volume, smallest first.",
+    "hint": "8, 27, 64.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "cube side 3"
+     },
+     {
+      "id": "i1",
+      "text": "cube side 2"
+     },
+     {
+      "id": "i3",
+      "text": "cube side 4"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "m.order",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap the smallest area.",
+    "hint": "16.",
+    "explanation": "8×2.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🟦",
+       "label": "5×5",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🟦",
+       "label": "6×4",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🟦",
+       "label": "8×2",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "area",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "hotspot",
+    "prompt": "Tap the box with volume 12.",
+    "hint": "12.",
+    "explanation": "2×3×2.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📦",
+       "label": "2×3×2",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "📦",
+       "label": "2×2×2",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "o.hot",
+    "sub_lesson": "volume",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "A box 2×2×6. Slide to the volume.",
+    "hint": "2×2×6.",
+    "explanation": "24.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 50
+    },
+    "answer": {
+     "value": 24,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "slider",
+    "prompt": "A 6 by 6 square minus 4 squares. Slide.",
+    "hint": "36−4.",
+    "explanation": "32.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 40
+    },
+    "answer": {
+     "value": 32,
+     "tolerance": 0
+    },
+    "skill_tag": "q.slider",
+    "sub_lesson": "odd",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}
