@@ -1,0 +1,2702 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-5-asking-ai-well",
+  "subject": "data-ai",
+  "title": "Asking AI Well and Checking",
+  "summary": "Write clear prompts, refine answers, check facts and stay safe and honest.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Artificial Intelligence",
+  "learning_objectives": [
+   "Write specific prompts",
+   "Refine with follow-ups",
+   "Verify answers",
+   "Protect private details"
+  ],
+  "tags": [
+   "topic",
+   "topic-11"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-5-topics",
+   "semester": 1,
+   "topic": 11
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "2-IC-20",
+    "text": "Compare tradeoffs associated with computing technologies that affect people's everyday activities"
+   },
+   {
+    "framework": "csta",
+    "code": "2-IC-23",
+    "text": "Describe tradeoffs between allowing information to be public and keeping information private and secure"
+   }
+  ],
+  "success_criteria": [
+   "I can write a clear prompt",
+   "I can improve an answer",
+   "I can check facts",
+   "I can stay safe"
+  ],
+  "real_life": "Many apps let you ask questions in words.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "A question that is true or false in a program is a...",
+    "hint": "Test.",
+    "explanation": "Condition.",
+    "options": [
+     {
+      "id": "a",
+      "text": "colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "condition"
+     },
+     {
+      "id": "c",
+      "text": "picture",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "Unfair leaning in results is...",
+    "hint": "Tilt.",
+    "explanation": "Bias.",
+    "options": [
+     {
+      "id": "a",
+      "text": "byte",
+      "feedback": "Unit."
+     },
+     {
+      "id": "b",
+      "text": "bias"
+     },
+     {
+      "id": "c",
+      "text": "beta",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "An AI can make mistakes.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "prompt",
+   "kind": "learn",
+   "title": "Clear requests",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "What is a prompt?"
+    },
+    {
+     "type": "text",
+     "markdown": "A **prompt** is your request.",
+     "say": "The clearer it is, the better."
+    },
+    {
+     "type": "explainer",
+     "title": "Ask",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Vague",
+       "say": "Tell me stuff.",
+       "items": [
+        {
+         "id": "7rn_1",
+         "emoji": "❓",
+         "x": 30,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Clear",
+       "say": "Explain volcanoes to a ten year old.",
+       "items": [
+        {
+         "id": "2qkr_1",
+         "emoji": "🌋",
+         "x": 70,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A prompt is...",
+      "hint": "Request.",
+      "explanation": "Ask.",
+      "options": [
+       {
+        "id": "a",
+        "text": "a kind of robot arm",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "what you ask the AI"
+       },
+       {
+        "id": "c",
+        "text": "a type of screen",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Be specific"
+    },
+    {
+     "type": "text",
+     "markdown": "Be **specific**: topic, audience and length.",
+     "say": "'Five facts about bees for Class 5.'"
+    },
+    {
+     "type": "image",
+     "emoji": "🎯",
+     "alt": "Aim.",
+     "caption": "Aim.",
+     "say": "A target."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which prompt is most specific?",
+      "hint": "Details.",
+      "explanation": "Five facts.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Write something.",
+        "feedback": "Vague."
+       },
+       {
+        "id": "b",
+        "text": "Give me five facts about bees for Class 5."
+       },
+       {
+        "id": "c",
+        "text": "Bees.",
+        "feedback": "Vague."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Hana checks the facts",
+     "asset": "clip-data-ai-class-5-asking-ai-well-a87fc2c6.mp4",
+     "poster": "clip-data-ai-class-5-asking-ai-well-a87fc2c6.webp",
+     "seconds": 32,
+     "transcript": "Hana asks about planets. The answer is too long. She asks for five facts. One fact looks strange. She checks a science book. The fact was wrong. She notes what helped.",
+     "caption": "Hana asks, then checks."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Prompt is your request",
+      "Say who and what",
+      "Say how long"
+     ],
+     "say": "Remember. Prompt is your request. Say who and what. Say how long."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "prompt",
+       "meaning": "What you type to ask an AI."
+      },
+      {
+       "term": "specific",
+       "meaning": "Clear and detailed."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Clear and detailed is...",
+     "hint": "Detail.",
+     "explanation": "Specific.",
+     "options": [
+      {
+       "id": "a",
+       "text": "silly",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "specific"
+      },
+      {
+       "id": "c",
+       "text": "secret",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "What should a prompt usually include?",
+     "hint": "Task.",
+     "explanation": "Task.",
+     "options": [
+      {
+       "id": "a",
+       "text": "your address",
+       "feedback": "Never."
+      },
+      {
+       "id": "b",
+       "text": "the task and audience"
+      },
+      {
+       "id": "c",
+       "text": "your password",
+       "feedback": "Never."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Vague prompts often give vague answers.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "follow",
+   "kind": "try",
+   "title": "Improve the answer",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Ask again"
+    },
+    {
+     "type": "text",
+     "markdown": "Use a **follow-up**: 'simpler, please'.",
+     "say": "Good users refine."
+    },
+    {
+     "type": "explainer",
+     "title": "Refine",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "One",
+       "say": "First answer is long.",
+       "items": [
+        {
+         "id": "2qxo_1",
+         "emoji": "📜",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Two",
+       "say": "Ask for short bullets.",
+       "items": [
+        {
+         "id": "2qxp_1",
+         "emoji": "📝",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What is a good follow-up?",
+      "hint": "Refine.",
+      "explanation": "Shorter.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Do nothing.",
+        "feedback": "No change."
+       },
+       {
+        "id": "b",
+        "text": "Close your eyes.",
+        "feedback": "No."
+       },
+       {
+        "id": "c",
+        "text": "Please make it shorter and simpler."
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Give context"
+    },
+    {
+     "type": "text",
+     "markdown": "Add **context**: who and why.",
+     "say": "'I am revising for a test.'"
+    },
+    {
+     "type": "activity",
+     "title": "Upgrade a prompt",
+     "materials": [
+      "Paper",
+      "Pencil"
+     ],
+     "instructions": [
+      "Write a vague request.",
+      "Add who it is for.",
+      "Add how long.",
+      "Compare the two."
+     ],
+     "say": "Practise with a grown-up."
+    },
+    {
+     "type": "image",
+     "emoji": "🪜",
+     "alt": "Improve.",
+     "caption": "Improve.",
+     "say": "A ladder."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Context helps the answer fit your need.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Refine with follow-ups",
+      "Add context",
+      "Compare results"
+     ],
+     "say": "Remember. Refine with follow-ups. Add context. Compare results."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "follow-up",
+       "meaning": "Another request to improve the answer."
+      },
+      {
+       "term": "context",
+       "meaning": "Background that helps understanding."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Another request to improve an answer is a...",
+     "hint": "Again.",
+     "explanation": "Follow-up.",
+     "options": [
+      {
+       "id": "a",
+       "text": "footnote",
+       "feedback": "Note."
+      },
+      {
+       "id": "b",
+       "text": "format",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "follow-up"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Background that helps is...",
+     "hint": "Background.",
+     "explanation": "Context.",
+     "options": [
+      {
+       "id": "a",
+       "text": "content",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "context"
+      },
+      {
+       "id": "c",
+       "text": "contest",
+       "feedback": "Game."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "You must accept the first answer.",
+     "hint": "Refine.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "kind": "play",
+   "title": "Check the facts",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "AI can be wrong"
+    },
+    {
+     "type": "text",
+     "markdown": "AI may give a **hallucination**.",
+     "say": "It sounds sure but is wrong."
+    },
+    {
+     "type": "explainer",
+     "title": "Wrong but sure",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "Claim",
+       "say": "A made-up date.",
+       "items": [
+        {
+         "id": "2qx1_1",
+         "emoji": "📅",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Check",
+       "say": "A book disagrees.",
+       "items": [
+        {
+         "id": "2qxk_1",
+         "emoji": "📘",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Check pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🔍",
+      "📘",
+      "👩‍🏫",
+      "🤖",
+      "✅",
+      "❌"
+     ],
+     "say": "Match the checking tools."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A confident AI answer is...",
+      "hint": "Check.",
+      "explanation": "Not always.",
+      "options": [
+       {
+        "id": "a",
+        "text": "always correct",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "not always correct"
+       },
+       {
+        "id": "c",
+        "text": "always wrong",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Verify"
+    },
+    {
+     "type": "text",
+     "markdown": "**Verify** with a trusted **source**.",
+     "say": "Use two if it matters."
+    },
+    {
+     "type": "image",
+     "emoji": "📚",
+     "alt": "Compare.",
+     "caption": "Compare.",
+     "say": "Two books."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Checking two sources helps.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "AI can invent",
+      "Verify facts",
+      "Use trusted sources"
+     ],
+     "say": "Remember. AI can invent. Verify facts. Use trusted sources."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "verify",
+       "meaning": "Check that something is true."
+      },
+      {
+       "term": "source",
+       "meaning": "Where information comes from."
+      },
+      {
+       "term": "hallucination",
+       "meaning": "When AI states something false as if true."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Checking that something is true is to...",
+     "hint": "Check.",
+     "explanation": "Verify.",
+     "options": [
+      {
+       "id": "a",
+       "text": "vote",
+       "feedback": "Choose."
+      },
+      {
+       "id": "b",
+       "text": "verify"
+      },
+      {
+       "id": "c",
+       "text": "vanish",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A false answer stated as fact is a...",
+     "hint": "Invented.",
+     "explanation": "Hallucination.",
+     "options": [
+      {
+       "id": "a",
+       "text": "holiday",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "hallucination"
+      },
+      {
+       "id": "c",
+       "text": "headline only",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A trusted book can help check AI answers.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "kind": "use",
+   "title": "Stay safe and honest",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Keep private"
+    },
+    {
+     "type": "text",
+     "markdown": "Never type **personal information**.",
+     "say": "No names, addresses or passwords."
+    },
+    {
+     "type": "explainer",
+     "title": "Locked",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Private",
+       "say": "Keep details safe.",
+       "items": [
+        {
+         "id": "2qz6_1",
+         "emoji": "🔒",
+         "x": 50,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Ask",
+       "say": "Ask a grown-up first.",
+       "items": [
+        {
+         "id": "2qug6bx2quh6bx2quf_1",
+         "emoji": "👨‍👩‍👧",
+         "x": 80,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which should you never type into an AI tool?",
+      "hint": "Private.",
+      "explanation": "Address.",
+      "options": [
+       {
+        "id": "a",
+        "text": "a question about frogs",
+        "feedback": "Fine."
+       },
+       {
+        "id": "b",
+        "text": "your home address"
+       },
+       {
+        "id": "c",
+        "text": "a maths idea",
+        "feedback": "Fine."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Honest work"
+    },
+    {
+     "type": "text",
+     "markdown": "Give **credit** when AI helped.",
+     "say": "Learn, do not just copy."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-asking-ai-well-1-4190a235.jpg",
+     "alt": "Library books.",
+     "caption": "Library books.",
+     "credit": "Photo by Eilis Garvey on Unsplash",
+     "say": "Books help us check what AI says."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-asking-ai-well-2-7624c8e2.jpg",
+     "alt": "A parent helping at a laptop.",
+     "caption": "A parent helping at a laptop.",
+     "credit": "Photo by Vitaly Gariev on Unsplash",
+     "say": "Grown-ups can help us use tools safely."
+    },
+    {
+     "type": "image",
+     "emoji": "🎗️",
+     "alt": "Honest.",
+     "caption": "Honest.",
+     "say": "A ribbon."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Copying an AI answer as your own is honest.",
+      "hint": "Not honest.",
+      "explanation": "No.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Keep details private",
+      "Ask before using",
+      "Give credit"
+     ],
+     "say": "Remember. Keep details private. Ask before using. Give credit."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "personal information",
+       "meaning": "Details that identify you."
+      },
+      {
+       "term": "credit",
+       "meaning": "Saying who or what helped."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Details that identify you are...",
+     "hint": "About you.",
+     "explanation": "Personal.",
+     "options": [
+      {
+       "id": "a",
+       "text": "public art",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "personal information"
+      },
+      {
+       "id": "c",
+       "text": "plain numbers",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Saying who helped is giving...",
+     "hint": "Say.",
+     "explanation": "Credit.",
+     "options": [
+      {
+       "id": "a",
+       "text": "a code",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "credit"
+      },
+      {
+       "id": "c",
+       "text": "cash",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Ask a grown-up before using a new app.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "What you type to ask an AI is a...",
+    "hint": "Request.",
+    "explanation": "Prompt.",
+    "options": [
+     {
+      "id": "a",
+      "text": "password",
+      "feedback": "Secret."
+     },
+     {
+      "id": "b",
+      "text": "prompt"
+     },
+     {
+      "id": "c",
+      "text": "prize",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "p.fact",
+    "sub_lesson": "prompt",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Asking again to improve is a...",
+    "hint": "Again.",
+    "explanation": "Follow-up.",
+    "options": [
+     {
+      "id": "a",
+      "text": "fallback only",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "footer",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "follow-up"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "f.fact",
+    "sub_lesson": "follow",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "To check something is true is to...",
+    "hint": "Check.",
+    "explanation": "Verify.",
+    "options": [
+     {
+      "id": "a",
+      "text": "visit",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "vanish",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "verify"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "c.fact",
+    "sub_lesson": "check",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "Your password is an example of...",
+    "hint": "Private.",
+    "explanation": "Personal.",
+    "options": [
+     {
+      "id": "a",
+      "text": "public knowledge",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a fact about planets",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "personal information"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "safe",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "Which detail tells the AI who it is for?",
+    "hint": "Who.",
+    "explanation": "Audience.",
+    "options": [
+     {
+      "id": "a",
+      "text": "keyboard",
+      "feedback": "Device."
+     },
+     {
+      "id": "b",
+      "text": "audience"
+     },
+     {
+      "id": "c",
+      "text": "battery",
+      "feedback": "Device."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "p.fact2",
+    "sub_lesson": "prompt",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why add the audience to a prompt?",
+    "hint": "Level.",
+    "explanation": "Fit.",
+    "options": [
+     {
+      "id": "a",
+      "text": "so it becomes secret",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "so the level fits them"
+     },
+     {
+      "id": "c",
+      "text": "so it prints faster",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.clear",
+    "sub_lesson": "prompt",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "The answer is too hard. Best next step?",
+    "hint": "Refine.",
+    "explanation": "Simpler.",
+    "options": [
+     {
+      "id": "a",
+      "text": "give up",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "copy it anyway",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "ask for simpler words"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.refine",
+    "sub_lesson": "follow",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "Why give context?",
+    "hint": "Unknown.",
+    "explanation": "Situation.",
+    "options": [
+     {
+      "id": "a",
+      "text": "it loves stories",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "the tool cannot know your situation"
+     },
+     {
+      "id": "c",
+      "text": "it needs your address",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.ctx",
+    "sub_lesson": "follow",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "Why can a confident answer mislead?",
+    "hint": "Proof.",
+    "explanation": "Not proof.",
+    "options": [
+     {
+      "id": "a",
+      "text": "loud words are true",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "all answers are checked",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "confidence is not proof"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.sure",
+    "sub_lesson": "check",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "Why use two sources for important facts?",
+    "hint": "Doubt.",
+    "explanation": "Mistaken.",
+    "options": [
+     {
+      "id": "a",
+      "text": "it uses more power",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "one might be mistaken"
+     },
+     {
+      "id": "c",
+      "text": "two look nicer",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.two",
+    "sub_lesson": "check",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multiple_choice",
+    "prompt": "Why not type your address?",
+    "hint": "Risk.",
+    "explanation": "Stored.",
+    "options": [
+     {
+      "id": "a",
+      "text": "it is too long",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "it could be stored or misused"
+     },
+     {
+      "id": "c",
+      "text": "it makes replies slow",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.priv",
+    "sub_lesson": "safe",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which improve a prompt? Pick two.",
+    "hint": "Details.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "say the audience"
+     },
+     {
+      "id": "b",
+      "text": "leave it blank"
+     },
+     {
+      "id": "c",
+      "text": "add your password"
+     },
+     {
+      "id": "d",
+      "text": "name the topic"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "p.pick",
+    "sub_lesson": "prompt",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which are follow-ups? Pick two.",
+    "hint": "Refine.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "give an example"
+     },
+     {
+      "id": "b",
+      "text": "switch off the lamp"
+     },
+     {
+      "id": "c",
+      "text": "eat lunch"
+     },
+     {
+      "id": "d",
+      "text": "make it shorter"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "f.pick",
+    "sub_lesson": "follow",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which help verify facts? Pick two.",
+    "hint": "Trusted.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a trusted adult"
+     },
+     {
+      "id": "b",
+      "text": "a rumour"
+     },
+     {
+      "id": "c",
+      "text": "a guess"
+     },
+     {
+      "id": "d",
+      "text": "a textbook"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "c.pick",
+    "sub_lesson": "check",
+    "depth": "reason"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "A prompt can ask for a list.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "prompt",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "An AI may make up a book title.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "check",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "Passwords should stay secret.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "safe",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Type the word for what you ask an AI.",
+    "hint": "pro...",
+    "explanation": "prompt.",
+    "answer": {
+     "accepted": [
+      "prompt"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "prompt",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "short_text",
+    "prompt": "Type the word for checking truth.",
+    "hint": "ver...",
+    "explanation": "verify.",
+    "answer": {
+     "accepted": [
+      "verify"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "check",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "short_text",
+    "prompt": "Type the word for saying who helped.",
+    "hint": "cre...",
+    "explanation": "credit.",
+    "answer": {
+     "accepted": [
+      "credit"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "safe",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Finish the prompt.",
+    "hint": "Specific.",
+    "explanation": "five bees.",
+    "points": 2,
+    "text": "Give me {b1} facts about {b2} for Class 5.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "a million"
+       },
+       {
+        "id": "b",
+        "text": "five"
+       },
+       {
+        "id": "c",
+        "text": "zero"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "nothing"
+       },
+       {
+        "id": "b",
+        "text": "socks"
+       },
+       {
+        "id": "c",
+        "text": "bees"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "prompt",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "fill_blank",
+    "prompt": "Finish the check.",
+    "hint": "Check.",
+    "explanation": "Verify source.",
+    "points": 2,
+    "text": "{b1} facts with a trusted {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "Vanish"
+       },
+       {
+        "id": "b",
+        "text": "Verify"
+       },
+       {
+        "id": "c",
+        "text": "Vote"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "sauce"
+       },
+       {
+        "id": "b",
+        "text": "sofa"
+       },
+       {
+        "id": "c",
+        "text": "source"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "check",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Match problem to follow-up.",
+    "hint": "Refine.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "too long"
+     },
+     {
+      "id": "l2",
+      "text": "too hard"
+     },
+     {
+      "id": "l3",
+      "text": "unclear"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "give an example"
+     },
+     {
+      "id": "r1",
+      "text": "make it shorter"
+     },
+     {
+      "id": "r2",
+      "text": "use simpler words"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "follow",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "match",
+    "prompt": "Match to safe or unsafe.",
+    "hint": "Safety.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "asking about space"
+     },
+     {
+      "id": "l2",
+      "text": "typing a password"
+     },
+     {
+      "id": "l3",
+      "text": "sharing your address"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "private info"
+     },
+     {
+      "id": "r1",
+      "text": "safe"
+     },
+     {
+      "id": "r2",
+      "text": "unsafe"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "safe",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order using AI well.",
+    "hint": "Ask first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "read the answer"
+     },
+     {
+      "id": "i1",
+      "text": "write a prompt"
+     },
+     {
+      "id": "i3",
+      "text": "ask a follow-up"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "follow",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "order",
+    "prompt": "Order checking a claim.",
+    "hint": "Notice first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "find a source"
+     },
+     {
+      "id": "i1",
+      "text": "notice the claim"
+     },
+     {
+      "id": "i3",
+      "text": "compare them"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "check",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap the trusted source.",
+    "hint": "Trusted.",
+    "explanation": "textbook.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📘",
+       "label": "textbook",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🗯️",
+       "label": "rumour",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "check",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "hotspot",
+    "prompt": "Tap what keeps details safe.",
+    "hint": "Private.",
+    "explanation": "lock.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔒",
+       "label": "lock",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "📣",
+       "label": "loudspeaker",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "safe",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "Ask for 4 facts, then 3 more. Slide facts.",
+    "hint": "4+3.",
+    "explanation": "7.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 7,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "prompt",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "slider",
+    "prompt": "You checked 6 facts; 1 was wrong. Slide right ones.",
+    "hint": "6−1.",
+    "explanation": "5.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 8
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "check",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Clear and detailed means...",
+    "hint": "Detail.",
+    "explanation": "Specific.",
+    "options": [
+     {
+      "id": "a",
+      "text": "silent",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "specific"
+     },
+     {
+      "id": "c",
+      "text": "slow",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "p.fact",
+    "sub_lesson": "prompt",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Information about who or why you need it is...",
+    "hint": "Background.",
+    "explanation": "Context.",
+    "options": [
+     {
+      "id": "a",
+      "text": "concrete",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "contact",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "context"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "f.fact",
+    "sub_lesson": "follow",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "When AI invents a false fact, it is called...",
+    "hint": "Made up.",
+    "explanation": "Hallucination.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a highlight",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a hallucination"
+     },
+     {
+      "id": "c",
+      "text": "a heading",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "c.fact",
+    "sub_lesson": "check",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "Saying an AI tool helped is giving...",
+    "hint": "Honest.",
+    "explanation": "Credit.",
+    "options": [
+     {
+      "id": "a",
+      "text": "comfort",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "copies",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "credit"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "safe",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "Saying 'in 50 words' sets the...",
+    "hint": "Size.",
+    "explanation": "Length.",
+    "options": [
+     {
+      "id": "a",
+      "text": "colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "length"
+     },
+     {
+      "id": "c",
+      "text": "font sound",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "p.fact2",
+    "sub_lesson": "prompt",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Which gets better help for a test?",
+    "hint": "Details.",
+    "explanation": "Quiz.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Stuff please.",
+      "feedback": "Vague."
+     },
+     {
+      "id": "b",
+      "text": "Quiz me on fractions, Class 5 level."
+     },
+     {
+      "id": "c",
+      "text": "Do maths.",
+      "feedback": "Vague."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.clear",
+    "sub_lesson": "prompt",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "The answer is too long. Ask...",
+    "hint": "Short.",
+    "explanation": "Bullets.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Make it much longer.",
+      "feedback": "Wrong way."
+     },
+     {
+      "id": "b",
+      "text": "Say nothing.",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "Summarise in three bullet points."
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.refine",
+    "sub_lesson": "follow",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "'I am 10 and revising plants.' This is...",
+    "hint": "Background.",
+    "explanation": "Context.",
+    "options": [
+     {
+      "id": "a",
+      "text": "an answer",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "context"
+     },
+     {
+      "id": "c",
+      "text": "a password",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.ctx",
+    "sub_lesson": "follow",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "AI gives a date for a battle. What next?",
+    "hint": "Verify.",
+    "explanation": "Check.",
+    "options": [
+     {
+      "id": "a",
+      "text": "put it in the exam at once",
+      "feedback": "Risky."
+     },
+     {
+      "id": "b",
+      "text": "assume it is right",
+      "feedback": "Risky."
+     },
+     {
+      "id": "c",
+      "text": "check a trusted source"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.sure",
+    "sub_lesson": "check",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "Which is the best source for a science fact?",
+    "hint": "Trusted.",
+    "explanation": "Textbook.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a rumour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a school textbook"
+     },
+     {
+      "id": "c",
+      "text": "a random comment",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.two",
+    "sub_lesson": "check",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multiple_choice",
+    "prompt": "A tool asks for your school and birthday. You should...",
+    "hint": "Safe.",
+    "explanation": "Ask.",
+    "options": [
+     {
+      "id": "a",
+      "text": "make it public",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "ask a grown-up first"
+     },
+     {
+      "id": "c",
+      "text": "type it all",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.priv",
+    "sub_lesson": "safe",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which are good prompts? Pick two.",
+    "hint": "Clear.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Things."
+     },
+     {
+      "id": "b",
+      "text": "Do it."
+     },
+     {
+      "id": "c",
+      "text": "Give 3 examples of verbs."
+     },
+     {
+      "id": "d",
+      "text": "Explain rain to a child in five lines."
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "p.pick",
+    "sub_lesson": "prompt",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which count as context? Pick two.",
+    "hint": "Background.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the sky"
+     },
+     {
+      "id": "b",
+      "text": "a sandwich"
+     },
+     {
+      "id": "c",
+      "text": "it is for a poster"
+     },
+     {
+      "id": "d",
+      "text": "I am a beginner"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "f.pick",
+    "sub_lesson": "follow",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which are warning signs to check? Pick two.",
+    "hint": "Check.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "no source given"
+     },
+     {
+      "id": "b",
+      "text": "clear simple maths you know"
+     },
+     {
+      "id": "c",
+      "text": "your own name"
+     },
+     {
+      "id": "d",
+      "text": "odd dates"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "c.pick",
+    "sub_lesson": "check",
+    "depth": "reason",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "A longer vague prompt is always best.",
+    "hint": "Specific.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "prompt",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "Every AI answer is checked by a scientist.",
+    "hint": "Not so.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "check",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "It is fine to share a friend's phone number.",
+    "hint": "Private.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "safe",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Type the word for clear and detailed.",
+    "hint": "spec...",
+    "explanation": "specific.",
+    "answer": {
+     "accepted": [
+      "specific"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "prompt",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "short_text",
+    "prompt": "Type the word for where information comes from.",
+    "hint": "sou...",
+    "explanation": "source.",
+    "answer": {
+     "accepted": [
+      "source"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "check",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "short_text",
+    "prompt": "Type a secret you must not share: pass...",
+    "hint": "pass...",
+    "explanation": "password.",
+    "answer": {
+     "accepted": [
+      "password"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "safe",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Finish the advice.",
+    "hint": "Details.",
+    "explanation": "topic audience.",
+    "points": 2,
+    "text": "Say the {b1} and the {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "tooth"
+       },
+       {
+        "id": "b",
+        "text": "tent"
+       },
+       {
+        "id": "c",
+        "text": "topic"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "alarm"
+       },
+       {
+        "id": "b",
+        "text": "acorn"
+       },
+       {
+        "id": "c",
+        "text": "audience"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "prompt",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "fill_blank",
+    "prompt": "Finish the warning.",
+    "hint": "Care.",
+    "explanation": "sure wrong.",
+    "points": 2,
+    "text": "AI can sound {b1} but be {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "sleepy"
+       },
+       {
+        "id": "b",
+        "text": "shy"
+       },
+       {
+        "id": "c",
+        "text": "sure"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "wet"
+       },
+       {
+        "id": "b",
+        "text": "wrong"
+       },
+       {
+        "id": "c",
+        "text": "warm"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "check",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match term to meaning.",
+    "hint": "Words.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "prompt"
+     },
+     {
+      "id": "l2",
+      "text": "context"
+     },
+     {
+      "id": "l3",
+      "text": "follow-up"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "next request"
+     },
+     {
+      "id": "r1",
+      "text": "your request"
+     },
+     {
+      "id": "r2",
+      "text": "background"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "follow",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "match",
+    "prompt": "Match action to value.",
+    "hint": "Values.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "say AI helped"
+     },
+     {
+      "id": "l2",
+      "text": "check facts"
+     },
+     {
+      "id": "l3",
+      "text": "ask a grown-up"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "safe"
+     },
+     {
+      "id": "r1",
+      "text": "honest"
+     },
+     {
+      "id": "r2",
+      "text": "careful"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "safe",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order prompts from vaguest to clearest.",
+    "hint": "Vague first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "facts about cats"
+     },
+     {
+      "id": "i1",
+      "text": "animals"
+     },
+     {
+      "id": "i3",
+      "text": "three facts about cats for Class 5"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "follow",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "order",
+    "prompt": "Order finishing work.",
+    "hint": "Check first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "write in your own words"
+     },
+     {
+      "id": "i1",
+      "text": "check facts"
+     },
+     {
+      "id": "i3",
+      "text": "give credit"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "check",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap the check tool.",
+    "hint": "Look.",
+    "explanation": "magnifier.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔍",
+       "label": "magnifier",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🍩",
+       "label": "donut",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "check",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "hotspot",
+    "prompt": "Tap who to ask before a new app.",
+    "hint": "Ask.",
+    "explanation": "family.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "👨‍👩‍👧",
+       "label": "family",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🐟",
+       "label": "fish",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "safe",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "A 100-word answer, you want half. Slide words.",
+    "hint": "Half.",
+    "explanation": "50.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 100
+    },
+    "answer": {
+     "value": 50,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "prompt",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "slider",
+    "prompt": "Out of 10 facts, 2 were wrong. Slide right.",
+    "hint": "10−2.",
+    "explanation": "8.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 8,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "check",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}
