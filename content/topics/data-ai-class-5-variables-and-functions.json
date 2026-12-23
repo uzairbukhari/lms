@@ -1,0 +1,2728 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-5-variables-and-functions",
+  "subject": "data-ai",
+  "title": "Variables and Functions",
+  "summary": "Store changing values, make decisions with them, reuse steps with procedures, and trace code to debug.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Programming: variables and procedures",
+  "learning_objectives": [
+   "Use variables",
+   "Compare values in conditions",
+   "Write and call procedures",
+   "Trace and debug"
+  ],
+  "tags": [
+   "topic",
+   "topic-3"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-5-topics",
+   "semester": 1,
+   "topic": 3
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-AP-09",
+    "text": "Create programs that use variables to store and modify data"
+   },
+   {
+    "framework": "csta",
+    "code": "1B-AP-11",
+    "text": "Decompose problems into smaller, manageable subproblems"
+   }
+  ],
+  "success_criteria": [
+   "I can set and change a variable",
+   "I can write a condition",
+   "I can reuse a procedure",
+   "I can trace code"
+  ],
+  "real_life": "Scores, step counters and shopping totals all use variables.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "A sensor's condition is...",
+    "hint": "Last topic.",
+    "explanation": "True/False.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "True or False"
+     },
+     {
+      "id": "c",
+      "text": "a wire",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "A forever loop...",
+    "hint": "Last topic.",
+    "explanation": "Repeats.",
+    "options": [
+     {
+      "id": "a",
+      "text": "runs once",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "stops at once",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "keeps repeating"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Else runs when a condition is False.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "vars",
+   "kind": "learn",
+   "title": "Variables",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "A named box"
+    },
+    {
+     "type": "text",
+     "markdown": "A **variable** stores a **value**.",
+     "say": "Think of a box with a label, score. You can read it or change it. A game score is a variable."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-variables-and-functions-1-ae3b8d70.jpg",
+     "alt": "A sports scoreboard against the sky.",
+     "caption": "A sports scoreboard.",
+     "credit": "Photo by Ray Shrewsberry on Unsplash",
+     "say": "A scoreboard shows values that change."
+    },
+    {
+     "type": "explainer",
+     "title": "Score box",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Start",
+       "say": "Score is set to 0.",
+       "items": [
+        {
+         "id": "2qxy_1",
+         "emoji": "📦",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "score 0"
+        }
+       ]
+      },
+      {
+       "caption": "Change",
+       "say": "Catch a star, add 1.",
+       "items": [
+        {
+         "id": "8k0_1",
+         "emoji": "⭐",
+         "x": 30,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qxy_1",
+         "emoji": "📦",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "score 1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "In a game, what could be a variable?",
+      "hint": "Changes.",
+      "explanation": "Score.",
+      "options": [
+       {
+        "id": "a",
+        "text": "the screen frame",
+        "feedback": "It stays."
+       },
+       {
+        "id": "b",
+        "text": "the score"
+       },
+       {
+        "id": "c",
+        "text": "the word Play",
+        "feedback": "It does not change."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Set it first"
+    },
+    {
+     "type": "text",
+     "markdown": "**Initialise** before you use it.",
+     "say": "Set score to 0 at the start. Otherwise it may keep the old number from the last game."
+    },
+    {
+     "type": "explainer",
+     "title": "Fresh start",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Old",
+       "say": "Score still says 12.",
+       "items": [
+        {
+         "id": "2qxy_1",
+         "emoji": "📦",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "12"
+        }
+       ]
+      },
+      {
+       "caption": "Set",
+       "say": "Set score to 0.",
+       "items": [
+        {
+         "id": "2qxy_1",
+         "emoji": "📦",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "0"
+        },
+        {
+         "id": "2rah_1",
+         "emoji": "🚩",
+         "x": 70,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Initialising gives a variable a starting value.",
+      "hint": "Start.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Meera's star game",
+     "asset": "clip-data-ai-class-5-variables-and-functions-1928f87f.mp4",
+     "poster": "clip-data-ai-class-5-variables-and-functions-1928f87f.webp",
+     "seconds": 38,
+     "transcript": "Meera makes a rocket catch stars. But nobody knows how many she catches. She creates a variable called score. At the start, she sets score to zero. Each star adds one point. At ten points, a trophy appears. Her cousin plays and cheers.",
+     "caption": "Meera adds a score to her game."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Variables have names",
+      "Values can change",
+      "Set a starting value"
+     ],
+     "say": "Remember. Variables have names. Values can change. Set a starting value."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "variable",
+       "meaning": "A named store for a value that can change."
+      },
+      {
+       "term": "value",
+       "meaning": "The number or text a variable holds."
+      },
+      {
+       "term": "initialise",
+       "meaning": "To give a starting value."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "score is 3. 'change score by 2' gives...",
+     "hint": "Add.",
+     "explanation": "5.",
+     "options": [
+      {
+       "id": "a",
+       "text": "32",
+       "feedback": "Not joined."
+      },
+      {
+       "id": "b",
+       "text": "5"
+      },
+      {
+       "id": "c",
+       "text": "2",
+       "feedback": "It adds."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A variable is like...",
+     "hint": "Store.",
+     "explanation": "Box.",
+     "options": [
+      {
+       "id": "a",
+       "text": "a sprite",
+       "feedback": "Not the same."
+      },
+      {
+       "id": "b",
+       "text": "a labelled box"
+      },
+      {
+       "id": "c",
+       "text": "a fixed number",
+       "feedback": "It can change."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A variable's value can change while a program runs.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logic",
+   "kind": "try",
+   "title": "Variables in use",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Count things"
+    },
+    {
+     "type": "text",
+     "markdown": "A **counter** adds up.",
+     "say": "A step counter starts at 0 and changes by 1 every step. Lives start at 3 and go down."
+    },
+    {
+     "type": "activity",
+     "title": "Paper scoreboard",
+     "materials": [
+      "Paper",
+      "A grown-up"
+     ],
+     "instructions": [
+      "Write score 0.",
+      "Add 1 for every correct answer.",
+      "Subtract 1 for a wrong one."
+     ],
+     "say": "Keep a score with a grown-up."
+    },
+    {
+     "type": "image",
+     "emoji": "➕📝",
+     "alt": "Count up.",
+     "caption": "Count up.",
+     "say": "A tally going up."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Lives can be stored in a variable.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Make decisions"
+    },
+    {
+     "type": "text",
+     "markdown": "**Compare** a variable in a **condition**.",
+     "say": "If score is bigger than 10, show You win. The program checks the value and decides."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-variables-and-functions-2-4a08c28c.jpg",
+     "alt": "A box with colourful buttons.",
+     "caption": "A box of colourful buttons.",
+     "credit": "Photo by Moises de Paula on Unsplash",
+     "say": "Buttons send values a program can count."
+    },
+    {
+     "type": "explainer",
+     "title": "Win check",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Below",
+       "say": "Score 7: keep playing.",
+       "items": [
+        {
+         "id": "2qxy_1",
+         "emoji": "📦",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "7"
+        }
+       ]
+      },
+      {
+       "caption": "Above",
+       "say": "Score 11: you win.",
+       "items": [
+        {
+         "id": "2qpy_1",
+         "emoji": "🏆",
+         "x": 65,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qxy_1",
+         "emoji": "📦",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which condition means win at 10 or more?",
+      "hint": "At least 10.",
+      "explanation": "score > 9.",
+      "options": [
+       {
+        "id": "a",
+        "text": "score = 0",
+        "feedback": "That is the start."
+       },
+       {
+        "id": "b",
+        "text": "score > 9"
+       },
+       {
+        "id": "c",
+        "text": "score < 10",
+        "feedback": "That is below 10."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Counters add up",
+      "Compare values in conditions",
+      "Decisions use variables"
+     ],
+     "say": "Remember. Counters add up. Compare values in conditions. Decisions use variables."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "condition",
+       "meaning": "A statement that is True or False."
+      },
+      {
+       "term": "compare",
+       "meaning": "To check if values are the same, bigger or smaller."
+      },
+      {
+       "term": "counter",
+       "meaning": "A variable that counts."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "lives starts at 3 and loses 1. lives is...",
+     "hint": "Subtract.",
+     "explanation": "2.",
+     "options": [
+      {
+       "id": "a",
+       "text": "4",
+       "feedback": "It goes down."
+      },
+      {
+       "id": "b",
+       "text": "2"
+      },
+      {
+       "id": "c",
+       "text": "1",
+       "feedback": "Only one lost."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A condition can use a variable.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is a condition?",
+     "hint": "True or False.",
+     "explanation": "score > 5.",
+     "options": [
+      {
+       "id": "a",
+       "text": "set score to 0",
+       "feedback": "That sets."
+      },
+      {
+       "id": "b",
+       "text": "change score by 1",
+       "feedback": "That changes."
+      },
+      {
+       "id": "c",
+       "text": "score > 5"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "func",
+   "kind": "play",
+   "title": "Procedures",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Name your steps"
+    },
+    {
+     "type": "text",
+     "markdown": "A **procedure** is a named block of steps.",
+     "say": "Write draw square once. Then call it whenever you want a square. This avoids repeating code."
+    },
+    {
+     "type": "explainer",
+     "title": "Call it",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Define",
+       "say": "draw square: 4 sides.",
+       "items": [
+        {
+         "id": "8ik_1",
+         "emoji": "⬜",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "define"
+        }
+       ]
+      },
+      {
+       "caption": "Call",
+       "say": "Call it three times.",
+       "items": [
+        {
+         "id": "8ik_1",
+         "emoji": "⬜",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "8ik_2",
+         "emoji": "⬜",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "8ik_3",
+         "emoji": "⬜",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Code pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "📦",
+      "⬜",
+      "🔁",
+      "➕",
+      "🏆",
+      "🚩"
+     ],
+     "say": "Match pairs to think fast."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Why make a procedure?",
+      "hint": "Reuse.",
+      "explanation": "Reuse.",
+      "options": [
+       {
+        "id": "a",
+        "text": "to make code longer",
+        "feedback": "It makes it shorter."
+       },
+       {
+        "id": "b",
+        "text": "to reuse steps without rewriting them"
+       },
+       {
+        "id": "c",
+        "text": "to hide bugs",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Give it a value"
+    },
+    {
+     "type": "text",
+     "markdown": "A **parameter** changes how it works.",
+     "say": "Draw square with size 50 or 100. The same procedure makes different sizes."
+    },
+    {
+     "type": "image",
+     "emoji": "◽⬜",
+     "alt": "Different sizes.",
+     "caption": "Different sizes.",
+     "say": "A small square and a big square."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A parameter lets one procedure do a slightly different job.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Procedures group steps",
+      "Call them by name",
+      "Parameters change them"
+     ],
+     "say": "Remember. Procedures group steps. Call them by name. Parameters change them."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "procedure",
+       "meaning": "A named group of steps you can run again."
+      },
+      {
+       "term": "function",
+       "meaning": "A named group of steps, often one that gives back a value."
+      },
+      {
+       "term": "call",
+       "meaning": "To run a procedure by its name."
+      },
+      {
+       "term": "parameter",
+       "meaning": "A value you pass into a procedure."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "To run a procedure you...",
+     "hint": "Name.",
+     "explanation": "Call.",
+     "options": [
+      {
+       "id": "a",
+       "text": "delete it",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "rename the sprite",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "call it by name"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "If you call draw square 3 times, you get...",
+     "hint": "Each call.",
+     "explanation": "3.",
+     "options": [
+      {
+       "id": "a",
+       "text": "1 square",
+       "feedback": "Each call draws one."
+      },
+      {
+       "id": "b",
+       "text": "3 squares"
+      },
+      {
+       "id": "c",
+       "text": "4 squares",
+       "feedback": "4 is sides."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Procedures can make code tidier.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debug",
+   "kind": "use",
+   "title": "Debug with variables",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Trace the values"
+    },
+    {
+     "type": "text",
+     "markdown": "**Trace** the code to find a **bug**.",
+     "say": "Write the value after each line. Where it goes wrong shows you the bug."
+    },
+    {
+     "type": "explainer",
+     "title": "Trace table",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "Line one",
+       "say": "set score to 0.",
+       "items": [
+        {
+         "id": "1c1e6n6hv_1",
+         "emoji": "0️⃣",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Line two",
+       "say": "change score by 5.",
+       "items": [
+        {
+         "id": "1h1e6n6hv_1",
+         "emoji": "5️⃣",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Line three",
+       "say": "change score by 5.",
+       "items": [
+        {
+         "id": "2qzj_1",
+         "emoji": "🔟",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "score = 0, change by 5, change by 5. score is...",
+      "hint": "Add.",
+      "explanation": "10.",
+      "options": [
+       {
+        "id": "a",
+        "text": "5",
+        "feedback": "Two changes."
+       },
+       {
+        "id": "b",
+        "text": "10"
+       },
+       {
+        "id": "c",
+        "text": "55",
+        "feedback": "Add, not join."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Name well"
+    },
+    {
+     "type": "text",
+     "markdown": "Good **variable** names help debugging.",
+     "say": "lives is clearer than x. Clear names make mistakes easier to spot."
+    },
+    {
+     "type": "image",
+     "emoji": "🏷️📦",
+     "alt": "Name clearly.",
+     "caption": "Name clearly.",
+     "say": "A clear label beats a mystery box."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A clear variable name helps readers.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Trace values line by line",
+      "Use clear names",
+      "Fix one thing at a time"
+     ],
+     "say": "Remember. Trace values line by line. Use clear names. Fix one thing at a time."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "trace",
+       "meaning": "To follow code line by line and note values."
+      },
+      {
+       "term": "bug",
+       "meaning": "A mistake in code."
+      },
+      {
+       "term": "debug",
+       "meaning": "To find and fix mistakes."
+      },
+      {
+       "term": "variable",
+       "meaning": "A named store for a value that can change."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "score starts at 5 but should start at 0. What is missing?",
+     "hint": "Initialise.",
+     "explanation": "Set it.",
+     "options": [
+      {
+       "id": "a",
+       "text": "a new sprite",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "setting score to 0 at the start"
+      },
+      {
+       "id": "c",
+       "text": "a longer loop",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Tracing means following code step by step.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A clearer name than x for lives is...",
+     "hint": "Meaning.",
+     "explanation": "lives.",
+     "options": [
+      {
+       "id": "a",
+       "text": "thing",
+       "feedback": "Vague."
+      },
+      {
+       "id": "b",
+       "text": "lives"
+      },
+      {
+       "id": "c",
+       "text": "y",
+       "feedback": "No meaning."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "A variable is...",
+    "hint": "Store.",
+    "explanation": "Store.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a sprite costume",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a named store for a value that can change"
+     },
+     {
+      "id": "c",
+      "text": "a fixed number",
+      "feedback": "It can change."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "vr.def",
+    "sub_lesson": "vars",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "short_text",
+    "prompt": "Type the word for a named store that can change.",
+    "hint": "Starts with var.",
+    "explanation": "Variable.",
+    "answer": {
+     "accepted": [
+      "variable",
+      "a variable"
+     ]
+    },
+    "skill_tag": "vr.word",
+    "sub_lesson": "vars",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "short_text",
+    "prompt": "Type the word for a variable that counts.",
+    "hint": "Starts with count.",
+    "explanation": "Counter.",
+    "answer": {
+     "accepted": [
+      "counter",
+      "a counter"
+     ]
+    },
+    "skill_tag": "lg.word",
+    "sub_lesson": "logic",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "short_text",
+    "prompt": "Type the word for a named group of steps.",
+    "hint": "Starts with proc.",
+    "explanation": "Procedure.",
+    "answer": {
+     "accepted": [
+      "procedure",
+      "a procedure",
+      "function"
+     ]
+    },
+    "skill_tag": "fn.word",
+    "sub_lesson": "func",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "short_text",
+    "prompt": "Type the word for following code line by line.",
+    "hint": "Starts with tr.",
+    "explanation": "Trace.",
+    "answer": {
+     "accepted": [
+      "trace",
+      "tracing"
+     ]
+    },
+    "skill_tag": "db.word",
+    "sub_lesson": "debug",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "number",
+    "prompt": "score = 0, change by 4, change by 3. score = ?",
+    "hint": "Add.",
+    "explanation": "7.",
+    "answer": {
+     "value": 7,
+     "tolerance": 0
+    },
+    "skill_tag": "vr.num",
+    "sub_lesson": "vars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q7",
+    "type": "number",
+    "prompt": "lives = 3. Lose 1 twice. lives = ?",
+    "hint": "3 - 2.",
+    "explanation": "1.",
+    "answer": {
+     "value": 1,
+     "tolerance": 0
+    },
+    "skill_tag": "lg.num",
+    "sub_lesson": "logic",
+    "depth": "apply"
+   },
+   {
+    "ref": "q8",
+    "type": "number",
+    "prompt": "draw square has 4 sides. Call it 3 times: how many sides?",
+    "hint": "3 x 4.",
+    "explanation": "12.",
+    "answer": {
+     "value": 12,
+     "tolerance": 0
+    },
+    "skill_tag": "fn.num",
+    "sub_lesson": "func",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "fill_blank",
+    "prompt": "Complete the code plan.",
+    "hint": "Start, then add.",
+    "explanation": "Set, change.",
+    "points": 2,
+    "text": "{b1} score to 0, then {b2} score by 1.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "Delete"
+       },
+       {
+        "id": "b",
+        "text": "Hide"
+       },
+       {
+        "id": "c",
+        "text": "Set"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "ask"
+       },
+       {
+        "id": "b",
+        "text": "change"
+       },
+       {
+        "id": "c",
+        "text": "stop"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "vr.fill",
+    "sub_lesson": "vars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q10",
+    "type": "fill_blank",
+    "prompt": "Complete the win rule.",
+    "hint": "Bigger.",
+    "explanation": ">.",
+    "points": 2,
+    "text": "If score {b1} 10, then show {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "<"
+       },
+       {
+        "id": "b",
+        "text": ">"
+       },
+       {
+        "id": "c",
+        "text": "="
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "Stop"
+       },
+       {
+        "id": "b",
+        "text": "You win"
+       },
+       {
+        "id": "c",
+        "text": "Goodbye"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "lg.fill",
+    "sub_lesson": "logic",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "match",
+    "prompt": "Match the code to what it does.",
+    "hint": "Read.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "set score to 0"
+     },
+     {
+      "id": "l2",
+      "text": "change score by 1"
+     },
+     {
+      "id": "l3",
+      "text": "score > 5"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "add one"
+     },
+     {
+      "id": "r3",
+      "text": "check"
+     },
+     {
+      "id": "r1",
+      "text": "start value"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "vr.match",
+    "sub_lesson": "vars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "match",
+    "prompt": "Match the term.",
+    "hint": "Terms.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "procedure"
+     },
+     {
+      "id": "l2",
+      "text": "call"
+     },
+     {
+      "id": "l3",
+      "text": "parameter"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "value passed in"
+     },
+     {
+      "id": "r1",
+      "text": "named steps"
+     },
+     {
+      "id": "r2",
+      "text": "run it"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "fn.match",
+    "sub_lesson": "func",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "order",
+    "prompt": "Order making and using a procedure.",
+    "hint": "Define first.",
+    "explanation": "Define, call, see.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Call draw square"
+     },
+     {
+      "id": "i3",
+      "text": "See a square"
+     },
+     {
+      "id": "i1",
+      "text": "Define draw square"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "fn.order",
+    "sub_lesson": "func",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "order",
+    "prompt": "Order the game loop.",
+    "hint": "Start first.",
+    "explanation": "Set, catch, change.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Catch a star"
+     },
+     {
+      "id": "i1",
+      "text": "Set score to 0"
+     },
+     {
+      "id": "i3",
+      "text": "Change score by 1"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "lg.order",
+    "sub_lesson": "logic",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "hotspot",
+    "prompt": "Tap the value box.",
+    "hint": "Store.",
+    "explanation": "score.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📦",
+       "label": "score",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🎵",
+       "label": "sound",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🐱",
+       "label": "sprite",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "vr.hot",
+    "sub_lesson": "vars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "hotspot",
+    "prompt": "Tap the word that runs a procedure.",
+    "hint": "Run.",
+    "explanation": "call.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📞",
+       "label": "call",
+       "x": 30,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🗑️",
+       "label": "delete",
+       "x": 70,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "fn.hot",
+    "sub_lesson": "func",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "slider",
+    "prompt": "Slide to show score after 0 then three +2 changes.",
+    "hint": "3 x 2.",
+    "explanation": "6.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 6,
+     "tolerance": 0
+    },
+    "skill_tag": "vr.slider",
+    "sub_lesson": "vars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "slider",
+    "prompt": "Slide to a score that wins if score > 10.",
+    "hint": "Above 10.",
+    "explanation": "11 or more.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 20
+    },
+    "answer": {
+     "value": 15,
+     "tolerance": 4
+    },
+    "skill_tag": "lg.slider",
+    "sub_lesson": "logic",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "multi_select",
+    "prompt": "Which make good variables? Pick two.",
+    "hint": "Changes.",
+    "explanation": "score, lives.",
+    "options": [
+     {
+      "id": "a",
+      "text": "lives"
+     },
+     {
+      "id": "b",
+      "text": "the word Start"
+     },
+     {
+      "id": "c",
+      "text": "the background picture"
+     },
+     {
+      "id": "d",
+      "text": "score"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "vr.pick",
+    "sub_lesson": "vars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "multi_select",
+    "prompt": "Why use procedures? Pick two.",
+    "hint": "Benefits.",
+    "explanation": "Reuse, tidy.",
+    "options": [
+     {
+      "id": "a",
+      "text": "make code tidy"
+     },
+     {
+      "id": "b",
+      "text": "hide mistakes"
+     },
+     {
+      "id": "c",
+      "text": "make it longer"
+     },
+     {
+      "id": "d",
+      "text": "reuse steps"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "fn.pick",
+    "sub_lesson": "func",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "multiple_choice",
+    "prompt": "Why is score a variable and not a fixed number?",
+    "hint": "Changes.",
+    "explanation": "Changes.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Numbers cannot be used",
+      "feedback": "They can."
+     },
+     {
+      "id": "b",
+      "text": "It is a colour",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "It must change as you play"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.var",
+    "sub_lesson": "vars",
+    "depth": "reason"
+   },
+   {
+    "ref": "q22",
+    "type": "multiple_choice",
+    "prompt": "Why set score to 0 at the start?",
+    "hint": "Fresh.",
+    "explanation": "Start new.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So the game is slower",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "So the old score is not carried over"
+     },
+     {
+      "id": "c",
+      "text": "So the score stays 0 forever",
+      "feedback": "It changes later."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.init",
+    "sub_lesson": "vars",
+    "depth": "reason"
+   },
+   {
+    "ref": "q23",
+    "type": "multiple_choice",
+    "prompt": "Why use 'score > 9' for winning at 10?",
+    "hint": "10 > 9.",
+    "explanation": "Yes.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is always False",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It is True for 10 and above"
+     },
+     {
+      "id": "c",
+      "text": "It is True for 9 only",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.cond",
+    "sub_lesson": "logic",
+    "depth": "reason"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "Why is one procedure better than ten copies?",
+    "hint": "One place.",
+    "explanation": "Easier.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Copies run faster",
+      "feedback": "Not the point."
+     },
+     {
+      "id": "b",
+      "text": "Procedures cannot break",
+      "feedback": "They can."
+     },
+     {
+      "id": "c",
+      "text": "You fix it in one place"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.proc",
+    "sub_lesson": "func",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "A procedure is defined but nothing draws. Why?",
+    "hint": "Call it.",
+    "explanation": "Not called.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It needs a new name",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It was never called"
+     },
+     {
+      "id": "c",
+      "text": "Defining draws it",
+      "feedback": "You must call it."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.call",
+    "sub_lesson": "func",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Why trace a variable?",
+    "hint": "Find.",
+    "explanation": "Find the line.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To make it random",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "To delete it",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "To see where the value goes wrong"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.trace",
+    "sub_lesson": "debug",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Why choose 'lives' over 'x'?",
+    "hint": "Meaning.",
+    "explanation": "Clear.",
+    "options": [
+     {
+      "id": "a",
+      "text": "x is banned",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "lives runs faster",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "Readers understand it"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.name",
+    "sub_lesson": "debug",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multiple_choice",
+    "prompt": "Why add an else to 'if lives = 0'?",
+    "hint": "Otherwise.",
+    "explanation": "Keep going.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To lose all lives",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "To keep playing when lives are left"
+     },
+     {
+      "id": "c",
+      "text": "To end twice",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.else",
+    "sub_lesson": "logic",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "true_false",
+    "prompt": "set score to 0 can start a new game.",
+    "hint": "Fresh.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "vr.tf",
+    "sub_lesson": "vars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "true_false",
+    "prompt": "Calling a procedure runs its steps.",
+    "hint": "Run.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "fn.tf",
+    "sub_lesson": "func",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Which describes a variable?",
+    "hint": "Box.",
+    "explanation": "Box.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a wire",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a labelled box holding a value"
+     },
+     {
+      "id": "c",
+      "text": "a sound",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "vr.def",
+    "sub_lesson": "vars",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "short_text",
+    "prompt": "Type the word for giving a starting value.",
+    "hint": "Starts with init.",
+    "explanation": "Initialise.",
+    "answer": {
+     "accepted": [
+      "initialise",
+      "initialize",
+      "initialising"
+     ]
+    },
+    "skill_tag": "vr.word",
+    "sub_lesson": "vars",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "short_text",
+    "prompt": "Type the word for a True or False statement.",
+    "hint": "Starts with cond.",
+    "explanation": "Condition.",
+    "answer": {
+     "accepted": [
+      "condition",
+      "a condition"
+     ]
+    },
+    "skill_tag": "lg.word",
+    "sub_lesson": "logic",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "short_text",
+    "prompt": "Type the word for running a procedure by name.",
+    "hint": "4 letters.",
+    "explanation": "Call.",
+    "answer": {
+     "accepted": [
+      "call",
+      "calling"
+     ]
+    },
+    "skill_tag": "fn.word",
+    "sub_lesson": "func",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "short_text",
+    "prompt": "Type the word for a mistake in code.",
+    "hint": "3 letters.",
+    "explanation": "Bug.",
+    "answer": {
+     "accepted": [
+      "bug",
+      "a bug"
+     ]
+    },
+    "skill_tag": "db.word",
+    "sub_lesson": "debug",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "number",
+    "prompt": "coins = 10, change by -4, change by 2. coins = ?",
+    "hint": "10 - 4 + 2.",
+    "explanation": "8.",
+    "answer": {
+     "value": 8,
+     "tolerance": 0
+    },
+    "skill_tag": "vr.num",
+    "sub_lesson": "vars",
+    "depth": "apply",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "number",
+    "prompt": "steps = 0, repeat 8: change by 1. steps = ?",
+    "hint": "Eight times.",
+    "explanation": "8.",
+    "answer": {
+     "value": 8,
+     "tolerance": 0
+    },
+    "skill_tag": "lg.num",
+    "sub_lesson": "logic",
+    "depth": "apply",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "number",
+    "prompt": "draw triangle has 3 sides. Call it 4 times: sides?",
+    "hint": "4 x 3.",
+    "explanation": "12.",
+    "answer": {
+     "value": 12,
+     "tolerance": 0
+    },
+    "skill_tag": "fn.num",
+    "sub_lesson": "func",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "fill_blank",
+    "prompt": "Fill in.",
+    "hint": "Store.",
+    "explanation": "Variable, value.",
+    "points": 2,
+    "text": "A {b1} holds a {b2} that can change.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "sprite"
+       },
+       {
+        "id": "b",
+        "text": "sound"
+       },
+       {
+        "id": "c",
+        "text": "variable"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "colour"
+       },
+       {
+        "id": "b",
+        "text": "value"
+       },
+       {
+        "id": "c",
+        "text": "wire"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "vr.fill",
+    "sub_lesson": "vars",
+    "depth": "apply",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "fill_blank",
+    "prompt": "Fill the lives rule.",
+    "hint": "No lives.",
+    "explanation": "=, end.",
+    "points": 2,
+    "text": "If lives {b1} 0, then {b2} the game.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": ">"
+       },
+       {
+        "id": "b",
+        "text": "="
+       },
+       {
+        "id": "c",
+        "text": "+"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "start"
+       },
+       {
+        "id": "b",
+        "text": "end"
+       },
+       {
+        "id": "c",
+        "text": "copy"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "lg.fill",
+    "sub_lesson": "logic",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "match",
+    "prompt": "Match the word to meaning.",
+    "hint": "Glossary.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "variable"
+     },
+     {
+      "id": "l2",
+      "text": "value"
+     },
+     {
+      "id": "l3",
+      "text": "counter"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "counts"
+     },
+     {
+      "id": "r1",
+      "text": "store"
+     },
+     {
+      "id": "r2",
+      "text": "number inside"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "vr.match",
+    "sub_lesson": "vars",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "match",
+    "prompt": "Match the call to the result.",
+    "hint": "Name tells.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "draw square"
+     },
+     {
+      "id": "l2",
+      "text": "draw triangle"
+     },
+     {
+      "id": "l3",
+      "text": "draw circle"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "triangle"
+     },
+     {
+      "id": "r3",
+      "text": "circle"
+     },
+     {
+      "id": "r1",
+      "text": "square"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "fn.match",
+    "sub_lesson": "func",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "order",
+    "prompt": "Order debugging.",
+    "hint": "Run first.",
+    "explanation": "Run, trace, fix.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Trace the values"
+     },
+     {
+      "id": "i1",
+      "text": "Run the code"
+     },
+     {
+      "id": "i3",
+      "text": "Fix the bug"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "fn.order",
+    "sub_lesson": "func",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "order",
+    "prompt": "Order these values: score is 0, +2, then +3.",
+    "hint": "Follow steps.",
+    "explanation": "0, 2, 5.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "2"
+     },
+     {
+      "id": "i3",
+      "text": "5"
+     },
+     {
+      "id": "i1",
+      "text": "0"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "lg.order",
+    "sub_lesson": "logic",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "hotspot",
+    "prompt": "Tap the start-value command.",
+    "hint": "Set.",
+    "explanation": "set.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📝",
+       "label": "set",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔁",
+       "label": "change",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🔊",
+       "label": "play",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "vr.hot",
+    "sub_lesson": "vars",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "hotspot",
+    "prompt": "Tap the value you pass in.",
+    "hint": "Parameter.",
+    "explanation": "size.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📏",
+       "label": "size",
+       "x": 30,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🎮",
+       "label": "game",
+       "x": 70,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "fn.hot",
+    "sub_lesson": "func",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "slider",
+    "prompt": "Slide to show lives: 5 minus 2.",
+    "hint": "Subtract.",
+    "explanation": "3.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 3,
+     "tolerance": 0
+    },
+    "skill_tag": "vr.slider",
+    "sub_lesson": "vars",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "slider",
+    "prompt": "Slide to a score that does not win if score > 10.",
+    "hint": "10 or less.",
+    "explanation": "Low.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 20
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 5
+    },
+    "skill_tag": "lg.slider",
+    "sub_lesson": "logic",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "multi_select",
+    "prompt": "Which change a variable? Pick two.",
+    "hint": "Variable commands.",
+    "explanation": "Both.",
+    "options": [
+     {
+      "id": "a",
+      "text": "change score by 1"
+     },
+     {
+      "id": "b",
+      "text": "play sound"
+     },
+     {
+      "id": "c",
+      "text": "turn 90"
+     },
+     {
+      "id": "d",
+      "text": "set score to 0"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "vr.pick",
+    "sub_lesson": "vars",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "multi_select",
+    "prompt": "Which are True about calling? Pick two.",
+    "hint": "Call.",
+    "explanation": "Name and run.",
+    "options": [
+     {
+      "id": "a",
+      "text": "you use the name"
+     },
+     {
+      "id": "b",
+      "text": "it needs no name"
+     },
+     {
+      "id": "c",
+      "text": "it deletes them"
+     },
+     {
+      "id": "d",
+      "text": "it runs the steps"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "fn.pick",
+    "sub_lesson": "func",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "multiple_choice",
+    "prompt": "Why is the background not usually a variable?",
+    "hint": "Change?",
+    "explanation": "Not needed.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Variables store pictures only",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It does not need to change in this game"
+     },
+     {
+      "id": "c",
+      "text": "Backgrounds are secret",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.var",
+    "sub_lesson": "vars",
+    "depth": "reason",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "multiple_choice",
+    "prompt": "A new game starts with score 25. What was forgotten?",
+    "hint": "Start value.",
+    "explanation": "Set 0.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a new sprite",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a louder sound",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "initialising the score"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.init",
+    "sub_lesson": "vars",
+    "depth": "reason",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "multiple_choice",
+    "prompt": "Why check the condition inside a loop?",
+    "hint": "Again.",
+    "explanation": "Notice.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So it is checked once",
+      "feedback": "Loops repeat."
+     },
+     {
+      "id": "b",
+      "text": "So a change in score is noticed"
+     },
+     {
+      "id": "c",
+      "text": "So score stays 0",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.cond",
+    "sub_lesson": "logic",
+    "depth": "reason",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "Which plan shows decomposition?",
+    "hint": "Small parts.",
+    "explanation": "Break down.",
+    "options": [
+     {
+      "id": "a",
+      "text": "draw it all in one long list",
+      "feedback": "Harder to fix."
+     },
+     {
+      "id": "b",
+      "text": "never draw it",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "break a house drawing into roof, door and windows"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.proc",
+    "sub_lesson": "func",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "Why give a procedure a clear name?",
+    "hint": "Meaning.",
+    "explanation": "Clear.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So it runs twice",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Names change the output",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "So you know what it does when you call it"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.call",
+    "sub_lesson": "func",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "The score jumps by 2 instead of 1. What might be wrong?",
+    "hint": "Count changes.",
+    "explanation": "Two changes.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The stars are too small",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "change score is used twice"
+     },
+     {
+      "id": "c",
+      "text": "The sound is loud",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.trace",
+    "sub_lesson": "debug",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "A friend cannot follow your code. What helps most?",
+    "hint": "Clear.",
+    "explanation": "Names.",
+    "options": [
+     {
+      "id": "a",
+      "text": "shorter names like q",
+      "feedback": "Unclear."
+     },
+     {
+      "id": "b",
+      "text": "clear names for variables and procedures"
+     },
+     {
+      "id": "c",
+      "text": "no names",
+      "feedback": "Impossible."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.name",
+    "sub_lesson": "debug",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multiple_choice",
+    "prompt": "What happens if the game never checks lives?",
+    "hint": "No check.",
+    "explanation": "No end.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It ends at once",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "The game may never end"
+     },
+     {
+      "id": "c",
+      "text": "Lives grow",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.else",
+    "sub_lesson": "logic",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "true_false",
+    "prompt": "A variable name cannot be score.",
+    "hint": "It can.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "vr.tf",
+    "sub_lesson": "vars",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "true_false",
+    "prompt": "A procedure runs even if never called.",
+    "hint": "Call it.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "fn.tf",
+    "sub_lesson": "func",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}
