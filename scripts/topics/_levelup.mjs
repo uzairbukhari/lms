@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { SAY, H, T, ACT, MAN, BRAIN, SUM, CHK, GLOSS } from "../lesson-kit.mjs";
 import { topicLesson } from "../topic-kit.mjs";
+import { DIAGRAMS } from "../diagrams/class-2-5.mjs";
 export * from "../lesson-kit.mjs";
 
 /** Hint and "why" for a question. */
@@ -29,7 +30,7 @@ export const GAME = (say, game, title, goal, emojis) => SAY(say, BRAIN(game, tit
 
 const manifest = (slug) => {
   const url = new URL(`../../content/media/manifest.d/${slug}.json`, import.meta.url);
-  return existsSync(url) ? JSON.parse(readFileSync(url, "utf8")).files.filter((f) => f.source === "unsplash") : [];
+  return existsSync(url) ? JSON.parse(readFileSync(url, "utf8")).files : [];
 };
 
 function writeSources(slug, oak) {
@@ -56,7 +57,15 @@ function writeSources(slug, oak) {
 export const P = (n, say, caption) => ({ photo: n, say, caption });
 
 export function topic(spec) {
-  const photos = manifest(spec.slug);
+  const files = manifest(spec.slug);
+  const photos = files.filter((f) => f.source === "unsplash");
+  // Our own maths diagrams: scripts/diagrams/class-2-5.mjs says which part and stop each one follows.
+  const diagrams = (part, stop) => (DIAGRAMS[spec.slug] ?? []).flatMap((d, i) => {
+    if (d.part !== part || d.stop !== stop) return [];
+    const f = files.find((x) => x.diagram === i + 1);
+    if (!f) throw new Error(`${spec.slug}: diagram ${i + 1} is not in the manifest (node scripts/draw-diagrams.mjs)`);
+    return [SAY(d.say, { type: "image", asset: f.file, alt: f.alt, caption: d.caption })];
+  });
   const block = (b) => {
     if (!("photo" in b)) return b;
     const f = photos[b.photo - 1];
@@ -66,7 +75,7 @@ export function topic(spec) {
   const subs = spec.parts.map((p) => ({
     id: p.id, kind: p.kind, title: p.title, mini: p.mini,
     blocks: [
-      ...p.stops.flatMap(([heading, screen, say, blocks, check]) => [H(heading), SAY(say, T(...[].concat(screen))), ...blocks.map(block), CHK(check)]),
+      ...p.stops.flatMap(([heading, screen, say, blocks, check], n) => [H(heading), SAY(say, T(...[].concat(screen))), ...blocks.map(block), ...diagrams(p.id, n), CHK(check)]),
       SAY(`Remember. ${p.sum.join(". ")}.`, SUM(...p.sum)),
       GLOSS(p.words),
     ],
