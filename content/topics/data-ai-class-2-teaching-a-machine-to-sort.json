@@ -1,0 +1,2748 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-2-teaching-a-machine-to-sort",
+  "subject": "data-ai",
+  "title": "Teaching a Machine to Sort",
+  "summary": "Sort by features, teach with labelled examples, test and check fairness.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Artificial Intelligence",
+  "learning_objectives": [
+   "Sort by features",
+   "Use labelled examples",
+   "Test for mistakes",
+   "Think about fairness"
+  ],
+  "tags": [
+   "topic",
+   "topic-9"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-2-topics",
+   "semester": 1,
+   "topic": 9
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-AP-09",
+    "text": "Create programs that use variables to store and modify data"
+   },
+   {
+    "framework": "csta",
+    "code": "1B-DA-07",
+    "text": "Use data to highlight or propose cause-and-effect relationships, predict outcomes, or communicate an idea"
+   }
+  ],
+  "success_criteria": [
+   "I can sort by features",
+   "I can label examples",
+   "I can test and fix",
+   "I can say why variety matters"
+  ],
+  "real_life": "Photo apps learn to find cats from many labelled pictures.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "Which is a robot?",
+    "hint": "Machine.",
+    "explanation": "Robot.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a flower",
+      "feedback": "Living."
+     },
+     {
+      "id": "b",
+      "text": "a machine that follows instructions"
+     },
+     {
+      "id": "c",
+      "text": "a rock",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "Which group does a mango belong to?",
+    "hint": "Food.",
+    "explanation": "Fruit.",
+    "options": [
+     {
+      "id": "a",
+      "text": "tools",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "fruit"
+     },
+     {
+      "id": "c",
+      "text": "animals",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Computers follow instructions.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "sort",
+   "kind": "learn",
+   "title": "Sorting by features",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Groups"
+    },
+    {
+     "type": "text",
+     "markdown": "We **sort** things by **feature**s.",
+     "say": "Red fruit in one basket. Yellow in another."
+    },
+    {
+     "type": "explainer",
+     "title": "Fruit sorting",
+     "backdrop": "kitchen",
+     "scenes": [
+      {
+       "caption": "Mixed",
+       "say": "Fruit is all mixed.",
+       "items": [
+        {
+         "id": "2qmm_1",
+         "emoji": "🍎",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qmk_1",
+         "emoji": "🍌",
+         "x": 60,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Sorted",
+       "say": "Red here, yellow there.",
+       "items": [
+        {
+         "id": "2qmm_1",
+         "emoji": "🍎",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "red"
+        },
+        {
+         "id": "2qmk_1",
+         "emoji": "🍌",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "yellow"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is a feature of a banana?",
+      "hint": "Look.",
+      "explanation": "Yellow.",
+      "options": [
+       {
+        "id": "a",
+        "text": "it sleeps",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "it is yellow"
+       },
+       {
+        "id": "c",
+        "text": "it can read",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Many features"
+    },
+    {
+     "type": "text",
+     "markdown": "Size, colour and shape are features.",
+     "say": "One thing can have many."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-teaching-a-machine-to-sort-1-8e0c079b.jpg",
+     "alt": "A plate of mixed fruit",
+     "caption": "A bowl of mixed fruit.",
+     "credit": "Photo by Brenda Godinez on Unsplash",
+     "say": "We can sort fruit by colour and shape."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Shape is a feature we can use to sort.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Zoya's sorting robot",
+     "asset": "clip-data-ai-class-2-teaching-a-machine-to-sort-0dd76598.mp4",
+     "poster": "clip-data-ai-class-2-teaching-a-machine-to-sort-0dd76598.webp",
+     "seconds": 35,
+     "transcript": "Zoya has a toy robot. She shows it apple cards. Then banana cards too. It calls a red ball an apple. She shows many ball cards. Now it gets the ball right. Zoya and the robot celebrate.",
+     "caption": "Zoya teaches a toy robot to sort."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Group things",
+      "Look for features",
+      "Colour, size, shape"
+     ],
+     "say": "Remember. Group things. Look for features. Colour, size, shape."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "sort",
+       "meaning": "Put things into groups."
+      },
+      {
+       "term": "feature",
+       "meaning": "Something you can notice, like colour or shape."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "To sort means to...",
+     "hint": "Groups.",
+     "explanation": "Group.",
+     "options": [
+      {
+       "id": "a",
+       "text": "paint things",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "put things in groups"
+      },
+      {
+       "id": "c",
+       "text": "throw things",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is a feature of a ball?",
+     "hint": "Shape.",
+     "explanation": "Round.",
+     "options": [
+      {
+       "id": "a",
+       "text": "quietly",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "round"
+      },
+      {
+       "id": "c",
+       "text": "Monday",
+       "feedback": "A day."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Colour can be a feature.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "kind": "try",
+   "title": "Show examples",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Teach with examples"
+    },
+    {
+     "type": "text",
+     "markdown": "Show the computer many **example**s.",
+     "say": "Give each one a **label**, like 'cat' or 'dog'."
+    },
+    {
+     "type": "explainer",
+     "title": "Cat or dog",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Cats",
+       "say": "Many cat pictures, each labelled cat.",
+       "items": [
+        {
+         "id": "2qsx_1",
+         "emoji": "🐱",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "cat"
+        },
+        {
+         "id": "2qsx_2",
+         "emoji": "🐱",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Dogs",
+       "say": "Many dog pictures, labelled dog.",
+       "items": [
+        {
+         "id": "2qt2_1",
+         "emoji": "🐶",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "dog"
+        },
+        {
+         "id": "2qt2_2",
+         "emoji": "🐶",
+         "x": 80,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What does a label do?",
+      "hint": "Name.",
+      "explanation": "Name.",
+      "options": [
+       {
+        "id": "a",
+        "text": "hides the picture",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "names the group"
+       },
+       {
+        "id": "c",
+        "text": "colours the picture",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Be the machine"
+    },
+    {
+     "type": "text",
+     "markdown": "Play: learn from cards, then guess.",
+     "say": "The computer finds what examples share."
+    },
+    {
+     "type": "activity",
+     "title": "Sorting robot",
+     "materials": [
+      "Picture cards",
+      "Two boxes"
+     ],
+     "instructions": [
+      "Show five apple cards.",
+      "Show five banana cards.",
+      "Hide the labels.",
+      "Let the robot guess the box."
+     ],
+     "say": "Play with a grown-up."
+    },
+    {
+     "type": "image",
+     "emoji": "🤖",
+     "alt": "Practice.",
+     "caption": "Practice.",
+     "say": "A robot sorting."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Examples help a machine learn.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Many examples",
+      "Label each one",
+      "Machine finds patterns"
+     ],
+     "say": "Remember. Many examples. Label each one. Machine finds patterns."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "example",
+       "meaning": "One thing that shows what a group is like."
+      },
+      {
+       "term": "label",
+       "meaning": "A name tag for a group."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A picture used to teach is an...",
+     "hint": "Show.",
+     "explanation": "Example.",
+     "options": [
+      {
+       "id": "a",
+       "text": "engine",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "example"
+      },
+      {
+       "id": "c",
+       "text": "elbow",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "For a cat picture the label is...",
+     "hint": "Name.",
+     "explanation": "Cat.",
+     "options": [
+      {
+       "id": "a",
+       "text": "blue",
+       "feedback": "Colour."
+      },
+      {
+       "id": "b",
+       "text": "run",
+       "feedback": "Action."
+      },
+      {
+       "id": "c",
+       "text": "cat"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A machine learns better with more examples.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "kind": "play",
+   "title": "Test the sorter",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "New things"
+    },
+    {
+     "type": "text",
+     "markdown": "**Test** with things it has not seen.",
+     "say": "Then count right guesses and **mistake**s."
+    },
+    {
+     "type": "explainer",
+     "title": "Guess time",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Guess",
+       "say": "The robot guesses 'apple'.",
+       "items": [
+        {
+         "id": "2rrq_1",
+         "emoji": "🤖",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qmm_1",
+         "emoji": "🍎",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Wrong",
+       "say": "It calls a red ball an apple.",
+       "items": [
+        {
+         "id": "2rrq_1",
+         "emoji": "🤖",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r04_1",
+         "emoji": "🔴",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Sort pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🍎",
+      "🍌",
+      "🐱",
+      "🐶",
+      "⚽",
+      "🤖"
+     ],
+     "say": "Match the sorting pictures."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "How do we test a sorter?",
+      "hint": "New.",
+      "explanation": "New things.",
+      "options": [
+       {
+        "id": "a",
+        "text": "use the same card again",
+        "feedback": "Too easy."
+       },
+       {
+        "id": "b",
+        "text": "shut it off",
+        "feedback": "No."
+       },
+       {
+        "id": "c",
+        "text": "use new things it has not seen"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Fix it"
+    },
+    {
+     "type": "text",
+     "markdown": "More varied examples help.",
+     "say": "Add red balls labelled 'ball'."
+    },
+    {
+     "type": "image",
+     "emoji": "🔍",
+     "alt": "Check again.",
+     "caption": "Check again.",
+     "say": "Magnifying glass."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Mistakes can teach us what to fix.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Test new things",
+      "Count mistakes",
+      "Add better examples"
+     ],
+     "say": "Remember. Test new things. Count mistakes. Add better examples."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "test",
+       "meaning": "Check with new things."
+      },
+      {
+       "term": "mistake",
+       "meaning": "A wrong answer."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A wrong answer is a...",
+     "hint": "Wrong.",
+     "explanation": "Mistake.",
+     "options": [
+      {
+       "id": "a",
+       "text": "magnet",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "menu",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "mistake"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "The sorter mixes up balls and apples. What helps?",
+     "hint": "Show more.",
+     "explanation": "More balls.",
+     "options": [
+      {
+       "id": "a",
+       "text": "fewer examples",
+       "feedback": "Worse."
+      },
+      {
+       "id": "b",
+       "text": "more ball examples"
+      },
+      {
+       "id": "c",
+       "text": "hide the balls",
+       "feedback": "Does not teach."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Testing helps find errors.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fair",
+   "kind": "use",
+   "title": "Fair examples",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Include all"
+    },
+    {
+     "type": "text",
+     "markdown": "Use a **variety** of examples.",
+     "say": "Big dogs, small dogs, brown and white."
+    },
+    {
+     "type": "explainer",
+     "title": "All sorts of dogs",
+     "backdrop": "meadow",
+     "scenes": [
+      {
+       "caption": "Some",
+       "say": "Only brown dogs taught.",
+       "items": [
+        {
+         "id": "2qs5_1",
+         "emoji": "🐕",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "brown"
+        }
+       ]
+      },
+      {
+       "caption": "All",
+       "say": "Add white and spotted dogs.",
+       "items": [
+        {
+         "id": "2qs5_1",
+         "emoji": "🐕",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qsp_1",
+         "emoji": "🐩",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qt2_1",
+         "emoji": "🐶",
+         "x": 80,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Why teach with many kinds of dog?",
+      "hint": "All.",
+      "explanation": "All dogs.",
+      "options": [
+       {
+        "id": "a",
+        "text": "to be louder",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "so it knows all dogs"
+       },
+       {
+        "id": "c",
+        "text": "to use more paper",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Be fair"
+    },
+    {
+     "type": "text",
+     "markdown": "A **fair** sorter does not leave anyone out.",
+     "say": "People check that it works for everyone."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-teaching-a-machine-to-sort-2-2c11baac.jpg",
+     "alt": "People working on computers",
+     "caption": "People working on a computer.",
+     "credit": "Photo by Annie Spratt on Unsplash",
+     "say": "People check the computer together."
+    },
+    {
+     "type": "image",
+     "emoji": "⚖️",
+     "alt": "Fair.",
+     "caption": "Fair.",
+     "say": "A balance."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A fair tool works for many kinds of people.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Use variety",
+      "Check for fairness",
+      "People look too"
+     ],
+     "say": "Remember. Use variety. Check for fairness. People look too."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "fair",
+       "meaning": "Treating all kinds equally."
+      },
+      {
+       "term": "variety",
+       "meaning": "Many different kinds."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Many different kinds is called...",
+     "hint": "Kinds.",
+     "explanation": "Variety.",
+     "options": [
+      {
+       "id": "a",
+       "text": "village",
+       "feedback": "Place."
+      },
+      {
+       "id": "b",
+       "text": "variety"
+      },
+      {
+       "id": "c",
+       "text": "valley",
+       "feedback": "Land."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Who should check a sorter?",
+     "hint": "Humans.",
+     "explanation": "People.",
+     "options": [
+      {
+       "id": "a",
+       "text": "only the computer",
+       "feedback": "Check too."
+      },
+      {
+       "id": "b",
+       "text": "people"
+      },
+      {
+       "id": "c",
+       "text": "nobody",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A sorter taught only one kind may be unfair.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "Putting things into groups is...",
+    "hint": "Groups.",
+    "explanation": "Sorting.",
+    "options": [
+     {
+      "id": "a",
+      "text": "singing",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "sleeping",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "sorting"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "sort",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "The word written on a group of cards is its...",
+    "hint": "Name.",
+    "explanation": "Label.",
+    "options": [
+     {
+      "id": "a",
+      "text": "lamp",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "leaf",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "label"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "e.fact",
+    "sub_lesson": "examples",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "Checking with new things is called a...",
+    "hint": "Check.",
+    "explanation": "Test.",
+    "options": [
+     {
+      "id": "a",
+      "text": "tent",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "toast",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "test"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "t.fact",
+    "sub_lesson": "test",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "Many different kinds is...",
+    "hint": "Kinds.",
+    "explanation": "Variety.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a ladder",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "variety"
+     },
+     {
+      "id": "c",
+      "text": "silence",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "f.fact",
+    "sub_lesson": "fair",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "Which group fits a car and a bus?",
+    "hint": "Ride.",
+    "explanation": "Vehicles.",
+    "options": [
+     {
+      "id": "a",
+      "text": "fruit",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "clothes",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "vehicles"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "s.fact2",
+    "sub_lesson": "sort",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why pick a feature before sorting?",
+    "hint": "Plan.",
+    "explanation": "What to look for.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to make it slower",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to make noise",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "so we know what to look for"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.feat",
+    "sub_lesson": "sort",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Why show many examples, not one?",
+    "hint": "Kinds.",
+    "explanation": "More kinds.",
+    "options": [
+     {
+      "id": "a",
+      "text": "machines like noise",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "one example does not show all kinds"
+     },
+     {
+      "id": "c",
+      "text": "one is too big",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.many",
+    "sub_lesson": "examples",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "A label says 'dog' on a cat picture. What happens?",
+    "hint": "Wrong label.",
+    "explanation": "Learns wrongly.",
+    "options": [
+     {
+      "id": "a",
+      "text": "it becomes a dog",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "the machine learns wrongly"
+     },
+     {
+      "id": "c",
+      "text": "nothing changes ever",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.wrong",
+    "sub_lesson": "examples",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "Why test with new pictures?",
+    "hint": "Real.",
+    "explanation": "Learned.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to use paper",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to see if it really learned"
+     },
+     {
+      "id": "c",
+      "text": "to show off",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.new",
+    "sub_lesson": "test",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "A sorter saw only brown dogs. A white dog may be...",
+    "hint": "Not seen.",
+    "explanation": "Missed.",
+    "options": [
+     {
+      "id": "a",
+      "text": "always right",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "missed"
+     },
+     {
+      "id": "c",
+      "text": "sorted first",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.bias",
+    "sub_lesson": "fair",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multiple_choice",
+    "prompt": "Why should people check a machine?",
+    "hint": "Errors.",
+    "explanation": "Mistakes.",
+    "options": [
+     {
+      "id": "a",
+      "text": "machines are alive",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "machines can make mistakes"
+     },
+     {
+      "id": "c",
+      "text": "machines are always right",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.check",
+    "sub_lesson": "fair",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which are features? Pick two.",
+    "hint": "Look.",
+    "explanation": "Size, colour.",
+    "options": [
+     {
+      "id": "a",
+      "text": "colour"
+     },
+     {
+      "id": "b",
+      "text": "quickly"
+     },
+     {
+      "id": "c",
+      "text": "Friday"
+     },
+     {
+      "id": "d",
+      "text": "size"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "sort",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which help teach cats? Pick two.",
+    "hint": "Teach.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the label cat"
+     },
+     {
+      "id": "b",
+      "text": "a blank page"
+     },
+     {
+      "id": "c",
+      "text": "a wrong label"
+     },
+     {
+      "id": "d",
+      "text": "cat photos"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "e.pick",
+    "sub_lesson": "examples",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which help after a mistake? Pick two.",
+    "hint": "Fix.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "test again"
+     },
+     {
+      "id": "b",
+      "text": "ignore it"
+     },
+     {
+      "id": "c",
+      "text": "switch labels randomly"
+     },
+     {
+      "id": "d",
+      "text": "add examples"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "t.pick",
+    "sub_lesson": "test",
+    "depth": "reason"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "A thing can have more than one feature.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "sort",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "Labels tell the machine the right group.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "examples",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "A variety of examples helps fairness.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "fair",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Type the word for putting into groups.",
+    "hint": "s...",
+    "explanation": "sort.",
+    "answer": {
+     "accepted": [
+      "sort",
+      "sorting"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "sort",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "short_text",
+    "prompt": "Type the name tag word: l...",
+    "hint": "l...",
+    "explanation": "label.",
+    "answer": {
+     "accepted": [
+      "label"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "examples",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "short_text",
+    "prompt": "Type the word for checking with new things.",
+    "hint": "t...",
+    "explanation": "test.",
+    "answer": {
+     "accepted": [
+      "test",
+      "testing"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "test",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Finish the teaching fact.",
+    "hint": "Teach.",
+    "explanation": "example, label.",
+    "points": 2,
+    "text": "We give each {b1} a {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "biscuit"
+       },
+       {
+        "id": "b",
+        "text": "cloud"
+       },
+       {
+        "id": "c",
+        "text": "example"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "hat"
+       },
+       {
+        "id": "b",
+        "text": "song"
+       },
+       {
+        "id": "c",
+        "text": "label"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "examples",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "fill_blank",
+    "prompt": "Finish the testing fact.",
+    "hint": "Check.",
+    "explanation": "test, new.",
+    "points": 2,
+    "text": "We {b1} with {b2} pictures.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "sleep"
+       },
+       {
+        "id": "b",
+        "text": "test"
+       },
+       {
+        "id": "c",
+        "text": "paint"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "old"
+       },
+       {
+        "id": "b",
+        "text": "new"
+       },
+       {
+        "id": "c",
+        "text": "blank"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "test",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Match item to group.",
+    "hint": "Group.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "apple"
+     },
+     {
+      "id": "l2",
+      "text": "sock"
+     },
+     {
+      "id": "l3",
+      "text": "bus"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "clothes"
+     },
+     {
+      "id": "r1",
+      "text": "fruit"
+     },
+     {
+      "id": "r3",
+      "text": "vehicle"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "sort",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "match",
+    "prompt": "Match word to meaning.",
+    "hint": "Words.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "variety"
+     },
+     {
+      "id": "l2",
+      "text": "fair"
+     },
+     {
+      "id": "l3",
+      "text": "test"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "check"
+     },
+     {
+      "id": "r1",
+      "text": "many kinds"
+     },
+     {
+      "id": "r2",
+      "text": "treats all equally"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "fair",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order teaching a sorter.",
+    "hint": "Teach first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "test it"
+     },
+     {
+      "id": "i1",
+      "text": "show examples"
+     },
+     {
+      "id": "i3",
+      "text": "fix mistakes"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "examples",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "order",
+    "prompt": "Order by how much it learned from.",
+    "hint": "Fewest first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "100 pictures"
+     },
+     {
+      "id": "i1",
+      "text": "1 picture"
+     },
+     {
+      "id": "i2",
+      "text": "10 pictures"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "test",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap the fruit.",
+    "hint": "Food.",
+    "explanation": "apple.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🍎",
+       "label": "apple",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🚗",
+       "label": "car",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "sort",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "hotspot",
+    "prompt": "Tap the more varied group.",
+    "hint": "Variety.",
+    "explanation": "many.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🐕",
+       "label": "only one dog",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🐩",
+       "label": "many dog kinds",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "fair",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "The robot got 8 of 10 right. Slide mistakes.",
+    "hint": "10−8.",
+    "explanation": "2.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 2,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "test",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "slider",
+    "prompt": "5 cat cards and 5 dog cards. Slide total.",
+    "hint": "5+5.",
+    "explanation": "10.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 15
+    },
+    "answer": {
+     "value": 10,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "examples",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Colour, size and shape are...",
+    "hint": "Notice.",
+    "explanation": "Features.",
+    "options": [
+     {
+      "id": "a",
+      "text": "friends",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "features"
+     },
+     {
+      "id": "c",
+      "text": "furniture",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "sort",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "A sample card that teaches the machine is an...",
+    "hint": "Show.",
+    "explanation": "Example.",
+    "options": [
+     {
+      "id": "a",
+      "text": "empty box",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "echo",
+      "feedback": "Sound."
+     },
+     {
+      "id": "c",
+      "text": "example picture"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "e.fact",
+    "sub_lesson": "examples",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "When the sorter guesses wrongly, it made a...",
+    "hint": "Wrong.",
+    "explanation": "Mistake.",
+    "options": [
+     {
+      "id": "a",
+      "text": "meal",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "map",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "mistake"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "t.fact",
+    "sub_lesson": "test",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "Treating all kinds equally is being...",
+    "hint": "Equal.",
+    "explanation": "Fair.",
+    "options": [
+     {
+      "id": "a",
+      "text": "funny",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "fair"
+     },
+     {
+      "id": "c",
+      "text": "fast",
+      "feedback": "Speed."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "f.fact",
+    "sub_lesson": "fair",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "Which belongs with socks and hats?",
+    "hint": "Wear.",
+    "explanation": "Coat.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a spoon",
+      "feedback": "Kitchen."
+     },
+     {
+      "id": "b",
+      "text": "a pencil",
+      "feedback": "School."
+     },
+     {
+      "id": "c",
+      "text": "a coat"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "s.fact2",
+    "sub_lesson": "sort",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Apples and balls are both round. To tell them apart, use...",
+    "hint": "Other feature.",
+    "explanation": "Stem.",
+    "options": [
+     {
+      "id": "a",
+      "text": "only roundness",
+      "feedback": "Both round."
+     },
+     {
+      "id": "b",
+      "text": "the day",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "colour or stem"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.feat",
+    "sub_lesson": "sort",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Why label each picture?",
+    "hint": "Answer.",
+    "explanation": "Group.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to make it colourful",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to hide it",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "so the machine knows the right group"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.many",
+    "sub_lesson": "examples",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "Why hide the label when testing?",
+    "hint": "Guess.",
+    "explanation": "Guess.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to save ink",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "it is pretty",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "so the machine has to guess"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.wrong",
+    "sub_lesson": "examples",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "A sorter is right 2 times out of 10. It is...",
+    "hint": "Few right.",
+    "explanation": "Not ready.",
+    "options": [
+     {
+      "id": "a",
+      "text": "finished",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "not ready yet"
+     },
+     {
+      "id": "c",
+      "text": "perfect",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.new",
+    "sub_lesson": "test",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "How can we make a sorter fairer?",
+    "hint": "Variety.",
+    "explanation": "More kinds.",
+    "options": [
+     {
+      "id": "a",
+      "text": "remove examples",
+      "feedback": "Worse."
+     },
+     {
+      "id": "b",
+      "text": "never test",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "add more kinds of examples"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.bias",
+    "sub_lesson": "fair",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multiple_choice",
+    "prompt": "A photo app misses a child's face. What next?",
+    "hint": "Improve.",
+    "explanation": "Add examples.",
+    "options": [
+     {
+      "id": "a",
+      "text": "do nothing",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "blame the child",
+      "feedback": "Unfair."
+     },
+     {
+      "id": "c",
+      "text": "test more and add examples"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.check",
+    "sub_lesson": "fair",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which sort by shape? Pick two.",
+    "hint": "Shape.",
+    "explanation": "Round, square.",
+    "options": [
+     {
+      "id": "a",
+      "text": "tasty group"
+     },
+     {
+      "id": "b",
+      "text": "loud group"
+     },
+     {
+      "id": "c",
+      "text": "square group"
+     },
+     {
+      "id": "d",
+      "text": "round group"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "sort",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which are good examples for fruit? Pick two.",
+    "hint": "Fruit.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "mango picture"
+     },
+     {
+      "id": "b",
+      "text": "a shoe"
+     },
+     {
+      "id": "c",
+      "text": "a chair"
+     },
+     {
+      "id": "d",
+      "text": "apple picture"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "e.pick",
+    "sub_lesson": "examples",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which are good tests? Pick two.",
+    "hint": "New.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "new banana photo"
+     },
+     {
+      "id": "b",
+      "text": "the same card"
+     },
+     {
+      "id": "c",
+      "text": "no pictures"
+     },
+     {
+      "id": "d",
+      "text": "new apple photo"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "t.pick",
+    "sub_lesson": "test",
+    "depth": "reason",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "You can only sort by colour.",
+    "hint": "Shape and size too.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "sort",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "Machines learn best with no examples.",
+    "hint": "Need examples.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "examples",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "Computers can never be unfair.",
+    "hint": "They copy gaps.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "fair",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Type a feature word meaning 'how big'.",
+    "hint": "s...",
+    "explanation": "size.",
+    "answer": {
+     "accepted": [
+      "size"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "sort",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "short_text",
+    "prompt": "Type the word for a helper machine that sorts.",
+    "hint": "r...",
+    "explanation": "robot.",
+    "answer": {
+     "accepted": [
+      "robot",
+      "computer"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "examples",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "short_text",
+    "prompt": "Type the word for a wrong guess.",
+    "hint": "m...",
+    "explanation": "mistake.",
+    "answer": {
+     "accepted": [
+      "mistake",
+      "error"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "test",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Finish the learning fact.",
+    "hint": "Learn.",
+    "explanation": "examples, patterns.",
+    "points": 2,
+    "text": "A machine learns from many {b1} and finds {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "naps"
+       },
+       {
+        "id": "b",
+        "text": "examples"
+       },
+       {
+        "id": "c",
+        "text": "snacks"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "shoes"
+       },
+       {
+        "id": "b",
+        "text": "patterns"
+       },
+       {
+        "id": "c",
+        "text": "rain"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "examples",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "fill_blank",
+    "prompt": "Finish the fixing fact.",
+    "hint": "Improve.",
+    "explanation": "mistake, fix.",
+    "points": 2,
+    "text": "A {b1} shows what we should {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "sandwich"
+       },
+       {
+        "id": "b",
+        "text": "kite"
+       },
+       {
+        "id": "c",
+        "text": "mistake"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "eat"
+       },
+       {
+        "id": "b",
+        "text": "fix"
+       },
+       {
+        "id": "c",
+        "text": "throw"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "test",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match the feature.",
+    "hint": "Look.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "banana"
+     },
+     {
+      "id": "l2",
+      "text": "ball"
+     },
+     {
+      "id": "l3",
+      "text": "elephant"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "round"
+     },
+     {
+      "id": "r1",
+      "text": "yellow"
+     },
+     {
+      "id": "r3",
+      "text": "big"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "sort",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "match",
+    "prompt": "Match problem to fix.",
+    "hint": "Fix.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "only brown dogs"
+     },
+     {
+      "id": "l2",
+      "text": "wrong label"
+     },
+     {
+      "id": "l3",
+      "text": "not tested"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "correct it"
+     },
+     {
+      "id": "r3",
+      "text": "try new photos"
+     },
+     {
+      "id": "r1",
+      "text": "add white dogs"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "fair",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order the steps.",
+    "hint": "Groups first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "let it guess"
+     },
+     {
+      "id": "i1",
+      "text": "choose groups"
+     },
+     {
+      "id": "i2",
+      "text": "label pictures"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "examples",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "order",
+    "prompt": "Order after a mistake.",
+    "hint": "Notice first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "add examples"
+     },
+     {
+      "id": "i1",
+      "text": "notice the mistake"
+     },
+     {
+      "id": "i3",
+      "text": "test again"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "test",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap the animal.",
+    "hint": "Living.",
+    "explanation": "cat.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🐱",
+       "label": "cat",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🧦",
+       "label": "sock",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "sort",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "hotspot",
+    "prompt": "Tap who should check.",
+    "hint": "Human.",
+    "explanation": "person.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🧑",
+       "label": "a person",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "📦",
+       "label": "a box",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "fair",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "It got 3 wrong out of 10. Slide right guesses.",
+    "hint": "10−3.",
+    "explanation": "7.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 7,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "test",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "slider",
+    "prompt": "Add 4 more cards to 10. Slide total.",
+    "hint": "10+4.",
+    "explanation": "14.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 20
+    },
+    "answer": {
+     "value": 14,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "examples",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

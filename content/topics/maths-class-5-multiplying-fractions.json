@@ -1,0 +1,2749 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "maths-class-5-multiplying-fractions",
+  "subject": "maths",
+  "title": "Multiplying Fractions",
+  "summary": "Multiply fractions by whole numbers, convert to mixed numbers and find fractions of amounts.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Fractions",
+  "learning_objectives": [
+   "Multiply a fraction by a whole number",
+   "Convert improper fractions",
+   "Find fractions of amounts",
+   "Simplify answers"
+  ],
+  "tags": [
+   "topic",
+   "topic-9"
+  ],
+  "curriculum": {
+   "course": "maths-class-5-topics",
+   "semester": 1,
+   "topic": 9
+  },
+  "standards": [
+   {
+    "framework": "nc_england",
+    "code": "5F5",
+    "text": "Multiply proper fractions and mixed numbers by whole numbers, supported by materials and diagrams"
+   }
+  ],
+  "success_criteria": [
+   "I can multiply the numerator",
+   "I can write mixed numbers",
+   "I can find a fraction of an amount",
+   "I can simplify"
+  ],
+  "real_life": "Cooks scale recipes and walkers add up distances.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "1/2 + 1/2 is...",
+    "hint": "Whole.",
+    "explanation": "1.",
+    "options": [
+     {
+      "id": "a",
+      "text": "1/4",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "1"
+     },
+     {
+      "id": "c",
+      "text": "2/4",
+      "feedback": "Same size parts."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "Which equals 1/2?",
+    "hint": "Half.",
+    "explanation": "3/6.",
+    "options": [
+     {
+      "id": "a",
+      "text": "3/4",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "3/6"
+     },
+     {
+      "id": "c",
+      "text": "2/6",
+      "feedback": "One third."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "5/5 is one whole.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "groups",
+   "kind": "learn",
+   "title": "Repeated addition",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Groups of fractions"
+    },
+    {
+     "type": "text",
+     "markdown": "Three lots of 1/4 is 3/4.",
+     "say": "You add the same fraction again and again."
+    },
+    {
+     "type": "explainer",
+     "title": "Adding quarters",
+     "backdrop": "kitchen",
+     "scenes": [
+      {
+       "caption": "One",
+       "say": "One quarter.",
+       "items": [
+        {
+         "id": "2qmt_1",
+         "emoji": "🍕",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1/4"
+        }
+       ]
+      },
+      {
+       "caption": "Two",
+       "say": "Two quarters.",
+       "items": [
+        {
+         "id": "2qmt_1",
+         "emoji": "🍕",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qmt_2",
+         "emoji": "🍕",
+         "x": 60,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2/4"
+        }
+       ]
+      },
+      {
+       "caption": "Three",
+       "say": "Three quarters altogether.",
+       "items": [
+        {
+         "id": "2qmt_1",
+         "emoji": "🍕",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qmt_2",
+         "emoji": "🍕",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qmt_3",
+         "emoji": "🍕",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3/4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What is 3 × 1/4?",
+      "hint": "Three lots.",
+      "explanation": "3/4.",
+      "options": [
+       {
+        "id": "a",
+        "text": "3/12",
+        "feedback": "Do not multiply the bottom."
+       },
+       {
+        "id": "b",
+        "text": "3/4"
+       },
+       {
+        "id": "c",
+        "text": "4/3",
+        "feedback": "Swapped."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Top times number"
+    },
+    {
+     "type": "text",
+     "markdown": "Multiply the **numerator**. Keep the **denominator**.",
+     "say": "2 × 2/5 means two lots of two fifths, so 4/5."
+    },
+    {
+     "type": "image",
+     "emoji": "🔼",
+     "alt": "Numerator times.",
+     "caption": "Numerator times.",
+     "say": "Only the top grows."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "The denominator stays the same.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Zara's kheer",
+     "asset": "clip-maths-class-5-multiplying-fractions-30bf5713.mp4",
+     "poster": "clip-maths-class-5-multiplying-fractions-30bf5713.webp",
+     "seconds": 33,
+     "transcript": "Zara reads the recipe. It needs two thirds of a cup. Three families are coming. She multiplies by three. Six thirds of a cup. That is two full cups. Everyone enjoys the kheer.",
+     "caption": "Zara triples a family recipe."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Repeated adding",
+      "Multiply the top",
+      "Keep the bottom"
+     ],
+     "say": "Remember. Repeated adding. Multiply the top. Keep the bottom."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "numerator",
+       "meaning": "The top number of a fraction."
+      },
+      {
+       "term": "denominator",
+       "meaning": "The bottom number of a fraction."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "2 × 1/5 equals...",
+     "hint": "Top.",
+     "explanation": "2/5.",
+     "options": [
+      {
+       "id": "a",
+       "text": "1/10",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "2/5"
+      },
+      {
+       "id": "c",
+       "text": "2/10",
+       "feedback": "Bottom stays."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which number do we multiply?",
+     "hint": "Top.",
+     "explanation": "Numerator.",
+     "options": [
+      {
+       "id": "a",
+       "text": "the denominator",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "the numerator"
+      },
+      {
+       "id": "c",
+       "text": "both",
+       "feedback": "That keeps the value."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "4 × 1/4 makes one whole.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixed",
+   "kind": "try",
+   "title": "More than a whole",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Past one whole"
+    },
+    {
+     "type": "text",
+     "markdown": "5 × 1/3 = 5/3, an **improper fraction**.",
+     "say": "That is one whole and two thirds, a **mixed number**."
+    },
+    {
+     "type": "explainer",
+     "title": "Cups of thirds",
+     "backdrop": "kitchen",
+     "scenes": [
+      {
+       "caption": "Three thirds",
+       "say": "Three thirds make one whole.",
+       "items": [
+        {
+         "id": "2rtn_1",
+         "emoji": "🥛",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3/3"
+        }
+       ]
+      },
+      {
+       "caption": "Two more",
+       "say": "Two thirds are left over.",
+       "items": [
+        {
+         "id": "2rtn_1",
+         "emoji": "🥛",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1"
+        },
+        {
+         "id": "2rtn_2",
+         "emoji": "🥛",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2/3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "activity",
+     "title": "Pour thirds",
+     "materials": [
+      "Measuring cup",
+      "Water"
+     ],
+     "instructions": [
+      "Pour one third five times.",
+      "Count the whole cups.",
+      "See the part left over."
+     ],
+     "say": "Try it with a grown-up and a jug."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "5 × 1/3 as a mixed number is...",
+      "hint": "3/3 + 2/3.",
+      "explanation": "1 2/3.",
+      "options": [
+       {
+        "id": "a",
+        "text": "2 1/3",
+        "feedback": "Too big."
+       },
+       {
+        "id": "b",
+        "text": "1 2/3"
+       },
+       {
+        "id": "c",
+        "text": "1 1/3",
+        "feedback": "Count again."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Convert"
+    },
+    {
+     "type": "text",
+     "markdown": "7/4 is 1 3/4.",
+     "say": "Ask how many whole groups of four fit into seven."
+    },
+    {
+     "type": "image",
+     "emoji": "🧀",
+     "alt": "One whole and three quarters.",
+     "caption": "One whole and three quarters.",
+     "say": "Seven quarters."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "7/4 equals 1 3/4.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Top can be bigger",
+      "Find the wholes",
+      "Write the remainder"
+     ],
+     "say": "Remember. Top can be bigger. Find the wholes. Write the remainder."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "improper fraction",
+       "meaning": "A fraction with a top larger than the bottom."
+      },
+      {
+       "term": "mixed number",
+       "meaning": "A whole number with a fraction."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "9/4 as a mixed number is...",
+     "hint": "4+4+1.",
+     "explanation": "2 1/4.",
+     "options": [
+      {
+       "id": "a",
+       "text": "1 5/4",
+       "feedback": "Not finished."
+      },
+      {
+       "id": "b",
+       "text": "2 1/4"
+      },
+      {
+       "id": "c",
+       "text": "4 1/2",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A top bigger than the bottom is...",
+     "hint": "Big top.",
+     "explanation": "Improper.",
+     "options": [
+      {
+       "id": "a",
+       "text": "proper",
+       "feedback": "Smaller top."
+      },
+      {
+       "id": "b",
+       "text": "improper"
+      },
+      {
+       "id": "c",
+       "text": "unit",
+       "feedback": "Top is 1."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "3/3 equals one whole.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "kind": "play",
+   "title": "Fraction of an amount",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Of means share"
+    },
+    {
+     "type": "text",
+     "markdown": "1/4 **of** 20 is 5.",
+     "say": "Share 20 into 4 equal parts and take one."
+    },
+    {
+     "type": "explainer",
+     "title": "Twenty dates",
+     "backdrop": "kitchen",
+     "scenes": [
+      {
+       "caption": "All",
+       "say": "Twenty dates.",
+       "items": [
+        {
+         "id": "2qlw_1",
+         "emoji": "🌴",
+         "x": 50,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "20"
+        }
+       ]
+      },
+      {
+       "caption": "Share",
+       "say": "Four equal groups.",
+       "items": [
+        {
+         "id": "2rtv_1",
+         "emoji": "🥣",
+         "x": 25,
+         "y": 65,
+         "size": 3,
+         "anim": "none",
+         "label": "5"
+        },
+        {
+         "id": "2rtv_2",
+         "emoji": "🥣",
+         "x": 75,
+         "y": 65,
+         "size": 3,
+         "anim": "none",
+         "label": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-5-multiplying-fractions-1-4dc4e083.jpg",
+     "alt": "A bowl of dates",
+     "caption": "Dates ready to share.",
+     "credit": "Photo by VD Photography on Unsplash",
+     "say": "Dates can be shared into equal groups."
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Fraction pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🍕",
+      "🍰",
+      "🥛",
+      "🧀",
+      "🌴",
+      "🍫"
+     ],
+     "say": "Match the fraction questions."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What is 3/4 of 20?",
+      "hint": "5×3.",
+      "explanation": "15.",
+      "options": [
+       {
+        "id": "a",
+        "text": "12",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "15"
+       },
+       {
+        "id": "c",
+        "text": "5",
+        "feedback": "That is one quarter."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Tidy up"
+    },
+    {
+     "type": "text",
+     "markdown": "**Simplify** 4/6 to 2/3.",
+     "say": "Divide top and bottom by the same number."
+    },
+    {
+     "type": "image",
+     "emoji": "✂️",
+     "alt": "Simplest form.",
+     "caption": "Simplest form.",
+     "say": "Same amount, smaller numbers."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "4/6 and 2/3 are equal.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Of means times",
+      "Divide then multiply",
+      "Simplify last"
+     ],
+     "say": "Remember. Of means times. Divide then multiply. Simplify last."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "of",
+       "meaning": "Means multiply when used with fractions."
+      },
+      {
+       "term": "simplify",
+       "meaning": "Write a fraction with smaller equal numbers."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "1/5 of 30 is...",
+     "hint": "30÷5.",
+     "explanation": "6.",
+     "options": [
+      {
+       "id": "a",
+       "text": "25",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "6"
+      },
+      {
+       "id": "c",
+       "text": "5",
+       "feedback": "Divide 30 by 5."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "2/3 of 12 is...",
+     "hint": "4×2.",
+     "explanation": "8.",
+     "options": [
+      {
+       "id": "a",
+       "text": "9",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "8"
+      },
+      {
+       "id": "c",
+       "text": "4",
+       "feedback": "One third only."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "To find 1/2 of a number, divide by 2.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "kind": "use",
+   "title": "Recipes and journeys",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Bigger recipe"
+    },
+    {
+     "type": "text",
+     "markdown": "A **recipe** needs 2/3 cup of milk. Make it 3 times.",
+     "say": "The **total** is 6/3, which is 2 cups."
+    },
+    {
+     "type": "explainer",
+     "title": "Triple the kheer",
+     "backdrop": "kitchen",
+     "scenes": [
+      {
+       "caption": "Once",
+       "say": "Two thirds of a cup.",
+       "items": [
+        {
+         "id": "2rtv_1",
+         "emoji": "🥣",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2/3"
+        }
+       ]
+      },
+      {
+       "caption": "Three times",
+       "say": "Two whole cups.",
+       "items": [
+        {
+         "id": "2rtv_1",
+         "emoji": "🥣",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rtv_2",
+         "emoji": "🥣",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rtv_3",
+         "emoji": "🥣",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "3 × 2/3 equals...",
+      "hint": "6/3.",
+      "explanation": "2.",
+      "options": [
+       {
+        "id": "a",
+        "text": "1",
+        "feedback": "Too small."
+       },
+       {
+        "id": "b",
+        "text": "2"
+       },
+       {
+        "id": "c",
+        "text": "3",
+        "feedback": "Too big."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Trip"
+    },
+    {
+     "type": "text",
+     "markdown": "Ali walks 3/4 km each day for 4 days.",
+     "say": "4 × 3/4 = 12/4, which is 3 km."
+    },
+    {
+     "type": "image",
+     "emoji": "🚶",
+     "alt": "Three kilometres.",
+     "caption": "Three kilometres.",
+     "say": "Daily walk."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "4 × 3/4 equals 3.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Scale recipes",
+      "Add up journeys",
+      "Check it makes sense"
+     ],
+     "say": "Remember. Scale recipes. Add up journeys. Check it makes sense."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "recipe",
+       "meaning": "A list of steps and amounts for food."
+      },
+      {
+       "term": "total",
+       "meaning": "The whole amount altogether."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "2 × 3/8 equals...",
+     "hint": "2×3.",
+     "explanation": "6/8.",
+     "options": [
+      {
+       "id": "a",
+       "text": "5/8",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "6/8"
+      },
+      {
+       "id": "c",
+       "text": "6/16",
+       "feedback": "Bottom stays."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "6/8 simplified is...",
+     "hint": "÷2.",
+     "explanation": "3/4.",
+     "options": [
+      {
+       "id": "a",
+       "text": "2/3",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "3/4"
+      },
+      {
+       "id": "c",
+       "text": "1/2",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "3 × 1/2 is 1 1/2.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "Which is 2 lots of 1/7?",
+    "hint": "Top.",
+    "explanation": "2/7.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2/14",
+      "feedback": "Bottom stays."
+     },
+     {
+      "id": "b",
+      "text": "2/7"
+     },
+     {
+      "id": "c",
+      "text": "1/14",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "g.fact",
+    "sub_lesson": "groups",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "The top number of a fraction is the...",
+    "hint": "Top.",
+    "explanation": "Numerator.",
+    "options": [
+     {
+      "id": "a",
+      "text": "denominator",
+      "feedback": "Bottom."
+     },
+     {
+      "id": "b",
+      "text": "total",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "numerator"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "g.fact2",
+    "sub_lesson": "groups",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "Which is an improper fraction?",
+    "hint": "Big top.",
+    "explanation": "8/5.",
+    "options": [
+     {
+      "id": "a",
+      "text": "3/5",
+      "feedback": "Proper."
+     },
+     {
+      "id": "b",
+      "text": "1/5",
+      "feedback": "Proper."
+     },
+     {
+      "id": "c",
+      "text": "8/5"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "m.fact",
+    "sub_lesson": "mixed",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "In '1/3 of 9', the word 'of' means...",
+    "hint": "Times.",
+    "explanation": "Multiply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "subtract",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "add",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "multiply"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "scale",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "A list of amounts and steps for food is a...",
+    "hint": "Cook.",
+    "explanation": "Recipe.",
+    "options": [
+     {
+      "id": "a",
+      "text": "route",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "recipe"
+     },
+     {
+      "id": "c",
+      "text": "record",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "u.fact",
+    "sub_lesson": "use",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why does the denominator stay the same?",
+    "hint": "Size.",
+    "explanation": "Same size parts.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the number gets smaller",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "it is always 10",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "the size of each part does not change"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.bottom",
+    "sub_lesson": "groups",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Why does 6 × 1/6 equal 1?",
+    "hint": "All parts.",
+    "explanation": "Fill the whole.",
+    "options": [
+     {
+      "id": "a",
+      "text": "six is large",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "sixths are wholes",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "six sixths fill one whole"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.whole",
+    "sub_lesson": "groups",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "Why is 11/4 more than 2?",
+    "hint": "8/4.",
+    "explanation": "2 3/4.",
+    "options": [
+     {
+      "id": "a",
+      "text": "quarters are wholes",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "8 quarters are two wholes and 3 remain"
+     },
+     {
+      "id": "c",
+      "text": "11 is bigger than 4 only",
+      "feedback": "Explain."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.conv",
+    "sub_lesson": "mixed",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "How do you find 2/5 of 25?",
+    "hint": "Bottom first.",
+    "explanation": "5 then 2.",
+    "options": [
+     {
+      "id": "a",
+      "text": "divide by 2 then times 5",
+      "feedback": "Swapped."
+     },
+     {
+      "id": "b",
+      "text": "divide by 5 then times 2"
+     },
+     {
+      "id": "c",
+      "text": "add 2 and 5",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.of",
+    "sub_lesson": "scale",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "Why is 9/12 the same as 3/4?",
+    "hint": "÷3.",
+    "explanation": "3/4.",
+    "options": [
+     {
+      "id": "a",
+      "text": "12 is even",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "both parts divided by 3"
+     },
+     {
+      "id": "c",
+      "text": "both are odd",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.simp",
+    "sub_lesson": "scale",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multiple_choice",
+    "prompt": "Why check that 4 × 3/4 = 3 makes sense?",
+    "hint": "Size.",
+    "explanation": "Under 4.",
+    "options": [
+     {
+      "id": "a",
+      "text": "3 is odd",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "3 is less than 4, as each day is under 1 km"
+     },
+     {
+      "id": "c",
+      "text": "4 is even",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.check",
+    "sub_lesson": "use",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which equal 3/5? Pick two.",
+    "hint": "Three lots.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "1/5 + 1/5 + 1/5"
+     },
+     {
+      "id": "b",
+      "text": "3 × 3/5"
+     },
+     {
+      "id": "c",
+      "text": "1/15 × 3"
+     },
+     {
+      "id": "d",
+      "text": "3 × 1/5"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "g.pick",
+    "sub_lesson": "groups",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which equal 2? Pick two.",
+    "hint": "Two wholes.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4 × 1/2"
+     },
+     {
+      "id": "b",
+      "text": "3/2"
+     },
+     {
+      "id": "c",
+      "text": "5/2"
+     },
+     {
+      "id": "d",
+      "text": "8/4"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "m.pick",
+    "sub_lesson": "mixed",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which equal 6? Pick two.",
+    "hint": "Work each.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2/3 of 9"
+     },
+     {
+      "id": "b",
+      "text": "1/4 of 16"
+     },
+     {
+      "id": "c",
+      "text": "3/4 of 12"
+     },
+     {
+      "id": "d",
+      "text": "1/2 of 12"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "scale",
+    "depth": "reason"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "2 × 3/7 equals 6/7.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "groups",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "13/5 equals 2 3/5.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "mixed",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "5 × 2/5 equals 2.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Type 1/6 of 24.",
+    "hint": "24÷6.",
+    "explanation": "4.",
+    "answer": {
+     "accepted": [
+      "4"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "scale",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "short_text",
+    "prompt": "Type the mixed number for 9/2 (like 1 1/2).",
+    "hint": "4 wholes.",
+    "explanation": "4 1/2.",
+    "answer": {
+     "accepted": [
+      "4 1/2"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "mixed",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "short_text",
+    "prompt": "Type 6/10 in simplest form.",
+    "hint": "÷2.",
+    "explanation": "3/5.",
+    "answer": {
+     "accepted": [
+      "3/5"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "scale",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Finish the calculation.",
+    "hint": "Top only.",
+    "explanation": "6/7.",
+    "points": 2,
+    "text": "3 × 2/7 = {b1}/{b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "2"
+       },
+       {
+        "id": "b",
+        "text": "6"
+       },
+       {
+        "id": "c",
+        "text": "5"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "21"
+       },
+       {
+        "id": "b",
+        "text": "14"
+       },
+       {
+        "id": "c",
+        "text": "7"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "groups",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "fill_blank",
+    "prompt": "Change to a mixed number.",
+    "hint": "6/2.",
+    "explanation": "3 1/2.",
+    "points": 2,
+    "text": "7/2 = {b1} and {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "2"
+       },
+       {
+        "id": "b",
+        "text": "7"
+       },
+       {
+        "id": "c",
+        "text": "3"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "1/7"
+       },
+       {
+        "id": "b",
+        "text": "1/2"
+       },
+       {
+        "id": "c",
+        "text": "2/7"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "mixed",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Match the sum to the answer.",
+    "hint": "Top.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "2 × 1/9"
+     },
+     {
+      "id": "l2",
+      "text": "5 × 1/8"
+     },
+     {
+      "id": "l3",
+      "text": "3 × 1/10"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "3/10"
+     },
+     {
+      "id": "r1",
+      "text": "2/9"
+     },
+     {
+      "id": "r2",
+      "text": "5/8"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "groups",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "match",
+    "prompt": "Match the question to the answer.",
+    "hint": "Divide.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "1/2 of 14"
+     },
+     {
+      "id": "l2",
+      "text": "1/3 of 18"
+     },
+     {
+      "id": "l3",
+      "text": "1/4 of 32"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "8"
+     },
+     {
+      "id": "r1",
+      "text": "7"
+     },
+     {
+      "id": "r2",
+      "text": "6"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "scale",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order from smallest to biggest.",
+    "hint": "Compare wholes.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "1 1/4"
+     },
+     {
+      "id": "i1",
+      "text": "3/4"
+     },
+     {
+      "id": "i3",
+      "text": "2 1/4"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "mixed",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "order",
+    "prompt": "Order the steps for 2/3 of 12.",
+    "hint": "Share first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "take 2 groups"
+     },
+     {
+      "id": "i3",
+      "text": "get 8"
+     },
+     {
+      "id": "i1",
+      "text": "divide 12 by 3"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap the answer to 1/2 of 10.",
+    "hint": "Half.",
+    "explanation": "5.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🍎",
+       "label": "5",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🍎",
+       "label": "20",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "scale",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "hotspot",
+    "prompt": "Tap the improper fraction.",
+    "hint": "Big top.",
+    "explanation": "9/4.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🧀",
+       "label": "9/4",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🧀",
+       "label": "1/4",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "mixed",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "8 × 1/2 cups. Slide the whole cups.",
+    "hint": "Half of 8.",
+    "explanation": "4.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 4,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "slider",
+    "prompt": "Slide to 3/4 of 24.",
+    "hint": "6×3.",
+    "explanation": "18.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 30
+    },
+    "answer": {
+     "value": 18,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "scale",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Which is 4 lots of 1/9?",
+    "hint": "Top.",
+    "explanation": "4/9.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4/36",
+      "feedback": "Bottom stays."
+     },
+     {
+      "id": "b",
+      "text": "1/36",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "4/9"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "g.fact",
+    "sub_lesson": "groups",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "The bottom number tells...",
+    "hint": "Parts.",
+    "explanation": "Whole.",
+    "options": [
+     {
+      "id": "a",
+      "text": "how many parts we have",
+      "feedback": "That is the top."
+     },
+     {
+      "id": "b",
+      "text": "the answer",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "how many equal parts make a whole"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "g.fact2",
+    "sub_lesson": "groups",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "Which is a mixed number?",
+    "hint": "Whole and part.",
+    "explanation": "2 1/3.",
+    "options": [
+     {
+      "id": "a",
+      "text": "7/3",
+      "feedback": "Improper."
+     },
+     {
+      "id": "b",
+      "text": "2 1/3"
+     },
+     {
+      "id": "c",
+      "text": "1/3",
+      "feedback": "Proper."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "m.fact",
+    "sub_lesson": "mixed",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "To simplify a fraction you divide...",
+    "hint": "Both.",
+    "explanation": "Both.",
+    "options": [
+     {
+      "id": "a",
+      "text": "only the top",
+      "feedback": "Changes value."
+     },
+     {
+      "id": "b",
+      "text": "top and bottom by the same number"
+     },
+     {
+      "id": "c",
+      "text": "only the bottom",
+      "feedback": "Changes value."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "scale",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "The whole amount altogether is the...",
+    "hint": "All.",
+    "explanation": "Total.",
+    "options": [
+     {
+      "id": "a",
+      "text": "half",
+      "feedback": "Part."
+     },
+     {
+      "id": "b",
+      "text": "remainder",
+      "feedback": "Left over."
+     },
+     {
+      "id": "c",
+      "text": "total"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "u.fact",
+    "sub_lesson": "use",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Sam says 3 × 1/5 = 3/15. What went wrong?",
+    "hint": "Bottom.",
+    "explanation": "Do not multiply it.",
+    "options": [
+     {
+      "id": "a",
+      "text": "they added wrongly",
+      "feedback": "Look at bottom."
+     },
+     {
+      "id": "b",
+      "text": "the answer is right",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "they multiplied the bottom too"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.bottom",
+    "sub_lesson": "groups",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Which gives exactly one whole?",
+    "hint": "All parts.",
+    "explanation": "8/8.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4 × 1/8",
+      "feedback": "Half."
+     },
+     {
+      "id": "b",
+      "text": "8 × 1/8"
+     },
+     {
+      "id": "c",
+      "text": "8 × 1/4",
+      "feedback": "That is 2."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.whole",
+    "sub_lesson": "groups",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "Which is larger, 7/3 or 2?",
+    "hint": "6/3.",
+    "explanation": "7/3.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2",
+      "feedback": "6/3 is 2."
+     },
+     {
+      "id": "b",
+      "text": "equal",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "7/3"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.conv",
+    "sub_lesson": "mixed",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "Which is bigger, 3/4 of 16 or 2/3 of 15?",
+    "hint": "12 vs 10.",
+    "explanation": "12.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2/3 of 15",
+      "feedback": "10 only."
+     },
+     {
+      "id": "b",
+      "text": "equal",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "3/4 of 16"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.of",
+    "sub_lesson": "scale",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "Which cannot be simplified?",
+    "hint": "No shared factor.",
+    "explanation": "5/7.",
+    "options": [
+     {
+      "id": "a",
+      "text": "5/10",
+      "feedback": "÷5."
+     },
+     {
+      "id": "b",
+      "text": "6/9",
+      "feedback": "÷3."
+     },
+     {
+      "id": "c",
+      "text": "5/7"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.simp",
+    "sub_lesson": "scale",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multiple_choice",
+    "prompt": "A recipe uses 1/2 cup. 10 batches use...",
+    "hint": "Half of 10.",
+    "explanation": "5.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2 cups",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "5 cups"
+     },
+     {
+      "id": "c",
+      "text": "10 cups",
+      "feedback": "Each is half."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.check",
+    "sub_lesson": "use",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which equal one whole? Pick two.",
+    "hint": "All parts.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2 × 1/2"
+     },
+     {
+      "id": "b",
+      "text": "5 × 1/10"
+     },
+     {
+      "id": "c",
+      "text": "3 × 1/6"
+     },
+     {
+      "id": "d",
+      "text": "5 × 1/5"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "g.pick",
+    "sub_lesson": "groups",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which are more than 1? Pick two.",
+    "hint": "Over.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "3/4"
+     },
+     {
+      "id": "b",
+      "text": "6/6"
+     },
+     {
+      "id": "c",
+      "text": "1 1/6"
+     },
+     {
+      "id": "d",
+      "text": "5/4"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "m.pick",
+    "sub_lesson": "mixed",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which equal 1/2? Pick two.",
+    "hint": "Halves.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "5/10"
+     },
+     {
+      "id": "b",
+      "text": "2/6"
+     },
+     {
+      "id": "c",
+      "text": "3/8"
+     },
+     {
+      "id": "d",
+      "text": "4/8"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "scale",
+    "depth": "reason",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "2 × 3/7 equals 6/14.",
+    "hint": "Bottom stays.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "groups",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "10/3 equals 3 2/3.",
+    "hint": "3 1/3.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "mixed",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "6 × 1/3 equals 3.",
+    "hint": "2.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Type 3/5 of 20.",
+    "hint": "4×3.",
+    "explanation": "12.",
+    "answer": {
+     "accepted": [
+      "12"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "scale",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "short_text",
+    "prompt": "Type the mixed number for 11/5.",
+    "hint": "10/5.",
+    "explanation": "2 1/5.",
+    "answer": {
+     "accepted": [
+      "2 1/5"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "mixed",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "short_text",
+    "prompt": "Type 8/12 in simplest form.",
+    "hint": "÷4.",
+    "explanation": "2/3.",
+    "answer": {
+     "accepted": [
+      "2/3"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "scale",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Finish this one too.",
+    "hint": "Top only.",
+    "explanation": "8/9.",
+    "points": 2,
+    "text": "4 × 2/9 = {b1}/{b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "6"
+       },
+       {
+        "id": "b",
+        "text": "8"
+       },
+       {
+        "id": "c",
+        "text": "2"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "36"
+       },
+       {
+        "id": "b",
+        "text": "4"
+       },
+       {
+        "id": "c",
+        "text": "9"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "groups",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "fill_blank",
+    "prompt": "Convert this fraction.",
+    "hint": "12/3.",
+    "explanation": "4 2/3.",
+    "points": 2,
+    "text": "14/3 = {b1} and {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "5"
+       },
+       {
+        "id": "b",
+        "text": "3"
+       },
+       {
+        "id": "c",
+        "text": "4"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "1/3"
+       },
+       {
+        "id": "b",
+        "text": "2/3"
+       },
+       {
+        "id": "c",
+        "text": "2/14"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "mixed",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match the product.",
+    "hint": "Top.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "4 × 1/6"
+     },
+     {
+      "id": "l2",
+      "text": "2 × 2/7"
+     },
+     {
+      "id": "l3",
+      "text": "3 × 2/5"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "4/7"
+     },
+     {
+      "id": "r1",
+      "text": "4/6"
+     },
+     {
+      "id": "r3",
+      "text": "6/5"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "groups",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "match",
+    "prompt": "Match the fraction of 40.",
+    "hint": "Divide then times.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "1/4 of 40"
+     },
+     {
+      "id": "l2",
+      "text": "1/5 of 40"
+     },
+     {
+      "id": "l3",
+      "text": "3/8 of 40"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "15"
+     },
+     {
+      "id": "r1",
+      "text": "10"
+     },
+     {
+      "id": "r2",
+      "text": "8"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "scale",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order these from smallest.",
+    "hint": "Same bottom.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "7/6"
+     },
+     {
+      "id": "i1",
+      "text": "5/6"
+     },
+     {
+      "id": "i3",
+      "text": "13/6"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "mixed",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "order",
+    "prompt": "Order the steps for 3 × 3/8.",
+    "hint": "Top first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "keep the bottom"
+     },
+     {
+      "id": "i1",
+      "text": "multiply top by 3"
+     },
+     {
+      "id": "i3",
+      "text": "write 9/8"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap the answer to 1/3 of 15.",
+    "hint": "15÷3.",
+    "explanation": "5.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🍎",
+       "label": "5",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🍎",
+       "label": "45",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "scale",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "hotspot",
+    "prompt": "Tap the mixed number.",
+    "hint": "Whole.",
+    "explanation": "1 3/4.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🧀",
+       "label": "1 3/4",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🧀",
+       "label": "3/4",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "mixed",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "6 × 2/3 km. Slide the kilometres.",
+    "hint": "12/3.",
+    "explanation": "4.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 4,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "slider",
+    "prompt": "Slide to 2/5 of 35.",
+    "hint": "7×2.",
+    "explanation": "14.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 30
+    },
+    "answer": {
+     "value": 14,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "scale",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}
