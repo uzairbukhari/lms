@@ -71,22 +71,31 @@ questions", spaced-repetition review, notebook, command palette (`Ctrl K`) and k
 4. **Everyday Arabic** (8): prepositions; numbers 1 to 10; larger numbers, time and dates; meeting people; food and shopping; directions and travel; work and routine; opinions, comparison and health
 5. **Forms and real texts** (9): Forms II and III; IV, V and VI; VII, VIII and X (with IX); participles and verbal nouns; connectors; relative clauses; reading without vowels; news and signs; two classical texts
 
-### Forward Deployed Engineer: 14 lessons, 3 checkpoints, 1 capstone
+### Forward Deployed Engineer: 16 lessons, 3 checkpoints, 1 final case
 Role and engagement model; discovery; integration, ontology and data quality; prototype to production; security, observability and handover; case studies.
 
-### Claude Architect certification prep: 14 lessons, 3 checkpoints, 1 full practice exam
+### Claude Architect certification prep: 18 lessons, 3 checkpoints, 1 practice exam of 60 questions
 Mapped to the official CCAR-F guide v1.2 (December 2026): agentic architecture 27%, Claude Code 20%, prompting and structured
 output 20%, tools and MCP 18%, context and reliability 15%. Topics the user asked for that the exam excludes (token economics,
 caching, retrieval) are taught and labelled "beyond the exam".
 
 ## 6. Milestones
 - [x] Codebase audit and this plan
-- [ ] Course parser, transliterator, content checks
-- [ ] Database migration, adult auth, progress, quizzes, review, notes, course management API
-- [ ] Portal UI
-- [ ] Admin: Adult learners
-- [ ] Arabic course
-- [ ] Forward Deployed Engineer course
-- [ ] Claude Architect course
-- [ ] `ARABIC_COURSE_AUDIT.md`: audit, fix, repeat until every score is at least 9.5
-- [ ] Full typecheck, tests, build; browser check of both portals; pull request
+- [x] Course parser, transliterator, content checks
+- [x] Database migration, adult auth, progress, quizzes, review, notes, course management API
+- [x] Portal UI
+- [x] Admin: Adult learners
+- [x] Arabic course
+- [x] Forward Deployed Engineer course
+- [x] Claude Architect course
+- [x] `ARABIC_COURSE_AUDIT.md`: audit, fix, repeat until every score is at least 9.5
+- [x] Full typecheck, tests, build; browser check of both portals; pull request
+
+## 7. As built
+| Course | Lessons | Questions | Flashcards | Study time |
+|---|---|---|---|---|
+| Arabic for Adults | 44, plus 5 checkpoints and a final assessment | 495 | 550 | about 26 hours |
+| Forward Deployed Engineer | 16, plus 3 checkpoints and a final case | 188 | 95 | about 11 hours |
+| Claude Architect Certification Prep | 18, plus 3 checkpoints and a 60-question practice exam | 246 | 108 | about 14 hours |
+
+Every one of the 2,603 answer options carries its own reason. Checks: `ARABIC_COURSE_AUDIT.md`. Adding courses and accounts: `docs/ADULT_COURSES.md`.

@@ -45,6 +45,8 @@ Never set `ENVIRONMENT` or `DEV_ADMIN_EMAIL` in production: they switch the Acce
 5. Assign the course to the class. Children now see this week's lessons; the Year plan page lets you move things around.
 6. Before each exam week: Exams, build the exam for the course and semester.
 
+7. Adults: Admin > Adult learners, one account each. They study at `/adult` (see [`ADULT_COURSES.md`](ADULT_COURSES.md)).
+
 ## 4. Backups
 
 A cron job copies the whole database to the private `lms-assets` bucket under `backups/` every Sunday at 03:00 UTC and
