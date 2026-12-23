@@ -1,0 +1,2801 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-2-making-music-with-code",
+  "subject": "data-ai",
+  "title": "Making Music with Code",
+  "summary": "Put sound blocks in order, add waits and repeats, then test and debug a tune.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Programming: sequence",
+  "learning_objectives": [
+   "Snap blocks to play sound",
+   "Use sequence",
+   "Add waits and repeats",
+   "Test and debug"
+  ],
+  "tags": [
+   "topic",
+   "topic-2"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-2-topics",
+   "semester": 1,
+   "topic": 2
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-AP-10",
+    "text": "Create programs that include sequences, events, loops and conditionals"
+   },
+   {
+    "framework": "csta",
+    "code": "1B-AP-15",
+    "text": "Test and debug a program"
+   }
+  ],
+  "success_criteria": [
+   "I can start a program",
+   "I can order notes",
+   "I can use a repeat",
+   "I can find a bug"
+  ],
+  "real_life": "Songs on tablets and toys use code that plays sounds in order.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "Which is a set of steps?",
+    "hint": "Last topic.",
+    "explanation": "Algorithm.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a pillow",
+      "feedback": "Not steps."
+     },
+     {
+      "id": "b",
+      "text": "a cloud",
+      "feedback": "Not steps."
+     },
+     {
+      "id": "c",
+      "text": "an algorithm"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "What makes a computer do things?",
+    "hint": "Code.",
+    "explanation": "Instructions.",
+    "options": [
+     {
+      "id": "a",
+      "text": "wishes",
+      "feedback": "Computers need code."
+     },
+     {
+      "id": "b",
+      "text": "instructions"
+     },
+     {
+      "id": "c",
+      "text": "sleep",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Order of steps matters.",
+    "hint": "Last topic.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "blocks",
+   "kind": "learn",
+   "title": "Sound blocks",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Blocks make sounds"
+    },
+    {
+     "type": "text",
+     "markdown": "A **block** can play a sound.",
+     "say": "In block coding you snap blocks together. A start block and a play block make your sprite sing."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-making-music-with-code-1-4f65593b.jpg",
+     "alt": "Black wireless headphones on a yellow background",
+     "caption": "Black headphones on a yellow background.",
+     "credit": "Photo by C D-X on Unsplash",
+     "say": "We hear the sounds a program makes."
+    },
+    {
+     "type": "explainer",
+     "title": "Start and play",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Start",
+       "say": "Click the green flag.",
+       "items": [
+        {
+         "id": "2rah_1",
+         "emoji": "🚩",
+         "x": 45,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Play",
+       "say": "The sprite plays a note.",
+       "items": [
+        {
+         "id": "2qsx_1",
+         "emoji": "🐱",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qph_1",
+         "emoji": "🎵",
+         "x": 65,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What starts a program in this example?",
+      "hint": "The flag.",
+      "explanation": "Green flag.",
+      "options": [
+       {
+        "id": "a",
+        "text": "closing the computer",
+        "feedback": "That stops things."
+       },
+       {
+        "id": "b",
+        "text": "clicking the green flag"
+       },
+       {
+        "id": "c",
+        "text": "drawing a cat",
+        "feedback": "Drawing does not start code."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "A list to follow"
+    },
+    {
+     "type": "text",
+     "markdown": "A **program** is followed in order.",
+     "say": "The computer reads the blocks from top to bottom. It does one, then the next."
+    },
+    {
+     "type": "explainer",
+     "title": "Top to bottom",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "One",
+       "say": "First block: play drum.",
+       "items": [
+        {
+         "id": "2rsx_1",
+         "emoji": "🥁",
+         "x": 45,
+         "y": 30,
+         "size": 3,
+         "anim": "none",
+         "label": "1"
+        }
+       ]
+      },
+      {
+       "caption": "Two",
+       "say": "Then play bell.",
+       "items": [
+        {
+         "id": "2qz8_1",
+         "emoji": "🔔",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        }
+       ]
+      },
+      {
+       "caption": "Three",
+       "say": "Then play cat sound.",
+       "items": [
+        {
+         "id": "2qsx_1",
+         "emoji": "🐱",
+         "x": 45,
+         "y": 75,
+         "size": 3,
+         "anim": "none",
+         "label": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A computer follows blocks from top to bottom.",
+      "hint": "Like reading.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Ayaan's birthday tune",
+     "asset": "clip-data-ai-class-2-making-music-with-code-2c9dfe00.mp4",
+     "poster": "clip-data-ai-class-2-making-music-with-code-2c9dfe00.webp",
+     "seconds": 44,
+     "transcript": "Ayaan wants to make a song for Sana. He snaps sound blocks together. He presses the flag. The notes go down! He finds two notes in the wrong order. He swaps them. Now the tune goes up. He adds repeat two for the clapping part. Sana claps. Ayaan beams.",
+     "caption": "Ayaan codes a song for Sana."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Blocks snap together",
+      "A start block begins",
+      "Order is top to bottom"
+     ],
+     "say": "Remember. Blocks snap together. A start block begins. Order is top to bottom."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "code",
+       "meaning": "Instructions a computer follows."
+      },
+      {
+       "term": "block",
+       "meaning": "A piece of code you can snap together."
+      },
+      {
+       "term": "program",
+       "meaning": "A list of instructions."
+      },
+      {
+       "term": "sprite",
+       "meaning": "A character on the screen."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Blocks run...",
+     "hint": "Like reading.",
+     "explanation": "Top down.",
+     "options": [
+      {
+       "id": "a",
+       "text": "all at once always",
+       "feedback": "They go in order here."
+      },
+      {
+       "id": "b",
+       "text": "from top to bottom"
+      },
+      {
+       "id": "c",
+       "text": "from bottom to top",
+       "feedback": "It goes down."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A sprite is a...",
+     "hint": "Picture.",
+     "explanation": "Character.",
+     "options": [
+      {
+       "id": "a",
+       "text": "sound only",
+       "feedback": "Sprites are characters."
+      },
+      {
+       "id": "b",
+       "text": "cable",
+       "feedback": "Not a cable."
+      },
+      {
+       "id": "c",
+       "text": "character on screen"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Snapping blocks makes a program.",
+     "hint": "Instructions.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "kind": "try",
+   "title": "Order changes the tune",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Same notes, new tune"
+    },
+    {
+     "type": "text",
+     "markdown": "Change the **sequence** and the tune changes.",
+     "say": "C then E then G goes up. G then E then C goes down. The notes are the same."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-making-music-with-code-2-9a611a8c.jpg",
+     "alt": "A close up of piano keys",
+     "caption": "Black and white piano keys.",
+     "credit": "Photo by Geert Pieters on Unsplash",
+     "say": "Piano keys make notes. Code can play notes."
+    },
+    {
+     "type": "explainer",
+     "title": "Up or down",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Up",
+       "say": "C, E, G goes up.",
+       "items": [
+        {
+         "id": "2qph_1",
+         "emoji": "🎵",
+         "x": 25,
+         "y": 70,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qph_2",
+         "emoji": "🎵",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qph_3",
+         "emoji": "🎵",
+         "x": 75,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Down",
+       "say": "G, E, C goes down.",
+       "items": [
+        {
+         "id": "2qph_1",
+         "emoji": "🎵",
+         "x": 25,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qph_2",
+         "emoji": "🎵",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qph_3",
+         "emoji": "🎵",
+         "x": 75,
+         "y": 70,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What happens if you swap notes?",
+      "hint": "Listen.",
+      "explanation": "Different.",
+      "options": [
+       {
+        "id": "a",
+        "text": "The computer turns off",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "The tune can sound different"
+       },
+       {
+        "id": "c",
+        "text": "Nothing at all",
+        "feedback": "Order matters."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Make your own"
+    },
+    {
+     "type": "text",
+     "markdown": "Plan before you **code**.",
+     "say": "Say your notes aloud first. Then drag the blocks in that order and press the flag."
+    },
+    {
+     "type": "activity",
+     "title": "Clap and code",
+     "materials": [
+      "A grown-up",
+      "Paper"
+     ],
+     "instructions": [
+      "Draw clap, snap, stamp in order.",
+      "Perform it.",
+      "Swap two and listen again."
+     ],
+     "say": "Clap a pattern with a grown-up."
+    },
+    {
+     "type": "image",
+     "emoji": "👏🫰🦶",
+     "alt": "Order makes a pattern.",
+     "caption": "Order makes a pattern.",
+     "say": "Hands clapping a pattern."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Planning first helps you code a tune.",
+      "hint": "Plan then drag.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Order makes the tune",
+      "Swap notes to change it",
+      "Plan then build"
+     ],
+     "say": "Remember. Order makes the tune. Swap notes to change it. Plan then build."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "code",
+       "meaning": "Instructions a computer follows."
+      },
+      {
+       "term": "sequence",
+       "meaning": "Steps in a set order."
+      },
+      {
+       "term": "note",
+       "meaning": "One musical sound."
+      },
+      {
+       "term": "tune",
+       "meaning": "A group of notes that sounds like music."
+      },
+      {
+       "term": "change",
+       "meaning": "To become different."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which goes up in pitch?",
+     "hint": "Start low.",
+     "explanation": "C E G.",
+     "options": [
+      {
+       "id": "a",
+       "text": "G, E, C",
+       "feedback": "That goes down."
+      },
+      {
+       "id": "b",
+       "text": "C, C, C",
+       "feedback": "That stays."
+      },
+      {
+       "id": "c",
+       "text": "C, E, G"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Sequence means...",
+     "hint": "First, next.",
+     "explanation": "Order.",
+     "options": [
+      {
+       "id": "a",
+       "text": "a loud sound",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "a picture",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "steps in order"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "The same notes can make different tunes.",
+     "hint": "Change the order.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "kind": "play",
+   "title": "Wait, rest and repeat",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Add a pause"
+    },
+    {
+     "type": "text",
+     "markdown": "A **wait** block makes a quiet gap.",
+     "say": "Without a wait, sounds can pile up. A wait block gives each sound its own time."
+    },
+    {
+     "type": "explainer",
+     "title": "Gap",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "No wait",
+       "say": "Sounds bump together.",
+       "items": [
+        {
+         "id": "2qyy_1",
+         "emoji": "🔊",
+         "x": 40,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qyy_2",
+         "emoji": "🔊",
+         "x": 52,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Wait",
+       "say": "Sounds take turns.",
+       "items": [
+        {
+         "id": "2qyy_1",
+         "emoji": "🔊",
+         "x": 25,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "73n_1",
+         "emoji": "⏳",
+         "x": 50,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qyy_2",
+         "emoji": "🔊",
+         "x": 75,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What does wait 1 second do?",
+      "hint": "Pause.",
+      "explanation": "Wait.",
+      "options": [
+       {
+        "id": "a",
+        "text": "plays a sound twice",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "deletes the program",
+        "feedback": "No."
+       },
+       {
+        "id": "c",
+        "text": "pauses before the next block"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Do it again"
+    },
+    {
+     "type": "text",
+     "markdown": "**Repeat** saves you blocks.",
+     "say": "Repeat 4 around a drum plays four beats. You do not need four drum blocks."
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Sound pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🥁",
+      "🔔",
+      "🎵",
+      "🎹",
+      "👏",
+      "🐱"
+     ],
+     "say": "Match the pairs to remember the sounds."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A repeat block runs steps again and again.",
+      "hint": "Loop.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Wait makes a gap",
+      "Repeat saves blocks",
+      "A beat is steady"
+     ],
+     "say": "Remember. Wait makes a gap. Repeat saves blocks. A beat is steady."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "wait",
+       "meaning": "A pause before the next step."
+      },
+      {
+       "term": "repeat",
+       "meaning": "To do again."
+      },
+      {
+       "term": "rest",
+       "meaning": "A quiet gap in music."
+      },
+      {
+       "term": "beat",
+       "meaning": "A steady pulse in music."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Repeat 3 around one drum plays...",
+     "hint": "Count.",
+     "explanation": "3.",
+     "options": [
+      {
+       "id": "a",
+       "text": "1 beat",
+       "feedback": "Repeat makes more."
+      },
+      {
+       "id": "b",
+       "text": "3 drum beats"
+      },
+      {
+       "id": "c",
+       "text": "no beats",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Why add wait?",
+     "hint": "Gaps.",
+     "explanation": "Take turns.",
+     "options": [
+      {
+       "id": "a",
+       "text": "So nothing plays",
+       "feedback": "It only pauses."
+      },
+      {
+       "id": "b",
+       "text": "So sounds take turns"
+      },
+      {
+       "id": "c",
+       "text": "So colours change",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Repeat blocks can make programs shorter.",
+     "hint": "Fewer blocks.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "kind": "use",
+   "title": "Test and fix",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Listen to test"
+    },
+    {
+     "type": "text",
+     "markdown": "**Test** by playing your tune.",
+     "say": "Press the flag and listen. Does it sound like your plan? If not, there may be a bug."
+    },
+    {
+     "type": "image",
+     "emoji": "👂🎶",
+     "alt": "Listen and compare.",
+     "caption": "Listen and compare.",
+     "say": "Ears check the tune like a tester."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "How do you test a music program?",
+      "hint": "Play it.",
+      "explanation": "Listen.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Delete all blocks",
+        "feedback": "Then there is nothing."
+       },
+       {
+        "id": "b",
+        "text": "Run it and listen"
+       },
+       {
+        "id": "c",
+        "text": "Hide the screen",
+        "feedback": "You need to hear it."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Fix one thing"
+    },
+    {
+     "type": "text",
+     "markdown": "To **debug**, change one thing at a time.",
+     "say": "Find the block that sounds wrong. Change it. Play again. Repeat until it matches your plan."
+    },
+    {
+     "type": "explainer",
+     "title": "Debug steps",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "Find",
+       "say": "Find the wrong block.",
+       "items": [
+        {
+         "id": "2qz1_1",
+         "emoji": "🔍",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Change",
+       "say": "Swap one block.",
+       "items": [
+        {
+         "id": "2qyp_1",
+         "emoji": "🔁",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Play",
+       "say": "Test again.",
+       "items": [
+        {
+         "id": "7g61e6n_1",
+         "emoji": "▶️",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Changing one thing at a time helps you find a bug.",
+      "hint": "One change.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Test by listening",
+      "Find the bug",
+      "Change one thing"
+     ],
+     "say": "Remember. Test by listening. Find the bug. Change one thing."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "test",
+       "meaning": "To try it and see."
+      },
+      {
+       "term": "bug",
+       "meaning": "A mistake in code."
+      },
+      {
+       "term": "debug",
+       "meaning": "To find and fix mistakes."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A bug is...",
+     "hint": "Wrong bit.",
+     "explanation": "Mistake.",
+     "options": [
+      {
+       "id": "a",
+       "text": "a new sound",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "a mistake in code"
+      },
+      {
+       "id": "c",
+       "text": "a sprite",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "To debug means to...",
+     "hint": "Fix.",
+     "explanation": "Debug.",
+     "options": [
+      {
+       "id": "a",
+       "text": "turn off",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "find and fix mistakes"
+      },
+      {
+       "id": "c",
+       "text": "add more bugs",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "You should test after a change.",
+     "hint": "Check.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "Blocks usually run...",
+    "hint": "Like reading.",
+    "explanation": "Top to bottom.",
+    "options": [
+     {
+      "id": "a",
+      "text": "in any order",
+      "feedback": "Order matters."
+     },
+     {
+      "id": "b",
+      "text": "from top to bottom"
+     },
+     {
+      "id": "c",
+      "text": "from right to left",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "code.run",
+    "sub_lesson": "blocks",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "What is a sequence?",
+    "hint": "First then next.",
+    "explanation": "Order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A loud noise",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "A colour",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "Steps in a set order"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "seq.def",
+    "sub_lesson": "order",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "short_text",
+    "prompt": "Type the word for a list of instructions.",
+    "hint": "Starts with pro.",
+    "explanation": "Program.",
+    "answer": {
+     "accepted": [
+      "program",
+      "a program"
+     ]
+    },
+    "skill_tag": "code.type",
+    "sub_lesson": "blocks",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "short_text",
+    "prompt": "Type the word for doing again.",
+    "hint": "Starts with re.",
+    "explanation": "Repeat.",
+    "answer": {
+     "accepted": [
+      "repeat",
+      "loop"
+     ]
+    },
+    "skill_tag": "loop.type",
+    "sub_lesson": "loop",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "short_text",
+    "prompt": "Type the word for a mistake in code.",
+    "hint": "3 letters.",
+    "explanation": "Bug.",
+    "answer": {
+     "accepted": [
+      "bug",
+      "a bug"
+     ]
+    },
+    "skill_tag": "fix.type",
+    "sub_lesson": "fix",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "number",
+    "prompt": "Repeat 4 around one drum gives how many beats?",
+    "hint": "Count.",
+    "explanation": "4.",
+    "answer": {
+     "value": 4,
+     "tolerance": 0
+    },
+    "skill_tag": "loop.count",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q7",
+    "type": "number",
+    "prompt": "Repeat 3 around: drum, bell. How many sounds?",
+    "hint": "3 lots of 2.",
+    "explanation": "6.",
+    "answer": {
+     "value": 6,
+     "tolerance": 0
+    },
+    "skill_tag": "loop.math",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q8",
+    "type": "fill_blank",
+    "prompt": "Fill the gaps.",
+    "hint": "Like reading.",
+    "explanation": "Top, bottom.",
+    "points": 2,
+    "text": "Blocks run from {b1} to {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "bottom"
+       },
+       {
+        "id": "b",
+        "text": "top"
+       },
+       {
+        "id": "c",
+        "text": "side"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "top"
+       },
+       {
+        "id": "b",
+        "text": "back"
+       },
+       {
+        "id": "c",
+        "text": "bottom"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "seq.fill",
+    "sub_lesson": "order",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "fill_blank",
+    "prompt": "Fill in the debugging steps.",
+    "hint": "Listen then fix.",
+    "explanation": "Test, change.",
+    "points": 2,
+    "text": "First {b1} the tune, then {b2} one thing.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "delete"
+       },
+       {
+        "id": "b",
+        "text": "test"
+       },
+       {
+        "id": "c",
+        "text": "hide"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "paint"
+       },
+       {
+        "id": "b",
+        "text": "change"
+       },
+       {
+        "id": "c",
+        "text": "lose"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "fix.fill",
+    "sub_lesson": "fix",
+    "depth": "apply"
+   },
+   {
+    "ref": "q10",
+    "type": "match",
+    "prompt": "Match the block to its job.",
+    "hint": "What does each do?",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "green flag"
+     },
+     {
+      "id": "l2",
+      "text": "play sound"
+     },
+     {
+      "id": "l3",
+      "text": "wait"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "makes noise"
+     },
+     {
+      "id": "r1",
+      "text": "starts"
+     },
+     {
+      "id": "r3",
+      "text": "pauses"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "code.match",
+    "sub_lesson": "blocks",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "match",
+    "prompt": "Match the problem to the fix.",
+    "hint": "Think.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "notes wrong way"
+     },
+     {
+      "id": "l2",
+      "text": "sounds bumping"
+     },
+     {
+      "id": "l3",
+      "text": "same thing many times"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "add a wait"
+     },
+     {
+      "id": "r1",
+      "text": "swap the blocks"
+     },
+     {
+      "id": "r3",
+      "text": "use repeat"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "fix.match",
+    "sub_lesson": "fix",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "order",
+    "prompt": "Order the tune from low to high.",
+    "hint": "Low first.",
+    "explanation": "C E G.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "E"
+     },
+     {
+      "id": "i1",
+      "text": "C"
+     },
+     {
+      "id": "i3",
+      "text": "G"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "seq.order",
+    "sub_lesson": "order",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "order",
+    "prompt": "Order how to debug.",
+    "hint": "Test, change, test.",
+    "explanation": "Listen, change, play.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Play it again"
+     },
+     {
+      "id": "i1",
+      "text": "Listen to the tune"
+     },
+     {
+      "id": "i2",
+      "text": "Change one block"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "fix.order",
+    "sub_lesson": "fix",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "hotspot",
+    "prompt": "Tap the block that makes a pause.",
+    "hint": "Pause.",
+    "explanation": "Wait.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🎵",
+       "label": "play",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⏳",
+       "label": "wait",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🚩",
+       "label": "flag",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "loop.hot",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "hotspot",
+    "prompt": "Tap the lowest note.",
+    "hint": "Low on the page.",
+    "explanation": "C.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🎵",
+       "label": "C",
+       "x": 25,
+       "y": 75,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🎶",
+       "label": "E",
+       "x": 50,
+       "y": 55,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🎼",
+       "label": "G",
+       "x": 75,
+       "y": 35,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "seq.hot",
+    "sub_lesson": "order",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "slider",
+    "prompt": "Slide to the repeat number for 5 claps.",
+    "hint": "Five.",
+    "explanation": "5.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "loop.slider",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "slider",
+    "prompt": "Slide to count the blocks: flag, drum, bell.",
+    "hint": "Count.",
+    "explanation": "3.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 8
+    },
+    "answer": {
+     "value": 3,
+     "tolerance": 0
+    },
+    "skill_tag": "code.slider",
+    "sub_lesson": "blocks",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "true_false",
+    "prompt": "Repeat can replace copies of the same block.",
+    "hint": "Shorter.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "loop.tf",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "true_false",
+    "prompt": "A bug is a mistake in a program.",
+    "hint": "Mistake.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "fix.tf",
+    "sub_lesson": "fix",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "true_false",
+    "prompt": "Swapping two blocks can change the tune.",
+    "hint": "Order.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "seq.tf",
+    "sub_lesson": "order",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "multi_select",
+    "prompt": "Which change the sound timing? Pick two.",
+    "hint": "Time blocks.",
+    "explanation": "Wait and repeat.",
+    "options": [
+     {
+      "id": "a",
+      "text": "sprite colour"
+     },
+     {
+      "id": "b",
+      "text": "screen size"
+     },
+     {
+      "id": "c",
+      "text": "repeat"
+     },
+     {
+      "id": "d",
+      "text": "wait"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "loop.pick",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "multi_select",
+    "prompt": "Which help debugging? Pick two.",
+    "hint": "Careful.",
+    "explanation": "Listen and one change.",
+    "options": [
+     {
+      "id": "a",
+      "text": "change everything"
+     },
+     {
+      "id": "b",
+      "text": "never play it"
+     },
+     {
+      "id": "c",
+      "text": "change one thing"
+     },
+     {
+      "id": "d",
+      "text": "listen carefully"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "fix.pick",
+    "sub_lesson": "fix",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "multiple_choice",
+    "prompt": "Why does C, E, G sound different from G, E, C?",
+    "hint": "Sequence.",
+    "explanation": "Order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They are different notes",
+      "feedback": "They are the same notes."
+     },
+     {
+      "id": "b",
+      "text": "Code picks randomly",
+      "feedback": "It follows your order."
+     },
+     {
+      "id": "c",
+      "text": "The notes are played in a different order"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "order",
+    "depth": "reason"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "Why do two sounds clash without a wait?",
+    "hint": "Timing.",
+    "explanation": "Overlap.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The computer is tired",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Sounds hate each other",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "The next block can start before the first ends"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.wait",
+    "sub_lesson": "loop",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "Why use repeat 4 instead of 4 drum blocks?",
+    "hint": "Fewer blocks.",
+    "explanation": "Neater.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It plays no sound",
+      "feedback": "It plays."
+     },
+     {
+      "id": "b",
+      "text": "It is slower to build",
+      "feedback": "It is quicker."
+     },
+     {
+      "id": "c",
+      "text": "Shorter code that is easier to change"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.repeat",
+    "sub_lesson": "loop",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Why change one thing at a time?",
+    "hint": "Find the cause.",
+    "explanation": "Know.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So you never finish",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "So the code grows",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "So you know what fixed it"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.one",
+    "sub_lesson": "fix",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Why do programs need a start block?",
+    "hint": "Trigger.",
+    "explanation": "Begin.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So it looks pretty",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "So the computer knows when to begin"
+     },
+     {
+      "id": "c",
+      "text": "So the sprite can sleep",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.start",
+    "sub_lesson": "blocks",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multiple_choice",
+    "prompt": "Why plan the notes before coding?",
+    "hint": "Goal.",
+    "explanation": "Know the aim.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It removes bugs forever",
+      "feedback": "You still test."
+     },
+     {
+      "id": "b",
+      "text": "You know what you want to hear"
+     },
+     {
+      "id": "c",
+      "text": "Plans make noise",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.plan",
+    "sub_lesson": "order",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "multiple_choice",
+    "prompt": "Why test after each change?",
+    "hint": "Early.",
+    "explanation": "Catch bugs.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To make bugs",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "To find mistakes early"
+     },
+     {
+      "id": "c",
+      "text": "To waste time",
+      "feedback": "Early tests save time."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.test",
+    "sub_lesson": "fix",
+    "depth": "reason"
+   },
+   {
+    "ref": "q30",
+    "type": "multiple_choice",
+    "prompt": "Why does the computer play exactly what you snap?",
+    "hint": "Code.",
+    "explanation": "Follows.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It reads your mind",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It follows instructions, not guesses"
+     },
+     {
+      "id": "c",
+      "text": "It chooses the best tune",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.computer",
+    "sub_lesson": "blocks",
+    "depth": "reason"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "The first block to run is usually the...",
+    "hint": "Top.",
+    "explanation": "Start.",
+    "options": [
+     {
+      "id": "a",
+      "text": "last one",
+      "feedback": "It goes down."
+     },
+     {
+      "id": "b",
+      "text": "biggest one",
+      "feedback": "Size does not matter."
+     },
+     {
+      "id": "c",
+      "text": "start block at the top"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "code.run",
+    "sub_lesson": "blocks",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Which describes a sequence?",
+    "hint": "Steps.",
+    "explanation": "Order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Red, big, happy",
+      "feedback": "Those are words."
+     },
+     {
+      "id": "b",
+      "text": "Wake, wash, eat"
+     },
+     {
+      "id": "c",
+      "text": "Three cats",
+      "feedback": "Not steps."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "seq.def",
+    "sub_lesson": "order",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "short_text",
+    "prompt": "Type the word for a character on screen.",
+    "hint": "Starts with s.",
+    "explanation": "Sprite.",
+    "answer": {
+     "accepted": [
+      "sprite",
+      "a sprite"
+     ]
+    },
+    "skill_tag": "code.type",
+    "sub_lesson": "blocks",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "short_text",
+    "prompt": "Type the word for a quiet gap in music.",
+    "hint": "4 letters.",
+    "explanation": "Rest.",
+    "answer": {
+     "accepted": [
+      "rest",
+      "a rest"
+     ]
+    },
+    "skill_tag": "loop.type",
+    "sub_lesson": "loop",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "short_text",
+    "prompt": "Type the word for finding and fixing mistakes.",
+    "hint": "Starts with de.",
+    "explanation": "Debug.",
+    "answer": {
+     "accepted": [
+      "debug",
+      "debugging"
+     ]
+    },
+    "skill_tag": "fix.type",
+    "sub_lesson": "fix",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "number",
+    "prompt": "Repeat 6 around one bell gives how many rings?",
+    "hint": "Count.",
+    "explanation": "6.",
+    "answer": {
+     "value": 6,
+     "tolerance": 0
+    },
+    "skill_tag": "loop.count",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "number",
+    "prompt": "Repeat 2 around: cat, drum, bell. How many sounds?",
+    "hint": "2 lots of 3.",
+    "explanation": "6.",
+    "answer": {
+     "value": 6,
+     "tolerance": 0
+    },
+    "skill_tag": "loop.math",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "fill_blank",
+    "prompt": "Complete the tune rule.",
+    "hint": "Sequence.",
+    "explanation": "Order, tune.",
+    "points": 2,
+    "text": "Changing the {b1} can change the {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "colour"
+       },
+       {
+        "id": "b",
+        "text": "chair"
+       },
+       {
+        "id": "c",
+        "text": "order"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "screen"
+       },
+       {
+        "id": "b",
+        "text": "cable"
+       },
+       {
+        "id": "c",
+        "text": "tune"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "seq.fill",
+    "sub_lesson": "order",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "fill_blank",
+    "prompt": "Choose the words.",
+    "hint": "Terms.",
+    "explanation": "bug, debugging.",
+    "points": 2,
+    "text": "A mistake is a {b1}; fixing it is {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "note"
+       },
+       {
+        "id": "b",
+        "text": "bug"
+       },
+       {
+        "id": "c",
+        "text": "beat"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "waiting"
+       },
+       {
+        "id": "b",
+        "text": "drawing"
+       },
+       {
+        "id": "c",
+        "text": "debugging"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "fix.fill",
+    "sub_lesson": "fix",
+    "depth": "apply",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "match",
+    "prompt": "Match word to meaning.",
+    "hint": "Glossary.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "sprite"
+     },
+     {
+      "id": "l2",
+      "text": "program"
+     },
+     {
+      "id": "l3",
+      "text": "block"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "code piece"
+     },
+     {
+      "id": "r1",
+      "text": "character"
+     },
+     {
+      "id": "r2",
+      "text": "instructions"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "code.match",
+    "sub_lesson": "blocks",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "match",
+    "prompt": "Join the pairs.",
+    "hint": "Meaning.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "test"
+     },
+     {
+      "id": "l2",
+      "text": "bug"
+     },
+     {
+      "id": "l3",
+      "text": "debug"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "mistake"
+     },
+     {
+      "id": "r3",
+      "text": "fix"
+     },
+     {
+      "id": "r1",
+      "text": "listen"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "fix.match",
+    "sub_lesson": "fix",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "order",
+    "prompt": "Order making a tune.",
+    "hint": "Plan first.",
+    "explanation": "Plan, snap, press.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Snap the blocks"
+     },
+     {
+      "id": "i3",
+      "text": "Press the flag"
+     },
+     {
+      "id": "i1",
+      "text": "Plan the notes"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "seq.order",
+    "sub_lesson": "order",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "order",
+    "prompt": "Order a repeat.",
+    "hint": "Start first.",
+    "explanation": "Start, repeat, drum.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Repeat 3"
+     },
+     {
+      "id": "i1",
+      "text": "Start block"
+     },
+     {
+      "id": "i3",
+      "text": "Play drum"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "fix.order",
+    "sub_lesson": "fix",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "hotspot",
+    "prompt": "Tap the block that starts.",
+    "hint": "Green.",
+    "explanation": "Flag.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🎵",
+       "label": "play",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⏳",
+       "label": "wait",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🚩",
+       "label": "flag",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "loop.hot",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "hotspot",
+    "prompt": "Tap the highest note.",
+    "hint": "High.",
+    "explanation": "G.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🎵",
+       "label": "C",
+       "x": 25,
+       "y": 75,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🎶",
+       "label": "E",
+       "x": 50,
+       "y": 55,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🎼",
+       "label": "G",
+       "x": 75,
+       "y": 35,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "seq.hot",
+    "sub_lesson": "order",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "slider",
+    "prompt": "Slide to the repeat number for 8 beats.",
+    "hint": "Eight.",
+    "explanation": "8.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 8,
+     "tolerance": 0
+    },
+    "skill_tag": "loop.slider",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "slider",
+    "prompt": "Slide to count the blocks: flag, drum, wait, bell, cat.",
+    "hint": "Count.",
+    "explanation": "5.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 8
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "code.slider",
+    "sub_lesson": "blocks",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "true_false",
+    "prompt": "Wait plays a louder sound.",
+    "hint": "It pauses.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "loop.tf",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "true_false",
+    "prompt": "You never need to test a tune.",
+    "hint": "Test it.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "fix.tf",
+    "sub_lesson": "fix",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "true_false",
+    "prompt": "The order of blocks never matters.",
+    "hint": "It does.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "seq.tf",
+    "sub_lesson": "order",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "multi_select",
+    "prompt": "Which are sound makers? Pick two.",
+    "hint": "Make noise.",
+    "explanation": "Drum and bell.",
+    "options": [
+     {
+      "id": "a",
+      "text": "bell block"
+     },
+     {
+      "id": "b",
+      "text": "wait block"
+     },
+     {
+      "id": "c",
+      "text": "flag"
+     },
+     {
+      "id": "d",
+      "text": "drum block"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "loop.pick",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "multi_select",
+    "prompt": "Which are bugs? Pick two.",
+    "hint": "Mistakes.",
+    "explanation": "Both.",
+    "options": [
+     {
+      "id": "a",
+      "text": "missing wait"
+     },
+     {
+      "id": "b",
+      "text": "a finished tune"
+     },
+     {
+      "id": "c",
+      "text": "a happy sprite"
+     },
+     {
+      "id": "d",
+      "text": "wrong note"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "fix.pick",
+    "sub_lesson": "fix",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "multiple_choice",
+    "prompt": "Ayaan's tune sounds backwards. What might be wrong?",
+    "hint": "Check sequence.",
+    "explanation": "Order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "He used one sprite",
+      "feedback": "That is fine."
+     },
+     {
+      "id": "b",
+      "text": "The blocks are in the wrong order"
+     },
+     {
+      "id": "c",
+      "text": "The speaker is purple",
+      "feedback": "Colour has no effect."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "order",
+    "depth": "reason",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "Why add a rest in music?",
+    "hint": "Gap.",
+    "explanation": "Quiet.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It deletes notes",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It gives a quiet gap between sounds"
+     },
+     {
+      "id": "c",
+      "text": "It makes sounds louder",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.wait",
+    "sub_lesson": "loop",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "How would you change 4 beats to 6 quickly?",
+    "hint": "Number.",
+    "explanation": "Edit 4 to 6.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Add a new sprite",
+      "feedback": "Not needed."
+     },
+     {
+      "id": "b",
+      "text": "Remove the flag",
+      "feedback": "Then it will not start."
+     },
+     {
+      "id": "c",
+      "text": "Change the number in the repeat"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.repeat",
+    "sub_lesson": "loop",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "If two changes break the tune, what should you do?",
+    "hint": "One at a time.",
+    "explanation": "Undo.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Delete the computer",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Keep both and guess",
+      "feedback": "Test one."
+     },
+     {
+      "id": "c",
+      "text": "Undo and try one change"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.one",
+    "sub_lesson": "fix",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "Nothing plays when you click the flag. What is a likely reason?",
+    "hint": "Check joins.",
+    "explanation": "Not attached.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Music is banned",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "The blocks are not joined under the flag"
+     },
+     {
+      "id": "c",
+      "text": "The notes are too happy",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.start",
+    "sub_lesson": "blocks",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multiple_choice",
+    "prompt": "How do you know your code matches your plan?",
+    "hint": "Listen.",
+    "explanation": "Compare.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Count the sprites",
+      "feedback": "Sound matters."
+     },
+     {
+      "id": "b",
+      "text": "Run it and compare the sound"
+     },
+     {
+      "id": "c",
+      "text": "Guess",
+      "feedback": "Test instead."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.plan",
+    "sub_lesson": "order",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "multiple_choice",
+    "prompt": "Sana hears no gap between drum and bell. Best fix?",
+    "hint": "Timing.",
+    "explanation": "Wait.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Change the sprite colour",
+      "feedback": "No effect."
+     },
+     {
+      "id": "b",
+      "text": "Add a wait block"
+     },
+     {
+      "id": "c",
+      "text": "Add more drums",
+      "feedback": "No gap."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.test",
+    "sub_lesson": "fix",
+    "depth": "reason",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "multiple_choice",
+    "prompt": "If you want a cat sound first, you should...",
+    "hint": "First.",
+    "explanation": "Top.",
+    "options": [
+     {
+      "id": "a",
+      "text": "draw a cat",
+      "feedback": "That makes no sound."
+     },
+     {
+      "id": "b",
+      "text": "put the cat block at the top"
+     },
+     {
+      "id": "c",
+      "text": "put it at the bottom",
+      "feedback": "It would be last."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.computer",
+    "sub_lesson": "blocks",
+    "depth": "reason",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2790 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-5-sensors-that-decide",
+  "subject": "data-ai",
+  "title": "Sensors That Decide",
+  "summary": "Use sensors, conditions and forever loops to make devices decide, then design and test one.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Physical computing: selection",
+  "learning_objectives": [
+   "Tell inputs from outputs",
+   "Use conditions and if-then-else",
+   "Use a forever loop",
+   "Design and test a system"
+  ],
+  "tags": [
+   "topic",
+   "topic-2"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-5-topics",
+   "semester": 1,
+   "topic": 2
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-AP-10",
+    "text": "Create programs that include sequences, events, loops and conditionals"
+   },
+   {
+    "framework": "csta",
+    "code": "1B-CS-02",
+    "text": "Model how computer hardware and software work together"
+   }
+  ],
+  "success_criteria": [
+   "I can name inputs and outputs",
+   "I can write a condition",
+   "I can keep checking a sensor",
+   "I can plan and test a device"
+  ],
+  "real_life": "Night lights, thermostats and automatic doors use sensors and conditions.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "A sequence is...",
+    "hint": "Last topic.",
+    "explanation": "Order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a wire",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "steps in order"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "A network lets computers...",
+    "hint": "Connect.",
+    "explanation": "Share.",
+    "options": [
+     {
+      "id": "a",
+      "text": "sleep",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "grow",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "share information"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "A loop repeats steps.",
+    "hint": "Again.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "sense",
+   "kind": "learn",
+   "title": "Inputs and outputs",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Sensing the world"
+    },
+    {
+     "type": "text",
+     "markdown": "A **sensor** is an **input**.",
+     "say": "A light sensor notices brightness. A button notices a press. A microcontroller reads them and acts."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-sensors-that-decide-1-0a7fec0f.jpg",
+     "alt": "Tweezers placing a small chip on a circuit board",
+     "caption": "Tweezers placing a chip on a circuit board.",
+     "credit": "Photo by Vishnu Mohanan on Unsplash",
+     "say": "Tiny chips on boards control real things."
+    },
+    {
+     "type": "explainer",
+     "title": "In and out",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "Input",
+       "say": "A button is pressed.",
+       "items": [
+        {
+         "id": "2qzc_1",
+         "emoji": "🔘",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "button"
+        }
+       ]
+      },
+      {
+       "caption": "Think",
+       "say": "The chip reads it.",
+       "items": [
+        {
+         "id": "2rxc_1",
+         "emoji": "🧠",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "chip"
+        }
+       ]
+      },
+      {
+       "caption": "Output",
+       "say": "A light turns on.",
+       "items": [
+        {
+         "id": "2qw1_1",
+         "emoji": "💡",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "LED"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is an input?",
+      "hint": "Sends information in.",
+      "explanation": "Button.",
+      "options": [
+       {
+        "id": "a",
+        "text": "an LED",
+        "feedback": "That is an output."
+       },
+       {
+        "id": "b",
+        "text": "a button"
+       },
+       {
+        "id": "c",
+        "text": "a motor",
+        "feedback": "That is an output."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Wires make a circuit"
+    },
+    {
+     "type": "text",
+     "markdown": "Wires must make a complete **circuit**.",
+     "say": "The right pin and a closed path matter. A wire in the wrong place will not work."
+    },
+    {
+     "type": "explainer",
+     "title": "Closed path",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Closed",
+       "say": "A closed circuit lets the LED glow.",
+       "items": [
+        {
+         "id": "2qyz_1",
+         "emoji": "🔋",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7u8_1",
+         "emoji": "➰",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qw1_1",
+         "emoji": "💡",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Open",
+       "say": "A gap stops the light.",
+       "items": [
+        {
+         "id": "2qyz_1",
+         "emoji": "🔋",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7pe1e6n_1",
+         "emoji": "✂️",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7mz_1",
+         "emoji": "⚫",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Any wire in any place will make a circuit work.",
+      "hint": "Pins matter.",
+      "explanation": "No.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Meera's night light",
+     "asset": "clip-data-ai-class-5-sensors-that-decide-3fc3a7ce.mp4",
+     "poster": "clip-data-ai-class-5-sensors-that-decide-3fc3a7ce.webp",
+     "seconds": 47,
+     "transcript": "Meera's little brother is scared of the dark hall. She draws sensor, decision, light. She connects the parts. The LED stays dark. A wire was in the wrong pin. She moves it. It checks once. She adds a forever loop. She covers the sensor. The light glows. Her brother smiles in the warm light.",
+     "caption": "Meera builds a light that turns on in the dark."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Sensors give inputs",
+      "Outputs act",
+      "Circuits must be complete"
+     ],
+     "say": "Remember. Sensors give inputs. Outputs act. Circuits must be complete."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "sensor",
+       "meaning": "A part that notices something, such as light or heat."
+      },
+      {
+       "term": "input",
+       "meaning": "Information going into a computer."
+      },
+      {
+       "term": "output",
+       "meaning": "What a computer does or shows."
+      },
+      {
+       "term": "circuit",
+       "meaning": "A closed path for electricity."
+      },
+      {
+       "term": "microcontroller",
+       "meaning": "A tiny computer on a chip that controls parts."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A motor is usually an...",
+     "hint": "It acts.",
+     "explanation": "Output.",
+     "options": [
+      {
+       "id": "a",
+       "text": "sensor",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "output"
+      },
+      {
+       "id": "c",
+       "text": "input",
+       "feedback": "It moves; it does not sense."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A broken circuit will not light an LED.",
+     "hint": "Gap.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A microcontroller is...",
+     "hint": "Chip.",
+     "explanation": "Tiny computer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "a kind of battery",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "a wire",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "a tiny computer that controls parts"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choose",
+   "kind": "try",
+   "title": "If then",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "True or False"
+    },
+    {
+     "type": "text",
+     "markdown": "A **condition** is True or False.",
+     "say": "Is it dark? Is the button pressed? A condition has only two answers. That drives selection."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-sensors-that-decide-2-92404f27.jpg",
+     "alt": "A round smart thermostat on a white wall",
+     "caption": "A round smart thermostat.",
+     "credit": "Photo by Dan LeFebvre on Unsplash",
+     "say": "A thermostat decides when to heat a room."
+    },
+    {
+     "type": "explainer",
+     "title": "Check",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "True",
+       "say": "Dark is True: turn on.",
+       "items": [
+        {
+         "id": "2ql5_1",
+         "emoji": "🌙",
+         "x": 35,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qw1_1",
+         "emoji": "💡",
+         "x": 65,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "on"
+        }
+       ]
+      },
+      {
+       "caption": "False",
+       "say": "Dark is False: stay off.",
+       "items": [
+        {
+         "id": "7i81e6n_1",
+         "emoji": "☀️",
+         "x": 35,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7mz_1",
+         "emoji": "⚫",
+         "x": 65,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "off"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is a condition?",
+      "hint": "Yes or no.",
+      "explanation": "A question.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Turn on the light",
+        "feedback": "That is an action."
+       },
+       {
+        "id": "b",
+        "text": "Buy a lamp",
+        "feedback": "Not a check."
+       },
+       {
+        "id": "c",
+        "text": "Is the room dark?"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "If then else"
+    },
+    {
+     "type": "text",
+     "markdown": "Use **selection** to choose.",
+     "say": "If dark then light on, else light off. The else path runs when the condition is False."
+    },
+    {
+     "type": "activity",
+     "title": "If-then robot",
+     "materials": [
+      "A grown-up",
+      "A torch"
+     ],
+     "instructions": [
+      "Grown-up says: if the torch is on, clap.",
+      "Switch it on and off.",
+      "Add an else action."
+     ],
+     "say": "Play a robot game with a grown-up."
+    },
+    {
+     "type": "image",
+     "emoji": "🔦👏",
+     "alt": "If on, clap.",
+     "caption": "If on, clap.",
+     "say": "A torch as a sensor game."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "The else path runs when the condition is False.",
+      "hint": "Otherwise.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Conditions are True or False",
+      "Selection chooses a path",
+      "Else runs when False"
+     ],
+     "say": "Remember. Conditions are True or False. Selection chooses a path. Else runs when False."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "selection",
+       "meaning": "Choosing what to do based on a condition."
+      },
+      {
+       "term": "condition",
+       "meaning": "A statement that is True or False."
+      },
+      {
+       "term": "true",
+       "meaning": "The condition holds."
+      },
+      {
+       "term": "false",
+       "meaning": "The condition does not hold."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "If it rains then take an umbrella. The condition is...",
+     "hint": "After if.",
+     "explanation": "It rains.",
+     "options": [
+      {
+       "id": "a",
+       "text": "take an umbrella",
+       "feedback": "That is the action."
+      },
+      {
+       "id": "b",
+       "text": "umbrella",
+       "feedback": "A thing."
+      },
+      {
+       "id": "c",
+       "text": "it rains"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A condition can be half True.",
+     "hint": "Only two.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Else means...",
+     "hint": "If not.",
+     "explanation": "Otherwise.",
+     "options": [
+      {
+       "id": "a",
+       "text": "never",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "otherwise"
+      },
+      {
+       "id": "c",
+       "text": "always",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "kind": "play",
+   "title": "Forever checking",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Check again and again"
+    },
+    {
+     "type": "text",
+     "markdown": "A **forever** loop keeps checking.",
+     "say": "A single if checks only once. Put it inside forever so the sensor is read again and again."
+    },
+    {
+     "type": "explainer",
+     "title": "Once or forever",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Once",
+       "say": "Check once, then stop.",
+       "items": [
+        {
+         "id": "1d1e6n6hv_1",
+         "emoji": "1️⃣",
+         "x": 45,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Forever",
+       "say": "Check again and again.",
+       "items": [
+        {
+         "id": "2qyp_1",
+         "emoji": "🔁",
+         "x": 55,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Why put if inside forever?",
+      "hint": "Watch.",
+      "explanation": "Keep checking.",
+      "options": [
+       {
+        "id": "a",
+        "text": "So it stops",
+        "feedback": "Forever never stops."
+       },
+       {
+        "id": "b",
+        "text": "So it keeps watching for changes"
+       },
+       {
+        "id": "c",
+        "text": "So it runs once",
+        "feedback": "That is without forever."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Choose a limit"
+    },
+    {
+     "type": "text",
+     "markdown": "A **threshold** turns a number into a decision.",
+     "say": "If light is below 30, turn the lamp on. Test to find a good threshold for your room."
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Sensor pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "💡",
+      "🌡️",
+      "🔘",
+      "🔊",
+      "🌙",
+      "⚙️"
+     ],
+     "say": "Match pairs of sensors and actions."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "If light is 20 and the threshold is 30 with 'below', the lamp turns on.",
+      "hint": "20 < 30.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Forever keeps checking",
+      "Thresholds set limits",
+      "Test your values"
+     ],
+     "say": "Remember. Forever keeps checking. Thresholds set limits. Test your values."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "loop",
+       "meaning": "Steps that repeat."
+      },
+      {
+       "term": "forever",
+       "meaning": "A loop that never stops."
+      },
+      {
+       "term": "threshold",
+       "meaning": "A limit value that changes the decision."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Light 50, turn on if below 30. What happens?",
+     "hint": "Compare.",
+     "explanation": "Off.",
+     "options": [
+      {
+       "id": "a",
+       "text": "It flashes",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "The lamp stays off"
+      },
+      {
+       "id": "c",
+       "text": "The lamp turns on",
+       "feedback": "50 is not below 30."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A single if without a loop checks...",
+     "hint": "One go.",
+     "explanation": "Once.",
+     "options": [
+      {
+       "id": "a",
+       "text": "never",
+       "feedback": "It does once."
+      },
+      {
+       "id": "b",
+       "text": "once"
+      },
+      {
+       "id": "c",
+       "text": "forever",
+       "feedback": "Needs a loop."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A threshold can be changed after testing.",
+     "hint": "Tune.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "kind": "use",
+   "title": "Design and test",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Plan the system"
+    },
+    {
+     "type": "text",
+     "markdown": "Choose **components** for the job.",
+     "say": "Decide the input, the condition and the output. Draw a flow chart before wiring."
+    },
+    {
+     "type": "image",
+     "emoji": "📝➡️🔧",
+     "alt": "Plan first.",
+     "caption": "Plan first.",
+     "say": "Draw the plan: sensor, decision, action."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Automatic night lamp. What is the input?",
+      "hint": "Senses.",
+      "explanation": "Light sensor.",
+      "options": [
+       {
+        "id": "a",
+        "text": "a plan",
+        "feedback": "Not a part."
+       },
+       {
+        "id": "b",
+        "text": "a light sensor"
+       },
+       {
+        "id": "c",
+        "text": "a lamp",
+        "feedback": "Output."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Test small parts"
+    },
+    {
+     "type": "text",
+     "markdown": "**Test** often, one part at a time.",
+     "say": "Test the LED alone. Then the sensor. Then the whole system. Bugs are easier to find."
+    },
+    {
+     "type": "explainer",
+     "title": "Build up",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "LED",
+       "say": "Test the light.",
+       "items": [
+        {
+         "id": "2qw1_1",
+         "emoji": "💡",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Sensor",
+       "say": "Test the sensor.",
+       "items": [
+        {
+         "id": "2qld1e6n_1",
+         "emoji": "🌡️",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Together",
+       "say": "Test the system.",
+       "items": [
+        {
+         "id": "7ph_1",
+         "emoji": "✅",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Testing small parts often helps find bugs.",
+      "hint": "Small steps.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Plan input, condition, output",
+      "Test small parts",
+      "Debug as you go"
+     ],
+     "say": "Remember. Plan input, condition, output. Test small parts. Debug as you go."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "design",
+       "meaning": "A plan before building."
+      },
+      {
+       "term": "test",
+       "meaning": "To try it and see."
+      },
+      {
+       "term": "component",
+       "meaning": "One part of a system."
+      },
+      {
+       "term": "debug",
+       "meaning": "To find and fix mistakes."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "What should you do first?",
+     "hint": "Plan.",
+     "explanation": "Design.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Test at the very end only",
+       "feedback": "Test often."
+      },
+      {
+       "id": "b",
+       "text": "Plan the design"
+      },
+      {
+       "id": "c",
+       "text": "Guess the wiring",
+       "feedback": "Plan first."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A fan turns on when hot. The sensor measures...",
+     "hint": "Hot.",
+     "explanation": "Temperature.",
+     "options": [
+      {
+       "id": "a",
+       "text": "colour",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "temperature"
+      },
+      {
+       "id": "c",
+       "text": "sound",
+       "feedback": "Not heat."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Selection can control more than on or off.",
+     "hint": "Speeds, colours.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "Which is an input device?",
+    "hint": "Senses.",
+    "explanation": "Sensor.",
+    "options": [
+     {
+      "id": "a",
+      "text": "speaker",
+      "feedback": "That is output."
+     },
+     {
+      "id": "b",
+      "text": "temperature sensor"
+     },
+     {
+      "id": "c",
+      "text": "motor",
+      "feedback": "That is output."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "io.input",
+    "sub_lesson": "sense",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "short_text",
+    "prompt": "Type the word for what a computer does or shows.",
+    "hint": "Starts with out.",
+    "explanation": "Output.",
+    "answer": {
+     "accepted": [
+      "output"
+     ]
+    },
+    "skill_tag": "io.output",
+    "sub_lesson": "sense",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "short_text",
+    "prompt": "Type the word for a True or False statement.",
+    "hint": "Starts with cond.",
+    "explanation": "Condition.",
+    "answer": {
+     "accepted": [
+      "condition",
+      "a condition"
+     ]
+    },
+    "skill_tag": "sel.cond",
+    "sub_lesson": "choose",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "short_text",
+    "prompt": "Type the word for a limit value in a decision.",
+    "hint": "Starts with thr.",
+    "explanation": "Threshold.",
+    "answer": {
+     "accepted": [
+      "threshold",
+      "a threshold"
+     ]
+    },
+    "skill_tag": "loop.word",
+    "sub_lesson": "loop",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "short_text",
+    "prompt": "Type the word for finding and fixing mistakes.",
+    "hint": "Starts with de.",
+    "explanation": "Debug.",
+    "answer": {
+     "accepted": [
+      "debug",
+      "debugging"
+     ]
+    },
+    "skill_tag": "des.word",
+    "sub_lesson": "design",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "A program checks light once and ends. The room gets dark later. What happens?",
+    "hint": "Once only.",
+    "explanation": "Nothing.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It turns itself off",
+      "feedback": "It never turned on."
+     },
+     {
+      "id": "b",
+      "text": "The lamp does not turn on"
+     },
+     {
+      "id": "c",
+      "text": "It turns on anyway",
+      "feedback": "No loop to notice."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "loop.if",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q7",
+    "type": "fill_blank",
+    "prompt": "Complete the program plan.",
+    "hint": "Watch.",
+    "explanation": "Forever, checking.",
+    "points": 2,
+    "text": "Put the if inside a {b1} loop so it keeps {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "once"
+       },
+       {
+        "id": "b",
+        "text": "forever"
+       },
+       {
+        "id": "c",
+        "text": "short"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "sleeping"
+       },
+       {
+        "id": "b",
+        "text": "checking"
+       },
+       {
+        "id": "c",
+        "text": "hiding"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "loop.fill",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q8",
+    "type": "number",
+    "prompt": "Turn on if light is below 40. Light is 25. Type 1 for on or 0 for off.",
+    "hint": "25 < 40.",
+    "explanation": "1.",
+    "answer": {
+     "value": 1,
+     "tolerance": 0
+    },
+    "skill_tag": "num.threshold",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "number",
+    "prompt": "A fan starts above 30 degrees. It is 34. How many degrees above 30?",
+    "hint": "34 minus 30.",
+    "explanation": "4.",
+    "answer": {
+     "value": 4,
+     "tolerance": 0
+    },
+    "skill_tag": "num.temp",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q10",
+    "type": "fill_blank",
+    "prompt": "Complete the rule.",
+    "hint": "Night light.",
+    "explanation": "Dark, on.",
+    "points": 2,
+    "text": "If it is {b1} then turn the lamp {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "loud"
+       },
+       {
+        "id": "b",
+        "text": "dark"
+       },
+       {
+        "id": "c",
+        "text": "happy"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "blue"
+       },
+       {
+        "id": "b",
+        "text": "on"
+       },
+       {
+        "id": "c",
+        "text": "up"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "sel.fill",
+    "sub_lesson": "choose",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "match",
+    "prompt": "Match the part to its role.",
+    "hint": "Senses, acts, decides.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "light sensor"
+     },
+     {
+      "id": "l2",
+      "text": "LED"
+     },
+     {
+      "id": "l3",
+      "text": "microcontroller"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "output"
+     },
+     {
+      "id": "r3",
+      "text": "controller"
+     },
+     {
+      "id": "r1",
+      "text": "input"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "io.match",
+    "sub_lesson": "sense",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "hotspot",
+    "prompt": "Tap the output.",
+    "hint": "Gives light.",
+    "explanation": "LED.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔘",
+       "label": "button",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🌡️",
+       "label": "sensor",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "💡",
+       "label": "LED",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "io.hot",
+    "sub_lesson": "sense",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "hotspot",
+    "prompt": "Tap the sensor for a fan that reacts to heat.",
+    "hint": "Heat.",
+    "explanation": "Temperature.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🌡️",
+       "label": "temperature",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔆",
+       "label": "light",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🎙️",
+       "label": "sound",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "des.hot",
+    "sub_lesson": "design",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "match",
+    "prompt": "Match conditions to actions.",
+    "hint": "Everyday.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "it is dark"
+     },
+     {
+      "id": "l2",
+      "text": "it is hot"
+     },
+     {
+      "id": "l3",
+      "text": "button pressed"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "bell rings"
+     },
+     {
+      "id": "r1",
+      "text": "lamp on"
+     },
+     {
+      "id": "r2",
+      "text": "fan on"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "sel.match",
+    "sub_lesson": "choose",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "order",
+    "prompt": "Order the design process.",
+    "hint": "Plan first.",
+    "explanation": "Plan, build, test.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Build and wire"
+     },
+     {
+      "id": "i3",
+      "text": "Test and debug"
+     },
+     {
+      "id": "i1",
+      "text": "Plan the input and output"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "des.order",
+    "sub_lesson": "design",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "order",
+    "prompt": "Order a night-light program.",
+    "hint": "Loop first.",
+    "explanation": "Forever, if, then.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "if light is low"
+     },
+     {
+      "id": "i3",
+      "text": "then turn LED on"
+     },
+     {
+      "id": "i1",
+      "text": "forever"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "loop.order",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "slider",
+    "prompt": "Slide to a light value that turns a lamp on if below 30.",
+    "hint": "Below 30.",
+    "explanation": "Low.",
+    "range": {
+     "step": 5,
+     "min": 0,
+     "max": 100
+    },
+    "answer": {
+     "value": 15,
+     "tolerance": 14
+    },
+    "skill_tag": "sel.slider",
+    "sub_lesson": "choose",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "slider",
+    "prompt": "Slide to set a threshold halfway between 20 and 60.",
+    "hint": "Halfway.",
+    "explanation": "40.",
+    "range": {
+     "step": 5,
+     "min": 0,
+     "max": 100
+    },
+    "answer": {
+     "value": 40,
+     "tolerance": 0
+    },
+    "skill_tag": "loop.slider",
+    "sub_lesson": "loop",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "multi_select",
+    "prompt": "Which are inputs? Pick two.",
+    "hint": "Into the computer.",
+    "explanation": "Button and sensor.",
+    "options": [
+     {
+      "id": "a",
+      "text": "light sensor"
+     },
+     {
+      "id": "b",
+      "text": "LED"
+     },
+     {
+      "id": "c",
+      "text": "speaker"
+     },
+     {
+      "id": "d",
+      "text": "button"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "io.pick",
+    "sub_lesson": "sense",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "multi_select",
+    "prompt": "Which are conditions? Pick two.",
+    "hint": "True or False.",
+    "explanation": "Both.",
+    "options": [
+     {
+      "id": "a",
+      "text": "button is pressed"
+     },
+     {
+      "id": "b",
+      "text": "buy a sensor"
+     },
+     {
+      "id": "c",
+      "text": "turn on the fan"
+     },
+     {
+      "id": "d",
+      "text": "light is low"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "sel.pick",
+    "sub_lesson": "choose",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "true_false",
+    "prompt": "A loose wire can stop a circuit working.",
+    "hint": "Gap.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "io.tf",
+    "sub_lesson": "sense",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "true_false",
+    "prompt": "A condition has only two results.",
+    "hint": "True or False.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "sel.tf",
+    "sub_lesson": "choose",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "multiple_choice",
+    "prompt": "Why might an LED stay dark even with correct code?",
+    "hint": "Hardware.",
+    "explanation": "Check wires.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Code never controls lights",
+      "feedback": "It does."
+     },
+     {
+      "id": "b",
+      "text": "A wire may be in the wrong pin or the circuit broken"
+     },
+     {
+      "id": "c",
+      "text": "LEDs only work at night",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.wire",
+    "sub_lesson": "sense",
+    "depth": "reason"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "Why is 'turn on the lamp' not a condition?",
+    "hint": "Check or do?",
+    "explanation": "Action.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is too short",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It is an action, not a True or False check"
+     },
+     {
+      "id": "c",
+      "text": "Lamps are not allowed",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.cond",
+    "sub_lesson": "choose",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "Why test your threshold in your own room?",
+    "hint": "Rooms differ.",
+    "explanation": "Tune.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Numbers change the wires",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Light levels differ from place to place"
+     },
+     {
+      "id": "c",
+      "text": "Thresholds are random",
+      "feedback": "You choose them."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.threshold",
+    "sub_lesson": "loop",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Why does a night light need a forever loop?",
+    "hint": "Time.",
+    "explanation": "Keep watching.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The LED needs rest",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Loops make it brighter",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "Darkness can start at any time"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.forever",
+    "sub_lesson": "loop",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Why test parts one at a time?",
+    "hint": "Narrow it down.",
+    "explanation": "Find faults.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It takes longer for fun",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "A fault is easier to find"
+     },
+     {
+      "id": "c",
+      "text": "Parts hate being together",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.test",
+    "sub_lesson": "design",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multiple_choice",
+    "prompt": "Why draw a flow chart before building?",
+    "hint": "Clear plan.",
+    "explanation": "See the logic.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It powers the board",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It replaces testing",
+      "feedback": "Still test."
+     },
+     {
+      "id": "c",
+      "text": "It shows the input, decision and output clearly"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.plan",
+    "sub_lesson": "design",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "multiple_choice",
+    "prompt": "Which shows selection doing more than on or off?",
+    "hint": "Levels.",
+    "explanation": "Speed.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A lamp turns on",
+      "feedback": "Just on."
+     },
+     {
+      "id": "b",
+      "text": "A fan runs faster when it is hotter"
+     },
+     {
+      "id": "c",
+      "text": "A switch is off",
+      "feedback": "Just off."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.more",
+    "sub_lesson": "choose",
+    "depth": "reason"
+   },
+   {
+    "ref": "q30",
+    "type": "multiple_choice",
+    "prompt": "Why add an else path?",
+    "hint": "Otherwise.",
+    "explanation": "False path.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To delete the if",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "To act when the condition is False"
+     },
+     {
+      "id": "c",
+      "text": "To make True twice",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.else",
+    "sub_lesson": "choose",
+    "depth": "reason"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Choose an input.",
+    "hint": "Press.",
+    "explanation": "Button.",
+    "options": [
+     {
+      "id": "a",
+      "text": "screen",
+      "feedback": "Output."
+     },
+     {
+      "id": "b",
+      "text": "button"
+     },
+     {
+      "id": "c",
+      "text": "LED",
+      "feedback": "Output."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "io.input",
+    "sub_lesson": "sense",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "short_text",
+    "prompt": "Type the word for information going in.",
+    "hint": "Starts with in.",
+    "explanation": "Input.",
+    "answer": {
+     "accepted": [
+      "input"
+     ]
+    },
+    "skill_tag": "io.output",
+    "sub_lesson": "sense",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "short_text",
+    "prompt": "Type the word for choosing a path from a condition.",
+    "hint": "Starts with sel.",
+    "explanation": "Selection.",
+    "answer": {
+     "accepted": [
+      "selection"
+     ]
+    },
+    "skill_tag": "sel.cond",
+    "sub_lesson": "choose",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "short_text",
+    "prompt": "Type the name of the loop that never stops.",
+    "hint": "For ever.",
+    "explanation": "Forever.",
+    "answer": {
+     "accepted": [
+      "forever",
+      "forever loop"
+     ]
+    },
+    "skill_tag": "loop.word",
+    "sub_lesson": "loop",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "short_text",
+    "prompt": "Type the word for a part of a system.",
+    "hint": "Starts with com.",
+    "explanation": "Component.",
+    "answer": {
+     "accepted": [
+      "component",
+      "a component"
+     ]
+    },
+    "skill_tag": "des.word",
+    "sub_lesson": "design",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "An if block with no loop checks a button as the program starts. You press it later. What happens?",
+    "hint": "Once only.",
+    "explanation": "Nothing.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It reacts twice",
+      "feedback": "It checked once."
+     },
+     {
+      "id": "b",
+      "text": "Nothing, because the check is over"
+     },
+     {
+      "id": "c",
+      "text": "It still reacts",
+      "feedback": "Without a loop it cannot."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "loop.if",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "fill_blank",
+    "prompt": "Fill in the words.",
+    "hint": "Terms.",
+    "explanation": "Threshold, condition.",
+    "points": 2,
+    "text": "A number limit is a {b1}; a True or False check is a {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "sensor"
+       },
+       {
+        "id": "b",
+        "text": "wire"
+       },
+       {
+        "id": "c",
+        "text": "threshold"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "battery"
+       },
+       {
+        "id": "b",
+        "text": "condition"
+       },
+       {
+        "id": "c",
+        "text": "motor"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "loop.fill",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "number",
+    "prompt": "Turn on if light is below 20. Light is 35. Type 1 for on or 0 for off.",
+    "hint": "35 is not below 20.",
+    "explanation": "0.",
+    "answer": {
+     "value": 0,
+     "tolerance": 0
+    },
+    "skill_tag": "num.threshold",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "number",
+    "prompt": "Heating stops at 21. It is 18. How many degrees to go?",
+    "hint": "21 minus 18.",
+    "explanation": "3.",
+    "answer": {
+     "value": 3,
+     "tolerance": 0
+    },
+    "skill_tag": "num.temp",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "fill_blank",
+    "prompt": "Fill the fan rule.",
+    "hint": "Hot.",
+    "explanation": "High, starts.",
+    "points": 2,
+    "text": "If temperature is {b1} then the fan {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "green"
+       },
+       {
+        "id": "b",
+        "text": "high"
+       },
+       {
+        "id": "c",
+        "text": "square"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "reads"
+       },
+       {
+        "id": "b",
+        "text": "starts"
+       },
+       {
+        "id": "c",
+        "text": "sleeps"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "sel.fill",
+    "sub_lesson": "choose",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "match",
+    "prompt": "Match what is sensed.",
+    "hint": "Think.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "light sensor"
+     },
+     {
+      "id": "l2",
+      "text": "thermometer"
+     },
+     {
+      "id": "l3",
+      "text": "microphone"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "sound"
+     },
+     {
+      "id": "r1",
+      "text": "brightness"
+     },
+     {
+      "id": "r2",
+      "text": "heat"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "io.match",
+    "sub_lesson": "sense",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "hotspot",
+    "prompt": "Tap the input.",
+    "hint": "Press.",
+    "explanation": "Button.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔊",
+       "label": "speaker",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔘",
+       "label": "button",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "⚙️",
+       "label": "motor",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "io.hot",
+    "sub_lesson": "sense",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "hotspot",
+    "prompt": "Tap the sensor for a clap light.",
+    "hint": "Clap is sound.",
+    "explanation": "Sound.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🌡️",
+       "label": "temperature",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔆",
+       "label": "light",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🎙️",
+       "label": "sound",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "des.hot",
+    "sub_lesson": "design",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "match",
+    "prompt": "Match the part of the rule.",
+    "hint": "Structure.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "if"
+     },
+     {
+      "id": "l2",
+      "text": "then"
+     },
+     {
+      "id": "l3",
+      "text": "else"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "True path"
+     },
+     {
+      "id": "r3",
+      "text": "False path"
+     },
+     {
+      "id": "r1",
+      "text": "checks"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "sel.match",
+    "sub_lesson": "choose",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "order",
+    "prompt": "Order how to test parts.",
+    "hint": "Small first.",
+    "explanation": "LED, sensor, system.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Test the whole system"
+     },
+     {
+      "id": "i1",
+      "text": "Test the LED"
+     },
+     {
+      "id": "i2",
+      "text": "Test the sensor"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "des.order",
+    "sub_lesson": "design",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "order",
+    "prompt": "Order what happens.",
+    "hint": "Read first.",
+    "explanation": "Read, check, act.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Condition is checked"
+     },
+     {
+      "id": "i1",
+      "text": "Sensor reads light"
+     },
+     {
+      "id": "i3",
+      "text": "LED changes"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "loop.order",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "slider",
+    "prompt": "Slide to a heat value that starts a fan above 30.",
+    "hint": "Above 30.",
+    "explanation": "High.",
+    "range": {
+     "step": 5,
+     "min": 0,
+     "max": 50
+    },
+    "answer": {
+     "value": 40,
+     "tolerance": 9
+    },
+    "skill_tag": "sel.slider",
+    "sub_lesson": "choose",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "slider",
+    "prompt": "Slide to show the gap between heating at 18 and off at 22.",
+    "hint": "22 minus 18.",
+    "explanation": "4.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 4,
+     "tolerance": 0
+    },
+    "skill_tag": "loop.slider",
+    "sub_lesson": "loop",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "multi_select",
+    "prompt": "Which are outputs? Pick two.",
+    "hint": "Out.",
+    "explanation": "Motor and speaker.",
+    "options": [
+     {
+      "id": "a",
+      "text": "speaker"
+     },
+     {
+      "id": "b",
+      "text": "thermometer"
+     },
+     {
+      "id": "c",
+      "text": "button"
+     },
+     {
+      "id": "d",
+      "text": "motor"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "io.pick",
+    "sub_lesson": "sense",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "multi_select",
+    "prompt": "Which are True if it is 5 degrees? Pick two.",
+    "hint": "Compare.",
+    "explanation": "Both.",
+    "options": [
+     {
+      "id": "a",
+      "text": "not above 30"
+     },
+     {
+      "id": "b",
+      "text": "above 20"
+     },
+     {
+      "id": "c",
+      "text": "above 6"
+     },
+     {
+      "id": "d",
+      "text": "below 10"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "sel.pick",
+    "sub_lesson": "choose",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "true_false",
+    "prompt": "A speaker is a sensor.",
+    "hint": "Output.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "io.tf",
+    "sub_lesson": "sense",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "true_false",
+    "prompt": "Selection means doing every step always.",
+    "hint": "Choose.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "sel.tf",
+    "sub_lesson": "choose",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "multiple_choice",
+    "prompt": "Why check the wiring as well as the code?",
+    "hint": "Both.",
+    "explanation": "Hardware and software.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Code fixes wires",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Wires are for decoration",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "Both must be right for it to work"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.wire",
+    "sub_lesson": "sense",
+    "depth": "reason",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "Why does selection need a condition?",
+    "hint": "Choose.",
+    "explanation": "Path.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To save power",
+      "feedback": "Not the reason."
+     },
+     {
+      "id": "b",
+      "text": "To decide which path to take"
+     },
+     {
+      "id": "c",
+      "text": "To make noise",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.cond",
+    "sub_lesson": "choose",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "A lamp flickers on and off at dusk. What could help?",
+    "hint": "Near the limit.",
+    "explanation": "Two limits.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Cut a wire",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Use a slightly different on and off threshold"
+     },
+     {
+      "id": "c",
+      "text": "Remove the loop",
+      "feedback": "It would stop working."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.threshold",
+    "sub_lesson": "loop",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "What happens without the loop?",
+    "hint": "Once.",
+    "explanation": "Single check.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It checks twice",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It crashes always",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "The sensor is checked only once"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.forever",
+    "sub_lesson": "loop",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "Nothing works after wiring everything. Best next step?",
+    "hint": "Isolate.",
+    "explanation": "Test parts.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Start again with bigger wires",
+      "feedback": "First find the fault."
+     },
+     {
+      "id": "b",
+      "text": "Test each part alone"
+     },
+     {
+      "id": "c",
+      "text": "Give up",
+      "feedback": "Debug."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.test",
+    "sub_lesson": "design",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multiple_choice",
+    "prompt": "A rain alarm should beep when wet. What is the condition?",
+    "hint": "Yes or no.",
+    "explanation": "Wet?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Buy an umbrella",
+      "feedback": "Not a check."
+     },
+     {
+      "id": "b",
+      "text": "Is the sensor wet?"
+     },
+     {
+      "id": "c",
+      "text": "Beep loudly",
+      "feedback": "Action."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.plan",
+    "sub_lesson": "design",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "multiple_choice",
+    "prompt": "How could a sensor control a colour?",
+    "hint": "Three paths.",
+    "explanation": "Colours.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Sensors cannot",
+      "feedback": "They can with selection."
+     },
+     {
+      "id": "b",
+      "text": "Choose red, amber or green from its value"
+     },
+     {
+      "id": "c",
+      "text": "Only with one wire",
+      "feedback": "Not the point."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.more",
+    "sub_lesson": "choose",
+    "depth": "reason",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "multiple_choice",
+    "prompt": "Heater on if cold, else off. Why is else needed?",
+    "hint": "Warm.",
+    "explanation": "Turn off.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So it heats forever",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "So cold is ignored",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "So the heater stops when it is warm"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.else",
+    "sub_lesson": "choose",
+    "depth": "reason",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}
