@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { parseLessonFile, type Block } from "@lms/schema";
 
 // Every new or upgraded topic lesson must really use the content connectors: Oak National Academy (provenance), Unsplash (photos),
-// Coteach (maths diagrams). Lessons still on the old standard (scripts/legacy-15.json) are exempt until they are upgraded.
+// Coteach (maths diagrams, or our own drawings marked `diagram` where Coteach files cannot be fetched). Lessons still on the old standard (scripts/legacy-15.json) are exempt until they are upgraded.
 // This runs without the binaries: it checks the records in content/media/manifest.json and content/sources/<slug>.json.
 
 const root = join(process.cwd(), "..");
@@ -24,7 +24,7 @@ const manifestFiles: ManifestFile[] = [
 const manifest = { files: manifestFiles };
 type ManifestFile = {
   file: string; lessons: string[]; source: "unsplash" | "coteach" | "generated"; source_id?: string; author?: string; author_url?: string;
-  source_url?: string; license?: string; download_tracked_at?: string; sha256?: string; alt?: string; reviewed?: boolean;
+  source_url?: string; license?: string; download_tracked_at?: string; sha256?: string; alt?: string; reviewed?: boolean; diagram?: number;
 };
 const byFile = new Map(manifest.files.map((f) => [f.file, f]));
 
@@ -114,7 +114,7 @@ describe("upgraded and new topic lessons use the connectors", () => {
       const need = MINIMUMS[file.lesson.subject] ?? { unsplash: 1, coteach: 0 };
       const used = blocks.flatMap((b) => (b.type === "image" && b.asset ? [byFile.get(b.asset)] : []));
       expect(used.filter((m) => m?.source === "unsplash").length, `${slug}: needs ${need.unsplash}+ Unsplash photos`).toBeGreaterThanOrEqual(need.unsplash);
-      if (!coteachPending.has(slug)) expect(used.filter((m) => m?.source === "coteach").length, `${slug}: needs ${need.coteach}+ Coteach diagrams`).toBeGreaterThanOrEqual(need.coteach);
+      if (!coteachPending.has(slug)) expect(used.filter((m) => m?.source === "coteach" || (m?.source === "generated" && m.diagram)).length, `${slug}: needs ${need.coteach}+ maths diagrams`).toBeGreaterThanOrEqual(need.coteach);
       // A narrated clip with a transcript.
       const clip = blocks.find((b) => b.type === "clip");
       expect(clip, `${slug}: no clip`).toBeTruthy();

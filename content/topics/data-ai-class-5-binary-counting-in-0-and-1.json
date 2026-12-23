@@ -1,0 +1,2744 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-5-binary-counting-in-0-and-1",
+  "subject": "data-ai",
+  "title": "Binary: Counting in 0 and 1",
+  "summary": "Read and write 4-bit binary numbers and see how computers store data.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Computing systems",
+  "learning_objectives": [
+   "Know bits and bytes",
+   "Use place values",
+   "Convert to and from binary",
+   "Explain data storage"
+  ],
+  "tags": [
+   "topic",
+   "topic-8"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-5-topics",
+   "semester": 1,
+   "topic": 8
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-DA-06",
+    "text": "Represent data in different formats"
+   },
+   {
+    "framework": "csta",
+    "code": "2-DA-07",
+    "text": "Represent data using multiple encoding schemes"
+   }
+  ],
+  "success_criteria": [
+   "I can read 4-bit binary",
+   "I can write numbers in binary",
+   "I can explain a byte",
+   "I can describe pixels"
+  ],
+  "real_life": "Every photo, message and song is stored in binary.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "A video is made of...",
+    "hint": "Last topic.",
+    "explanation": "shots.",
+    "options": [
+     {
+      "id": "a",
+      "text": "stones",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "leaves",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "shots"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "What is 8 + 2?",
+    "hint": "Add.",
+    "explanation": "10.",
+    "options": [
+     {
+      "id": "a",
+      "text": "82",
+      "feedback": "Join is not adding."
+     },
+     {
+      "id": "b",
+      "text": "10"
+     },
+     {
+      "id": "c",
+      "text": "6",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Doubling 4 gives 8.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "bits",
+   "kind": "learn",
+   "title": "Bits and bytes",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "On and off"
+    },
+    {
+     "type": "text",
+     "markdown": "Computers use **binary**.",
+     "say": "Each **bit** is 0 for off or 1 for on."
+    },
+    {
+     "type": "explainer",
+     "title": "Switches",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "Off",
+       "say": "Switch off means 0.",
+       "items": [
+        {
+         "id": "7mz_1",
+         "emoji": "⚫",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "0"
+        }
+       ]
+      },
+      {
+       "caption": "On",
+       "say": "Switch on means 1.",
+       "items": [
+        {
+         "id": "2qw1_1",
+         "emoji": "💡",
+         "x": 60,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "How many digits does binary use?",
+      "hint": "0 and 1.",
+      "explanation": "two.",
+      "options": [
+       {
+        "id": "a",
+        "text": "eight",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "two"
+       },
+       {
+        "id": "c",
+        "text": "ten",
+        "feedback": "That is decimal."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "A byte"
+    },
+    {
+     "type": "text",
+     "markdown": "Eight bits make one **byte**.",
+     "say": "A byte can stand for a letter."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-binary-counting-in-0-and-1-1-453fbc88.jpg",
+     "alt": "A close view of a circuit board",
+     "caption": "A close view of a circuit board.",
+     "credit": "Photo by Anne Nygård on Unsplash",
+     "say": "Computer chips are full of tiny switches."
+    },
+    {
+     "type": "image",
+     "emoji": "🟦",
+     "alt": "8 bits.",
+     "caption": "8 bits.",
+     "say": "Eight boxes."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A byte has 8 bits.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Ali's light code",
+     "asset": "clip-data-ai-class-5-binary-counting-in-0-and-1-34c1eff1.mp4",
+     "poster": "clip-data-ai-class-5-binary-counting-in-0-and-1-34c1eff1.webp",
+     "seconds": 37,
+     "transcript": "Ali wants to send Sara a number. He has four torches. They are worth 8, 4, 2 and 1. He lights the four and the one. Sara adds four and one. She shouts five. They have their own binary code.",
+     "caption": "Ali sends a number with torches."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Binary uses 0 and 1",
+      "One bit is one switch",
+      "8 bits make a byte"
+     ],
+     "say": "Remember. Binary uses 0 and 1. One bit is one switch. 8 bits make a byte."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "binary",
+       "meaning": "A number system with only 0 and 1."
+      },
+      {
+       "term": "bit",
+       "meaning": "One binary digit, 0 or 1."
+      },
+      {
+       "term": "byte",
+       "meaning": "A group of eight bits."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "One binary digit is a...",
+     "hint": "Short.",
+     "explanation": "bit.",
+     "options": [
+      {
+       "id": "a",
+       "text": "byte",
+       "feedback": "Eight bits."
+      },
+      {
+       "id": "b",
+       "text": "bit"
+      },
+      {
+       "id": "c",
+       "text": "bite",
+       "feedback": "Food."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "In binary, 'on' is...",
+     "hint": "On.",
+     "explanation": "1.",
+     "options": [
+      {
+       "id": "a",
+       "text": "0",
+       "feedback": "Off."
+      },
+      {
+       "id": "b",
+       "text": "1"
+      },
+      {
+       "id": "c",
+       "text": "2",
+       "feedback": "Not used."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Binary uses the digit 2.",
+     "hint": "Only 0 and 1.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "place",
+   "kind": "try",
+   "title": "Place values",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Double each step"
+    },
+    {
+     "type": "text",
+     "markdown": "Binary **place value**s are 8, 4, 2, 1.",
+     "say": "Each place is twice the one on its right."
+    },
+    {
+     "type": "explainer",
+     "title": "Card values",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Cards",
+       "say": "Eight, four, two, one.",
+       "items": [
+        {
+         "id": "1k_1",
+         "emoji": "8",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "1g_1",
+         "emoji": "4",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "1e_1",
+         "emoji": "2",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "1d_1",
+         "emoji": "1",
+         "x": 85,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Add",
+       "say": "Add the cards that are on.",
+       "items": [
+        {
+         "id": "7th_1",
+         "emoji": "➕",
+         "x": 50,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "The place left of 4 is worth...",
+      "hint": "Double.",
+      "explanation": "8.",
+      "options": [
+       {
+        "id": "a",
+        "text": "5",
+        "feedback": "Double, not add one."
+       },
+       {
+        "id": "b",
+        "text": "8"
+       },
+       {
+        "id": "c",
+        "text": "16",
+        "feedback": "That is the next."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Read a number"
+    },
+    {
+     "type": "text",
+     "markdown": "1010 is 8 plus 2, which is 10.",
+     "say": "**Decimal** is what we count with normally."
+    },
+    {
+     "type": "image",
+     "emoji": "🃏",
+     "alt": "1010.",
+     "caption": "1010.",
+     "say": "Four cards."
+    },
+    {
+     "type": "activity",
+     "title": "Binary cards",
+     "materials": [
+      "Four cards",
+      "Marker"
+     ],
+     "instructions": [
+      "Write 8, 4, 2, 1.",
+      "Flip cards on or off.",
+      "Add the on values.",
+      "Make 5, 9 and 13."
+     ],
+     "say": "Make binary cards with a grown-up."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Binary 0101 is decimal 5.",
+      "hint": "4 + 1.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "8, 4, 2, 1",
+      "Add the on places",
+      "0101 is 5"
+     ],
+     "say": "Remember. 8, 4, 2, 1. Add the on places. 0101 is 5."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "place value",
+       "meaning": "The value a digit has because of its position."
+      },
+      {
+       "term": "decimal",
+       "meaning": "Our usual base ten system."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Binary 0011 equals...",
+     "hint": "2+1.",
+     "explanation": "3.",
+     "options": [
+      {
+       "id": "a",
+       "text": "11",
+       "feedback": "Read in binary."
+      },
+      {
+       "id": "b",
+       "text": "2",
+       "feedback": "2 + 1."
+      },
+      {
+       "id": "c",
+       "text": "3"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Binary 1000 equals...",
+     "hint": "First card.",
+     "explanation": "8.",
+     "options": [
+      {
+       "id": "a",
+       "text": "1000",
+       "feedback": "That is decimal."
+      },
+      {
+       "id": "b",
+       "text": "4",
+       "feedback": "Fourth place is 8."
+      },
+      {
+       "id": "c",
+       "text": "8"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Each place doubles going left.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make",
+   "kind": "play",
+   "title": "Make numbers",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Write in binary"
+    },
+    {
+     "type": "text",
+     "markdown": "To **convert** 6, use 4 and 2.",
+     "say": "Six is 0110."
+    },
+    {
+     "type": "explainer",
+     "title": "Build six",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "Four",
+       "say": "Turn on four.",
+       "items": [
+        {
+         "id": "2qw1_1",
+         "emoji": "💡",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4"
+        }
+       ]
+      },
+      {
+       "caption": "Two",
+       "say": "Turn on two.",
+       "items": [
+        {
+         "id": "2qw1_1",
+         "emoji": "💡",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        }
+       ]
+      },
+      {
+       "caption": "Total",
+       "say": "That is six.",
+       "items": [
+        {
+         "id": "1i_1",
+         "emoji": "6",
+         "x": 55,
+         "y": 35,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Switch pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "💡",
+      "⚫",
+      "🔌",
+      "💻",
+      "🔢",
+      "🧮"
+     ],
+     "say": "Match pictures of switches."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "6 in 4-bit binary is...",
+      "hint": "4+2.",
+      "explanation": "0110.",
+      "options": [
+       {
+        "id": "a",
+        "text": "0101",
+        "feedback": "That is 5."
+       },
+       {
+        "id": "b",
+        "text": "0110"
+       },
+       {
+        "id": "c",
+        "text": "1100",
+        "feedback": "That is 12."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Biggest number"
+    },
+    {
+     "type": "text",
+     "markdown": "With four bits the **maximum** is 1111.",
+     "say": "8 + 4 + 2 + 1 = 15."
+    },
+    {
+     "type": "image",
+     "emoji": "💡",
+     "alt": "15.",
+     "caption": "15.",
+     "say": "All lights on."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Four bits can reach 15.",
+      "hint": "8+4+2+1.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Pick the cards",
+      "Add the values",
+      "Max of 4 bits is 15"
+     ],
+     "say": "Remember. Pick the cards. Add the values. Max of 4 bits is 15."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "convert",
+       "meaning": "Change from one form to another."
+      },
+      {
+       "term": "maximum",
+       "meaning": "The biggest possible."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Binary 1111 equals...",
+     "hint": "8+4+2+1.",
+     "explanation": "15.",
+     "options": [
+      {
+       "id": "a",
+       "text": "4",
+       "feedback": "Adds the values."
+      },
+      {
+       "id": "b",
+       "text": "16",
+       "feedback": "That needs five bits."
+      },
+      {
+       "id": "c",
+       "text": "15"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "What is 9 in binary?",
+     "hint": "8+1.",
+     "explanation": "1001.",
+     "options": [
+      {
+       "id": "a",
+       "text": "0111",
+       "feedback": "That is 7."
+      },
+      {
+       "id": "b",
+       "text": "1001"
+      },
+      {
+       "id": "c",
+       "text": "1010",
+       "feedback": "That is 10."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Binary 0000 is zero.",
+     "hint": "All off.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "kind": "use",
+   "title": "Binary in real life",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Pictures and letters"
+    },
+    {
+     "type": "text",
+     "markdown": "Computers store **data** as bits.",
+     "say": "A black and white **pixel** can be 0 or 1."
+    },
+    {
+     "type": "explainer",
+     "title": "Pixel art",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Grid",
+       "say": "A grid of dots.",
+       "items": [
+        {
+         "id": "8ik_1",
+         "emoji": "⬜",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "8ij_1",
+         "emoji": "⬛",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "8ik_2",
+         "emoji": "⬜",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Code",
+       "say": "0 1 0.",
+       "items": [
+        {
+         "id": "1c1d1c_1",
+         "emoji": "010",
+         "x": 50,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A black or white pixel needs...",
+      "hint": "Two choices.",
+      "explanation": "1 bit.",
+      "options": [
+       {
+        "id": "a",
+        "text": "one byte only",
+        "feedback": "A bit is enough."
+       },
+       {
+        "id": "b",
+        "text": "one bit"
+       },
+       {
+        "id": "c",
+        "text": "ten bits",
+        "feedback": "Too many."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Letters too"
+    },
+    {
+     "type": "text",
+     "markdown": "Each letter has a number code.",
+     "say": "The code is kept in binary."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-binary-counting-in-0-and-1-2-ab844edb.jpg",
+     "alt": "A screen showing colourful pixels",
+     "caption": "A screen showing colourful pixels.",
+     "credit": "Photo by Amal S on Unsplash",
+     "say": "Screens show pictures made of tiny dots."
+    },
+    {
+     "type": "image",
+     "emoji": "🅰️",
+     "alt": "Has a code.",
+     "caption": "Has a code.",
+     "say": "A letter A."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Text is stored as numbers.",
+      "hint": "Codes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Bits store data",
+      "Pixels can be bits",
+      "Letters have codes"
+     ],
+     "say": "Remember. Bits store data. Pixels can be bits. Letters have codes."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "pixel",
+       "meaning": "A tiny dot in a picture."
+      },
+      {
+       "term": "data",
+       "meaning": "Information a computer stores."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A picture is made of...",
+     "hint": "Dots.",
+     "explanation": "pixels.",
+     "options": [
+      {
+       "id": "a",
+       "text": "words only",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "pixels"
+      },
+      {
+       "id": "c",
+       "text": "petals",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Data in a computer is stored as...",
+     "hint": "0 and 1.",
+     "explanation": "bits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "ink",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "bits"
+      },
+      {
+       "id": "c",
+       "text": "pebbles",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A sound file is also stored as binary.",
+     "hint": "All data.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "A number system with 0 and 1 is...",
+    "hint": "Two.",
+    "explanation": "binary.",
+    "options": [
+     {
+      "id": "a",
+      "text": "decimal",
+      "feedback": "Ten digits."
+     },
+     {
+      "id": "b",
+      "text": "Roman",
+      "feedback": "Letters."
+     },
+     {
+      "id": "c",
+      "text": "binary"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "b.fact",
+    "sub_lesson": "bits",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "The value from a digit's position is its...",
+    "hint": "Position.",
+    "explanation": "place value.",
+    "options": [
+     {
+      "id": "a",
+      "text": "colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "speed",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "place value"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "p.fact",
+    "sub_lesson": "place",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "Changing from one form to another is to...",
+    "hint": "Change.",
+    "explanation": "convert.",
+    "options": [
+     {
+      "id": "a",
+      "text": "delete",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "convert"
+     },
+     {
+      "id": "c",
+      "text": "charge",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "m.fact",
+    "sub_lesson": "make",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "A tiny dot in a picture is a...",
+    "hint": "Dot.",
+    "explanation": "pixel.",
+    "options": [
+     {
+      "id": "a",
+      "text": "byte",
+      "feedback": "Eight bits."
+     },
+     {
+      "id": "b",
+      "text": "pencil",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "pixel"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "u.fact",
+    "sub_lesson": "use",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "How many bits are in a byte?",
+    "hint": "Eight.",
+    "explanation": "8.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4",
+      "feedback": "Half a byte."
+     },
+     {
+      "id": "b",
+      "text": "8"
+     },
+     {
+      "id": "c",
+      "text": "2",
+      "feedback": "Digits in binary."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "b.fact2",
+    "sub_lesson": "bits",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why is the next place left of 8 worth 16?",
+    "hint": "Double.",
+    "explanation": "x2.",
+    "options": [
+     {
+      "id": "a",
+      "text": "add 1 each time",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "it is random",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "each place doubles"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.val",
+    "sub_lesson": "place",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Why is 1001 not one thousand and one?",
+    "hint": "Places.",
+    "explanation": "Binary.",
+    "options": [
+     {
+      "id": "a",
+      "text": "computers cannot count",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "binary places are 8, 4, 2, 1"
+     },
+     {
+      "id": "c",
+      "text": "zeros disappear",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.read",
+    "sub_lesson": "place",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "To make 13, which cards are on?",
+    "hint": "8+4+1.",
+    "explanation": "13.",
+    "options": [
+     {
+      "id": "a",
+      "text": "8, 4 and 2",
+      "feedback": "That is 14."
+     },
+     {
+      "id": "b",
+      "text": "4, 2 and 1",
+      "feedback": "That is 7."
+     },
+     {
+      "id": "c",
+      "text": "8, 4 and 1"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.conv",
+    "sub_lesson": "make",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "Why can't 16 fit in 4 bits?",
+    "hint": "Max 15.",
+    "explanation": "15.",
+    "options": [
+     {
+      "id": "a",
+      "text": "16 is odd",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "four bits reach only 15"
+     },
+     {
+      "id": "c",
+      "text": "bits hold letters only",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.max",
+    "sub_lesson": "make",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "Why can a black and white pixel be one bit?",
+    "hint": "Two.",
+    "explanation": "Two choices.",
+    "options": [
+     {
+      "id": "a",
+      "text": "pixels are big",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "bits are colours",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "there are only two choices"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.pix",
+    "sub_lesson": "use",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multiple_choice",
+    "prompt": "Why do computers use two states?",
+    "hint": "Switch.",
+    "explanation": "On/off.",
+    "options": [
+     {
+      "id": "a",
+      "text": "ten is too big for us",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "two is lucky",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "switches are easy to make on or off"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "bits",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which are true about binary? Pick two.",
+    "hint": "Binary.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "uses ten digits"
+     },
+     {
+      "id": "b",
+      "text": "has no zero"
+     },
+     {
+      "id": "c",
+      "text": "used by computers"
+     },
+     {
+      "id": "d",
+      "text": "uses 0 and 1"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "bits",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which equal 5 in binary place values? Pick two.",
+    "hint": "5.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "0101"
+     },
+     {
+      "id": "b",
+      "text": "2 and 1 on"
+     },
+     {
+      "id": "c",
+      "text": "0110"
+     },
+     {
+      "id": "d",
+      "text": "4 and 1 on"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "p.pick",
+    "sub_lesson": "place",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which are odd numbers? Pick two.",
+    "hint": "Ones place on.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "1000"
+     },
+     {
+      "id": "b",
+      "text": "0110"
+     },
+     {
+      "id": "c",
+      "text": "1011"
+     },
+     {
+      "id": "d",
+      "text": "0111"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "m.pick",
+    "sub_lesson": "make",
+    "depth": "reason"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "Binary has two digits.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "bits",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "Binary 0100 is 4.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "place",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "Binary 1010 is 10.",
+    "hint": "8+2.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "d.tf",
+    "sub_lesson": "make",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Type 3 in 4-bit binary.",
+    "hint": "2+1.",
+    "explanation": "0011.",
+    "answer": {
+     "accepted": [
+      "0011"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "make",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "short_text",
+    "prompt": "Type the decimal value of 0110.",
+    "hint": "4+2.",
+    "explanation": "6.",
+    "answer": {
+     "accepted": [
+      "6"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "place",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "short_text",
+    "prompt": "Type the word for a tiny picture dot.",
+    "hint": "p...",
+    "explanation": "pixel.",
+    "answer": {
+     "accepted": [
+      "pixel"
+     ]
+    },
+    "skill_tag": "g.st",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Finish the place values.",
+    "hint": "Halves.",
+    "explanation": "4, 1.",
+    "points": 2,
+    "text": "8, {b1}, 2, {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "6"
+       },
+       {
+        "id": "b",
+        "text": "4"
+       },
+       {
+        "id": "c",
+        "text": "3"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "0"
+       },
+       {
+        "id": "b",
+        "text": "10"
+       },
+       {
+        "id": "c",
+        "text": "1"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "place",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "match",
+    "prompt": "Match binary to decimal.",
+    "hint": "Cards.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "0001"
+     },
+     {
+      "id": "l2",
+      "text": "0010"
+     },
+     {
+      "id": "l3",
+      "text": "0100"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "4"
+     },
+     {
+      "id": "r1",
+      "text": "1"
+     },
+     {
+      "id": "r2",
+      "text": "2"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "make",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Match the word.",
+    "hint": "Words.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "bit"
+     },
+     {
+      "id": "l2",
+      "text": "byte"
+     },
+     {
+      "id": "l3",
+      "text": "pixel"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "eight bits"
+     },
+     {
+      "id": "r3",
+      "text": "picture dot"
+     },
+     {
+      "id": "r1",
+      "text": "one digit"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "order",
+    "prompt": "Order from smallest.",
+    "hint": "2, 5, 8.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "1000"
+     },
+     {
+      "id": "i1",
+      "text": "0010"
+     },
+     {
+      "id": "i2",
+      "text": "0101"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "place",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order converting 7.",
+    "hint": "Big first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "add 2"
+     },
+     {
+      "id": "i1",
+      "text": "choose 4"
+     },
+     {
+      "id": "i3",
+      "text": "add 1"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "make",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "hotspot",
+    "prompt": "Tap the bit that is on.",
+    "hint": "On.",
+    "explanation": "1.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "⚫",
+       "label": "0",
+       "x": 30,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "💡",
+       "label": "1",
+       "x": 70,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "bits",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap the binary for 10.",
+    "hint": "8+2.",
+    "explanation": "1010.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔢",
+       "label": "1010",
+       "x": 30,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔢",
+       "label": "1100",
+       "x": 70,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "make",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "slider",
+    "prompt": "Slide to the value of 1101.",
+    "hint": "8+4+1.",
+    "explanation": "13.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 16
+    },
+    "answer": {
+     "value": 13,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "place",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "Black and white 4 by 2 picture. Slide to bits needed.",
+    "hint": "8 pixels.",
+    "explanation": "8.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 12
+    },
+    "answer": {
+     "value": 8,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "fill_blank",
+    "prompt": "Finish the bit facts.",
+    "hint": "Two.",
+    "explanation": "0 or 1.",
+    "points": 2,
+    "text": "A bit is {b1} or {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "5"
+       },
+       {
+        "id": "b",
+        "text": "0"
+       },
+       {
+        "id": "c",
+        "text": "9"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "8"
+       },
+       {
+        "id": "b",
+        "text": "1"
+       },
+       {
+        "id": "c",
+        "text": "7"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "r.fill",
+    "sub_lesson": "bits",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Eight bits make a...",
+    "hint": "Eight.",
+    "explanation": "byte.",
+    "options": [
+     {
+      "id": "a",
+      "text": "bit",
+      "feedback": "One."
+     },
+     {
+      "id": "b",
+      "text": "pixel",
+      "feedback": "Dot."
+     },
+     {
+      "id": "c",
+      "text": "byte"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "b.fact",
+    "sub_lesson": "bits",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Our usual base ten system is...",
+    "hint": "Ten.",
+    "explanation": "decimal.",
+    "options": [
+     {
+      "id": "a",
+      "text": "binary",
+      "feedback": "Base two."
+     },
+     {
+      "id": "b",
+      "text": "Roman",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "decimal"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "p.fact",
+    "sub_lesson": "place",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "The biggest possible is the...",
+    "hint": "Most.",
+    "explanation": "maximum.",
+    "options": [
+     {
+      "id": "a",
+      "text": "minimum",
+      "feedback": "Smallest."
+     },
+     {
+      "id": "b",
+      "text": "middle",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "maximum"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "m.fact",
+    "sub_lesson": "make",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "Information stored by a computer is...",
+    "hint": "Info.",
+    "explanation": "data.",
+    "options": [
+     {
+      "id": "a",
+      "text": "dates",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "data"
+     },
+     {
+      "id": "c",
+      "text": "dust",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "u.fact",
+    "sub_lesson": "use",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "In binary 0 usually means...",
+    "hint": "Off.",
+    "explanation": "off.",
+    "options": [
+     {
+      "id": "a",
+      "text": "on",
+      "feedback": "That is 1."
+     },
+     {
+      "id": "b",
+      "text": "ten",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "off"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "b.fact2",
+    "sub_lesson": "bits",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Why is 0010 equal to 2?",
+    "hint": "Twos.",
+    "explanation": "Twos.",
+    "options": [
+     {
+      "id": "a",
+      "text": "two digits are zero",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "only the twos place is on"
+     },
+     {
+      "id": "c",
+      "text": "the ones place is on",
+      "feedback": "That would be 1."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.val",
+    "sub_lesson": "place",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Which is bigger, 1000 or 0111?",
+    "hint": "8 vs 7.",
+    "explanation": "8.",
+    "options": [
+     {
+      "id": "a",
+      "text": "equal",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "1000"
+     },
+     {
+      "id": "c",
+      "text": "0111",
+      "feedback": "7 < 8."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.read",
+    "sub_lesson": "place",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "To make 11, which cards are on?",
+    "hint": "8+2+1.",
+    "explanation": "11.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4, 2 and 1",
+      "feedback": "7."
+     },
+     {
+      "id": "b",
+      "text": "8, 2 and 1"
+     },
+     {
+      "id": "c",
+      "text": "8 and 4",
+      "feedback": "12."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.conv",
+    "sub_lesson": "make",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "How many different numbers can 4 bits show?",
+    "hint": "0 to 15.",
+    "explanation": "16.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4",
+      "feedback": "That is bit count."
+     },
+     {
+      "id": "b",
+      "text": "16"
+     },
+     {
+      "id": "c",
+      "text": "15",
+      "feedback": "Plus zero."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.max",
+    "sub_lesson": "make",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "A colour picture needs more bits because...",
+    "hint": "Choices.",
+    "explanation": "More.",
+    "options": [
+     {
+      "id": "a",
+      "text": "bits fall off",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "there are many colours to store"
+     },
+     {
+      "id": "c",
+      "text": "it is louder",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.pix",
+    "sub_lesson": "use",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multiple_choice",
+    "prompt": "A light is on, off, on. What bits?",
+    "hint": "1 is on.",
+    "explanation": "101.",
+    "options": [
+     {
+      "id": "a",
+      "text": "010",
+      "feedback": "Opposite."
+     },
+     {
+      "id": "b",
+      "text": "111",
+      "feedback": "All on."
+     },
+     {
+      "id": "c",
+      "text": "101"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "bits",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which are stored as bits? Pick two.",
+    "hint": "Data.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "text"
+     },
+     {
+      "id": "b",
+      "text": "clouds"
+     },
+     {
+      "id": "c",
+      "text": "real trees"
+     },
+     {
+      "id": "d",
+      "text": "photos"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "bits",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which equal 12? Pick two.",
+    "hint": "12.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "1100"
+     },
+     {
+      "id": "b",
+      "text": "8 and 2 on"
+     },
+     {
+      "id": "c",
+      "text": "1010"
+     },
+     {
+      "id": "d",
+      "text": "8 and 4 on"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "p.pick",
+    "sub_lesson": "place",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which are even? Pick two.",
+    "hint": "Ones off.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "0001"
+     },
+     {
+      "id": "b",
+      "text": "0011"
+     },
+     {
+      "id": "c",
+      "text": "1010"
+     },
+     {
+      "id": "d",
+      "text": "0100"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "m.pick",
+    "sub_lesson": "make",
+    "depth": "reason",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "A byte is 10 bits.",
+    "hint": "8.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "bits",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "Binary 0001 is 8.",
+    "hint": "1.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "place",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "Binary 0111 is 8.",
+    "hint": "7.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "d.tf",
+    "sub_lesson": "make",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Type 12 in 4-bit binary.",
+    "hint": "8+4.",
+    "explanation": "1100.",
+    "answer": {
+     "accepted": [
+      "1100"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "make",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "short_text",
+    "prompt": "Type the decimal value of 1110.",
+    "hint": "8+4+2.",
+    "explanation": "14.",
+    "answer": {
+     "accepted": [
+      "14"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "place",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "short_text",
+    "prompt": "Type the word for one binary digit.",
+    "hint": "b...",
+    "explanation": "bit.",
+    "answer": {
+     "accepted": [
+      "bit"
+     ]
+    },
+    "skill_tag": "g.st",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Finish the sum.",
+    "hint": "Cards.",
+    "explanation": "8, 2.",
+    "points": 2,
+    "text": "1011 is {b1} + {b2} + 1.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "6"
+       },
+       {
+        "id": "b",
+        "text": "8"
+       },
+       {
+        "id": "c",
+        "text": "4"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "3"
+       },
+       {
+        "id": "b",
+        "text": "4"
+       },
+       {
+        "id": "c",
+        "text": "2"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "place",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "match",
+    "prompt": "Match more.",
+    "hint": "Add.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "0101"
+     },
+     {
+      "id": "l2",
+      "text": "1001"
+     },
+     {
+      "id": "l3",
+      "text": "1111"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "9"
+     },
+     {
+      "id": "r3",
+      "text": "15"
+     },
+     {
+      "id": "r1",
+      "text": "5"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "make",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match the data.",
+    "hint": "Data.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "letter"
+     },
+     {
+      "id": "l2",
+      "text": "picture"
+     },
+     {
+      "id": "l3",
+      "text": "sound"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "samples"
+     },
+     {
+      "id": "r1",
+      "text": "code number"
+     },
+     {
+      "id": "r2",
+      "text": "pixels"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "order",
+    "prompt": "Order from biggest.",
+    "hint": "15, 9, 6.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "1001"
+     },
+     {
+      "id": "i1",
+      "text": "1111"
+     },
+     {
+      "id": "i3",
+      "text": "0110"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "place",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order places left to right.",
+    "hint": "Big left.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "4"
+     },
+     {
+      "id": "i3",
+      "text": "2"
+     },
+     {
+      "id": "i1",
+      "text": "8"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "make",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "hotspot",
+    "prompt": "Tap the bit that is off.",
+    "hint": "Off.",
+    "explanation": "0.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "⚫",
+       "label": "0",
+       "x": 30,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "💡",
+       "label": "1",
+       "x": 70,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "bits",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap the binary for 7.",
+    "hint": "4+2+1.",
+    "explanation": "0111.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔢",
+       "label": "1000",
+       "x": 30,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔢",
+       "label": "0111",
+       "x": 70,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "make",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "slider",
+    "prompt": "Slide to the value of 0111.",
+    "hint": "4+2+1.",
+    "explanation": "7.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 16
+    },
+    "answer": {
+     "value": 7,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "place",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "2 bytes is how many bits?",
+    "hint": "2×8.",
+    "explanation": "16.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 24
+    },
+    "answer": {
+     "value": 16,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "fill_blank",
+    "prompt": "Finish the byte fact.",
+    "hint": "Group.",
+    "explanation": "byte, 8.",
+    "points": 2,
+    "text": "A {b1} is {b2} bits.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "bit"
+       },
+       {
+        "id": "b",
+        "text": "byte"
+       },
+       {
+        "id": "c",
+        "text": "pixel"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "2"
+       },
+       {
+        "id": "b",
+        "text": "10"
+       },
+       {
+        "id": "c",
+        "text": "8"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "r.fill",
+    "sub_lesson": "bits",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2755 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "science-class-5-gravity-air-and-water-resistance",
+  "subject": "science",
+  "title": "Gravity, Air and Water Resistance",
+  "summary": "See how gravity pulls, how air and water push back, why shapes matter, and how to test it fairly.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Forces",
+  "learning_objectives": [
+   "Explain gravity as a force",
+   "Describe air and water resistance",
+   "Link shape to resistance",
+   "Plan a fair test"
+  ],
+  "tags": [
+   "topic",
+   "topic-4"
+  ],
+  "curriculum": {
+   "course": "science-class-5-topics",
+   "semester": 1,
+   "topic": 4
+  },
+  "standards": [
+   {
+    "framework": "nc_england",
+    "code": "Y5F1",
+    "text": "Explain that unsupported objects fall towards the Earth because of the force of gravity acting between the Earth and the falling object"
+   },
+   {
+    "framework": "nc_england",
+    "code": "Y5F2",
+    "text": "Identify the effects of air resistance, water resistance and friction, that act between moving surfaces"
+   }
+  ],
+  "success_criteria": [
+   "I can explain why things fall",
+   "I can describe air resistance",
+   "I can design a streamlined shape",
+   "I can plan a fair test"
+  ],
+  "real_life": "Parachutes, cycle helmets and boat hulls all use these ideas.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "Which change can you not undo?",
+    "hint": "Last topic.",
+    "explanation": "Baking.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Melting ice",
+      "feedback": "Ice can refreeze."
+     },
+     {
+      "id": "b",
+      "text": "Baking a cake"
+     },
+     {
+      "id": "c",
+      "text": "Dissolving salt",
+      "feedback": "Water can be evaporated."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "What is a force?",
+    "hint": "Push or pull.",
+    "explanation": "Yes.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A shape",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "A push or a pull"
+     },
+     {
+      "id": "c",
+      "text": "A colour",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Friction slows sliding things.",
+    "hint": "Rubbing.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "gravity",
+   "kind": "learn",
+   "title": "Gravity pulls",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Why things fall"
+    },
+    {
+     "type": "text",
+     "markdown": "**Gravity** is a **force** that pulls objects down.",
+     "say": "Drop a ball and it falls towards the ground. The Earth pulls it, even without touching it."
+    },
+    {
+     "type": "explainer",
+     "title": "Ball drop",
+     "backdrop": "meadow",
+     "scenes": [
+      {
+       "caption": "Hold",
+       "say": "The hand holds the ball.",
+       "items": [
+        {
+         "id": "7pn_1",
+         "emoji": "✋",
+         "x": 45,
+         "y": 25,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7nh_1",
+         "emoji": "⚽",
+         "x": 50,
+         "y": 35,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Fall",
+       "say": "Gravity pulls it down.",
+       "items": [
+        {
+         "id": "7nh_1",
+         "emoji": "⚽",
+         "x": 50,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Land",
+       "say": "It reaches the ground.",
+       "items": [
+        {
+         "id": "7nh_1",
+         "emoji": "⚽",
+         "x": 50,
+         "y": 82,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What pulls a dropped ball down?",
+      "hint": "Earth's pull.",
+      "explanation": "Gravity.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Friction",
+        "feedback": "Friction acts on rubbing surfaces."
+       },
+       {
+        "id": "b",
+        "text": "Gravity"
+       },
+       {
+        "id": "c",
+        "text": "Magnetism",
+        "feedback": "A plastic ball is not magnetic."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Mass and weight"
+    },
+    {
+     "type": "text",
+     "markdown": "**Weight** is the pull of gravity on a mass.",
+     "say": "A bigger mass has a bigger weight. Without air, heavy and light things fall together."
+    },
+    {
+     "type": "image",
+     "asset": "science-class-5-gravity-air-and-water-resistance-1-db7cc522.jpg",
+     "alt": "Astronaut floating in space",
+     "caption": "Astronaut floating in space.",
+     "credit": "Photo by NASA on Unsplash",
+     "say": "An astronaut floats where gravity feels very weak."
+    },
+    {
+     "type": "activity",
+     "title": "Twin drop",
+     "materials": [
+      "Two identical bottles",
+      "Water",
+      "A helper"
+     ],
+     "instructions": [
+      "Fill one bottle full.",
+      "Fill one half full.",
+      "Drop both together.",
+      "Listen for the landing."
+     ],
+     "say": "Drop two bottles of different mass from the same height."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A heavy and a light bottle of the same shape land at about the same time.",
+      "hint": "Gravity speeds both equally.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Bilal's egg parachute",
+     "asset": "clip-science-class-5-gravity-air-and-water-resistance-6d4a5f55.mp4",
+     "poster": "clip-science-class-5-gravity-air-and-water-resistance-6d4a5f55.webp",
+     "seconds": 40,
+     "transcript": "Bilal wants a toy to land softly. It falls fast and bumps the floor. He ties a plastic bag above it. The wide bag catches lots of air. The toy drifts down gently. A bigger bag falls even slower. Bilal records his results with a smile.",
+     "caption": "Bilal slows an egg's fall with a parachute."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Gravity is a pull",
+      "Weight depends on mass",
+      "Same shape, same fall"
+     ],
+     "say": "Remember. Gravity is a pull. Weight depends on mass. Same shape, same fall."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "gravity",
+       "meaning": "The force that pulls things towards the centre of the Earth."
+      },
+      {
+       "term": "force",
+       "meaning": "A push or a pull."
+      },
+      {
+       "term": "weight",
+       "meaning": "How hard gravity pulls on an object."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Gravity is a...",
+     "hint": "Think of falling.",
+     "explanation": "Pull.",
+     "options": [
+      {
+       "id": "a",
+       "text": "type of light",
+       "feedback": "It is a force."
+      },
+      {
+       "id": "b",
+       "text": "pull"
+      },
+      {
+       "id": "c",
+       "text": "push",
+       "feedback": "It pulls towards Earth."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which way does gravity act?",
+     "hint": "Down.",
+     "explanation": "Centre.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Sideways only",
+       "feedback": "It is down."
+      },
+      {
+       "id": "b",
+       "text": "Towards the centre of the Earth"
+      },
+      {
+       "id": "c",
+       "text": "Upwards",
+       "feedback": "Things fall down."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Gravity can act without touching.",
+     "hint": "Dropped objects are pulled.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "air",
+   "kind": "try",
+   "title": "Air resistance",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Air pushes back"
+    },
+    {
+     "type": "text",
+     "markdown": "**Air resistance** pushes against moving objects.",
+     "say": "A flat sheet of paper drifts slowly. A crumpled ball drops quickly. Shape changes the air push."
+    },
+    {
+     "type": "explainer",
+     "title": "Flat and crumpled",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Flat",
+       "say": "The sheet floats down.",
+       "items": [
+        {
+         "id": "2qx0_1",
+         "emoji": "📄",
+         "x": 30,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Ball",
+       "say": "The ball drops fast.",
+       "items": [
+        {
+         "id": "2qx0_1",
+         "emoji": "📄",
+         "x": 30,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rj4_1",
+         "emoji": "🟠",
+         "x": 70,
+         "y": 70,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "activity",
+     "title": "Paper race",
+     "materials": [
+      "Two sheets of paper",
+      "A helper"
+     ],
+     "instructions": [
+      "Crumple one sheet.",
+      "Keep one flat.",
+      "Drop them together.",
+      "Say which wins and why."
+     ],
+     "say": "Compare a flat and a crumpled sheet of paper."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Why does the flat paper fall slower?",
+      "hint": "Surface area.",
+      "explanation": "More air resistance.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Gravity ignores it",
+        "feedback": "Gravity still pulls."
+       },
+       {
+        "id": "b",
+        "text": "More air hits its large surface"
+       },
+       {
+        "id": "c",
+        "text": "It is lighter",
+        "feedback": "Both weigh the same."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Parachutes"
+    },
+    {
+     "type": "text",
+     "markdown": "A **parachute** catches lots of air to slow a fall.",
+     "say": "Its wide canopy makes a large surface. The upward air push balances some of the pull."
+    },
+    {
+     "type": "image",
+     "emoji": "🪂",
+     "alt": "Slow and safe.",
+     "caption": "Slow and safe.",
+     "say": "A colourful parachute floating down."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A bigger parachute usually falls more slowly.",
+      "hint": "More air to push.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Air pushes back",
+      "Bigger surface, more resistance",
+      "Parachutes slow falls"
+     ],
+     "say": "Remember. Air pushes back. Bigger surface, more resistance. Parachutes slow falls."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "air resistance",
+       "meaning": "A force from the air that slows moving things."
+      },
+      {
+       "term": "parachute",
+       "meaning": "A wide cloth that catches air to slow a fall."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which has the most air resistance?",
+     "hint": "Surface area.",
+     "explanation": "Wide umbrella.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A closed umbrella",
+       "feedback": "Small surface."
+      },
+      {
+       "id": "b",
+       "text": "A marble",
+       "feedback": "Tiny surface."
+      },
+      {
+       "id": "c",
+       "text": "A wide open umbrella"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Air resistance acts...",
+     "hint": "It slows.",
+     "explanation": "Against.",
+     "options": [
+      {
+       "id": "a",
+       "text": "with the motion",
+       "feedback": "It pushes back."
+      },
+      {
+       "id": "b",
+       "text": "only downwards",
+       "feedback": "It opposes movement."
+      },
+      {
+       "id": "c",
+       "text": "against the motion"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "There is air resistance on the Moon.",
+     "hint": "The Moon has almost no air.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "kind": "play",
+   "title": "Water resistance",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Harder to move"
+    },
+    {
+     "type": "text",
+     "markdown": "**Water resistance** is bigger than air resistance.",
+     "say": "Walking in a pool feels hard. Water pushes back more than air does."
+    },
+    {
+     "type": "explainer",
+     "title": "In the pool",
+     "backdrop": "pond",
+     "scenes": [
+      {
+       "caption": "Walk",
+       "say": "Walking is slow.",
+       "items": [
+        {
+         "id": "2rau_1",
+         "emoji": "🚶",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Push",
+       "say": "Water pushes back.",
+       "items": [
+        {
+         "id": "2rau_1",
+         "emoji": "🚶",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qkq_1",
+         "emoji": "🌊",
+         "x": 65,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Why is walking in water harder than on land?",
+      "hint": "Thicker stuff.",
+      "explanation": "Water resistance.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Water is lighter",
+        "feedback": "Water is much denser than air."
+       },
+       {
+        "id": "b",
+        "text": "Water resists movement more than air"
+       },
+       {
+        "id": "c",
+        "text": "Gravity stops",
+        "feedback": "Gravity still pulls."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Streamlined shapes"
+    },
+    {
+     "type": "text",
+     "markdown": "A **streamlined** shape cuts through water with less push.",
+     "say": "Fish, boats and submarines have pointed, smooth shapes."
+    },
+    {
+     "type": "activity",
+     "title": "Clay sink race",
+     "materials": [
+      "Modelling clay",
+      "A tall jar of water",
+      "A timer"
+     ],
+     "instructions": [
+      "Make a pointed shape.",
+      "Make a flat shape.",
+      "Use equal clay.",
+      "Drop each and time it."
+     ],
+     "say": "Race two clay shapes falling through water."
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Shape pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🐟",
+      "🚤",
+      "🪂",
+      "🚀",
+      "🦅",
+      "🚗"
+     ],
+     "say": "Match the pairs and think about shapes."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A pointed shape usually moves through water more easily than a flat one.",
+      "hint": "Streamlined.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Water resists more than air",
+      "Shapes matter",
+      "Streamlined is faster"
+     ],
+     "say": "Remember. Water resists more than air. Shapes matter. Streamlined is faster."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "water resistance",
+       "meaning": "A force from water that slows things moving through it."
+      },
+      {
+       "term": "streamlined",
+       "meaning": "Shaped to slip smoothly through air or water."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is streamlined?",
+     "hint": "Smooth and pointed.",
+     "explanation": "Dolphin.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A flat brick",
+       "feedback": "Flat faces push water."
+      },
+      {
+       "id": "b",
+       "text": "A dolphin's body"
+      },
+      {
+       "id": "c",
+       "text": "A wide tray",
+       "feedback": "Too broad."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Water resistance acts...",
+     "hint": "Slows.",
+     "explanation": "Against.",
+     "options": [
+      {
+       "id": "a",
+       "text": "only upwards",
+       "feedback": "It opposes motion."
+      },
+      {
+       "id": "b",
+       "text": "against the direction of movement"
+      },
+      {
+       "id": "c",
+       "text": "with the movement",
+       "feedback": "It slows things."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A boat with a pointed front feels less water resistance.",
+     "hint": "Cuts the water.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance",
+   "kind": "use",
+   "title": "Balanced forces and fair tests",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Falling at a steady speed"
+    },
+    {
+     "type": "text",
+     "markdown": "When forces are **balanced**, speed stays steady.",
+     "say": "A parachutist speeds up, then air resistance grows until it matches gravity. Then speed stays steady."
+    },
+    {
+     "type": "explainer",
+     "title": "Parachute forces",
+     "backdrop": "sky",
+     "scenes": [
+      {
+       "caption": "Start",
+       "say": "Gravity is much bigger.",
+       "items": [
+        {
+         "id": "2rwt_1",
+         "emoji": "🧍",
+         "x": 50,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "8hz1e6n_1",
+         "emoji": "⬇️",
+         "x": 50,
+         "y": 75,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Open",
+       "say": "Air push grows.",
+       "items": [
+        {
+         "id": "2s1u_1",
+         "emoji": "🪂",
+         "x": 50,
+         "y": 25,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rwt_1",
+         "emoji": "🧍",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Steady",
+       "say": "Pushes match.",
+       "items": [
+        {
+         "id": "2s1u_1",
+         "emoji": "🪂",
+         "x": 50,
+         "y": 25,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "8hy1e6n_1",
+         "emoji": "⬆️",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "8hz1e6n_1",
+         "emoji": "⬇️",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "When do two forces keep speed steady?",
+      "hint": "Match them.",
+      "explanation": "Balanced.",
+      "options": [
+       {
+        "id": "a",
+        "text": "When both point down",
+        "feedback": "They add up."
+       },
+       {
+        "id": "b",
+        "text": "When they are equal and opposite"
+       },
+       {
+        "id": "c",
+        "text": "When one is bigger",
+        "feedback": "Speed would change."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Plan a fair test"
+    },
+    {
+     "type": "text",
+     "markdown": "In a **fair test**, change only one thing.",
+     "say": "Change parachute size. Keep the weight and drop height the same."
+    },
+    {
+     "type": "image",
+     "asset": "science-class-5-gravity-air-and-water-resistance-2-b9baceb3.jpg",
+     "alt": "A person under a parachute",
+     "caption": "Parachute in a blue sky.",
+     "credit": "Photo by Mario Majer on Unsplash",
+     "say": "A parachute in the sky shows air resistance at work."
+    },
+    {
+     "type": "image",
+     "asset": "science-class-5-gravity-air-and-water-resistance-3-4a0469d1.jpg",
+     "alt": "Dolphins swimming",
+     "caption": "A dolphin swimming.",
+     "credit": "Photo by NOAA on Unsplash",
+     "say": "Smooth shapes slip through water."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A fair test changes many things at once.",
+      "hint": "Only one thing.",
+      "explanation": "No.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Balanced forces keep speed steady",
+      "Change one variable",
+      "Measure and record"
+     ],
+     "say": "Remember. Balanced forces keep speed steady. Change one variable. Measure and record."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "balanced",
+       "meaning": "Forces of equal size pushing opposite ways."
+      },
+      {
+       "term": "fair test",
+       "meaning": "A test that changes only one thing."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "In a parachute test, what should you change?",
+     "hint": "One thing.",
+     "explanation": "Canopy.",
+     "options": [
+      {
+       "id": "a",
+       "text": "The height and weight too",
+       "feedback": "Keep those the same."
+      },
+      {
+       "id": "b",
+       "text": "Only the size of the canopy"
+      },
+      {
+       "id": "c",
+       "text": "Everything",
+       "feedback": "Then results mean nothing."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Why repeat each drop three times?",
+     "hint": "Average.",
+     "explanation": "Reliable.",
+     "options": [
+      {
+       "id": "a",
+       "text": "To waste time",
+       "feedback": "Reliability."
+      },
+      {
+       "id": "b",
+       "text": "To get more reliable results"
+      },
+      {
+       "id": "c",
+       "text": "To change the weight",
+       "feedback": "Keep it the same."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A parachutist keeps speeding up forever.",
+     "hint": "Air resistance grows.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "Gravity pulls objects...",
+    "hint": "Down.",
+    "explanation": "Centre.",
+    "options": [
+     {
+      "id": "a",
+      "text": "away from Earth",
+      "feedback": "Things fall down."
+     },
+     {
+      "id": "b",
+      "text": "in any direction",
+      "feedback": "It pulls inward."
+     },
+     {
+      "id": "c",
+      "text": "towards the Earth's centre"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "g.fact",
+    "sub_lesson": "gravity",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Weight is...",
+    "hint": "Force.",
+    "explanation": "Gravity's pull.",
+    "options": [
+     {
+      "id": "a",
+      "text": "how hot it is",
+      "feedback": "That is temperature."
+     },
+     {
+      "id": "b",
+      "text": "the pull of gravity on an object"
+     },
+     {
+      "id": "c",
+      "text": "the size of an object",
+      "feedback": "That is volume or length."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "g.weight",
+    "sub_lesson": "gravity",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "Air resistance is...",
+    "hint": "Against motion.",
+    "explanation": "Slows.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a kind of wind that helps",
+      "feedback": "It opposes motion."
+     },
+     {
+      "id": "b",
+      "text": "a force that slows things moving through air"
+     },
+     {
+      "id": "c",
+      "text": "a type of gravity",
+      "feedback": "Different force."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "a.fact",
+    "sub_lesson": "air",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "Which is harder to move through?",
+    "hint": "Denser.",
+    "explanation": "Water.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Both the same",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Water"
+     },
+     {
+      "id": "c",
+      "text": "Air",
+      "feedback": "Water pushes back more."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "w.fact",
+    "sub_lesson": "water",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "Why does a flat sheet fall slower than a crumpled one?",
+    "hint": "Surface area.",
+    "explanation": "More resistance.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Flat paper weighs less",
+      "feedback": "Same paper, same weight."
+     },
+     {
+      "id": "b",
+      "text": "It has more surface for air to push on"
+     },
+     {
+      "id": "c",
+      "text": "Gravity pulls less on flat things",
+      "feedback": "Gravity is the same."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.shape",
+    "sub_lesson": "air",
+    "depth": "reason"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Two same-shaped bottles, one full and one half full, are dropped. What happens?",
+    "hint": "Think of gravity.",
+    "explanation": "Together.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The full one lands much first",
+      "feedback": "Gravity speeds both equally."
+     },
+     {
+      "id": "b",
+      "text": "They land at about the same time"
+     },
+     {
+      "id": "c",
+      "text": "The empty one lands first",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.equal",
+    "sub_lesson": "gravity",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Why are fish pointed at the front?",
+    "hint": "Shape.",
+    "explanation": "Less push.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To sink faster",
+      "feedback": "Fish swim."
+     },
+     {
+      "id": "b",
+      "text": "To slip through water with less resistance"
+     },
+     {
+      "id": "c",
+      "text": "To look pretty",
+      "feedback": "Not the reason."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.stream",
+    "sub_lesson": "water",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "Why does a parachutist reach a steady speed?",
+    "hint": "Balance.",
+    "explanation": "Equal forces.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The parachute holds them in the air",
+      "feedback": "They still fall."
+     },
+     {
+      "id": "b",
+      "text": "Air resistance grows until it balances gravity"
+     },
+     {
+      "id": "c",
+      "text": "Gravity disappears",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.steady",
+    "sub_lesson": "balance",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "To test canopy size, what must stay the same?",
+    "hint": "One change.",
+    "explanation": "Keep others.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The canopy size",
+      "feedback": "That is what changes."
+     },
+     {
+      "id": "b",
+      "text": "Nothing at all",
+      "feedback": "Then it is unfair."
+     },
+     {
+      "id": "c",
+      "text": "The weight and the drop height"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.fair",
+    "sub_lesson": "balance",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "true_false",
+    "prompt": "A thrown ball comes back down because of gravity.",
+    "hint": "Pull.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "g.tf",
+    "sub_lesson": "gravity",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "true_false",
+    "prompt": "A parachute increases air resistance.",
+    "hint": "Wide canopy.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "air",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "true_false",
+    "prompt": "A submarine is shaped to reduce water resistance.",
+    "hint": "Streamlined.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "w.tf",
+    "sub_lesson": "water",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "short_text",
+    "prompt": "Type the word for the force that pulls things down.",
+    "hint": "Starts with g.",
+    "explanation": "gravity.",
+    "answer": {
+     "accepted": [
+      "gravity"
+     ]
+    },
+    "skill_tag": "a.st",
+    "sub_lesson": "air",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "short_text",
+    "prompt": "Type the word for a smooth shape that cuts through water.",
+    "hint": "Starts with s.",
+    "explanation": "streamlined.",
+    "answer": {
+     "accepted": [
+      "streamlined"
+     ]
+    },
+    "skill_tag": "w.st",
+    "sub_lesson": "water",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "short_text",
+    "prompt": "Type the word for forces of equal size in opposite directions.",
+    "hint": "Starts with b.",
+    "explanation": "balanced.",
+    "answer": {
+     "accepted": [
+      "balanced"
+     ]
+    },
+    "skill_tag": "b.st",
+    "sub_lesson": "balance",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "number",
+    "prompt": "Drop times are 4, 5 and 6 seconds. What is the middle value?",
+    "hint": "Sort them.",
+    "explanation": "5.",
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "b.num",
+    "sub_lesson": "balance",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "number",
+    "prompt": "A ball falls 2 metres then 3 more. How many metres in all?",
+    "hint": "Add.",
+    "explanation": "5.",
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "g.num",
+    "sub_lesson": "gravity",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "fill_blank",
+    "prompt": "Complete the sentence.",
+    "hint": "Surface.",
+    "explanation": "more, slower.",
+    "points": 2,
+    "text": "A bigger surface gives {b1} air resistance, so things fall {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "less"
+       },
+       {
+        "id": "b",
+        "text": "no"
+       },
+       {
+        "id": "c",
+        "text": "more"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "faster"
+       },
+       {
+        "id": "b",
+        "text": "slower"
+       },
+       {
+        "id": "c",
+        "text": "sideways"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "a.fill",
+    "sub_lesson": "air",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "fill_blank",
+    "prompt": "Choose words.",
+    "hint": "Denser.",
+    "explanation": "greater, harder.",
+    "points": 2,
+    "text": "Water resistance is {b1} than air resistance, so swimming is {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "smaller"
+       },
+       {
+        "id": "b",
+        "text": "greater"
+       },
+       {
+        "id": "c",
+        "text": "weaker"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "easier"
+       },
+       {
+        "id": "b",
+        "text": "harder"
+       },
+       {
+        "id": "c",
+        "text": "faster"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "w.fill",
+    "sub_lesson": "water",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "match",
+    "prompt": "Match the force to what it does.",
+    "hint": "Where does it act?",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Gravity"
+     },
+     {
+      "id": "l2",
+      "text": "Air resistance"
+     },
+     {
+      "id": "l3",
+      "text": "Water resistance"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "slows in water"
+     },
+     {
+      "id": "r1",
+      "text": "pulls down"
+     },
+     {
+      "id": "r2",
+      "text": "slows in air"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "g.match",
+    "sub_lesson": "gravity",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "match",
+    "prompt": "Match the shape to its use.",
+    "hint": "Think of purpose.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Dolphin"
+     },
+     {
+      "id": "l2",
+      "text": "Parachute"
+     },
+     {
+      "id": "l3",
+      "text": "Arrow tip"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "slows a fall"
+     },
+     {
+      "id": "r1",
+      "text": "glides in water"
+     },
+     {
+      "id": "r3",
+      "text": "cuts through air"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "w.match",
+    "sub_lesson": "water",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "order",
+    "prompt": "Put the fair test steps in order.",
+    "hint": "Question first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Change one thing"
+     },
+     {
+      "id": "i3",
+      "text": "Measure and record"
+     },
+     {
+      "id": "i1",
+      "text": "Ask a question"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "b.order",
+    "sub_lesson": "balance",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "order",
+    "prompt": "Order from most to least air resistance.",
+    "hint": "Surface size.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Marble"
+     },
+     {
+      "id": "i1",
+      "text": "Open umbrella"
+     },
+     {
+      "id": "i2",
+      "text": "Flat paper"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "a.order",
+    "sub_lesson": "air",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "hotspot",
+    "prompt": "Tap the shape that will slip through water best.",
+    "hint": "Pointed.",
+    "explanation": "Dolphin.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🐬",
+       "label": "dolphin",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🧱",
+       "label": "brick",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🍽️",
+       "label": "plate",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "w.hot",
+    "sub_lesson": "water",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "hotspot",
+    "prompt": "Tap the object that falls slowest.",
+    "hint": "Light and wide.",
+    "explanation": "Feather.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🪨",
+       "label": "stone",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🪶",
+       "label": "feather",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🏐",
+       "label": "ball",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "a.hot",
+    "sub_lesson": "air",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "slider",
+    "prompt": "If a 1 kg mass weighs about 10 newtons, slide to the weight of 3 kg.",
+    "hint": "3 × 10.",
+    "explanation": "30.",
+    "range": {
+     "step": 5,
+     "min": 0,
+     "max": 50
+    },
+    "answer": {
+     "value": 30,
+     "tolerance": 0
+    },
+    "skill_tag": "g.slider",
+    "sub_lesson": "gravity",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "slider",
+    "prompt": "Gravity pulls down with 600 N. Air must push up with how much to balance?",
+    "hint": "Equal.",
+    "explanation": "600.",
+    "range": {
+     "step": 100,
+     "min": 0,
+     "max": 1000
+    },
+    "answer": {
+     "value": 600,
+     "tolerance": 0
+    },
+    "skill_tag": "b.slider",
+    "sub_lesson": "balance",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "multi_select",
+    "prompt": "Which fall because of gravity? Pick two.",
+    "hint": "Fall.",
+    "explanation": "Spoon and rain.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Rain"
+     },
+     {
+      "id": "b",
+      "text": "Steam going up"
+     },
+     {
+      "id": "c",
+      "text": "A rising balloon of helium"
+     },
+     {
+      "id": "d",
+      "text": "A dropped spoon"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "g.pick",
+    "sub_lesson": "gravity",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "multi_select",
+    "prompt": "Which reduce water resistance? Pick two.",
+    "hint": "Smooth.",
+    "explanation": "Boat and cap.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Smooth swimming cap"
+     },
+     {
+      "id": "b",
+      "text": "Loose baggy clothes"
+     },
+     {
+      "id": "c",
+      "text": "Flat board"
+     },
+     {
+      "id": "d",
+      "text": "Pointed boat"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "w.pick",
+    "sub_lesson": "water",
+    "depth": "reason"
+   },
+   {
+    "ref": "q30",
+    "type": "multiple_choice",
+    "prompt": "An astronaut jumps higher on the Moon. Why?",
+    "hint": "Weaker pull.",
+    "explanation": "Less gravity.",
+    "options": [
+     {
+      "id": "a",
+      "text": "There is more air",
+      "feedback": "There is almost none."
+     },
+     {
+      "id": "b",
+      "text": "Astronauts are stronger there",
+      "feedback": "Same muscles."
+     },
+     {
+      "id": "c",
+      "text": "Gravity is weaker there"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.moon",
+    "sub_lesson": "gravity",
+    "depth": "reason"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "What kind of force is gravity?",
+    "hint": "Far pull.",
+    "explanation": "Distance.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A push by touching",
+      "feedback": "It needs no touching."
+     },
+     {
+      "id": "b",
+      "text": "A pull that acts at a distance"
+     },
+     {
+      "id": "c",
+      "text": "A rubbing force",
+      "feedback": "That is friction."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "g.fact",
+    "sub_lesson": "gravity",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Which is a unit of force?",
+    "hint": "Named after a scientist.",
+    "explanation": "newton.",
+    "options": [
+     {
+      "id": "a",
+      "text": "second",
+      "feedback": "Time."
+     },
+     {
+      "id": "b",
+      "text": "newton"
+     },
+     {
+      "id": "c",
+      "text": "litre",
+      "feedback": "Volume."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "g.weight",
+    "sub_lesson": "gravity",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "Which slows a falling sheet?",
+    "hint": "Air.",
+    "explanation": "Resistance.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Magnetism",
+      "feedback": "Paper is not magnetic."
+     },
+     {
+      "id": "b",
+      "text": "Heat",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "Air resistance"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "a.fact",
+    "sub_lesson": "air",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "Water resistance opposes...",
+    "hint": "Against.",
+    "explanation": "Motion.",
+    "options": [
+     {
+      "id": "a",
+      "text": "gravity only",
+      "feedback": "It opposes motion."
+     },
+     {
+      "id": "b",
+      "text": "light",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "the direction of movement"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "w.fact",
+    "sub_lesson": "water",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "A skydiver spreads arms and legs. What happens?",
+    "hint": "Surface.",
+    "explanation": "Slow.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They fall faster",
+      "feedback": "Bigger surface slows."
+     },
+     {
+      "id": "b",
+      "text": "More air resistance, so they slow"
+     },
+     {
+      "id": "c",
+      "text": "Gravity switches off",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.shape",
+    "sub_lesson": "air",
+    "depth": "reason",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Why would a feather and a coin fall together on the Moon?",
+    "hint": "No air.",
+    "explanation": "No resistance.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The Moon has no gravity",
+      "feedback": "It has weaker gravity."
+     },
+     {
+      "id": "b",
+      "text": "There is no air to slow the feather"
+     },
+     {
+      "id": "c",
+      "text": "Feathers are heavy there",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.equal",
+    "sub_lesson": "gravity",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "A racing boat has a flat front. What would help?",
+    "hint": "Cut the water.",
+    "explanation": "Pointed.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Make it wider",
+      "feedback": "More water to push."
+     },
+     {
+      "id": "b",
+      "text": "Make the front pointed"
+     },
+     {
+      "id": "c",
+      "text": "Add more flat boards",
+      "feedback": "More resistance."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.stream",
+    "sub_lesson": "water",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "A feather drifts at a steady speed. What is true?",
+    "hint": "Steady.",
+    "explanation": "Balanced.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Only gravity acts",
+      "feedback": "Air pushes too."
+     },
+     {
+      "id": "b",
+      "text": "The up and down forces are balanced"
+     },
+     {
+      "id": "c",
+      "text": "No forces act",
+      "feedback": "Gravity always acts."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.steady",
+    "sub_lesson": "balance",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "Ahmed changes both the size and the weight. Why is it unfair?",
+    "hint": "One change.",
+    "explanation": "Confused.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It takes longer",
+      "feedback": "Not the point."
+     },
+     {
+      "id": "b",
+      "text": "It uses more paper",
+      "feedback": "Not the point."
+     },
+     {
+      "id": "c",
+      "text": "You cannot tell which change mattered"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.fair",
+    "sub_lesson": "balance",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "true_false",
+    "prompt": "Gravity only acts on heavy objects.",
+    "hint": "It acts on all.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "g.tf",
+    "sub_lesson": "gravity",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "true_false",
+    "prompt": "Air resistance acts on a moving car.",
+    "hint": "Air pushes back.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "air",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "true_false",
+    "prompt": "Water resistance acts only when you dive downward.",
+    "hint": "It acts whichever way you move.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "w.tf",
+    "sub_lesson": "water",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "short_text",
+    "prompt": "Type the word for a wide cloth that slows a fall.",
+    "hint": "Starts with p.",
+    "explanation": "parachute.",
+    "answer": {
+     "accepted": [
+      "parachute"
+     ]
+    },
+    "skill_tag": "a.st",
+    "sub_lesson": "air",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "short_text",
+    "prompt": "Type the word: air and water ... pushes against movement.",
+    "hint": "Starts with r.",
+    "explanation": "resistance.",
+    "answer": {
+     "accepted": [
+      "resistance"
+     ]
+    },
+    "skill_tag": "w.st",
+    "sub_lesson": "water",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "short_text",
+    "prompt": "Type the word: a test that changes one thing is a ... test.",
+    "hint": "Not unfair.",
+    "explanation": "fair.",
+    "answer": {
+     "accepted": [
+      "fair"
+     ]
+    },
+    "skill_tag": "b.st",
+    "sub_lesson": "balance",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "number",
+    "prompt": "A parachute takes 3, 3 and 6 seconds. What is the total?",
+    "hint": "Add.",
+    "explanation": "12.",
+    "answer": {
+     "value": 12,
+     "tolerance": 0
+    },
+    "skill_tag": "b.num",
+    "sub_lesson": "balance",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "number",
+    "prompt": "A toy falls 10 metres, then rises 4 metres. How high is it gain from the bottom?",
+    "hint": "Read carefully.",
+    "explanation": "4.",
+    "answer": {
+     "value": 4,
+     "tolerance": 0
+    },
+    "skill_tag": "g.num",
+    "sub_lesson": "gravity",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "fill_blank",
+    "prompt": "Fill the gaps.",
+    "hint": "Surface.",
+    "explanation": "small, faster.",
+    "points": 2,
+    "text": "A crumpled ball has a {b1} surface, so it falls {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "huge"
+       },
+       {
+        "id": "b",
+        "text": "small"
+       },
+       {
+        "id": "c",
+        "text": "flat"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "slower"
+       },
+       {
+        "id": "b",
+        "text": "upwards"
+       },
+       {
+        "id": "c",
+        "text": "faster"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "a.fill",
+    "sub_lesson": "air",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "fill_blank",
+    "prompt": "Fill in.",
+    "hint": "Fish.",
+    "explanation": "streamlined, resistance.",
+    "points": 2,
+    "text": "A {b1} shape reduces {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "square"
+       },
+       {
+        "id": "b",
+        "text": "flat"
+       },
+       {
+        "id": "c",
+        "text": "streamlined"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "gravity"
+       },
+       {
+        "id": "b",
+        "text": "resistance"
+       },
+       {
+        "id": "c",
+        "text": "light"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "w.fill",
+    "sub_lesson": "water",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "match",
+    "prompt": "Match the word.",
+    "hint": "Meanings.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Force"
+     },
+     {
+      "id": "l2",
+      "text": "Weight"
+     },
+     {
+      "id": "l3",
+      "text": "newton"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "gravity's pull"
+     },
+     {
+      "id": "r3",
+      "text": "force unit"
+     },
+     {
+      "id": "r1",
+      "text": "push or pull"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "g.match",
+    "sub_lesson": "gravity",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "match",
+    "prompt": "Match cause and effect.",
+    "hint": "Surface.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Bigger canopy"
+     },
+     {
+      "id": "l2",
+      "text": "Pointed nose"
+     },
+     {
+      "id": "l3",
+      "text": "Flat board"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "less drag"
+     },
+     {
+      "id": "r3",
+      "text": "more drag"
+     },
+     {
+      "id": "r1",
+      "text": "slower fall"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "w.match",
+    "sub_lesson": "water",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "order",
+    "prompt": "Put the parachute jump in order.",
+    "hint": "Start to end.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Parachute opens"
+     },
+     {
+      "id": "i1",
+      "text": "Leaps out"
+     },
+     {
+      "id": "i3",
+      "text": "Lands softly"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "b.order",
+    "sub_lesson": "balance",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "order",
+    "prompt": "Order the fall speed from slowest.",
+    "hint": "Air push.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Flat sheet"
+     },
+     {
+      "id": "i1",
+      "text": "Parachute"
+     },
+     {
+      "id": "i3",
+      "text": "Stone"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "a.order",
+    "sub_lesson": "air",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "hotspot",
+    "prompt": "Tap the thing with the most water resistance.",
+    "hint": "Flat face.",
+    "explanation": "Box.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🐟",
+       "label": "fish",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🛶",
+       "label": "canoe",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📦",
+       "label": "box",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "w.hot",
+    "sub_lesson": "water",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "hotspot",
+    "prompt": "Tap what catches the most air.",
+    "hint": "Wide.",
+    "explanation": "Parachute.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🪂",
+       "label": "parachute",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔑",
+       "label": "key",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🪙",
+       "label": "coin",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "a.hot",
+    "sub_lesson": "air",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "slider",
+    "prompt": "A 1 kg mass weighs about 10 newtons. Slide to 5 kg.",
+    "hint": "5 × 10.",
+    "explanation": "50.",
+    "range": {
+     "step": 5,
+     "min": 0,
+     "max": 60
+    },
+    "answer": {
+     "value": 50,
+     "tolerance": 0
+    },
+    "skill_tag": "g.slider",
+    "sub_lesson": "gravity",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "slider",
+    "prompt": "Air pushes up 300 N. Slide to the gravity pull that balances it.",
+    "hint": "Equal.",
+    "explanation": "300.",
+    "range": {
+     "step": 100,
+     "min": 0,
+     "max": 600
+    },
+    "answer": {
+     "value": 300,
+     "tolerance": 0
+    },
+    "skill_tag": "b.slider",
+    "sub_lesson": "balance",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multi_select",
+    "prompt": "Which are forces? Pick two.",
+    "hint": "Push or pull.",
+    "explanation": "Gravity and drag.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Air resistance"
+     },
+     {
+      "id": "b",
+      "text": "Colour"
+     },
+     {
+      "id": "c",
+      "text": "Smell"
+     },
+     {
+      "id": "d",
+      "text": "Gravity"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "g.pick",
+    "sub_lesson": "gravity",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "multi_select",
+    "prompt": "Which increase air resistance? Pick two.",
+    "hint": "Big surface.",
+    "explanation": "Parachute and card.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Wide cardboard"
+     },
+     {
+      "id": "b",
+      "text": "Small bead"
+     },
+     {
+      "id": "c",
+      "text": "Thin needle"
+     },
+     {
+      "id": "d",
+      "text": "Open parachute"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "w.pick",
+    "sub_lesson": "water",
+    "depth": "reason",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "multiple_choice",
+    "prompt": "Your mass stays the same on the Moon. What changes?",
+    "hint": "Weight = pull.",
+    "explanation": "Smaller.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Your height halves",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Your weight becomes smaller"
+     },
+     {
+      "id": "c",
+      "text": "Your mass doubles",
+      "feedback": "Mass is the same."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.moon",
+    "sub_lesson": "gravity",
+    "depth": "reason",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

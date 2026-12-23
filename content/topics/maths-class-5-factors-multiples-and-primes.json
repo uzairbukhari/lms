@@ -1,0 +1,2829 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "maths-class-5-factors-multiples-and-primes",
+  "subject": "maths",
+  "title": "Factors, Multiples and Primes",
+  "summary": "Find factor pairs and multiples, tell primes from composites, and meet square and cube numbers.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Properties of number",
+  "learning_objectives": [
+   "Find factors and factor pairs",
+   "Recognise multiples and common multiples",
+   "Identify primes and composites",
+   "Use square and cube numbers"
+  ],
+  "tags": [
+   "topic",
+   "topic-4"
+  ],
+  "curriculum": {
+   "course": "maths-class-5-topics",
+   "semester": 1,
+   "topic": 4
+  },
+  "standards": [
+   {
+    "framework": "nc_england",
+    "code": "5C5",
+    "text": "Identify multiples and factors, including all factor pairs of a number, and common factors of 2 numbers"
+   },
+   {
+    "framework": "nc_england",
+    "code": "5C6",
+    "text": "Know and use the vocabulary of prime numbers, prime factors and composite numbers"
+   },
+   {
+    "framework": "nc_england",
+    "code": "5C7",
+    "text": "Recognise and use square numbers and cube numbers, and the notation for squared and cubed"
+   }
+  ],
+  "success_criteria": [
+   "I can find all factor pairs",
+   "I can list multiples",
+   "I can spot a prime",
+   "I can work out squares and cubes"
+  ],
+  "real_life": "Arranging chairs in equal rows or tiles on a floor uses factors.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "6 × 7 is...",
+    "hint": "Six sevens.",
+    "explanation": "42.",
+    "options": [
+     {
+      "id": "a",
+      "text": "13",
+      "feedback": "That is adding."
+     },
+     {
+      "id": "b",
+      "text": "42"
+     },
+     {
+      "id": "c",
+      "text": "36",
+      "feedback": "That is 6 × 6."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "40 ÷ 8 is...",
+    "hint": "8 × what?",
+    "explanation": "5.",
+    "options": [
+     {
+      "id": "a",
+      "text": "6",
+      "feedback": "8 × 6 = 48."
+     },
+     {
+      "id": "b",
+      "text": "5"
+     },
+     {
+      "id": "c",
+      "text": "32",
+      "feedback": "That is 40 − 8."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "One and a half plus a half is two.",
+    "hint": "Last topic.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "factors",
+   "kind": "learn",
+   "title": "Factors and factor pairs",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Rectangles from tiles"
+    },
+    {
+     "type": "text",
+     "markdown": "A **factor** divides a number with nothing left over.",
+     "say": "Twelve tiles make rectangles of 1 by 12, 2 by 6 and 3 by 4. Each side is a factor."
+    },
+    {
+     "type": "explainer",
+     "title": "Twelve tiles",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Long",
+       "say": "One row of 12.",
+       "items": [
+        {
+         "id": "2rja_1",
+         "emoji": "🟦",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1 × 12"
+        }
+       ]
+      },
+      {
+       "caption": "Two rows",
+       "say": "Two rows of 6.",
+       "items": [
+        {
+         "id": "2rja_1",
+         "emoji": "🟦",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1 × 12"
+        },
+        {
+         "id": "2rjd_1",
+         "emoji": "🟩",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2 × 6"
+        }
+       ]
+      },
+      {
+       "caption": "Three rows",
+       "say": "Three rows of 4.",
+       "items": [
+        {
+         "id": "2rja_1",
+         "emoji": "🟦",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1 × 12"
+        },
+        {
+         "id": "2rjd_1",
+         "emoji": "🟩",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2 × 6"
+        },
+        {
+         "id": "2rjc_1",
+         "emoji": "🟨",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3 × 4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-5-factors-multiples-and-primes-d1-03a2ac87.png",
+     "alt": "Three rectangles made from 12 squares: 1 by 12, 2 by 6 and 3 by 4",
+     "caption": "Factor pairs of 12: 1×12, 2×6, 3×4.",
+     "say": "Each rectangle uses twelve squares. Its sides are a factor pair."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is a factor of 18?",
+      "hint": "Does it divide exactly?",
+      "explanation": "3 × 6 = 18.",
+      "options": [
+       {
+        "id": "a",
+        "text": "8",
+        "feedback": "18 ÷ 8 leaves a remainder."
+       },
+       {
+        "id": "b",
+        "text": "36",
+        "feedback": "That is a multiple of 18."
+       },
+       {
+        "id": "c",
+        "text": "6"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Find them in pairs"
+    },
+    {
+     "type": "text",
+     "markdown": "Work through **factor pairs** in order so none are missed.",
+     "say": "For 24, try 1, 2, 3 and 4. You get 24, 12, 8 and 6 as partners."
+    },
+    {
+     "type": "activity",
+     "title": "Rectangle hunt",
+     "materials": [
+      "24 coins or squares",
+      "Paper"
+     ],
+     "instructions": [
+      "Make rows of equal length.",
+      "Write each size down.",
+      "Stop when the sizes repeat."
+     ],
+     "say": "Make every rectangle you can from 24 small squares or coins."
+    },
+    {
+     "type": "image",
+     "emoji": "🌈",
+     "alt": "Factor rainbow.",
+     "caption": "Factor rainbow.",
+     "say": "Pairs of factors joined like rainbow arches."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "The factors of 10 are 1, 2, 5 and 10.",
+      "hint": "Pairs 1×10 and 2×5.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Ayesha arranges the chairs",
+     "asset": "clip-maths-class-5-factors-multiples-and-primes-92856beb.mp4",
+     "poster": "clip-maths-class-5-factors-multiples-and-primes-92856beb.webp",
+     "seconds": 40,
+     "transcript": "Ayesha has twenty-four chairs to set out. One row of twenty-four is too long. Two rows of twelve fit better. Four rows of six look neat. Twenty-three chairs would not split evenly. Twenty-three is prime, so only one row works. Ayesha finishes with four tidy rows.",
+     "caption": "Ayesha uses factors to set out chairs."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Factors divide exactly",
+      "They come in pairs",
+      "Work in order"
+     ],
+     "say": "Remember. Factors divide exactly. They come in pairs. Work in order."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "factor",
+       "meaning": "A number that divides another exactly, with nothing left over."
+      },
+      {
+       "term": "factor pair",
+       "meaning": "Two factors that multiply to make the number."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is not a factor of 20?",
+     "hint": "Divide 20 by it.",
+     "explanation": "20 ÷ 6 leaves 2.",
+     "options": [
+      {
+       "id": "a",
+       "text": "4",
+       "feedback": "4 × 5 = 20."
+      },
+      {
+       "id": "b",
+       "text": "10",
+       "feedback": "10 × 2 = 20."
+      },
+      {
+       "id": "c",
+       "text": "6"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A factor pair of 30 is...",
+     "hint": "Multiply them.",
+     "explanation": "30.",
+     "options": [
+      {
+       "id": "a",
+       "text": "5 and 5",
+       "feedback": "That makes 25."
+      },
+      {
+       "id": "b",
+       "text": "3 and 9",
+       "feedback": "That makes 27."
+      },
+      {
+       "id": "c",
+       "text": "5 and 6"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "1 is a factor of every whole number.",
+     "hint": "Everything divides by 1.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multiples",
+   "kind": "try",
+   "title": "Multiples and common ones",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Counting in steps"
+    },
+    {
+     "type": "text",
+     "markdown": "**Multiples** of 6 are 6, 12, 18, 24 and so on.",
+     "say": "A multiple comes from multiplying. A factor goes into the number. Do not mix them up."
+    },
+    {
+     "type": "explainer",
+     "title": "Jumps of six",
+     "backdrop": "pond",
+     "scenes": [
+      {
+       "caption": "Start",
+       "say": "The frog starts at zero.",
+       "items": [
+        {
+         "id": "2qt4_1",
+         "emoji": "🐸",
+         "x": 15,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "0"
+        }
+       ]
+      },
+      {
+       "caption": "Hop",
+       "say": "It lands on 6, 12, 18.",
+       "items": [
+        {
+         "id": "2qt4_1",
+         "emoji": "🐸",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "6"
+        },
+        {
+         "id": "2qt4_2",
+         "emoji": "🐸",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "12"
+        },
+        {
+         "id": "2qt4_3",
+         "emoji": "🐸",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "18"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is a multiple of 7?",
+      "hint": "Count in sevens.",
+      "explanation": "6 × 7.",
+      "options": [
+       {
+        "id": "a",
+        "text": "17",
+        "feedback": "17 is not in the 7 times table."
+       },
+       {
+        "id": "b",
+        "text": "1",
+        "feedback": "1 is a factor of 7."
+       },
+       {
+        "id": "c",
+        "text": "42"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Common multiples"
+    },
+    {
+     "type": "text",
+     "markdown": "A **common** multiple is in both lists.",
+     "say": "Fours are 4, 8, 12. Sixes are 6, 12. So 12 is common to both."
+    },
+    {
+     "type": "activity",
+     "title": "Two lists",
+     "materials": [
+      "Paper",
+      "Two pencils"
+     ],
+     "instructions": [
+      "Write ten multiples of 3.",
+      "Write ten multiples of 5.",
+      "Circle numbers in both."
+     ],
+     "say": "List multiples of 3 and 5 and circle the numbers in both lists."
+    },
+    {
+     "type": "image",
+     "emoji": "⭕",
+     "alt": "12 is shared by 4 and 6.",
+     "caption": "12 is shared by 4 and 6.",
+     "say": "Two lists with a shared number circled."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "15 is a common multiple of 3 and 5.",
+      "hint": "3 × 5.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Multiples come from multiplying",
+      "Factors divide into numbers",
+      "Common multiples are shared"
+     ],
+     "say": "Remember. Multiples come from multiplying. Factors divide into numbers. Common multiples are shared."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "multiple",
+       "meaning": "The result of multiplying a number by a whole number."
+      },
+      {
+       "term": "common",
+       "meaning": "Shared by two or more numbers."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A common multiple of 2 and 5 is...",
+     "hint": "In both tables.",
+     "explanation": "20.",
+     "options": [
+      {
+       "id": "a",
+       "text": "15",
+       "feedback": "15 is not even."
+      },
+      {
+       "id": "b",
+       "text": "20"
+      },
+      {
+       "id": "c",
+       "text": "7",
+       "feedback": "That is 2 + 5."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "The first five multiples of 9 end with...",
+     "hint": "5 × 9.",
+     "explanation": "45.",
+     "options": [
+      {
+       "id": "a",
+       "text": "40",
+       "feedback": "Count in nines."
+      },
+      {
+       "id": "b",
+       "text": "45"
+      },
+      {
+       "id": "c",
+       "text": "54",
+       "feedback": "That is the sixth."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "8 is a multiple of 16.",
+     "hint": "16 is a multiple of 8.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "primes",
+   "kind": "play",
+   "title": "Prime or composite",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Exactly two factors"
+    },
+    {
+     "type": "text",
+     "markdown": "A **prime** number has exactly two factors.",
+     "say": "7 only divides by 1 and 7, so it is prime. 9 also divides by 3, so it is composite."
+    },
+    {
+     "type": "explainer",
+     "title": "Only one rectangle",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Seven",
+       "say": "Seven tiles make one rectangle only.",
+       "items": [
+        {
+         "id": "2rj9_1",
+         "emoji": "🟥",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1 × 7"
+        }
+       ]
+      },
+      {
+       "caption": "Nine",
+       "say": "Nine makes 1 by 9 and 3 by 3.",
+       "items": [
+        {
+         "id": "2rj9_1",
+         "emoji": "🟥",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1 × 9"
+        },
+        {
+         "id": "2rje_1",
+         "emoji": "🟪",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3 × 3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Number pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "2️⃣",
+      "3️⃣",
+      "5️⃣",
+      "7️⃣",
+      "✖️",
+      "➗"
+     ],
+     "say": "Match the pairs and warm up your memory."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which number is prime?",
+      "hint": "Only 1 and itself.",
+      "explanation": "13.",
+      "options": [
+       {
+        "id": "a",
+        "text": "15",
+        "feedback": "3 × 5 = 15."
+       },
+       {
+        "id": "b",
+        "text": "21",
+        "feedback": "3 × 7 = 21."
+       },
+       {
+        "id": "c",
+        "text": "13"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "The special cases"
+    },
+    {
+     "type": "text",
+     "markdown": "1 is not prime, and 2 is the only even prime.",
+     "say": "1 has just one factor. Every other even number divides by 2, so it is composite."
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-5-factors-multiples-and-primes-1-0ee8fa41.jpg",
+     "alt": "A tiled floor in rows",
+     "caption": "A tiled floor in rows.",
+     "credit": "Photo by note thanun on Unsplash",
+     "say": "Floor tiles line up in rows, showing factors."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "1 is a prime number.",
+      "hint": "It has only one factor.",
+      "explanation": "No.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Primes have two factors",
+      "Composites have more",
+      "1 is neither"
+     ],
+     "say": "Remember. Primes have two factors. Composites have more. 1 is neither."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "prime",
+       "meaning": "A number with exactly two factors: 1 and itself."
+      },
+      {
+       "term": "composite",
+       "meaning": "A number with more than two factors."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "The primes below 10 are...",
+     "hint": "Two factors only.",
+     "explanation": "2, 3, 5, 7.",
+     "options": [
+      {
+       "id": "a",
+       "text": "1, 3, 5, 7",
+       "feedback": "1 is not prime."
+      },
+      {
+       "id": "b",
+       "text": "2, 3, 5, 7"
+      },
+      {
+       "id": "c",
+       "text": "2, 3, 5, 9",
+       "feedback": "9 = 3 × 3."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is composite?",
+     "hint": "Does 3 divide it?",
+     "explanation": "3 × 9.",
+     "options": [
+      {
+       "id": "a",
+       "text": "31",
+       "feedback": "31 is prime."
+      },
+      {
+       "id": "b",
+       "text": "27"
+      },
+      {
+       "id": "c",
+       "text": "29",
+       "feedback": "29 is prime."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "2 is a prime number.",
+     "hint": "Factors 1 and 2.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "powers",
+   "kind": "use",
+   "title": "Squares and cubes",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Square numbers"
+    },
+    {
+     "type": "text",
+     "markdown": "A **square** number makes a square shape.",
+     "say": "3 squared means 3 times 3, which is 9. We write it with a small 2."
+    },
+    {
+     "type": "explainer",
+     "title": "Growing squares",
+     "backdrop": "farm",
+     "scenes": [
+      {
+       "caption": "One",
+       "say": "1 squared is 1.",
+       "items": [
+        {
+         "id": "2rjc_1",
+         "emoji": "🟨",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1"
+        }
+       ]
+      },
+      {
+       "caption": "Two",
+       "say": "2 squared is 4.",
+       "items": [
+        {
+         "id": "2rjc_1",
+         "emoji": "🟨",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1"
+        },
+        {
+         "id": "2rjb_1",
+         "emoji": "🟧",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4"
+        }
+       ]
+      },
+      {
+       "caption": "Three",
+       "say": "3 squared is 9.",
+       "items": [
+        {
+         "id": "2rjc_1",
+         "emoji": "🟨",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1"
+        },
+        {
+         "id": "2rjb_1",
+         "emoji": "🟧",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4"
+        },
+        {
+         "id": "2rj9_1",
+         "emoji": "🟥",
+         "x": 80,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-5-factors-multiples-and-primes-d2-c15dbde3.png",
+     "alt": "Dot squares showing the square numbers 1, 4, 9 and 16",
+     "caption": "Square numbers make squares.",
+     "say": "One, four, nine and sixteen dots each make a square."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What is 5 squared?",
+      "hint": "5 × 5.",
+      "explanation": "25.",
+      "options": [
+       {
+        "id": "a",
+        "text": "10",
+        "feedback": "That is 5 × 2."
+       },
+       {
+        "id": "b",
+        "text": "25"
+       },
+       {
+        "id": "c",
+        "text": "55",
+        "feedback": "Multiply, do not join."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Cube numbers"
+    },
+    {
+     "type": "text",
+     "markdown": "A **cube** number fills a box shape.",
+     "say": "2 cubed means 2 times 2 times 2, which is 8. 3 cubed is 27."
+    },
+    {
+     "type": "activity",
+     "title": "Build a cube",
+     "materials": [
+      "8 small cubes"
+     ],
+     "instructions": [
+      "Make a 2 by 2 square.",
+      "Add a second layer.",
+      "Count the cubes."
+     ],
+     "say": "Build a cube from small blocks or sugar cubes."
+    },
+    {
+     "type": "image",
+     "emoji": "🧊",
+     "alt": "2 × 2 × 2 = 8.",
+     "caption": "2 × 2 × 2 = 8.",
+     "say": "A stack of blocks making one big cube."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "4 cubed is 12.",
+      "hint": "4 × 4 × 4.",
+      "explanation": "64.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Squares are number × itself",
+      "Cubes are number × itself × itself",
+      "Use the small digit"
+     ],
+     "say": "Remember. Squares are number × itself. Cubes are number × itself × itself. Use the small digit."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "square",
+       "meaning": "A number multiplied by itself, like 4 × 4."
+      },
+      {
+       "term": "cube",
+       "meaning": "A number multiplied by itself twice, like 2 × 2 × 2."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "6 squared is...",
+     "hint": "6 × 6.",
+     "explanation": "36.",
+     "options": [
+      {
+       "id": "a",
+       "text": "12",
+       "feedback": "That is 6 × 2."
+      },
+      {
+       "id": "b",
+       "text": "18",
+       "feedback": "That is 6 × 3."
+      },
+      {
+       "id": "c",
+       "text": "36"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "3 cubed is...",
+     "hint": "3 × 3 × 3.",
+     "explanation": "27.",
+     "options": [
+      {
+       "id": "a",
+       "text": "9",
+       "feedback": "That is 3 squared."
+      },
+      {
+       "id": "b",
+       "text": "27"
+      },
+      {
+       "id": "c",
+       "text": "6",
+       "feedback": "That is 3 × 2."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "49 is a square number.",
+     "hint": "7 × 7.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "Which is a factor of 32?",
+    "hint": "It divides exactly.",
+    "explanation": "8.",
+    "options": [
+     {
+      "id": "a",
+      "text": "6",
+      "feedback": "32 ÷ 6 is not whole."
+     },
+     {
+      "id": "b",
+      "text": "8"
+     },
+     {
+      "id": "c",
+      "text": "64",
+      "feedback": "64 is a multiple."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "fa.fact",
+    "sub_lesson": "factors",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Which is a multiple of 8?",
+    "hint": "8 × 7.",
+    "explanation": "56.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4",
+      "feedback": "4 is a factor of 8."
+     },
+     {
+      "id": "b",
+      "text": "56"
+     },
+     {
+      "id": "c",
+      "text": "18",
+      "feedback": "Not in the eight table."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "mu.fact",
+    "sub_lesson": "multiples",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "Why does checking factor pairs of 36 stop at 6 × 6?",
+    "hint": "Think 4 × 9 and 9 × 4.",
+    "explanation": "They repeat.",
+    "options": [
+     {
+      "id": "a",
+      "text": "6 is the biggest factor",
+      "feedback": "36 is bigger."
+     },
+     {
+      "id": "b",
+      "text": "After that the pairs repeat in reverse"
+     },
+     {
+      "id": "c",
+      "text": "36 has only one pair",
+      "feedback": "It has five."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.pairs",
+    "sub_lesson": "factors",
+    "depth": "reason"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "Why is 100 a multiple of 25 but not a factor of 25?",
+    "hint": "Which goes into which?",
+    "explanation": "25 into 100.",
+    "options": [
+     {
+      "id": "a",
+      "text": "100 is even",
+      "feedback": "That is not the reason."
+     },
+     {
+      "id": "b",
+      "text": "25 is a square",
+      "feedback": "It does not answer."
+     },
+     {
+      "id": "c",
+      "text": "25 goes into 100, and 100 is too big to go into 25"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.mu",
+    "sub_lesson": "multiples",
+    "depth": "reason"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "Which is prime?",
+    "hint": "Only two factors.",
+    "explanation": "19.",
+    "options": [
+     {
+      "id": "a",
+      "text": "21",
+      "feedback": "3 × 7."
+     },
+     {
+      "id": "b",
+      "text": "25",
+      "feedback": "5 × 5."
+     },
+     {
+      "id": "c",
+      "text": "19"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "pr.fact",
+    "sub_lesson": "primes",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Zain says every odd number is prime. Which shows Zain is wrong?",
+    "hint": "Look for an odd composite.",
+    "explanation": "3 × 5.",
+    "options": [
+     {
+      "id": "a",
+      "text": "7",
+      "feedback": "7 is prime."
+     },
+     {
+      "id": "b",
+      "text": "15"
+     },
+     {
+      "id": "c",
+      "text": "11",
+      "feedback": "11 is prime."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.odd",
+    "sub_lesson": "primes",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Why is 1 not prime?",
+    "hint": "Count factors.",
+    "explanation": "One factor.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is too small",
+      "feedback": "Size does not decide."
+     },
+     {
+      "id": "b",
+      "text": "It is odd",
+      "feedback": "Many primes are odd."
+     },
+     {
+      "id": "c",
+      "text": "It has only one factor"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.one",
+    "sub_lesson": "primes",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "number",
+    "prompt": "7 squared = ?",
+    "hint": "7 × 7.",
+    "explanation": "49.",
+    "answer": {
+     "value": 49,
+     "tolerance": 0
+    },
+    "skill_tag": "sq.fact",
+    "sub_lesson": "powers",
+    "depth": "recall"
+   },
+   {
+    "ref": "q9",
+    "type": "number",
+    "prompt": "2 cubed = ?",
+    "hint": "2 × 2 × 2.",
+    "explanation": "8.",
+    "answer": {
+     "value": 8,
+     "tolerance": 0
+    },
+    "skill_tag": "cu.fact",
+    "sub_lesson": "powers",
+    "depth": "recall"
+   },
+   {
+    "ref": "q10",
+    "type": "true_false",
+    "prompt": "6 is a factor of 54.",
+    "hint": "6 × 9.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "fa.tf",
+    "sub_lesson": "factors",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "true_false",
+    "prompt": "72 is a multiple of 9.",
+    "hint": "9 × 8.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "mu.tf",
+    "sub_lesson": "multiples",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "short_text",
+    "prompt": "Type the missing factor: 6 × ? = 48.",
+    "hint": "48 ÷ 6.",
+    "explanation": "8.",
+    "answer": {
+     "accepted": [
+      "8"
+     ]
+    },
+    "skill_tag": "fa.st",
+    "sub_lesson": "factors",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "short_text",
+    "prompt": "Type the next multiple: 9, 18, 27, ?",
+    "hint": "Add nine.",
+    "explanation": "36.",
+    "answer": {
+     "accepted": [
+      "36"
+     ]
+    },
+    "skill_tag": "mu.st",
+    "sub_lesson": "multiples",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "short_text",
+    "prompt": "Type the next prime after 7.",
+    "hint": "Skip 8, 9, 10.",
+    "explanation": "11.",
+    "answer": {
+     "accepted": [
+      "11"
+     ]
+    },
+    "skill_tag": "pr.st",
+    "sub_lesson": "primes",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "fill_blank",
+    "prompt": "Complete the facts.",
+    "hint": "4×4, 3×3×3.",
+    "explanation": "16, 27.",
+    "points": 2,
+    "text": "4 squared is {b1} and 3 cubed is {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "8"
+       },
+       {
+        "id": "b",
+        "text": "12"
+       },
+       {
+        "id": "c",
+        "text": "16"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "9"
+       },
+       {
+        "id": "b",
+        "text": "6"
+       },
+       {
+        "id": "c",
+        "text": "27"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "sq.fill",
+    "sub_lesson": "powers",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "fill_blank",
+    "prompt": "Factor pairs of 40.",
+    "hint": "Divide 40.",
+    "explanation": "10, 8.",
+    "points": 2,
+    "text": "4 × {b1} and 5 × {b2} both make 40.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "8"
+       },
+       {
+        "id": "b",
+        "text": "10"
+       },
+       {
+        "id": "c",
+        "text": "9"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "7"
+       },
+       {
+        "id": "b",
+        "text": "8"
+       },
+       {
+        "id": "c",
+        "text": "10"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "fa.fill",
+    "sub_lesson": "factors",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "match",
+    "prompt": "Match each to its value.",
+    "hint": "Work each out.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "3 squared"
+     },
+     {
+      "id": "l2",
+      "text": "3 cubed"
+     },
+     {
+      "id": "l3",
+      "text": "10 squared"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "27"
+     },
+     {
+      "id": "r3",
+      "text": "100"
+     },
+     {
+      "id": "r1",
+      "text": "9"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "p.match",
+    "sub_lesson": "powers",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "match",
+    "prompt": "Match the number to its type.",
+    "hint": "Count factors.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "11"
+     },
+     {
+      "id": "l2",
+      "text": "14"
+     },
+     {
+      "id": "l3",
+      "text": "1"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "neither"
+     },
+     {
+      "id": "r1",
+      "text": "prime"
+     },
+     {
+      "id": "r2",
+      "text": "composite"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "pr.match",
+    "sub_lesson": "primes",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "order",
+    "prompt": "Order the multiples of 6 from small to big.",
+    "hint": "Smallest first.",
+    "explanation": "18, 30, 54.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "54"
+     },
+     {
+      "id": "i1",
+      "text": "18"
+     },
+     {
+      "id": "i2",
+      "text": "30"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "mu.order",
+    "sub_lesson": "multiples",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "order",
+    "prompt": "Order from smallest to biggest.",
+    "hint": "8, 16, 27.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "4 squared"
+     },
+     {
+      "id": "i1",
+      "text": "2 cubed"
+     },
+     {
+      "id": "i3",
+      "text": "3 cubed"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "p.order",
+    "sub_lesson": "powers",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "hotspot",
+    "prompt": "Tap the prime number.",
+    "hint": "Check 3.",
+    "explanation": "23.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "⭐",
+       "label": "21",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⭐",
+       "label": "23",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "⭐",
+       "label": "27",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "pr.hot",
+    "sub_lesson": "primes",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "hotspot",
+    "prompt": "Tap a factor of 42.",
+    "hint": "7 × 6.",
+    "explanation": "7.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "⭐",
+       "label": "8",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⭐",
+       "label": "7",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "⭐",
+       "label": "9",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "fa.hot",
+    "sub_lesson": "factors",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "slider",
+    "prompt": "Slide to the first common multiple of 4 and 10.",
+    "hint": "In both lists.",
+    "explanation": "20.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 60
+    },
+    "answer": {
+     "value": 20,
+     "tolerance": 0
+    },
+    "skill_tag": "mu.slider",
+    "sub_lesson": "multiples",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "slider",
+    "prompt": "Slide to 11 squared.",
+    "hint": "11 × 11.",
+    "explanation": "121.",
+    "range": {
+     "step": 1,
+     "min": 100,
+     "max": 150
+    },
+    "answer": {
+     "value": 121,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "powers",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "multi_select",
+    "prompt": "Which are factors of 24? Pick two.",
+    "hint": "Divide 24.",
+    "explanation": "3 and 8.",
+    "options": [
+     {
+      "id": "a",
+      "text": "5"
+     },
+     {
+      "id": "b",
+      "text": "9"
+     },
+     {
+      "id": "c",
+      "text": "8"
+     },
+     {
+      "id": "d",
+      "text": "3"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "fa.pick",
+    "sub_lesson": "factors",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multi_select",
+    "prompt": "Which are prime? Pick two.",
+    "hint": "Check 3, 5, 7.",
+    "explanation": "29, 31.",
+    "options": [
+     {
+      "id": "a",
+      "text": "31"
+     },
+     {
+      "id": "b",
+      "text": "33"
+     },
+     {
+      "id": "c",
+      "text": "35"
+     },
+     {
+      "id": "d",
+      "text": "29"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "pr.pick",
+    "sub_lesson": "primes",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Why is 6 squared not 12?",
+    "hint": "6 × 6.",
+    "explanation": "36.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It means doubling",
+      "feedback": "Doubling is × 2."
+     },
+     {
+      "id": "b",
+      "text": "It means adding 6",
+      "feedback": "That gives 12."
+     },
+     {
+      "id": "c",
+      "text": "Squaring means multiplying a number by itself"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.square",
+    "sub_lesson": "powers",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multiple_choice",
+    "prompt": "Buns come in packs of 4 and rolls in packs of 6. What is the smallest equal number?",
+    "hint": "Common multiple.",
+    "explanation": "12.",
+    "options": [
+     {
+      "id": "a",
+      "text": "24",
+      "feedback": "Possible but not smallest."
+     },
+     {
+      "id": "b",
+      "text": "10",
+      "feedback": "Not a multiple of 4."
+     },
+     {
+      "id": "c",
+      "text": "12"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.share",
+    "sub_lesson": "multiples",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "multiple_choice",
+    "prompt": "Which number of chairs gives the most ways to make equal rows?",
+    "hint": "Count factor pairs.",
+    "explanation": "Four pairs.",
+    "options": [
+     {
+      "id": "a",
+      "text": "23",
+      "feedback": "Prime: one way."
+     },
+     {
+      "id": "b",
+      "text": "25",
+      "feedback": "Only 1×25 and 5×5."
+     },
+     {
+      "id": "c",
+      "text": "24"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.rows",
+    "sub_lesson": "factors",
+    "depth": "reason"
+   },
+   {
+    "ref": "q30",
+    "type": "multiple_choice",
+    "prompt": "To test whether 61 is prime, which is enough to try?",
+    "hint": "7 × 7 = 49, 8 × 8 = 64.",
+    "explanation": "2, 3, 5, 7.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Every number up to 60",
+      "feedback": "Far more than needed."
+     },
+     {
+      "id": "b",
+      "text": "Only 2",
+      "feedback": "3, 5 and 7 matter too."
+     },
+     {
+      "id": "c",
+      "text": "Primes up to 7"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.check",
+    "sub_lesson": "primes",
+    "depth": "reason"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Which is a factor of 45?",
+    "hint": "It divides exactly.",
+    "explanation": "9.",
+    "options": [
+     {
+      "id": "a",
+      "text": "90",
+      "feedback": "That is a multiple."
+     },
+     {
+      "id": "b",
+      "text": "9"
+     },
+     {
+      "id": "c",
+      "text": "7",
+      "feedback": "45 ÷ 7 leaves 3."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "fa.fact",
+    "sub_lesson": "factors",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Which is a multiple of 12?",
+    "hint": "12 × 5.",
+    "explanation": "60.",
+    "options": [
+     {
+      "id": "a",
+      "text": "30",
+      "feedback": "Not in the twelve table."
+     },
+     {
+      "id": "b",
+      "text": "60"
+     },
+     {
+      "id": "c",
+      "text": "6",
+      "feedback": "6 is a factor."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "mu.fact",
+    "sub_lesson": "multiples",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "How do you know no factor of 36 is missed?",
+    "hint": "Be systematic.",
+    "explanation": "In order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Only test even numbers",
+      "feedback": "Odd factors exist."
+     },
+     {
+      "id": "b",
+      "text": "Test 1, 2, 3 and upward in order"
+     },
+     {
+      "id": "c",
+      "text": "Guess a few",
+      "feedback": "That misses some."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.pairs",
+    "sub_lesson": "factors",
+    "depth": "reason",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "A friend says multiples are always bigger than factors of the same number. Which pair shows the exception?",
+    "hint": "Try 6 and 6.",
+    "explanation": "Itself.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2 and 8",
+      "feedback": "8 is bigger."
+     },
+     {
+      "id": "b",
+      "text": "A number is both a factor and a multiple of itself"
+     },
+     {
+      "id": "c",
+      "text": "1 and 100",
+      "feedback": "That is not the exception."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.mu",
+    "sub_lesson": "multiples",
+    "depth": "reason",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "Pick the prime number.",
+    "hint": "Check 3 and 7.",
+    "explanation": "37.",
+    "options": [
+     {
+      "id": "a",
+      "text": "49",
+      "feedback": "7 × 7."
+     },
+     {
+      "id": "b",
+      "text": "37"
+     },
+     {
+      "id": "c",
+      "text": "39",
+      "feedback": "3 × 13."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "pr.fact",
+    "sub_lesson": "primes",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Why is 2 the only even prime?",
+    "hint": "Think of 4, 6, 8.",
+    "explanation": "They have 2 as a factor.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2 is small",
+      "feedback": "Size is not the reason."
+     },
+     {
+      "id": "b",
+      "text": "Every other even number divides by 2"
+     },
+     {
+      "id": "c",
+      "text": "4 is prime too",
+      "feedback": "4 = 2 × 2."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.odd",
+    "sub_lesson": "primes",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Why is 9 composite?",
+    "hint": "List factors.",
+    "explanation": "Three.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is a single digit",
+      "feedback": "So is 7, which is prime."
+     },
+     {
+      "id": "b",
+      "text": "It has 3 factors: 1, 3 and 9"
+     },
+     {
+      "id": "c",
+      "text": "It is odd",
+      "feedback": "Not enough."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.one",
+    "sub_lesson": "primes",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "number",
+    "prompt": "9 squared = ?",
+    "hint": "9 × 9.",
+    "explanation": "81.",
+    "answer": {
+     "value": 81,
+     "tolerance": 0
+    },
+    "skill_tag": "sq.fact",
+    "sub_lesson": "powers",
+    "depth": "recall",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "number",
+    "prompt": "5 cubed = ?",
+    "hint": "5 × 5 × 5.",
+    "explanation": "125.",
+    "answer": {
+     "value": 125,
+     "tolerance": 0
+    },
+    "skill_tag": "cu.fact",
+    "sub_lesson": "powers",
+    "depth": "recall",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "true_false",
+    "prompt": "7 is a factor of 58.",
+    "hint": "58 ÷ 7 leaves 2.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "fa.tf",
+    "sub_lesson": "factors",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "true_false",
+    "prompt": "34 is a multiple of 4.",
+    "hint": "4 × 8 = 32.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "mu.tf",
+    "sub_lesson": "multiples",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "short_text",
+    "prompt": "Type the missing factor: 7 × ? = 63.",
+    "hint": "63 ÷ 7.",
+    "explanation": "9.",
+    "answer": {
+     "accepted": [
+      "9"
+     ]
+    },
+    "skill_tag": "fa.st",
+    "sub_lesson": "factors",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "short_text",
+    "prompt": "Type the next multiple: 15, 30, 45, ?",
+    "hint": "Add fifteen.",
+    "explanation": "60.",
+    "answer": {
+     "accepted": [
+      "60"
+     ]
+    },
+    "skill_tag": "mu.st",
+    "sub_lesson": "multiples",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "short_text",
+    "prompt": "Type the next prime after 19.",
+    "hint": "Skip 20 to 22.",
+    "explanation": "23.",
+    "answer": {
+     "accepted": [
+      "23"
+     ]
+    },
+    "skill_tag": "pr.st",
+    "sub_lesson": "primes",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "fill_blank",
+    "prompt": "Fill in.",
+    "hint": "Multiply.",
+    "explanation": "64, 64.",
+    "points": 2,
+    "text": "8 squared is {b1} and 4 cubed is {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "16"
+       },
+       {
+        "id": "b",
+        "text": "32"
+       },
+       {
+        "id": "c",
+        "text": "64"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "12"
+       },
+       {
+        "id": "b",
+        "text": "64"
+       },
+       {
+        "id": "c",
+        "text": "48"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "sq.fill",
+    "sub_lesson": "powers",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "fill_blank",
+    "prompt": "Factor pairs of 18.",
+    "hint": "Divide 18.",
+    "explanation": "9, 6.",
+    "points": 2,
+    "text": "2 × {b1} and 3 × {b2} both make 18.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "8"
+       },
+       {
+        "id": "b",
+        "text": "9"
+       },
+       {
+        "id": "c",
+        "text": "6"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "9"
+       },
+       {
+        "id": "b",
+        "text": "5"
+       },
+       {
+        "id": "c",
+        "text": "6"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "fa.fill",
+    "sub_lesson": "factors",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "match",
+    "prompt": "Match the powers.",
+    "hint": "Multiply.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "6 squared"
+     },
+     {
+      "id": "l2",
+      "text": "2 cubed"
+     },
+     {
+      "id": "l3",
+      "text": "1 cubed"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "8"
+     },
+     {
+      "id": "r1",
+      "text": "36"
+     },
+     {
+      "id": "r3",
+      "text": "1"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "p.match",
+    "sub_lesson": "powers",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "match",
+    "prompt": "Match to its factor count.",
+    "hint": "List them.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "7"
+     },
+     {
+      "id": "l2",
+      "text": "4"
+     },
+     {
+      "id": "l3",
+      "text": "6"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "4 factors"
+     },
+     {
+      "id": "r1",
+      "text": "2 factors"
+     },
+     {
+      "id": "r2",
+      "text": "3 factors"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "pr.match",
+    "sub_lesson": "primes",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "order",
+    "prompt": "Order multiples of 11.",
+    "hint": "Smallest first.",
+    "explanation": "22, 55, 99.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "55"
+     },
+     {
+      "id": "i1",
+      "text": "22"
+     },
+     {
+      "id": "i3",
+      "text": "99"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "mu.order",
+    "sub_lesson": "multiples",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "order",
+    "prompt": "Order by value.",
+    "hint": "9, 16, 25.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "4 squared"
+     },
+     {
+      "id": "i1",
+      "text": "3 squared"
+     },
+     {
+      "id": "i3",
+      "text": "5 squared"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "p.order",
+    "sub_lesson": "powers",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "hotspot",
+    "prompt": "Tap the composite number.",
+    "hint": "3 × 17.",
+    "explanation": "51.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "⭐",
+       "label": "41",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⭐",
+       "label": "43",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "⭐",
+       "label": "51",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "pr.hot",
+    "sub_lesson": "primes",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "hotspot",
+    "prompt": "Tap a factor of 56.",
+    "hint": "8 × 7.",
+    "explanation": "8.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "⭐",
+       "label": "6",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⭐",
+       "label": "9",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "⭐",
+       "label": "8",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "fa.hot",
+    "sub_lesson": "factors",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "slider",
+    "prompt": "Slide to the first common multiple of 6 and 8.",
+    "hint": "List both.",
+    "explanation": "24.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 60
+    },
+    "answer": {
+     "value": 24,
+     "tolerance": 0
+    },
+    "skill_tag": "mu.slider",
+    "sub_lesson": "multiples",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "slider",
+    "prompt": "Slide to 12 squared.",
+    "hint": "12 × 12.",
+    "explanation": "144.",
+    "range": {
+     "step": 1,
+     "min": 120,
+     "max": 170
+    },
+    "answer": {
+     "value": 144,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "powers",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multi_select",
+    "prompt": "Which are common factors of 12 and 18? Pick two.",
+    "hint": "Must divide both.",
+    "explanation": "3 and 6.",
+    "options": [
+     {
+      "id": "a",
+      "text": "6"
+     },
+     {
+      "id": "b",
+      "text": "4"
+     },
+     {
+      "id": "c",
+      "text": "9"
+     },
+     {
+      "id": "d",
+      "text": "3"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "fa.pick",
+    "sub_lesson": "factors",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multi_select",
+    "prompt": "Which are composite? Pick two.",
+    "hint": "3×19 and 7×13.",
+    "explanation": "57, 91.",
+    "options": [
+     {
+      "id": "a",
+      "text": "91"
+     },
+     {
+      "id": "b",
+      "text": "59"
+     },
+     {
+      "id": "c",
+      "text": "53"
+     },
+     {
+      "id": "d",
+      "text": "57"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "pr.pick",
+    "sub_lesson": "primes",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "Why do square numbers have an odd number of factors?",
+    "hint": "Think of 16: 4 × 4.",
+    "explanation": "4 counts once.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They are all odd",
+      "feedback": "4 and 16 are even."
+     },
+     {
+      "id": "b",
+      "text": "They are prime",
+      "feedback": "They are composite or 1."
+     },
+     {
+      "id": "c",
+      "text": "One factor pairs with itself"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.square",
+    "sub_lesson": "powers",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multiple_choice",
+    "prompt": "Two bells ring every 3 and 5 minutes. When do they ring together next?",
+    "hint": "Smallest common multiple.",
+    "explanation": "15.",
+    "options": [
+     {
+      "id": "a",
+      "text": "After 8 minutes",
+      "feedback": "That adds them."
+     },
+     {
+      "id": "b",
+      "text": "After 15 minutes"
+     },
+     {
+      "id": "c",
+      "text": "After 30 minutes",
+      "feedback": "Earlier works."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.share",
+    "sub_lesson": "multiples",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "multiple_choice",
+    "prompt": "Why can 17 sweets not be shared equally by 2 to 16 children?",
+    "hint": "Count factors.",
+    "explanation": "Only 1 and 17.",
+    "options": [
+     {
+      "id": "a",
+      "text": "17 is odd",
+      "feedback": "15 is odd and shares."
+     },
+     {
+      "id": "b",
+      "text": "17 is prime"
+     },
+     {
+      "id": "c",
+      "text": "17 is big",
+      "feedback": "Size is not the reason."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.rows",
+    "sub_lesson": "factors",
+    "depth": "reason",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "multiple_choice",
+    "prompt": "Why stop testing 49 at 7?",
+    "hint": "Think pairs.",
+    "explanation": "Repeat.",
+    "options": [
+     {
+      "id": "a",
+      "text": "49 is odd",
+      "feedback": "Not the reason."
+     },
+     {
+      "id": "b",
+      "text": "7 × 7 is 49, so later factors repeat"
+     },
+     {
+      "id": "c",
+      "text": "7 is the biggest number",
+      "feedback": "It is not."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.check",
+    "sub_lesson": "primes",
+    "depth": "reason",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2785 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-2-yes-or-no-databases",
+  "subject": "data-ai",
+  "title": "Yes or No Databases",
+  "summary": "Sort things with yes or no questions, build a branching database and use it to find an answer.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Data and information",
+  "learning_objectives": [
+   "Ask yes or no questions",
+   "Build a branching database",
+   "Follow a tree to identify",
+   "Explain real uses"
+  ],
+  "tags": [
+   "topic",
+   "topic-4"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-2-topics",
+   "semester": 1,
+   "topic": 4
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-DA-06",
+    "text": "Organize and present collected data visually to highlight relationships and support a claim"
+   },
+   {
+    "framework": "nc_england",
+    "code": "KS2.C6",
+    "text": "Select and use software to collect, analyse and present data and information"
+   }
+  ],
+  "success_criteria": [
+   "I can ask a yes or no question",
+   "I can build a tree",
+   "I can follow branches",
+   "I can test my tree"
+  ],
+  "real_life": "Doctors and repair people ask yes or no questions to find problems.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "What happens in 'when flag clicked, move'?",
+    "hint": "Last topic.",
+    "explanation": "Event.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It moves always",
+      "feedback": "Only on the event."
+     },
+     {
+      "id": "b",
+      "text": "Nothing",
+      "feedback": "It moves."
+     },
+     {
+      "id": "c",
+      "text": "The sprite moves when clicked"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "An event is...",
+    "hint": "Trigger.",
+    "explanation": "Start.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a number",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "something that starts code"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Yes and no are two answers.",
+    "hint": "Two.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "ask",
+   "kind": "learn",
+   "title": "Yes or no questions",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Only two answers"
+    },
+    {
+     "type": "text",
+     "markdown": "A yes or no **question** has just two answers.",
+     "say": "Does it have wings? The **answer** is yes or no. That is easy to sort."
+    },
+    {
+     "type": "explainer",
+     "title": "Sort the animals",
+     "backdrop": "farm",
+     "scenes": [
+      {
+       "caption": "Ask",
+       "say": "Does it have wings?",
+       "items": [
+        {
+         "id": "2qs4_1",
+         "emoji": "🐔",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qro_1",
+         "emoji": "🐄",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Split",
+       "say": "Wings go one way. No wings go the other.",
+       "items": [
+        {
+         "id": "2qs4_1",
+         "emoji": "🐔",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "yes"
+        },
+        {
+         "id": "2qro_1",
+         "emoji": "🐄",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "no"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is a yes or no question?",
+      "hint": "Two answers.",
+      "explanation": "Does it fly?",
+      "options": [
+       {
+        "id": "a",
+        "text": "What colour is it?",
+        "feedback": "That has many answers."
+       },
+       {
+        "id": "b",
+        "text": "Does it fly?"
+       },
+       {
+        "id": "c",
+        "text": "Where does it live?",
+        "feedback": "That has many answers."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Good questions split"
+    },
+    {
+     "type": "text",
+     "markdown": "A good question splits things into two **groups**.",
+     "say": "If all animals say yes, the question does not help."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-yes-or-no-databases-1-e3fd0a17.jpg",
+     "alt": "Colourful toys on a table",
+     "caption": "A pile of colourful toys.",
+     "credit": "Photo by Huy Hung Trinh on Unsplash",
+     "say": "Toys can be sorted with yes or no questions."
+    },
+    {
+     "type": "activity",
+     "title": "Toy sort",
+     "materials": [
+      "Five or six toys",
+      "Two boxes"
+     ],
+     "instructions": [
+      "Label boxes yes and no.",
+      "Ask one question.",
+      "Put each toy in a box."
+     ],
+     "say": "Sort toys with yes or no questions."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A good question puts some things in each group.",
+      "hint": "Splitting helps.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Hassan finds the pet",
+     "asset": "clip-data-ai-class-2-yes-or-no-databases-9adf80dd.mp4",
+     "poster": "clip-data-ai-class-2-yes-or-no-databases-9adf80dd.webp",
+     "seconds": 33,
+     "transcript": "Ayesha hides a toy pet. Does it have fur? Then it is not a fish. Does it hop? The rabbit hops. Hassan finds the rabbit. They draw the questions as a tree.",
+     "caption": "Hassan uses yes or no questions to find a pet."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Yes or no only",
+      "Split into two groups",
+      "Good questions help"
+     ],
+     "say": "Remember. Yes or no only. Split into two groups. Good questions help."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "question",
+       "meaning": "Something you ask to find out."
+      },
+      {
+       "term": "answer",
+       "meaning": "What you say back."
+      },
+      {
+       "term": "database",
+       "meaning": "An organised store of information."
+      },
+      {
+       "term": "group",
+       "meaning": "A set of things together."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which question splits fruit well?",
+     "hint": "Some yes, some no.",
+     "explanation": "Yellow.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Is it a fruit?",
+       "feedback": "All say yes."
+      },
+      {
+       "id": "b",
+       "text": "How many?",
+       "feedback": "Not yes or no."
+      },
+      {
+       "id": "c",
+       "text": "Is it yellow?"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "An object in a yes or no sort goes into...",
+     "hint": "One choice.",
+     "explanation": "One.",
+     "options": [
+      {
+       "id": "a",
+       "text": "both groups",
+       "feedback": "Only one."
+      },
+      {
+       "id": "b",
+       "text": "no group",
+       "feedback": "Every item goes somewhere."
+      },
+      {
+       "id": "c",
+       "text": "one group only"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "What is your name is a yes or no question.",
+     "hint": "It has many answers.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "kind": "try",
+   "title": "The branching tree",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Questions make branches"
+    },
+    {
+     "type": "text",
+     "markdown": "Each question makes two **branch** paths.",
+     "say": "A **branching database** asks one question after another. Follow yes or no."
+    },
+    {
+     "type": "explainer",
+     "title": "Grow the tree",
+     "backdrop": "forest",
+     "scenes": [
+      {
+       "caption": "Root",
+       "say": "Does it swim?",
+       "items": [
+        {
+         "id": "7rn_1",
+         "emoji": "❓",
+         "x": 50,
+         "y": 30,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Branches",
+       "say": "Yes goes left. No goes right.",
+       "items": [
+        {
+         "id": "7rn_1",
+         "emoji": "❓",
+         "x": 50,
+         "y": 30,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qsf_1",
+         "emoji": "🐟",
+         "x": 25,
+         "y": 70,
+         "size": 3,
+         "anim": "none",
+         "label": "yes"
+        },
+        {
+         "id": "2qrs_1",
+         "emoji": "🐈",
+         "x": 75,
+         "y": 70,
+         "size": 3,
+         "anim": "none",
+         "label": "no"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What does a branching database use?",
+      "hint": "Two paths.",
+      "explanation": "Yes or no.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Long stories",
+        "feedback": "Just questions."
+       },
+       {
+        "id": "b",
+        "text": "Yes or no questions"
+       },
+       {
+        "id": "c",
+        "text": "Only drawings",
+        "feedback": "Questions are needed."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Follow the path"
+    },
+    {
+     "type": "text",
+     "markdown": "Start at the top and follow answers to **identify**.",
+     "say": "Answer each question. Stop when one thing is left."
+    },
+    {
+     "type": "activity",
+     "title": "Draw a tree",
+     "materials": [
+      "Paper",
+      "Pencil",
+      "Four animal names"
+     ],
+     "instructions": [
+      "Write one question at the top.",
+      "Draw two branches.",
+      "Add more questions.",
+      "Put an animal at each end."
+     ],
+     "say": "Make a tree on paper for four animals."
+    },
+    {
+     "type": "image",
+     "emoji": "🌳",
+     "alt": "Branches of questions.",
+     "caption": "Branches of questions.",
+     "say": "A tree with question marks on branches."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "You follow the answers to find one thing.",
+      "hint": "Step by step.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Questions make branches",
+      "Follow yes or no",
+      "End with one thing"
+     ],
+     "say": "Remember. Questions make branches. Follow yes or no. End with one thing."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "branch",
+       "meaning": "A path that splits off."
+      },
+      {
+       "term": "branching database",
+       "meaning": "A tree of yes or no questions."
+      },
+      {
+       "term": "identify",
+       "meaning": "To work out what something is."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "To identify means to...",
+     "hint": "Find out.",
+     "explanation": "Work out.",
+     "options": [
+      {
+       "id": "a",
+       "text": "paint it",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "hide it",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "work out what it is"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "What is at the end of a branch?",
+     "hint": "Narrowed down.",
+     "explanation": "One.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Nothing",
+       "feedback": "Something is left."
+      },
+      {
+       "id": "b",
+       "text": "One thing"
+      },
+      {
+       "id": "c",
+       "text": "Every thing",
+       "feedback": "Just one."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A branching database can sort animals.",
+     "hint": "Use questions.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "kind": "play",
+   "title": "Choose the best question",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "First matters"
+    },
+    {
+     "type": "text",
+     "markdown": "The **first** question is very important.",
+     "say": "Ask something that splits about half and half. Then fewer questions are needed."
+    },
+    {
+     "type": "explainer",
+     "title": "Half and half",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Eight",
+       "say": "Eight animals to sort.",
+       "items": [
+        {
+         "id": "2qta_1",
+         "emoji": "🐾",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "8"
+        }
+       ]
+      },
+      {
+       "caption": "Split",
+       "say": "A good question leaves four each.",
+       "items": [
+        {
+         "id": "2qta_1",
+         "emoji": "🐾",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4"
+        },
+        {
+         "id": "2qta_2",
+         "emoji": "🐾",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Tree pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🐟",
+      "🐈",
+      "🐘",
+      "🦅",
+      "🐍",
+      "🐸"
+     ],
+     "say": "Match the pairs and keep your memory sharp."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which first question splits best?",
+      "hint": "Even split.",
+      "explanation": "Half.",
+      "options": [
+       {
+        "id": "a",
+        "text": "One that all say yes",
+        "feedback": "No split."
+       },
+       {
+        "id": "b",
+        "text": "One that gives about half yes"
+       },
+       {
+        "id": "c",
+        "text": "One about only one item",
+        "feedback": "That sorts little."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Test your tree"
+    },
+    {
+     "type": "text",
+     "markdown": "Check every thing reaches its own end.",
+     "say": "Try each animal. Fix a question if two animals end together."
+    },
+    {
+     "type": "image",
+     "emoji": "✅",
+     "alt": "Test it.",
+     "caption": "Test it.",
+     "say": "A check mark shows the tree works."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Two animals ending together means we need another question.",
+      "hint": "Add one more.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Split evenly",
+      "Order matters",
+      "Test each path"
+     ],
+     "say": "Remember. Split evenly. Order matters. Test each path."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "order",
+       "meaning": "What comes first, next and last."
+      },
+      {
+       "term": "first",
+       "meaning": "Before everything else."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Why test the tree?",
+     "hint": "Try them all.",
+     "explanation": "Check.",
+     "options": [
+      {
+       "id": "a",
+       "text": "To make it longer",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "To check every item can be found"
+      },
+      {
+       "id": "c",
+       "text": "To colour it",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Two animals end on one branch. What should you do?",
+     "hint": "More split.",
+     "explanation": "Question.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Stop",
+       "feedback": "Fix it."
+      },
+      {
+       "id": "b",
+       "text": "Add another question"
+      },
+      {
+       "id": "c",
+       "text": "Delete one animal",
+       "feedback": "Keep both."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "The order of questions does not matter at all.",
+     "hint": "It matters.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "real",
+   "kind": "use",
+   "title": "Databases in real life",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Finding faults"
+    },
+    {
+     "type": "text",
+     "markdown": "Trees of questions help find a **fault**.",
+     "say": "Is the light on? Is it plugged in? Each answer narrows the problem."
+    },
+    {
+     "type": "explainer",
+     "title": "Fix the lamp",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Ask",
+       "say": "Is it plugged in?",
+       "items": [
+        {
+         "id": "2qw1_1",
+         "emoji": "💡",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qz0_1",
+         "emoji": "🔌",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Next",
+       "say": "Is the bulb broken?",
+       "items": [
+        {
+         "id": "2qw1_1",
+         "emoji": "💡",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "How can yes or no questions help with a broken lamp?",
+      "hint": "Step by step.",
+      "explanation": "Narrow.",
+      "options": [
+       {
+        "id": "a",
+        "text": "They paint the lamp",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "They make it bigger",
+        "feedback": "No."
+       },
+       {
+        "id": "c",
+        "text": "They narrow down the fault"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "People use them"
+    },
+    {
+     "type": "text",
+     "markdown": "A **doctor** asks yes or no questions too.",
+     "say": "Does it hurt here? Do you have a fever? Answers guide the next step."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-yes-or-no-databases-2-e626dfd3.jpg",
+     "alt": "A doctor talking with a patient",
+     "caption": "A doctor talking with a patient.",
+     "credit": "Photo by National Cancer Institute on Unsplash",
+     "say": "A doctor asks questions to find out what is wrong."
+    },
+    {
+     "type": "image",
+     "emoji": "🩺",
+     "alt": "Questions help.",
+     "caption": "Questions help.",
+     "say": "A stethoscope and notes."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A branching database can help in real life.",
+      "hint": "Faults and health.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Find faults",
+      "Help doctors",
+      "Narrow it down"
+     ],
+     "say": "Remember. Find faults. Help doctors. Narrow it down."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "fault",
+       "meaning": "Something broken or wrong."
+      },
+      {
+       "term": "doctor",
+       "meaning": "A person who helps sick people."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Who might use yes or no questions?",
+     "hint": "Person.",
+     "explanation": "Doctor.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A cloud",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "A doctor"
+      },
+      {
+       "id": "c",
+       "text": "A rock",
+       "feedback": "Rocks cannot ask."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A fault is...",
+     "hint": "Broken.",
+     "explanation": "Fault.",
+     "options": [
+      {
+       "id": "a",
+       "text": "something new",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "something broken"
+      },
+      {
+       "id": "c",
+       "text": "a fruit",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Narrowing down means making choices fewer.",
+     "hint": "Fewer options.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "A yes or no question has how many answers?",
+    "hint": "Yes, no.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "One",
+      "feedback": "Yes or no are two."
+     },
+     {
+      "id": "b",
+      "text": "Two"
+     },
+     {
+      "id": "c",
+      "text": "Ten",
+      "feedback": "Only yes or no."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "a.fact",
+    "sub_lesson": "ask",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "A database is...",
+    "hint": "Store.",
+    "explanation": "Organised.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a kind of fruit",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a toy car",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "an organised store of information"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "a.db",
+    "sub_lesson": "ask",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "A branching database looks like a...",
+    "hint": "Branches.",
+    "explanation": "Tree.",
+    "options": [
+     {
+      "id": "a",
+      "text": "circle",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "tree"
+     },
+     {
+      "id": "c",
+      "text": "ball",
+      "feedback": "It has branches."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "t.fact",
+    "sub_lesson": "tree",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "A good first question splits things...",
+    "hint": "Even.",
+    "explanation": "Half.",
+    "options": [
+     {
+      "id": "a",
+      "text": "not at all",
+      "feedback": "Then it helps little."
+     },
+     {
+      "id": "b",
+      "text": "about half and half"
+     },
+     {
+      "id": "c",
+      "text": "into ten piles",
+      "feedback": "Only two."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "o.fact",
+    "sub_lesson": "order",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "Finding a fault means finding...",
+    "hint": "Problem.",
+    "explanation": "Broken.",
+    "options": [
+     {
+      "id": "a",
+      "text": "something tasty",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a kind of tree",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "something that is broken"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "real",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why is 'Is it an animal?' weak for animals?",
+    "hint": "Splitting.",
+    "explanation": "No split.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is too long",
+      "feedback": "Length is not the issue."
+     },
+     {
+      "id": "b",
+      "text": "It is not polite",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "All animals say yes, so it does not split"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.good",
+    "sub_lesson": "ask",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Can an animal be in the yes and no group at once?",
+    "hint": "One answer.",
+    "explanation": "One group.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Yes on Fridays",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "No, it is one or the other"
+     },
+     {
+      "id": "c",
+      "text": "Yes, both",
+      "feedback": "Only one answer."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.one",
+    "sub_lesson": "ask",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "Why follow the answers in order?",
+    "hint": "Path.",
+    "explanation": "Next question.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To finish faster by guessing",
+      "feedback": "Follow the branches."
+     },
+     {
+      "id": "b",
+      "text": "Each answer leads to the next question"
+     },
+     {
+      "id": "c",
+      "text": "Order never matters",
+      "feedback": "Here it does."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.path",
+    "sub_lesson": "tree",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "Why can a good first question save time?",
+    "hint": "Half gone.",
+    "explanation": "Fewer.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It adds more animals",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It removes about half the choices"
+     },
+     {
+      "id": "c",
+      "text": "It paints the tree",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "order",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "How do yes or no questions help fix a lamp?",
+    "hint": "Narrow.",
+    "explanation": "Fewer causes.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They add new faults",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "They change the colour",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "Each answer removes some causes"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "real",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "true_false",
+    "prompt": "Does it bark? is a yes or no question.",
+    "hint": "Two answers.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "ask",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "true_false",
+    "prompt": "A branch splits into yes and no.",
+    "hint": "Two paths.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "t.tf",
+    "sub_lesson": "tree",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "true_false",
+    "prompt": "Testing means trying each item.",
+    "hint": "All of them.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "o.tf",
+    "sub_lesson": "order",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "short_text",
+    "prompt": "Type the word for a store of organised information.",
+    "hint": "Starts with d.",
+    "explanation": "database.",
+    "answer": {
+     "accepted": [
+      "database"
+     ]
+    },
+    "skill_tag": "a.st",
+    "sub_lesson": "ask",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "short_text",
+    "prompt": "Type the word for a path that splits off.",
+    "hint": "On a tree.",
+    "explanation": "branch.",
+    "answer": {
+     "accepted": [
+      "branch"
+     ]
+    },
+    "skill_tag": "t.st",
+    "sub_lesson": "tree",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "short_text",
+    "prompt": "Type the word for something broken.",
+    "hint": "Starts with f.",
+    "explanation": "fault.",
+    "answer": {
+     "accepted": [
+      "fault"
+     ]
+    },
+    "skill_tag": "r.st",
+    "sub_lesson": "real",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "fill_blank",
+    "prompt": "Complete the sentence.",
+    "hint": "Two answers.",
+    "explanation": "yes or no, answers.",
+    "points": 2,
+    "text": "A {b1} question has two {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "long"
+       },
+       {
+        "id": "b",
+        "text": "why"
+       },
+       {
+        "id": "c",
+        "text": "yes or no"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "colours"
+       },
+       {
+        "id": "b",
+        "text": "answers"
+       },
+       {
+        "id": "c",
+        "text": "sounds"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "a.fill",
+    "sub_lesson": "ask",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "fill_blank",
+    "prompt": "Choose words.",
+    "hint": "Tree.",
+    "explanation": "question, branches.",
+    "points": 2,
+    "text": "Each {b1} splits into two {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "animal"
+       },
+       {
+        "id": "b",
+        "text": "question"
+       },
+       {
+        "id": "c",
+        "text": "pencil"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "leaves"
+       },
+       {
+        "id": "b",
+        "text": "branches"
+       },
+       {
+        "id": "c",
+        "text": "boxes"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "t.fill",
+    "sub_lesson": "tree",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "match",
+    "prompt": "Match the word to its meaning.",
+    "hint": "Meanings.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Branch"
+     },
+     {
+      "id": "l2",
+      "text": "Question"
+     },
+     {
+      "id": "l3",
+      "text": "Answer"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "something you ask"
+     },
+     {
+      "id": "r1",
+      "text": "path that splits"
+     },
+     {
+      "id": "r3",
+      "text": "what you say back"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "t.match",
+    "sub_lesson": "tree",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "match",
+    "prompt": "Match the helper to the question.",
+    "hint": "Jobs.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Doctor"
+     },
+     {
+      "id": "l2",
+      "text": "Electrician"
+     },
+     {
+      "id": "l3",
+      "text": "Teacher"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "Is the plug in?"
+     },
+     {
+      "id": "r3",
+      "text": "Did you finish?"
+     },
+     {
+      "id": "r1",
+      "text": "Do you have a fever?"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "r.match",
+    "sub_lesson": "real",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "order",
+    "prompt": "Put the tree steps in order.",
+    "hint": "Top first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Follow yes or no"
+     },
+     {
+      "id": "i3",
+      "text": "Find one animal"
+     },
+     {
+      "id": "i1",
+      "text": "Ask the first question"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "t.order",
+    "sub_lesson": "tree",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "order",
+    "prompt": "Order the lamp checks.",
+    "hint": "Easy checks first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Is the bulb broken?"
+     },
+     {
+      "id": "i1",
+      "text": "Is it switched on?"
+     },
+     {
+      "id": "i2",
+      "text": "Is it plugged in?"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "real",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "hotspot",
+    "prompt": "Tap the question that splits fish and cats.",
+    "hint": "Fish swim.",
+    "explanation": "Swim.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "💧",
+       "label": "swim",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "❤️",
+       "label": "alive",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📛",
+       "label": "name",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "o.hot",
+    "sub_lesson": "order",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "hotspot",
+    "prompt": "Tap the yes or no question.",
+    "hint": "Two answers.",
+    "explanation": "Is it red?",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "❓",
+       "label": "Is it red?",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "❓",
+       "label": "Why red?",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "❓",
+       "label": "Which red?",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "a.hot",
+    "sub_lesson": "ask",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "slider",
+    "prompt": "One yes or no question makes how many branches?",
+    "hint": "Yes and no.",
+    "explanation": "2.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 8
+    },
+    "answer": {
+     "value": 2,
+     "tolerance": 0
+    },
+    "skill_tag": "t.slider",
+    "sub_lesson": "tree",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "slider",
+    "prompt": "Eight animals split half and half. How many are left?",
+    "hint": "Half of 8.",
+    "explanation": "4.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 8
+    },
+    "answer": {
+     "value": 4,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "order",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "multi_select",
+    "prompt": "Which make good tree questions? Pick two.",
+    "hint": "Yes or no.",
+    "explanation": "Swim and wings.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Does it have wings?"
+     },
+     {
+      "id": "b",
+      "text": "What is its name?"
+     },
+     {
+      "id": "c",
+      "text": "How old is it?"
+     },
+     {
+      "id": "d",
+      "text": "Does it swim?"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "o.pick",
+    "sub_lesson": "order",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multi_select",
+    "prompt": "Which are uses of yes or no trees? Pick two.",
+    "hint": "Questions.",
+    "explanation": "Fault and name.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Naming a creature"
+     },
+     {
+      "id": "b",
+      "text": "Sleeping"
+     },
+     {
+      "id": "c",
+      "text": "Cooking rice"
+     },
+     {
+      "id": "d",
+      "text": "Finding a fault"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "r.pick",
+    "sub_lesson": "real",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "multiple_choice",
+    "prompt": "A branch still holds a cat and a dog. What is needed?",
+    "hint": "One end each.",
+    "explanation": "Ask more.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A bigger page",
+      "feedback": "Size does not split them."
+     },
+     {
+      "id": "b",
+      "text": "A question that splits them"
+     },
+     {
+      "id": "c",
+      "text": "Nothing",
+      "feedback": "Each needs its own end."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.leaf",
+    "sub_lesson": "tree",
+    "depth": "reason"
+   },
+   {
+    "ref": "q30",
+    "type": "multiple_choice",
+    "prompt": "Tree A needs 3 questions, tree B needs 7. Which is better?",
+    "hint": "Speed.",
+    "explanation": "Tree A.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They are the same",
+      "feedback": "3 is fewer."
+     },
+     {
+      "id": "b",
+      "text": "Tree A, it finds answers faster"
+     },
+     {
+      "id": "c",
+      "text": "Tree B, more is better",
+      "feedback": "Fewer is quicker."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.compare",
+    "sub_lesson": "order",
+    "depth": "reason"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Which answers a yes or no question?",
+    "hint": "Short.",
+    "explanation": "yes.",
+    "options": [
+     {
+      "id": "a",
+      "text": "blue",
+      "feedback": "That is a colour."
+     },
+     {
+      "id": "b",
+      "text": "seven",
+      "feedback": "That is a number."
+     },
+     {
+      "id": "c",
+      "text": "yes"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "a.fact",
+    "sub_lesson": "ask",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Which is organised information?",
+    "hint": "Order.",
+    "explanation": "List.",
+    "options": [
+     {
+      "id": "a",
+      "text": "One raindrop",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "A list of animals with facts"
+     },
+     {
+      "id": "c",
+      "text": "A pile of random paper",
+      "feedback": "Not organised."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "a.db",
+    "sub_lesson": "ask",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "Each question in the tree gives...",
+    "hint": "Yes and no.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "no branches",
+      "feedback": "It splits."
+     },
+     {
+      "id": "b",
+      "text": "two branches"
+     },
+     {
+      "id": "c",
+      "text": "ten branches",
+      "feedback": "Yes or no."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "t.fact",
+    "sub_lesson": "tree",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "What should you do after building the tree?",
+    "hint": "Check.",
+    "explanation": "Test.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Throw it away",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Paint it black",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "Test it"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "o.fact",
+    "sub_lesson": "order",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "Who asks questions to find an illness?",
+    "hint": "Health.",
+    "explanation": "Doctor.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A chair",
+      "feedback": "Not a person."
+     },
+     {
+      "id": "b",
+      "text": "A sock",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "A doctor"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "real",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Why is 'Is it big?' sometimes hard?",
+    "hint": "Be clear.",
+    "explanation": "Unclear.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is not a question",
+      "feedback": "It is."
+     },
+     {
+      "id": "b",
+      "text": "Big can mean different things to people"
+     },
+     {
+      "id": "c",
+      "text": "It has ten answers",
+      "feedback": "Yes or no."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.good",
+    "sub_lesson": "ask",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "A question gets 'sometimes'. What should you do?",
+    "hint": "Two answers.",
+    "explanation": "Clearer.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Keep it",
+      "feedback": "Yes or no is needed."
+     },
+     {
+      "id": "b",
+      "text": "Delete the animal",
+      "feedback": "Keep it."
+     },
+     {
+      "id": "c",
+      "text": "Ask a clearer yes or no question"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.one",
+    "sub_lesson": "ask",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "You answer no. Where do you go?",
+    "hint": "Follow.",
+    "explanation": "No branch.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Back to the start",
+      "feedback": "No need."
+     },
+     {
+      "id": "b",
+      "text": "Down the no branch"
+     },
+     {
+      "id": "c",
+      "text": "Down the yes branch",
+      "feedback": "Read the answer."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.path",
+    "sub_lesson": "tree",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "Which first question is better for 8 animals?",
+    "hint": "Half.",
+    "explanation": "Legs.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Is it a lion? (1 yes, 7 no)",
+      "feedback": "Removes only one."
+     },
+     {
+      "id": "b",
+      "text": "Does it have legs? (4 yes, 4 no)"
+     },
+     {
+      "id": "c",
+      "text": "Is it alive? (8 yes)",
+      "feedback": "Removes none."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "order",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "Why does a doctor ask more than one question?",
+    "hint": "Narrow down.",
+    "explanation": "More clues.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Questions are for fun only",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "One answer is rarely enough to know"
+     },
+     {
+      "id": "c",
+      "text": "To waste time",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "real",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "true_false",
+    "prompt": "Why is the sky blue? is a yes or no question.",
+    "hint": "Many answers.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "ask",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "true_false",
+    "prompt": "A tree can end with one animal.",
+    "hint": "Narrowed.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "t.tf",
+    "sub_lesson": "tree",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "true_false",
+    "prompt": "A tree that gives the wrong animal is finished.",
+    "hint": "Fix it.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "o.tf",
+    "sub_lesson": "order",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "short_text",
+    "prompt": "Type one of the answers to a yes or no question.",
+    "hint": "Two words.",
+    "explanation": "yes.",
+    "answer": {
+     "accepted": [
+      "yes",
+      "no"
+     ]
+    },
+    "skill_tag": "a.st",
+    "sub_lesson": "ask",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "short_text",
+    "prompt": "Type the word meaning to work out what something is.",
+    "hint": "Starts with i.",
+    "explanation": "identify.",
+    "answer": {
+     "accepted": [
+      "identify"
+     ]
+    },
+    "skill_tag": "t.st",
+    "sub_lesson": "tree",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "short_text",
+    "prompt": "Type the person who asks about your tummy ache.",
+    "hint": "Health.",
+    "explanation": "doctor.",
+    "answer": {
+     "accepted": [
+      "doctor"
+     ]
+    },
+    "skill_tag": "r.st",
+    "sub_lesson": "real",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "fill_blank",
+    "prompt": "Fill the gaps.",
+    "hint": "Store.",
+    "explanation": "information, organised.",
+    "points": 2,
+    "text": "A database stores {b1} in an {b2} way.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "water"
+       },
+       {
+        "id": "b",
+        "text": "information"
+       },
+       {
+        "id": "c",
+        "text": "sand"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "messy"
+       },
+       {
+        "id": "b",
+        "text": "angry"
+       },
+       {
+        "id": "c",
+        "text": "organised"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "a.fill",
+    "sub_lesson": "ask",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "fill_blank",
+    "prompt": "Finish it.",
+    "hint": "Find.",
+    "explanation": "identify, thing.",
+    "points": 2,
+    "text": "Follow answers to {b1} one {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "paint"
+       },
+       {
+        "id": "b",
+        "text": "lose"
+       },
+       {
+        "id": "c",
+        "text": "identify"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "day"
+       },
+       {
+        "id": "b",
+        "text": "thing"
+       },
+       {
+        "id": "c",
+        "text": "hour"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "t.fill",
+    "sub_lesson": "tree",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "match",
+    "prompt": "Match the animal to a question.",
+    "hint": "Features.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Fish"
+     },
+     {
+      "id": "l2",
+      "text": "Bird"
+     },
+     {
+      "id": "l3",
+      "text": "Snake"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "Does it fly?"
+     },
+     {
+      "id": "r3",
+      "text": "Is it long with no legs?"
+     },
+     {
+      "id": "r1",
+      "text": "Does it swim?"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "t.match",
+    "sub_lesson": "tree",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "match",
+    "prompt": "Match the problem.",
+    "hint": "Solutions.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Lamp off"
+     },
+     {
+      "id": "l2",
+      "text": "Cold hands"
+     },
+     {
+      "id": "l3",
+      "text": "Dark room"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "Open the curtains"
+     },
+     {
+      "id": "r1",
+      "text": "Check the plug"
+     },
+     {
+      "id": "r2",
+      "text": "Wear gloves"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "r.match",
+    "sub_lesson": "real",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "order",
+    "prompt": "Order the making steps.",
+    "hint": "Plan, make, check.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Test the tree"
+     },
+     {
+      "id": "i1",
+      "text": "Choose items"
+     },
+     {
+      "id": "i2",
+      "text": "Write questions"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "t.order",
+    "sub_lesson": "tree",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "order",
+    "prompt": "Order the doctor visit.",
+    "hint": "Start to end.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Answer questions"
+     },
+     {
+      "id": "i3",
+      "text": "Get advice"
+     },
+     {
+      "id": "i1",
+      "text": "Say what hurts"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "real",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "hotspot",
+    "prompt": "Tap the question that splits birds and dogs.",
+    "hint": "Only birds.",
+    "explanation": "Feathers.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🪶",
+       "label": "feathers",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🍽️",
+       "label": "eats",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "💓",
+       "label": "breathes",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "o.hot",
+    "sub_lesson": "order",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "hotspot",
+    "prompt": "Tap the open question.",
+    "hint": "Many answers.",
+    "explanation": "What is it?",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "❓",
+       "label": "Is it new?",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "❓",
+       "label": "Can it swim?",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "❓",
+       "label": "What is it?",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "a.hot",
+    "sub_lesson": "ask",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "slider",
+    "prompt": "Two questions deep can find how many things at most?",
+    "hint": "2 then 2.",
+    "explanation": "4.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 8
+    },
+    "answer": {
+     "value": 4,
+     "tolerance": 0
+    },
+    "skill_tag": "t.slider",
+    "sub_lesson": "tree",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "slider",
+    "prompt": "Four animals split half and half. How many are left?",
+    "hint": "Half of 4.",
+    "explanation": "2.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 8
+    },
+    "answer": {
+     "value": 2,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "order",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multi_select",
+    "prompt": "Which split cats and ducks? Pick two.",
+    "hint": "Different.",
+    "explanation": "Feathers and eggs.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Does it lay eggs?"
+     },
+     {
+      "id": "b",
+      "text": "Is it alive?"
+     },
+     {
+      "id": "c",
+      "text": "Is it an animal?"
+     },
+     {
+      "id": "d",
+      "text": "Does it have feathers?"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "o.pick",
+    "sub_lesson": "order",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multi_select",
+    "prompt": "Which can a tree do? Pick two.",
+    "hint": "Sorting.",
+    "explanation": "Sort toys and animals.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Sort animals"
+     },
+     {
+      "id": "b",
+      "text": "Make toys"
+     },
+     {
+      "id": "c",
+      "text": "Feed animals"
+     },
+     {
+      "id": "d",
+      "text": "Sort toys"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "r.pick",
+    "sub_lesson": "real",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "multiple_choice",
+    "prompt": "Why does each animal need its own branch end?",
+    "hint": "Identify.",
+    "explanation": "Exactly one.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So we ask no questions",
+      "feedback": "Questions are needed."
+     },
+     {
+      "id": "b",
+      "text": "So the tree can name it exactly"
+     },
+     {
+      "id": "c",
+      "text": "So the page looks full",
+      "feedback": "Not the reason."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.leaf",
+    "sub_lesson": "tree",
+    "depth": "reason",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "multiple_choice",
+    "prompt": "A first question removes only one animal. What should you do?",
+    "hint": "Half.",
+    "explanation": "Better split.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Keep it",
+      "feedback": "It is slow."
+     },
+     {
+      "id": "b",
+      "text": "Remove the animal",
+      "feedback": "Keep the items."
+     },
+     {
+      "id": "c",
+      "text": "Pick a question that splits more evenly"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.compare",
+    "sub_lesson": "order",
+    "depth": "reason",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

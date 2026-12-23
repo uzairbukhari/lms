@@ -1,0 +1,2820 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-5-vector-drawing",
+  "subject": "data-ai",
+  "title": "Vector Drawing",
+  "summary": "Draw with shapes, use layers, groups and alignment, and design a simple logo.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Creating media",
+  "learning_objectives": [
+   "Tell vectors from bitmaps",
+   "Use layers and groups",
+   "Use fill, outline and align",
+   "Design with feedback"
+  ],
+  "tags": [
+   "topic",
+   "topic-6"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-5-topics",
+   "semester": 1,
+   "topic": 6
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-AP-12",
+    "text": "Modify, remix, or incorporate portions of an existing program or media into one's own work and give attribution"
+   }
+  ],
+  "success_criteria": [
+   "I can say why vectors stay sharp",
+   "I can order layers",
+   "I can group objects",
+   "I can improve a design"
+  ],
+  "real_life": "Signs, app icons and logos are drawn as vectors.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "The mean is...",
+    "hint": "Last topic.",
+    "explanation": "Mean.",
+    "options": [
+     {
+      "id": "a",
+      "text": "biggest minus smallest",
+      "feedback": "That is range."
+     },
+     {
+      "id": "b",
+      "text": "the biggest",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "total shared equally"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "A screen picture is made of...",
+    "hint": "Pixels.",
+    "explanation": "Dots.",
+    "options": [
+     {
+      "id": "a",
+      "text": "sticks",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "water",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "tiny dots"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "A line graph shows change.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "vector",
+   "kind": "learn",
+   "title": "Vectors and pixels",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Two kinds of picture"
+    },
+    {
+     "type": "text",
+     "markdown": "A **vector** drawing is made of shapes. A **bitmap** is made of **pixel** squares.",
+     "say": "Zoom in: pixels get blocky, but vectors stay smooth."
+    },
+    {
+     "type": "explainer",
+     "title": "Zoom in",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Far",
+       "say": "Both look smooth.",
+       "items": [
+        {
+         "id": "2r04_1",
+         "emoji": "🔴",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Near",
+       "say": "The bitmap turns blocky.",
+       "items": [
+        {
+         "id": "2rj9_1",
+         "emoji": "🟥",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which stays smooth when enlarged?",
+      "hint": "Shapes.",
+      "explanation": "vector.",
+      "options": [
+       {
+        "id": "a",
+        "text": "a photo of pixels",
+        "feedback": "Blocky."
+       },
+       {
+        "id": "b",
+        "text": "a vector drawing"
+       },
+       {
+        "id": "c",
+        "text": "a bitmap",
+        "feedback": "It gets blocky."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Uses"
+    },
+    {
+     "type": "text",
+     "markdown": "Logos and icons are often vectors.",
+     "say": "Photos are bitmaps, because they hold many colour dots."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-vector-drawing-1-8327146e.jpg",
+     "alt": "Glowing screen pixels close up",
+     "caption": "Close-up of screen pixels.",
+     "credit": "Photo by Bernard Hermant on Unsplash",
+     "say": "Screens are made of tiny dots."
+    },
+    {
+     "type": "image",
+     "emoji": "🔶",
+     "alt": "Stays sharp.",
+     "caption": "Stays sharp.",
+     "say": "A logo that scales."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A logo is often saved as a vector.",
+      "hint": "Scales.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Ali's bakery logo",
+     "asset": "clip-data-ai-class-5-vector-drawing-3776e219.mp4",
+     "poster": "clip-data-ai-class-5-vector-drawing-3776e219.webp",
+     "seconds": 37,
+     "transcript": "Ali's family runs a bakery. He draws a round bun shape. He fills it with warm brown. Curvy lines rise above it. He groups the shapes together. It stays sharp on a tiny label. His family loves the new logo.",
+     "caption": "Ali designs a logo from shapes."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Vectors are shapes",
+      "Bitmaps are pixels",
+      "Vectors scale smoothly"
+     ],
+     "say": "Remember. Vectors are shapes. Bitmaps are pixels. Vectors scale smoothly."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "vector",
+       "meaning": "A drawing made of shapes with maths instructions."
+      },
+      {
+       "term": "pixel",
+       "meaning": "One tiny square of colour."
+      },
+      {
+       "term": "bitmap",
+       "meaning": "A picture made of pixels."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A bitmap is made of...",
+     "hint": "Dots.",
+     "explanation": "pixels.",
+     "options": [
+      {
+       "id": "a",
+       "text": "wires",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "pixels"
+      },
+      {
+       "id": "c",
+       "text": "sentences",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A vector picture stores...",
+     "hint": "Maths.",
+     "explanation": "Shapes.",
+     "options": [
+      {
+       "id": "a",
+       "text": "only colour dots",
+       "feedback": "That is bitmap."
+      },
+      {
+       "id": "b",
+       "text": "shape instructions"
+      },
+      {
+       "id": "c",
+       "text": "sound",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Vectors blur when enlarged.",
+     "hint": "They stay sharp.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shapes",
+   "kind": "try",
+   "title": "Build from shapes",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Objects and layers"
+    },
+    {
+     "type": "text",
+     "markdown": "Each shape is an **object**. **Layer** order decides what is on top.",
+     "say": "Draw a house: square, then triangle, then door."
+    },
+    {
+     "type": "explainer",
+     "title": "Make a house",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Square",
+       "say": "The walls.",
+       "items": [
+        {
+         "id": "2rjb_1",
+         "emoji": "🟧",
+         "x": 50,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Triangle",
+       "say": "The roof sits on top.",
+       "items": [
+        {
+         "id": "2rjb_1",
+         "emoji": "🟧",
+         "x": 50,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r0a_1",
+         "emoji": "🔺",
+         "x": 50,
+         "y": 35,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Door",
+       "say": "A door in front.",
+       "items": [
+        {
+         "id": "2rjb_1",
+         "emoji": "🟧",
+         "x": 50,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r0a_1",
+         "emoji": "🔺",
+         "x": 50,
+         "y": 35,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rai_1",
+         "emoji": "🚪",
+         "x": 50,
+         "y": 70,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What happens if the door is behind the wall?",
+      "hint": "Hidden.",
+      "explanation": "Hidden.",
+      "options": [
+       {
+        "id": "a",
+        "text": "it turns green",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "you cannot see it"
+       },
+       {
+        "id": "c",
+        "text": "it grows",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Group it"
+    },
+    {
+     "type": "text",
+     "markdown": "**Group** shapes to move them together.",
+     "say": "Now your whole house moves as one."
+    },
+    {
+     "type": "activity",
+     "title": "Paper layers",
+     "materials": [
+      "Coloured paper",
+      "Scissors",
+      "Glue"
+     ],
+     "instructions": [
+      "Cut shapes.",
+      "Lay the back ones first.",
+      "Place others on top.",
+      "Move the group."
+     ],
+     "say": "Cut paper shapes to model layers."
+    },
+    {
+     "type": "image",
+     "emoji": "📚",
+     "alt": "Layers.",
+     "caption": "Layers.",
+     "say": "Stacked paper."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Grouped shapes move together.",
+      "hint": "As one.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Shapes are objects",
+      "Layers decide order",
+      "Group to move together"
+     ],
+     "say": "Remember. Shapes are objects. Layers decide order. Group to move together."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "object",
+       "meaning": "One item you can move on its own."
+      },
+      {
+       "term": "layer",
+       "meaning": "A level on top of others."
+      },
+      {
+       "term": "group",
+       "meaning": "Join objects so they move together."
+      },
+      {
+       "term": "vector",
+       "meaning": "A drawing made of shapes."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "To move a whole house made of shapes, you...",
+     "hint": "Join.",
+     "explanation": "group.",
+     "options": [
+      {
+       "id": "a",
+       "text": "delete them",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "print them",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "group them"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "The layer order decides...",
+     "hint": "Top.",
+     "explanation": "Front.",
+     "options": [
+      {
+       "id": "a",
+       "text": "how loud",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "what is on top"
+      },
+      {
+       "id": "c",
+       "text": "the file name",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Each shape can be changed on its own.",
+     "hint": "Object.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "kind": "play",
+   "title": "Design tools",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Colour and line"
+    },
+    {
+     "type": "text",
+     "markdown": "Set the **fill** and the **outline**.",
+     "say": "**Align** buttons line shapes up neatly."
+    },
+    {
+     "type": "explainer",
+     "title": "Style it",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Fill",
+       "say": "Inside colour changes.",
+       "items": [
+        {
+         "id": "2rjd_1",
+         "emoji": "🟩",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Outline",
+       "say": "The edge can be thick.",
+       "items": [
+        {
+         "id": "2rjd_1",
+         "emoji": "🟩",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "8ij_1",
+         "emoji": "⬛",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Align",
+       "say": "Shapes line up.",
+       "items": [
+        {
+         "id": "2rjd_1",
+         "emoji": "🟩",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rjd_2",
+         "emoji": "🟩",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rjd_3",
+         "emoji": "🟩",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Tool pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🎨",
+      "✏️",
+      "📐",
+      "🔺",
+      "⭕",
+      "🟦"
+     ],
+     "say": "Match the tools to their jobs."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "The colour inside a shape is its...",
+      "hint": "Inside.",
+      "explanation": "fill.",
+      "options": [
+       {
+        "id": "a",
+        "text": "outline",
+        "feedback": "That is the edge."
+       },
+       {
+        "id": "b",
+        "text": "fill"
+       },
+       {
+        "id": "c",
+        "text": "layer",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Copy smartly"
+    },
+    {
+     "type": "text",
+     "markdown": "Duplicate an object to save time.",
+     "say": "Draw one window, copy it for more."
+    },
+    {
+     "type": "image",
+     "emoji": "🪟",
+     "alt": "Copy, not redraw.",
+     "caption": "Copy, not redraw.",
+     "say": "Three matching windows."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Copying objects saves effort.",
+      "hint": "Quick.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Fill and outline",
+      "Align neatly",
+      "Copy to save time"
+     ],
+     "say": "Remember. Fill and outline. Align neatly. Copy to save time."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "fill",
+       "meaning": "The colour inside a shape."
+      },
+      {
+       "term": "outline",
+       "meaning": "The line round a shape."
+      },
+      {
+       "term": "align",
+       "meaning": "Line objects up neatly."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "The line around a shape is its...",
+     "hint": "Edge.",
+     "explanation": "outline.",
+     "options": [
+      {
+       "id": "a",
+       "text": "fill",
+       "feedback": "Inside."
+      },
+      {
+       "id": "b",
+       "text": "shadow",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "outline"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "To make windows line up, use...",
+     "hint": "Line up.",
+     "explanation": "align.",
+     "options": [
+      {
+       "id": "a",
+       "text": "delete",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "rotate only",
+       "feedback": "Turns it."
+      },
+      {
+       "id": "c",
+       "text": "align"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Duplicate makes a copy.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "kind": "use",
+   "title": "Design for a purpose",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "A good logo"
+    },
+    {
+     "type": "text",
+     "markdown": "A **logo** should be simple and clear at any size.",
+     "say": "Few shapes and colours often work best."
+    },
+    {
+     "type": "explainer",
+     "title": "Try the size",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Big",
+       "say": "It looks fine on a wall.",
+       "items": [
+        {
+         "id": "2r06_1",
+         "emoji": "🔶",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "big"
+        }
+       ]
+      },
+      {
+       "caption": "Small",
+       "say": "It still reads on a badge.",
+       "items": [
+        {
+         "id": "2r08_1",
+         "emoji": "🔸",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "small"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A logo should be...",
+      "hint": "Simple.",
+      "explanation": "Simple.",
+      "options": [
+       {
+        "id": "a",
+        "text": "very detailed",
+        "feedback": "Lost when small."
+       },
+       {
+        "id": "b",
+        "text": "simple and clear"
+       },
+       {
+        "id": "c",
+        "text": "invisible",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Use feedback"
+    },
+    {
+     "type": "text",
+     "markdown": "Ask for **feedback**, then change one thing.",
+     "say": "Did people understand it? What would help?"
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-vector-drawing-2-192bef5a.jpg",
+     "alt": "A person drawing on a tablet",
+     "caption": "Designer sketching on paper.",
+     "credit": "Photo by Kelly Sikkema on Unsplash",
+     "say": "Designers sketch ideas first."
+    },
+    {
+     "type": "image",
+     "emoji": "👍",
+     "alt": "Improve.",
+     "caption": "Improve.",
+     "say": "A thumbs up and a pencil."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Feedback can improve a design.",
+      "hint": "Change.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Keep logos simple",
+      "Test at small sizes",
+      "Improve with feedback"
+     ],
+     "say": "Remember. Keep logos simple. Test at small sizes. Improve with feedback."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "logo",
+       "meaning": "A simple picture that stands for something."
+      },
+      {
+       "term": "feedback",
+       "meaning": "Ideas about how to improve."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Why test a logo small?",
+     "hint": "Clear.",
+     "explanation": "Clear.",
+     "options": [
+      {
+       "id": "a",
+       "text": "to hide it",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "to see if it is still clear"
+      },
+      {
+       "id": "c",
+       "text": "to make it noisy",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Feedback means...",
+     "hint": "Ideas.",
+     "explanation": "Improve.",
+     "options": [
+      {
+       "id": "a",
+       "text": "a type of shape",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "ideas for improving"
+      },
+      {
+       "id": "c",
+       "text": "a loud speaker noise",
+       "feedback": "Not here."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A simple design is often easier to remember.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "A picture made of pixels is a...",
+    "hint": "Dots.",
+    "explanation": "bitmap.",
+    "options": [
+     {
+      "id": "a",
+      "text": "layer",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "bitmap"
+     },
+     {
+      "id": "c",
+      "text": "vector",
+      "feedback": "Shapes."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "v.fact",
+    "sub_lesson": "vector",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "One item you can move on its own is an...",
+    "hint": "Item.",
+    "explanation": "object.",
+    "options": [
+     {
+      "id": "a",
+      "text": "online",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "object"
+     },
+     {
+      "id": "c",
+      "text": "outline",
+      "feedback": "Edge."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "shapes",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "The colour inside a shape is...",
+    "hint": "Inside.",
+    "explanation": "fill.",
+    "options": [
+     {
+      "id": "a",
+      "text": "align",
+      "feedback": "Arranging."
+     },
+     {
+      "id": "b",
+      "text": "fill"
+     },
+     {
+      "id": "c",
+      "text": "outline",
+      "feedback": "Edge."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "t.fact",
+    "sub_lesson": "tools",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "A simple picture that stands for something is a...",
+    "hint": "Brand.",
+    "explanation": "logo.",
+    "options": [
+     {
+      "id": "a",
+      "text": "log",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "logo"
+     },
+     {
+      "id": "c",
+      "text": "layer",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "d.fact",
+    "sub_lesson": "design",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "Which is usually a bitmap?",
+    "hint": "Camera.",
+    "explanation": "photo.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a simple logo",
+      "feedback": "Often vector."
+     },
+     {
+      "id": "b",
+      "text": "a circle tool",
+      "feedback": "Vector."
+     },
+     {
+      "id": "c",
+      "text": "a photo"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "v.fact2",
+    "sub_lesson": "vector",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why do vector shapes stay sharp when enlarged?",
+    "hint": "Maths.",
+    "explanation": "Redrawn.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They add more paint",
+      "feedback": "Not how."
+     },
+     {
+      "id": "b",
+      "text": "They are redrawn from instructions"
+     },
+     {
+      "id": "c",
+      "text": "They shrink first",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.sharp",
+    "sub_lesson": "vector",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "The roof is hidden behind the walls. Fix it by...",
+    "hint": "Order.",
+    "explanation": "Front.",
+    "options": [
+     {
+      "id": "a",
+      "text": "deleting the walls",
+      "feedback": "Not needed."
+     },
+     {
+      "id": "b",
+      "text": "making it smaller",
+      "feedback": "Still behind."
+     },
+     {
+      "id": "c",
+      "text": "bringing the roof to the front"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.layer",
+    "sub_lesson": "shapes",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "Why is editing a vector easy?",
+    "hint": "Separate.",
+    "explanation": "Objects.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is one big picture",
+      "feedback": "Objects are separate."
+     },
+     {
+      "id": "b",
+      "text": "It cannot be changed",
+      "feedback": "It can."
+     },
+     {
+      "id": "c",
+      "text": "Each object can be changed alone"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.object",
+    "sub_lesson": "shapes",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "Why use align rather than guessing?",
+    "hint": "Neat.",
+    "explanation": "Exact.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It changes the fill",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Shapes line up exactly"
+     },
+     {
+      "id": "c",
+      "text": "It saves ink",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.align",
+    "sub_lesson": "tools",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "A logo has tiny details that vanish small. Why is it poor?",
+    "hint": "Size.",
+    "explanation": "Unclear.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Small logos are rare",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Details are banned",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "It cannot be read at small size"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.logo",
+    "sub_lesson": "design",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multiple_choice",
+    "prompt": "Feedback says the logo is unclear. Best next step?",
+    "hint": "Iterate.",
+    "explanation": "Test.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Start a new computer",
+      "feedback": "Not needed."
+     },
+     {
+      "id": "b",
+      "text": "Change one thing and test again"
+     },
+     {
+      "id": "c",
+      "text": "Ignore it",
+      "feedback": "Misses help."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.feed",
+    "sub_lesson": "design",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which suit vector drawings? Pick two.",
+    "hint": "Shapes.",
+    "explanation": "logos, icons.",
+    "options": [
+     {
+      "id": "a",
+      "text": "icons"
+     },
+     {
+      "id": "b",
+      "text": "photographs of a crowd"
+     },
+     {
+      "id": "c",
+      "text": "a scanned painting with many dots"
+     },
+     {
+      "id": "d",
+      "text": "logos"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "v.pick",
+    "sub_lesson": "vector",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which help manage shapes? Pick two.",
+    "hint": "Tools.",
+    "explanation": "layers, groups.",
+    "options": [
+     {
+      "id": "a",
+      "text": "groups"
+     },
+     {
+      "id": "b",
+      "text": "sound"
+     },
+     {
+      "id": "c",
+      "text": "weather"
+     },
+     {
+      "id": "d",
+      "text": "layers"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "shapes",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which change the look of one shape? Pick two.",
+    "hint": "Style.",
+    "explanation": "fill, outline.",
+    "options": [
+     {
+      "id": "a",
+      "text": "outline width"
+     },
+     {
+      "id": "b",
+      "text": "battery level"
+     },
+     {
+      "id": "c",
+      "text": "the computer's name"
+     },
+     {
+      "id": "d",
+      "text": "fill colour"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "t.pick",
+    "sub_lesson": "tools",
+    "depth": "reason"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "A vector stays smooth when enlarged.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "vector",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "A grouped set can be moved together.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "shapes",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "Outline is the line round a shape.",
+    "hint": "Edge.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "tools",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Type the word for one tiny square of colour.",
+    "hint": "Starts with p.",
+    "explanation": "pixel.",
+    "answer": {
+     "accepted": [
+      "pixel"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "vector",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "short_text",
+    "prompt": "Type the word for joining objects.",
+    "hint": "Starts with g.",
+    "explanation": "group.",
+    "answer": {
+     "accepted": [
+      "group"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "shapes",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "short_text",
+    "prompt": "Type the word for a picture that stands for a business.",
+    "hint": "4 letters.",
+    "explanation": "logo.",
+    "answer": {
+     "accepted": [
+      "logo"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "design",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Complete.",
+    "hint": "Parts.",
+    "explanation": "fill, outline.",
+    "points": 2,
+    "text": "The {b1} is inside and the {b2} is round the edge.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "layer"
+       },
+       {
+        "id": "b",
+        "text": "logo"
+       },
+       {
+        "id": "c",
+        "text": "fill"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "align"
+       },
+       {
+        "id": "b",
+        "text": "group"
+       },
+       {
+        "id": "c",
+        "text": "outline"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "tools",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "fill_blank",
+    "prompt": "Finish.",
+    "hint": "Kinds.",
+    "explanation": "bitmap, vector.",
+    "points": 2,
+    "text": "A {b1} uses pixels and a {b2} uses shapes.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "logo"
+       },
+       {
+        "id": "b",
+        "text": "bitmap"
+       },
+       {
+        "id": "c",
+        "text": "group"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "photo"
+       },
+       {
+        "id": "b",
+        "text": "layer"
+       },
+       {
+        "id": "c",
+        "text": "vector"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "vector",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Match the word.",
+    "hint": "Terms.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "object"
+     },
+     {
+      "id": "l2",
+      "text": "layer"
+     },
+     {
+      "id": "l3",
+      "text": "group"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "level"
+     },
+     {
+      "id": "r3",
+      "text": "joined set"
+     },
+     {
+      "id": "r1",
+      "text": "one item"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "shapes",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "match",
+    "prompt": "Match the tool.",
+    "hint": "Tools.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "fill"
+     },
+     {
+      "id": "l2",
+      "text": "outline"
+     },
+     {
+      "id": "l3",
+      "text": "align"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "edge"
+     },
+     {
+      "id": "r1",
+      "text": "inside colour"
+     },
+     {
+      "id": "r3",
+      "text": "line up"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "tools",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order the design cycle.",
+    "hint": "Sketch first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Get feedback"
+     },
+     {
+      "id": "i1",
+      "text": "Sketch"
+     },
+     {
+      "id": "i2",
+      "text": "Draw shapes"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "design",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "order",
+    "prompt": "Order the steps to move a face.",
+    "hint": "Select first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Drag"
+     },
+     {
+      "id": "i1",
+      "text": "Select all parts"
+     },
+     {
+      "id": "i2",
+      "text": "Group them"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "shapes",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap the vector choice.",
+    "hint": "Shapes.",
+    "explanation": "logo.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔶",
+       "label": "company logo",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "📷",
+       "label": "holiday photo",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🖼️",
+       "label": "painting scan",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "vector",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "hotspot",
+    "prompt": "Tap the tool that lines up shapes.",
+    "hint": "Neat.",
+    "explanation": "align.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📐",
+       "label": "align",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🎨",
+       "label": "fill",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📋",
+       "label": "duplicate",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "tools",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "A house has walls, roof, door, two windows. Slide to the objects.",
+    "hint": "Count.",
+    "explanation": "5.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "shapes",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "slider",
+    "prompt": "A 10 × 10 pixel image has how many pixels?",
+    "hint": "10 × 10.",
+    "explanation": "100.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 200
+    },
+    "answer": {
+     "value": 100,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "vector",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "A drawing made of shape instructions is a...",
+    "hint": "Maths.",
+    "explanation": "vector.",
+    "options": [
+     {
+      "id": "a",
+      "text": "bitmap",
+      "feedback": "Dots."
+     },
+     {
+      "id": "b",
+      "text": "vector"
+     },
+     {
+      "id": "c",
+      "text": "pixel",
+      "feedback": "A dot."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "v.fact",
+    "sub_lesson": "vector",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "The level a shape sits on is its...",
+    "hint": "Level.",
+    "explanation": "layer.",
+    "options": [
+     {
+      "id": "a",
+      "text": "letter",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "layer"
+     },
+     {
+      "id": "c",
+      "text": "logo",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "shapes",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "Lining objects up is...",
+    "hint": "Neat.",
+    "explanation": "align.",
+    "options": [
+     {
+      "id": "a",
+      "text": "layer",
+      "feedback": "Order."
+     },
+     {
+      "id": "b",
+      "text": "align"
+     },
+     {
+      "id": "c",
+      "text": "group",
+      "feedback": "Joins them."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "t.fact",
+    "sub_lesson": "tools",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "Ideas about how to improve are...",
+    "hint": "Improve.",
+    "explanation": "feedback.",
+    "options": [
+     {
+      "id": "a",
+      "text": "fill",
+      "feedback": "Colour."
+     },
+     {
+      "id": "b",
+      "text": "feedback"
+     },
+     {
+      "id": "c",
+      "text": "folders",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "d.fact",
+    "sub_lesson": "design",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "A pixel is...",
+    "hint": "Tiny.",
+    "explanation": "Square.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a kind of font",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a group of files",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "a tiny square of colour"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "v.fact2",
+    "sub_lesson": "vector",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "A small bitmap is stretched big. What happens?",
+    "hint": "Big pixels.",
+    "explanation": "Blocky.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It gets sharper",
+      "feedback": "Pixels get bigger."
+     },
+     {
+      "id": "b",
+      "text": "It looks blocky"
+     },
+     {
+      "id": "c",
+      "text": "It adds detail",
+      "feedback": "It cannot."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.sharp",
+    "sub_lesson": "vector",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Why move shapes as a group?",
+    "hint": "Together.",
+    "explanation": "Positions.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They print faster",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "They keep their positions together"
+     },
+     {
+      "id": "c",
+      "text": "They change colour",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.layer",
+    "sub_lesson": "shapes",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "Tom drew a face as one object. Why is changing an eye hard?",
+    "hint": "Separate.",
+    "explanation": "Objects.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Eyes are too small",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Computers dislike eyes",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "The eye is not a separate object"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.object",
+    "sub_lesson": "shapes",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "Why duplicate windows?",
+    "hint": "Copy.",
+    "explanation": "Same.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They become different",
+      "feedback": "Copies match."
+     },
+     {
+      "id": "b",
+      "text": "They match and save time"
+     },
+     {
+      "id": "c",
+      "text": "The house gets bigger",
+      "feedback": "Not needed."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.align",
+    "sub_lesson": "tools",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "Which change helps a busy logo?",
+    "hint": "Simple.",
+    "explanation": "Fewer.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Add more text",
+      "feedback": "Busier."
+     },
+     {
+      "id": "b",
+      "text": "Remove extra shapes"
+     },
+     {
+      "id": "c",
+      "text": "Add more colours",
+      "feedback": "Busier."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.logo",
+    "sub_lesson": "design",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multiple_choice",
+    "prompt": "Why ask people what your logo shows?",
+    "hint": "Meaning.",
+    "explanation": "Clear.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To make them guess forever",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "To check the meaning is clear"
+     },
+     {
+      "id": "c",
+      "text": "To copy their work",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.feed",
+    "sub_lesson": "design",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which are true of bitmaps? Pick two.",
+    "hint": "Dots.",
+    "explanation": "pixels, blur.",
+    "options": [
+     {
+      "id": "a",
+      "text": "can blur when enlarged"
+     },
+     {
+      "id": "b",
+      "text": "always sharp"
+     },
+     {
+      "id": "c",
+      "text": "made only of shapes"
+     },
+     {
+      "id": "d",
+      "text": "made of pixels"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "v.pick",
+    "sub_lesson": "vector",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which are objects in a house drawing? Pick two.",
+    "hint": "Parts.",
+    "explanation": "door, window.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the file name"
+     },
+     {
+      "id": "b",
+      "text": "the screen"
+     },
+     {
+      "id": "c",
+      "text": "a window"
+     },
+     {
+      "id": "d",
+      "text": "a door"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "shapes",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which save drawing time? Pick two.",
+    "hint": "Reuse.",
+    "explanation": "duplicate, template.",
+    "options": [
+     {
+      "id": "a",
+      "text": "drawing every window freehand"
+     },
+     {
+      "id": "b",
+      "text": "deleting and redrawing"
+     },
+     {
+      "id": "c",
+      "text": "templates"
+     },
+     {
+      "id": "d",
+      "text": "duplicate"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "t.pick",
+    "sub_lesson": "tools",
+    "depth": "reason",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "A bitmap is made of shapes only.",
+    "hint": "Pixels.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "vector",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "The back layer always shows on top.",
+    "hint": "Front shows.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "shapes",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "Fill changes the line only.",
+    "hint": "Inside.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "tools",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Type the word for a drawing made of shapes.",
+    "hint": "Starts with v.",
+    "explanation": "vector.",
+    "answer": {
+     "accepted": [
+      "vector"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "vector",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "short_text",
+    "prompt": "Type the word for a level on top of others.",
+    "hint": "Starts with l.",
+    "explanation": "layer.",
+    "answer": {
+     "accepted": [
+      "layer"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "shapes",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "short_text",
+    "prompt": "Type the word for ideas to improve.",
+    "hint": "Starts with f.",
+    "explanation": "feedback.",
+    "answer": {
+     "accepted": [
+      "feedback"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "design",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Choose words.",
+    "hint": "Tools.",
+    "explanation": "Align, duplicate.",
+    "points": 2,
+    "text": "{b1} lines shapes up; {b2} makes a copy.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "Outline"
+       },
+       {
+        "id": "b",
+        "text": "Align"
+       },
+       {
+        "id": "c",
+        "text": "Fill"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "delete"
+       },
+       {
+        "id": "b",
+        "text": "duplicate"
+       },
+       {
+        "id": "c",
+        "text": "layer"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "tools",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "fill_blank",
+    "prompt": "Finish these sentences.",
+    "hint": "Pixels.",
+    "explanation": "bitmaps, blocky.",
+    "points": 2,
+    "text": "Zooming in makes {b1} look {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "vectors"
+       },
+       {
+        "id": "b",
+        "text": "logos"
+       },
+       {
+        "id": "c",
+        "text": "bitmaps"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "smoother"
+       },
+       {
+        "id": "b",
+        "text": "blocky"
+       },
+       {
+        "id": "c",
+        "text": "louder"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "vector",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match the house part to its layer.",
+    "hint": "Depth.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "sky"
+     },
+     {
+      "id": "l2",
+      "text": "house"
+     },
+     {
+      "id": "l3",
+      "text": "door"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "middle"
+     },
+     {
+      "id": "r3",
+      "text": "front"
+     },
+     {
+      "id": "r1",
+      "text": "back"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "shapes",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "match",
+    "prompt": "Match the action.",
+    "hint": "Actions.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "duplicate"
+     },
+     {
+      "id": "l2",
+      "text": "group"
+     },
+     {
+      "id": "l3",
+      "text": "ungroup"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "separate"
+     },
+     {
+      "id": "r1",
+      "text": "copy"
+     },
+     {
+      "id": "r2",
+      "text": "join"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "tools",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order layers from back.",
+    "hint": "Back first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "door"
+     },
+     {
+      "id": "i1",
+      "text": "background"
+     },
+     {
+      "id": "i2",
+      "text": "walls"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "design",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "order",
+    "prompt": "Order house building.",
+    "hint": "Base first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Chimney"
+     },
+     {
+      "id": "i1",
+      "text": "Walls"
+     },
+     {
+      "id": "i2",
+      "text": "Roof"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "shapes",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap the bitmap.",
+    "hint": "Pixels.",
+    "explanation": "photo.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📷",
+       "label": "camera photo",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⭕",
+       "label": "drawn circle",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🔺",
+       "label": "drawn triangle",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "vector",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "hotspot",
+    "prompt": "Tap the tool that copies.",
+    "hint": "Copy.",
+    "explanation": "duplicate.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📐",
+       "label": "align",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "📋",
+       "label": "duplicate",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🎨",
+       "label": "fill",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "tools",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "Two groups of 3 shapes. Slide to the shapes.",
+    "hint": "2 × 3.",
+    "explanation": "6.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 6,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "shapes",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "slider",
+    "prompt": "A 5 × 8 image. Slide to the pixels.",
+    "hint": "5 × 8.",
+    "explanation": "40.",
+    "range": {
+     "step": 5,
+     "min": 0,
+     "max": 80
+    },
+    "answer": {
+     "value": 40,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "vector",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

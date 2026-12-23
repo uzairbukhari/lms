@@ -1,0 +1,2840 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "science-class-5-properties-of-materials",
+  "subject": "science",
+  "title": "Properties of Materials",
+  "summary": "Test hardness, transparency, conductivity, solubility and insulation to choose the right material.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Properties and changes of materials",
+  "learning_objectives": [
+   "Compare materials by their properties",
+   "Plan a fair test",
+   "Explain thermal insulation",
+   "Sort soluble and insoluble solids"
+  ],
+  "tags": [
+   "topic",
+   "topic-1"
+  ],
+  "curriculum": {
+   "course": "science-class-5-topics",
+   "semester": 1,
+   "topic": 1
+  },
+  "standards": [
+   {
+    "framework": "nc_england",
+    "code": "5C1",
+    "text": "Compare and group together everyday materials on the basis of their properties, including hardness, solubility, transparency, conductivity and response to magnets"
+   },
+   {
+    "framework": "nc_england",
+    "code": "5C3",
+    "text": "Give reasons, based on evidence from comparative and fair tests, for the particular uses of everyday materials"
+   }
+  ],
+  "success_criteria": [
+   "I can name properties of materials",
+   "I can plan a fair test",
+   "I can explain insulation",
+   "I can tell dissolving from melting"
+  ],
+  "real_life": "A cool box uses thermal insulation to keep food cold on a picnic in Murree or the Lake District.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "Which is a solid?",
+    "hint": "It keeps its shape.",
+    "explanation": "Brick.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Water",
+      "feedback": "Water is a liquid."
+     },
+     {
+      "id": "b",
+      "text": "A brick"
+     },
+     {
+      "id": "c",
+      "text": "Air",
+      "feedback": "Air is a gas."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "What does a magnet attract?",
+    "hint": "Think of fridge magnets.",
+    "explanation": "Iron.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Wood",
+      "feedback": "Wood is not magnetic."
+     },
+     {
+      "id": "b",
+      "text": "Iron"
+     },
+     {
+      "id": "c",
+      "text": "Plastic",
+      "feedback": "Plastic is not magnetic."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Water is a liquid at room temperature.",
+    "hint": "It pours.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "props",
+   "kind": "learn",
+   "title": "What makes a material special",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Materials and properties"
+    },
+    {
+     "type": "text",
+     "markdown": "A **material** has **properties** that make it useful.",
+     "say": "Hardness, flexibility, transparency and waterproofness are properties. We choose a material by its properties. Two woods can still differ."
+    },
+    {
+     "type": "image",
+     "asset": "science-class-5-properties-of-materials-1-669c32a6.jpg",
+     "alt": "Kitchen tools made of metal and wood",
+     "caption": "Wooden and metal kitchen tools.",
+     "credit": "Photo by Gaelle Marcel on Unsplash",
+     "say": "Kitchen tools are made of different materials for different jobs."
+    },
+    {
+     "type": "explainer",
+     "title": "Which material?",
+     "backdrop": "kitchen",
+     "scenes": [
+      {
+       "caption": "Window",
+       "say": "Glass is transparent, so light passes through.",
+       "items": [
+        {
+         "id": "2s2n_1",
+         "emoji": "🪟",
+         "x": 30,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "glass"
+        },
+        {
+         "id": "7i81e6n_1",
+         "emoji": "☀️",
+         "x": 65,
+         "y": 35,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Raincoat",
+       "say": "Plastic is waterproof and flexible.",
+       "items": [
+        {
+         "id": "2rxh_1",
+         "emoji": "🧥",
+         "x": 45,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "plastic"
+        },
+        {
+         "id": "2qlj1e6n_1",
+         "emoji": "🌧️",
+         "x": 70,
+         "y": 30,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Why is glass used for windows?",
+      "hint": "Think about seeing through it.",
+      "explanation": "Glass lets light through and is hard.",
+      "options": [
+       {
+        "id": "a",
+        "text": "It is flexible",
+        "feedback": "Glass does not bend easily."
+       },
+       {
+        "id": "b",
+        "text": "It conducts electricity",
+        "feedback": "Glass is an insulator."
+       },
+       {
+        "id": "c",
+        "text": "It is transparent and hard"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Same name, different feel"
+    },
+    {
+     "type": "text",
+     "markdown": "Not all **material** of one name behaves the same.",
+     "say": "Balsa and oak are both wood. Balsa is light and soft. Oak is heavy and hard. So we test each material."
+    },
+    {
+     "type": "image",
+     "emoji": "🌳🪵",
+     "alt": "Different woods, different properties.",
+     "caption": "Different woods, different properties.",
+     "say": "A light stick and a heavy log are both wood."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "All kinds of wood have exactly the same properties.",
+      "hint": "Compare balsa and oak.",
+      "explanation": "They differ.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Ayesha's picnic puzzle",
+     "asset": "clip-science-class-5-properties-of-materials-6ba2a354.mp4",
+     "poster": "clip-science-class-5-properties-of-materials-6ba2a354.webp",
+     "seconds": 50,
+     "transcript": "Ayesha wants cold juice and warm samosas at the same picnic. A metal tin conducts heat, so the juice warms quickly. Wool and foam trap air. Heat moves slowly. Wrap the juice. Less heat gets in. Wrap the samosas. Less heat gets out. She changes only the wrapping and measures the temperature. Cold juice and warm samosas. Her family cheers.",
+     "caption": "Ayesha picks materials for a picnic."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Properties decide how we use materials",
+      "Materials of one type can differ",
+      "We test to compare"
+     ],
+     "say": "Remember. Properties decide how we use materials. Materials of one type can differ. We test to compare."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "material",
+       "meaning": "What something is made of."
+      },
+      {
+       "term": "property",
+       "meaning": "A feature of a material, such as hardness."
+      },
+      {
+       "term": "properties",
+       "meaning": "Features of a material, such as hardness."
+      },
+      {
+       "term": "transparent",
+       "meaning": "Lets light through so you can see clearly."
+      },
+      {
+       "term": "flexible",
+       "meaning": "Bends without breaking."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is a property?",
+     "hint": "A feature.",
+     "explanation": "Hardness.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Spoon",
+       "feedback": "That is an object."
+      },
+      {
+       "id": "b",
+       "text": "Hardness"
+      },
+      {
+       "id": "c",
+       "text": "Kitchen",
+       "feedback": "That is a room."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Why is a rubber hose flexible?",
+     "hint": "Think about bending.",
+     "explanation": "Flexible.",
+     "options": [
+      {
+       "id": "a",
+       "text": "So it is transparent",
+       "feedback": "Rubber is usually not clear."
+      },
+      {
+       "id": "b",
+       "text": "So it conducts heat",
+       "feedback": "Rubber is a poor conductor."
+      },
+      {
+       "id": "c",
+       "text": "So it bends without breaking"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A material is what an object is made of.",
+     "hint": "Spoon made of metal.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "kind": "try",
+   "title": "Test materials fairly",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Hardness, magnets and light"
+    },
+    {
+     "type": "text",
+     "markdown": "Test a property with a simple **fair test**.",
+     "say": "To test hardness, try scratching each material with the same nail. To test magnetism, use the same magnet. Change only the material."
+    },
+    {
+     "type": "explainer",
+     "title": "A fair test",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "Change one thing",
+       "say": "Change only the material being tested.",
+       "items": [
+        {
+         "id": "2qzt_1",
+         "emoji": "🔩",
+         "x": 30,
+         "y": 50,
+         "size": 3,
+         "anim": "none",
+         "label": "nail"
+        },
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 65,
+         "y": 50,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Keep the rest",
+       "say": "Use the same nail and the same push.",
+       "items": [
+        {
+         "id": "7me1e6n_1",
+         "emoji": "⚖️",
+         "x": 50,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "same"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "In a hardness test, what should you change?",
+      "hint": "One variable.",
+      "explanation": "Only the material.",
+      "options": [
+       {
+        "id": "a",
+        "text": "The nail and the material",
+        "feedback": "Changing two things spoils the test."
+       },
+       {
+        "id": "b",
+        "text": "The push and the nail",
+        "feedback": "Keep them the same."
+       },
+       {
+        "id": "c",
+        "text": "Only the material"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Heat and electricity"
+    },
+    {
+     "type": "text",
+     "markdown": "Metals are good **conductors**.",
+     "say": "Metal spoons get hot in soup. Wood and plastic are insulators. That is why pan handles are often plastic or wood."
+    },
+    {
+     "type": "image",
+     "emoji": "🥄🔥🪵",
+     "alt": "Metal carries heat quickly.",
+     "caption": "Metal carries heat quickly.",
+     "say": "A soup spoon gets hot but a wooden one stays cooler."
+    },
+    {
+     "type": "activity",
+     "title": "Warm spoons",
+     "materials": [
+      "Warm water",
+      "A metal spoon",
+      "A wooden spoon",
+      "A grown-up"
+     ],
+     "instructions": [
+      "Put both spoons in warm water.",
+      "Wait two minutes.",
+      "Gently touch each handle and compare."
+     ],
+     "say": "With a grown-up, compare a metal and a wooden spoon in warm water."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Metal is a good conductor of heat.",
+      "hint": "Think of the soup spoon.",
+      "explanation": "Metal carries heat well.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Change only one thing in a fair test",
+      "Metals conduct",
+      "Wood and plastic insulate"
+     ],
+     "say": "Remember. Change only one thing in a fair test. Metals conduct. Wood and plastic insulate."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "fair test",
+       "meaning": "A test where only one thing changes."
+      },
+      {
+       "term": "variable",
+       "meaning": "Something that can change in a test."
+      },
+      {
+       "term": "conductor",
+       "meaning": "Lets heat or electricity pass through easily."
+      },
+      {
+       "term": "insulator",
+       "meaning": "Slows heat or electricity down."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which would make a good pan handle?",
+     "hint": "It should stay cool.",
+     "explanation": "Wood insulates.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Copper",
+       "feedback": "Copper conducts heat and would burn."
+      },
+      {
+       "id": "b",
+       "text": "Iron",
+       "feedback": "Iron would get hot."
+      },
+      {
+       "id": "c",
+       "text": "Wood"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "In a fair test of which paper towel soaks most, what stays the same?",
+     "hint": "Only one change.",
+     "explanation": "Keep water the same.",
+     "options": [
+      {
+       "id": "a",
+       "text": "The type of paper towel",
+       "feedback": "That is what we change."
+      },
+      {
+       "id": "b",
+       "text": "Amount of water"
+      },
+      {
+       "id": "c",
+       "text": "Nothing",
+       "feedback": "Other things must stay the same."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "An insulator stops heat moving completely.",
+     "hint": "Slows, not stops.",
+     "explanation": "It slows heat.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insulate",
+   "kind": "play",
+   "title": "Keeping warm and cool",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Warm and cold"
+    },
+    {
+     "type": "text",
+     "markdown": "A **thermal insulator** slows heat moving either way.",
+     "say": "A flask keeps tea warm. The same kind of wrapping keeps a cold drink cold. It slows heat from moving."
+    },
+    {
+     "type": "image",
+     "asset": "science-class-5-properties-of-materials-2-08b0b8b3.jpg",
+     "alt": "Clear ice cubes with light shining through them",
+     "caption": "Ice cubes starting to melt.",
+     "credit": "Photo by Jan Antonin Kolar on Unsplash",
+     "say": "Ice melts as heat moves into it. Insulation slows this down."
+    },
+    {
+     "type": "explainer",
+     "title": "Slow the heat",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Warm drink",
+       "say": "Heat tries to leave the hot drink. Insulation slows it.",
+       "items": [
+        {
+         "id": "7it_1",
+         "emoji": "☕",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7tt1e6n_1",
+         "emoji": "➡️",
+         "x": 62,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rxf_1",
+         "emoji": "🧣",
+         "x": 78,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Cold drink",
+       "say": "Heat tries to get in. Insulation slows it too.",
+       "items": [
+        {
+         "id": "2rwq_1",
+         "emoji": "🧊",
+         "x": 60,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7tt1e6n_1",
+         "emoji": "➡️",
+         "x": 35,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rxf_1",
+         "emoji": "🧣",
+         "x": 80,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Will a woollen wrap keep an ice lolly from melting for longer?",
+      "hint": "Heat moves from warm to cold.",
+      "explanation": "Insulation slows it.",
+      "options": [
+       {
+        "id": "a",
+        "text": "No, only fridges work",
+        "feedback": "Wrapping slows heat."
+       },
+       {
+        "id": "b",
+        "text": "Yes, it slows heat getting in"
+       },
+       {
+        "id": "c",
+        "text": "No, wool warms things",
+        "feedback": "Wool does not make heat."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Trapped air"
+    },
+    {
+     "type": "text",
+     "markdown": "Trapped air is a great **insulator**.",
+     "say": "Fur, wool and double-glazed windows hold air in tiny spaces. The air is slow to pass heat on."
+    },
+    {
+     "type": "image",
+     "emoji": "🐑❄️",
+     "alt": "Fluffy coats trap air.",
+     "caption": "Fluffy coats trap air.",
+     "say": "A sheep keeps warm in a fluffy coat."
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Warm or cool",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🧣",
+      "🧊",
+      "🐑",
+      "☕",
+      "🧤",
+      "🔥"
+     ],
+     "say": "Match the pairs to keep your mind sharp."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Trapped air helps insulation.",
+      "hint": "Think of duvets.",
+      "explanation": "Air is a poor conductor.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Insulators slow heat both ways",
+      "Heat moves from warm to cool",
+      "Trapped air insulates"
+     ],
+     "say": "Remember. Insulators slow heat both ways. Heat moves from warm to cool. Trapped air insulates."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "thermal insulator",
+       "meaning": "A material that slows heat moving."
+      },
+      {
+       "term": "temperature",
+       "meaning": "How hot or cold something is."
+      },
+      {
+       "term": "trap",
+       "meaning": "To hold something so it cannot move easily."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Heat moves from...",
+     "hint": "Hot tea cools down.",
+     "explanation": "Warm to cool.",
+     "options": [
+      {
+       "id": "a",
+       "text": "cooler to warmer",
+       "feedback": "Heat moves from hot to cold."
+      },
+      {
+       "id": "b",
+       "text": "warmer places to cooler places"
+      },
+      {
+       "id": "c",
+       "text": "nowhere",
+       "feedback": "It does move."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multi_select",
+     "prompt": "Which trap air well? Pick two.",
+     "hint": "Look for tiny spaces.",
+     "explanation": "Wool and bubble wrap.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Metal sheet"
+      },
+      {
+       "id": "b",
+       "text": "Glass pane alone"
+      },
+      {
+       "id": "c",
+       "text": "Bubble wrap"
+      },
+      {
+       "id": "d",
+       "text": "Wool jumper"
+      }
+     ],
+     "answer": [
+      "d",
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A blanket makes heat by itself.",
+     "hint": "Does a blanket warm a cold rock?",
+     "explanation": "It slows heat leaving.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "solve",
+   "kind": "use",
+   "title": "Soluble or not",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Dissolving"
+    },
+    {
+     "type": "text",
+     "markdown": "A **soluble** solid seems to disappear in water.",
+     "say": "Sugar and salt dissolve. They are still there. You can taste them in safe food. Sand does not dissolve. It is insoluble."
+    },
+    {
+     "type": "image",
+     "asset": "science-class-5-properties-of-materials-3-ee76b142.jpg",
+     "alt": "A glass window with raindrops and a tree behind it",
+     "caption": "A rainy window.",
+     "credit": "Photo by Tīna Sāra on Unsplash",
+     "say": "Droplets on a window are water. Water can dissolve many things."
+    },
+    {
+     "type": "explainer",
+     "title": "Where did it go?",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "Sugar",
+       "say": "Sugar spreads out as tiny bits you cannot see.",
+       "items": [
+        {
+         "id": "2rt0_1",
+         "emoji": "🥄",
+         "x": 30,
+         "y": 45,
+         "size": 3,
+         "anim": "none",
+         "label": "sugar"
+        },
+        {
+         "id": "2rtn_1",
+         "emoji": "🥛",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Sand",
+       "say": "Sand sinks to the bottom.",
+       "items": [
+        {
+         "id": "2qqe1e6n_1",
+         "emoji": "🏖️",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "sand"
+        },
+        {
+         "id": "8hz1e6n_1",
+         "emoji": "⬇️",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is insoluble in water?",
+      "hint": "It settles at the bottom.",
+      "explanation": "Sand.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Salt",
+        "feedback": "Salt dissolves."
+       },
+       {
+        "id": "b",
+        "text": "Sand"
+       },
+       {
+        "id": "c",
+        "text": "Sugar",
+        "feedback": "Sugar dissolves."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Dissolving is not melting"
+    },
+    {
+     "type": "text",
+     "markdown": "**Dissolve** is not the same as melt.",
+     "say": "Melting is a solid turning liquid with heat. Dissolving needs a liquid to spread the solid. Chocolate melts. Sugar dissolves."
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Melt or dissolve",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🍫",
+      "🔥",
+      "🧂",
+      "💧",
+      "🍬",
+      "🧊"
+     ],
+     "say": "Sort these into your memory."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Sugar in tea melts.",
+      "hint": "Think of what the water does.",
+      "explanation": "It dissolves.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Soluble solids dissolve",
+      "Insoluble solids do not",
+      "Dissolving is not melting"
+     ],
+     "say": "Remember. Soluble solids dissolve. Insoluble solids do not. Dissolving is not melting."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "soluble",
+       "meaning": "Able to dissolve in water."
+      },
+      {
+       "term": "insoluble",
+       "meaning": "Not able to dissolve in water."
+      },
+      {
+       "term": "dissolve",
+       "meaning": "To spread through a liquid so you cannot see it."
+      },
+      {
+       "term": "solution",
+       "meaning": "A mixture where a solid has dissolved."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A mixture of salt and water is called a...",
+     "hint": "Dissolved.",
+     "explanation": "Solution.",
+     "options": [
+      {
+       "id": "a",
+       "text": "solid",
+       "feedback": "It is a liquid mixture."
+      },
+      {
+       "id": "b",
+       "text": "gas",
+       "feedback": "Nothing turned to gas."
+      },
+      {
+       "id": "c",
+       "text": "solution"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "What happens to the salt?",
+     "hint": "Taste safe salty food.",
+     "explanation": "It is still there.",
+     "options": [
+      {
+       "id": "a",
+       "text": "It vanishes completely",
+       "feedback": "It is still there."
+      },
+      {
+       "id": "b",
+       "text": "It becomes water",
+       "feedback": "It stays salt."
+      },
+      {
+       "id": "c",
+       "text": "It spreads through the water"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Stirring can help a soluble solid dissolve faster.",
+     "hint": "Think of tea.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "Which is a property of a material?",
+    "hint": "A feature.",
+    "explanation": "Transparency.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Window",
+      "feedback": "That is an object."
+     },
+     {
+      "id": "b",
+      "text": "Kitchen",
+      "feedback": "That is a place."
+     },
+     {
+      "id": "c",
+      "text": "Transparency"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "material.property",
+    "sub_lesson": "props",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Balsa is soft and oak is hard. What does this show?",
+    "hint": "Two woods.",
+    "explanation": "They differ.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Balsa is not wood",
+      "feedback": "Balsa is a wood."
+     },
+     {
+      "id": "b",
+      "text": "Kinds of wood have different properties"
+     },
+     {
+      "id": "c",
+      "text": "All woods are soft",
+      "feedback": "Oak is hard."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "material.wood",
+    "sub_lesson": "props",
+    "depth": "apply"
+   },
+   {
+    "ref": "q3",
+    "type": "match",
+    "prompt": "Match material to a useful property.",
+    "hint": "Think of uses.",
+    "explanation": "Glass clear, rubber stretchy, iron magnetic.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Glass"
+     },
+     {
+      "id": "l2",
+      "text": "Rubber"
+     },
+     {
+      "id": "l3",
+      "text": "Iron"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "stretchy"
+     },
+     {
+      "id": "r1",
+      "text": "transparent"
+     },
+     {
+      "id": "r3",
+      "text": "magnetic"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "material.match",
+    "sub_lesson": "props",
+    "depth": "apply"
+   },
+   {
+    "ref": "q4",
+    "type": "short_text",
+    "prompt": "Type the word for a material that lets you see clearly through it.",
+    "hint": "Starts with trans.",
+    "explanation": "Transparent.",
+    "answer": {
+     "accepted": [
+      "transparent"
+     ]
+    },
+    "skill_tag": "material.meaning",
+    "sub_lesson": "props",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "In a fair test you change...",
+    "hint": "One variable.",
+    "explanation": "One.",
+    "options": [
+     {
+      "id": "a",
+      "text": "everything",
+      "feedback": "You cannot tell what caused the result."
+     },
+     {
+      "id": "b",
+      "text": "one thing only"
+     },
+     {
+      "id": "c",
+      "text": "nothing",
+      "feedback": "Then there is no test."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "fair.variable",
+    "sub_lesson": "tests",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "order",
+    "prompt": "Order a fair hardness test.",
+    "hint": "Set up, test, compare.",
+    "explanation": "Choose, scratch, compare.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Scratch each with the same nail"
+     },
+     {
+      "id": "i3",
+      "text": "Compare the scratches"
+     },
+     {
+      "id": "i1",
+      "text": "Choose materials"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "fair.order",
+    "sub_lesson": "tests",
+    "depth": "apply"
+   },
+   {
+    "ref": "q7",
+    "type": "multi_select",
+    "prompt": "Which conduct heat well? Pick two.",
+    "hint": "Metals.",
+    "explanation": "Copper and iron.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Wool"
+     },
+     {
+      "id": "b",
+      "text": "Wood"
+     },
+     {
+      "id": "c",
+      "text": "Iron"
+     },
+     {
+      "id": "d",
+      "text": "Copper"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "conductor.pick",
+    "sub_lesson": "tests",
+    "depth": "recall"
+   },
+   {
+    "ref": "q8",
+    "type": "hotspot",
+    "prompt": "Tap the good conductor of heat.",
+    "hint": "It gets hot fast.",
+    "explanation": "Metal.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🥄",
+       "label": "metal spoon",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🧤",
+       "label": "wool glove",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🪵",
+       "label": "wood",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "conductor.tap",
+    "sub_lesson": "tests",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "fill_blank",
+    "prompt": "Complete the fair test sentence.",
+    "hint": "One change.",
+    "explanation": "Material, same.",
+    "points": 2,
+    "text": "Change the {b1} and keep the water the {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "clock"
+       },
+       {
+        "id": "b",
+        "text": "material"
+       },
+       {
+        "id": "c",
+        "text": "day"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "different"
+       },
+       {
+        "id": "b",
+        "text": "purple"
+       },
+       {
+        "id": "c",
+        "text": "same"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "test.fill",
+    "sub_lesson": "tests",
+    "depth": "apply"
+   },
+   {
+    "ref": "q10",
+    "type": "short_text",
+    "prompt": "Type the word for a material that slows heat moving.",
+    "hint": "Starts with in.",
+    "explanation": "Insulator.",
+    "answer": {
+     "accepted": [
+      "insulator",
+      "thermal insulator",
+      "an insulator"
+     ]
+    },
+    "skill_tag": "insulate.term",
+    "sub_lesson": "insulate",
+    "depth": "recall"
+   },
+   {
+    "ref": "q11",
+    "type": "slider",
+    "prompt": "Cup A cools from 60 to 40 degrees. How many degrees did it lose?",
+    "hint": "Subtract.",
+    "explanation": "20.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 40
+    },
+    "answer": {
+     "value": 20,
+     "tolerance": 0
+    },
+    "skill_tag": "insulate.cup",
+    "sub_lesson": "insulate",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "true_false",
+    "prompt": "Insulation can keep a drink cold.",
+    "hint": "It slows heat getting in.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "insulate.direction",
+    "sub_lesson": "insulate",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "number",
+    "prompt": "Cup A lost 8 degrees and cup B lost 20 degrees. How many more did B lose?",
+    "hint": "Subtract.",
+    "explanation": "12.",
+    "answer": {
+     "value": 12,
+     "tolerance": 0
+    },
+    "skill_tag": "insulate.number",
+    "sub_lesson": "insulate",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which would keep ice from melting longer? Pick two.",
+    "hint": "Trap air.",
+    "explanation": "Foam and wool.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Wool wrap"
+     },
+     {
+      "id": "b",
+      "text": "Open bowl"
+     },
+     {
+      "id": "c",
+      "text": "Metal plate"
+     },
+     {
+      "id": "d",
+      "text": "Foam box"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "insulate.pick",
+    "sub_lesson": "insulate",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "multiple_choice",
+    "prompt": "A solid that does not dissolve is...",
+    "hint": "In- means not.",
+    "explanation": "Insoluble.",
+    "options": [
+     {
+      "id": "a",
+      "text": "soluble",
+      "feedback": "That dissolves."
+     },
+     {
+      "id": "b",
+      "text": "insoluble"
+     },
+     {
+      "id": "c",
+      "text": "molten",
+      "feedback": "That means melted."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "soluble.word",
+    "sub_lesson": "solve",
+    "depth": "recall"
+   },
+   {
+    "ref": "q16",
+    "type": "match",
+    "prompt": "Match each solid with what it does in water.",
+    "hint": "Think about each.",
+    "explanation": "Salt dissolves, sand sinks, cork floats.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Salt"
+     },
+     {
+      "id": "l2",
+      "text": "Sand"
+     },
+     {
+      "id": "l3",
+      "text": "Cork"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "Sinks undissolved"
+     },
+     {
+      "id": "r3",
+      "text": "Floats undissolved"
+     },
+     {
+      "id": "r1",
+      "text": "Dissolves"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "soluble.match",
+    "sub_lesson": "solve",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "hotspot",
+    "prompt": "Tap the one that dissolves in water.",
+    "hint": "In cooking.",
+    "explanation": "Salt.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🧂",
+       "label": "salt",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🪨",
+       "label": "stone",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🏖️",
+       "label": "sand",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "soluble.tap",
+    "sub_lesson": "solve",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "fill_blank",
+    "prompt": "Complete.",
+    "hint": "Liquid or heat?",
+    "explanation": "Dissolves, melts.",
+    "points": 2,
+    "text": "Sugar {b1} in tea; ice {b2} in a warm room.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "melts"
+       },
+       {
+        "id": "b",
+        "text": "burns"
+       },
+       {
+        "id": "c",
+        "text": "dissolves"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "dissolves"
+       },
+       {
+        "id": "b",
+        "text": "rusts"
+       },
+       {
+        "id": "c",
+        "text": "melts"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "solve.melt",
+    "sub_lesson": "solve",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "order",
+    "prompt": "Order what you do to test solubility.",
+    "hint": "Add, stir, look.",
+    "explanation": "Add, stir, look.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Look for any solid left"
+     },
+     {
+      "id": "i1",
+      "text": "Add a spoon of solid to water"
+     },
+     {
+      "id": "i2",
+      "text": "Stir well"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "solve.stir",
+    "sub_lesson": "solve",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "multiple_choice",
+    "prompt": "Why does a flask keep soup warm?",
+    "hint": "Heat escapes to cooler air.",
+    "explanation": "Slows it.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It cools the soup",
+      "feedback": "That would not keep it warm."
+     },
+     {
+      "id": "b",
+      "text": "It slows heat moving out"
+     },
+     {
+      "id": "c",
+      "text": "It makes new heat",
+      "feedback": "It has no heater."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.flask",
+    "sub_lesson": "insulate",
+    "depth": "reason"
+   },
+   {
+    "ref": "q21",
+    "type": "multiple_choice",
+    "prompt": "Why is a car window not made of metal?",
+    "hint": "Drivers need to see.",
+    "explanation": "Not transparent.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Metal is too soft",
+      "feedback": "Metal is hard."
+     },
+     {
+      "id": "b",
+      "text": "Metal is magnetic",
+      "feedback": "Magnetism does not stop sight."
+     },
+     {
+      "id": "c",
+      "text": "Metal is not transparent"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.choose",
+    "sub_lesson": "props",
+    "depth": "reason"
+   },
+   {
+    "ref": "q22",
+    "type": "multiple_choice",
+    "prompt": "Why test two woods before choosing one for a shelf?",
+    "hint": "Balsa and oak.",
+    "explanation": "They differ.",
+    "options": [
+     {
+      "id": "a",
+      "text": "All woods are identical",
+      "feedback": "They are not."
+     },
+     {
+      "id": "b",
+      "text": "Wood dissolves",
+      "feedback": "Wood is insoluble."
+     },
+     {
+      "id": "c",
+      "text": "Different woods can have different strength"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.woods",
+    "sub_lesson": "props",
+    "depth": "reason"
+   },
+   {
+    "ref": "q23",
+    "type": "multiple_choice",
+    "prompt": "Zara says wrapping ice in wool makes it melt faster. Why not?",
+    "hint": "Heat from the room.",
+    "explanation": "Slows it.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Wool cools the ice",
+      "feedback": "Wool makes no cold."
+     },
+     {
+      "id": "b",
+      "text": "Wool slows heat reaching the ice"
+     },
+     {
+      "id": "c",
+      "text": "Ice does not melt",
+      "feedback": "It does eventually."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.ice",
+    "sub_lesson": "insulate",
+    "depth": "reason"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "Sugar is stirred into water and seems to vanish. Why is it still there?",
+    "hint": "Taste safe sweet water.",
+    "explanation": "Still there.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It melted into gas",
+      "feedback": "No heating took place."
+     },
+     {
+      "id": "b",
+      "text": "Water tastes sweet, so it has spread out"
+     },
+     {
+      "id": "c",
+      "text": "It turned into water",
+      "feedback": "It stays sugar."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.sugar",
+    "sub_lesson": "solve",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "Ben changes the material and the water amount. Why is this unfair?",
+    "hint": "One change.",
+    "explanation": "Two changes.",
+    "options": [
+     {
+      "id": "a",
+      "text": "He used water",
+      "feedback": "Water is fine."
+     },
+     {
+      "id": "b",
+      "text": "He used two materials",
+      "feedback": "Comparing needs two."
+     },
+     {
+      "id": "c",
+      "text": "He cannot tell which change caused the result"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.fair",
+    "sub_lesson": "tests",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Why do pans have plastic handles?",
+    "hint": "Stay cool.",
+    "explanation": "Insulator.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Plastic conducts heat well",
+      "feedback": "That would burn hands."
+     },
+     {
+      "id": "b",
+      "text": "Plastic is a thermal insulator"
+     },
+     {
+      "id": "c",
+      "text": "Plastic is transparent",
+      "feedback": "Sight is not the reason."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.handle",
+    "sub_lesson": "tests",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Why does double glazing save energy?",
+    "hint": "Gap between panes.",
+    "explanation": "Slow heat.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Two panes make heat",
+      "feedback": "Glass makes no heat."
+     },
+     {
+      "id": "b",
+      "text": "It lets in more cold",
+      "feedback": "Cold is lack of heat."
+     },
+     {
+      "id": "c",
+      "text": "Trapped air or gas slows heat leaving"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.windows",
+    "sub_lesson": "insulate",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "true_false",
+    "prompt": "In a fair test you keep the other variables the same.",
+    "hint": "Only one thing changes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "fair.tf",
+    "sub_lesson": "tests",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "Cup C started at 70 degrees and lost 25. Slide to its new temperature.",
+    "hint": "70 minus 25.",
+    "explanation": "45.",
+    "range": {
+     "step": 5,
+     "min": 0,
+     "max": 80
+    },
+    "answer": {
+     "value": 45,
+     "tolerance": 0
+    },
+    "skill_tag": "insulate.temperature",
+    "sub_lesson": "insulate",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "number",
+    "prompt": "Out of salt, sand, sugar and chalk dust, how many dissolve in water?",
+    "hint": "Salt and sugar.",
+    "explanation": "2.",
+    "answer": {
+     "value": 2,
+     "tolerance": 0
+    },
+    "skill_tag": "solve.count",
+    "sub_lesson": "solve",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Which describes a property?",
+    "hint": "How it behaves.",
+    "explanation": "Flexible.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Bucket",
+      "feedback": "That is an object."
+     },
+     {
+      "id": "b",
+      "text": "Flexible"
+     },
+     {
+      "id": "c",
+      "text": "Factory",
+      "feedback": "That is a place."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "material.property",
+    "sub_lesson": "props",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Some plastics bend and others snap. What does this show?",
+    "hint": "Think of a ruler and a bag.",
+    "explanation": "They differ.",
+    "options": [
+     {
+      "id": "a",
+      "text": "All plastics bend",
+      "feedback": "Some snap."
+     },
+     {
+      "id": "b",
+      "text": "Plastics have different properties"
+     },
+     {
+      "id": "c",
+      "text": "Snapping plastic is wood",
+      "feedback": "It is still plastic."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "material.wood",
+    "sub_lesson": "props",
+    "depth": "apply",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "match",
+    "prompt": "Match object to reason.",
+    "hint": "What does it need to do?",
+    "explanation": "Pan, raincoat, window.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Pan"
+     },
+     {
+      "id": "l2",
+      "text": "Raincoat"
+     },
+     {
+      "id": "l3",
+      "text": "Window"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "lets light through"
+     },
+     {
+      "id": "r1",
+      "text": "conducts heat"
+     },
+     {
+      "id": "r2",
+      "text": "waterproof"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "material.match",
+    "sub_lesson": "props",
+    "depth": "apply",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "short_text",
+    "prompt": "Type the word for a material that bends without breaking.",
+    "hint": "Starts with flex.",
+    "explanation": "Flexible.",
+    "answer": {
+     "accepted": [
+      "flexible"
+     ]
+    },
+    "skill_tag": "material.meaning",
+    "sub_lesson": "props",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "A fair test keeps most things...",
+    "hint": "Fair.",
+    "explanation": "Same.",
+    "options": [
+     {
+      "id": "a",
+      "text": "different",
+      "feedback": "Then results mix up."
+     },
+     {
+      "id": "b",
+      "text": "hidden",
+      "feedback": "Recording matters."
+     },
+     {
+      "id": "c",
+      "text": "the same"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "fair.variable",
+    "sub_lesson": "tests",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "order",
+    "prompt": "Order a test of which wrap keeps heat in.",
+    "hint": "Fill, wrap, measure.",
+    "explanation": "Pour, wrap, measure.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Wrap each cup"
+     },
+     {
+      "id": "i1",
+      "text": "Pour equal warm water"
+     },
+     {
+      "id": "i3",
+      "text": "Measure temperatures later"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "fair.order",
+    "sub_lesson": "tests",
+    "depth": "apply",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multi_select",
+    "prompt": "Which are insulators? Pick two.",
+    "hint": "Pan handles.",
+    "explanation": "Wood and plastic.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Plastic"
+     },
+     {
+      "id": "b",
+      "text": "Copper"
+     },
+     {
+      "id": "c",
+      "text": "Steel"
+     },
+     {
+      "id": "d",
+      "text": "Wood"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "conductor.pick",
+    "sub_lesson": "tests",
+    "depth": "recall",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "hotspot",
+    "prompt": "Tap the insulator.",
+    "hint": "It keeps hands warm.",
+    "explanation": "Wool.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔩",
+       "label": "iron",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🧤",
+       "label": "wool glove",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🥫",
+       "label": "tin can",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "conductor.tap",
+    "sub_lesson": "tests",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "fill_blank",
+    "prompt": "Fill the gaps.",
+    "hint": "Think of soup spoons.",
+    "explanation": "Conductor, quickly.",
+    "points": 2,
+    "text": "Metal is a {b1}, so it carries heat {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "insulator"
+       },
+       {
+        "id": "b",
+        "text": "conductor"
+       },
+       {
+        "id": "c",
+        "text": "liquid"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "never"
+       },
+       {
+        "id": "b",
+        "text": "backwards"
+       },
+       {
+        "id": "c",
+        "text": "quickly"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "test.fill",
+    "sub_lesson": "tests",
+    "depth": "apply",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "short_text",
+    "prompt": "Type the word for how hot or cold something is.",
+    "hint": "We measure it with a thermometer.",
+    "explanation": "Temperature.",
+    "answer": {
+     "accepted": [
+      "temperature"
+     ]
+    },
+    "skill_tag": "insulate.term",
+    "sub_lesson": "insulate",
+    "depth": "recall",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "slider",
+    "prompt": "A drink rose from 4 to 12 degrees. How many degrees did it gain?",
+    "hint": "Subtract.",
+    "explanation": "8.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 40
+    },
+    "answer": {
+     "value": 8,
+     "tolerance": 0
+    },
+    "skill_tag": "insulate.cup",
+    "sub_lesson": "insulate",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "true_false",
+    "prompt": "Insulation only keeps things warm.",
+    "hint": "Think of a cool box.",
+    "explanation": "It works both ways.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "insulate.direction",
+    "sub_lesson": "insulate",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "number",
+    "prompt": "A drink at 50 degrees cooled by 15. What is it now?",
+    "hint": "Subtract.",
+    "explanation": "35.",
+    "answer": {
+     "value": 35,
+     "tolerance": 0
+    },
+    "skill_tag": "insulate.number",
+    "sub_lesson": "insulate",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which use trapped air? Pick two.",
+    "hint": "Tiny air spaces.",
+    "explanation": "Duvet and glazing.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Iron nail"
+     },
+     {
+      "id": "b",
+      "text": "Copper wire"
+     },
+     {
+      "id": "c",
+      "text": "Double glazing"
+     },
+     {
+      "id": "d",
+      "text": "Duvet"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "insulate.pick",
+    "sub_lesson": "insulate",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "multiple_choice",
+    "prompt": "A solid that dissolves in water is...",
+    "hint": "Solu-.",
+    "explanation": "Soluble.",
+    "options": [
+     {
+      "id": "a",
+      "text": "insoluble",
+      "feedback": "That does not dissolve."
+     },
+     {
+      "id": "b",
+      "text": "transparent",
+      "feedback": "That is about light."
+     },
+     {
+      "id": "c",
+      "text": "soluble"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "soluble.word",
+    "sub_lesson": "solve",
+    "depth": "recall",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "match",
+    "prompt": "Match the term.",
+    "hint": "Look at the roots.",
+    "explanation": "Solution, soluble, insoluble.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Solution"
+     },
+     {
+      "id": "l2",
+      "text": "Soluble"
+     },
+     {
+      "id": "l3",
+      "text": "Insoluble"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "Cannot dissolve"
+     },
+     {
+      "id": "r1",
+      "text": "Solid dissolved in liquid"
+     },
+     {
+      "id": "r2",
+      "text": "Can dissolve"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "soluble.match",
+    "sub_lesson": "solve",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "hotspot",
+    "prompt": "Tap the one that stays at the bottom.",
+    "hint": "It does not dissolve.",
+    "explanation": "Sand.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🍬",
+       "label": "sugar",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🏖️",
+       "label": "sand",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🧂",
+       "label": "salt",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "soluble.tap",
+    "sub_lesson": "solve",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "fill_blank",
+    "prompt": "Choose the right words.",
+    "hint": "Water or heat?",
+    "explanation": "Dissolves, melts.",
+    "points": 2,
+    "text": "Salt {b1} in water, but butter {b2} in a pan.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "rusts"
+       },
+       {
+        "id": "b",
+        "text": "dissolves"
+       },
+       {
+        "id": "c",
+        "text": "freezes"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "dissolves"
+       },
+       {
+        "id": "b",
+        "text": "melts"
+       },
+       {
+        "id": "c",
+        "text": "sets"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "solve.melt",
+    "sub_lesson": "solve",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "order",
+    "prompt": "Order a fair solubility test.",
+    "hint": "Water first.",
+    "explanation": "Water, solid, stir.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Add equal solids"
+     },
+     {
+      "id": "i3",
+      "text": "Stir each the same"
+     },
+     {
+      "id": "i1",
+      "text": "Use equal water in each cup"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "solve.stir",
+    "sub_lesson": "solve",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "multiple_choice",
+    "prompt": "Why does a cool box keep drinks cold?",
+    "hint": "Which way does heat move?",
+    "explanation": "In, but slowly.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It makes cold",
+      "feedback": "Cold is a lack of heat."
+     },
+     {
+      "id": "b",
+      "text": "It slows heat moving in"
+     },
+     {
+      "id": "c",
+      "text": "It freezes air",
+      "feedback": "No freezer inside."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.flask",
+    "sub_lesson": "insulate",
+    "depth": "reason",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "multiple_choice",
+    "prompt": "Why make a tent from nylon rather than paper?",
+    "hint": "Rain.",
+    "explanation": "Waterproof.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Paper is magnetic",
+      "feedback": "Paper is not."
+     },
+     {
+      "id": "b",
+      "text": "Nylon is waterproof and strong"
+     },
+     {
+      "id": "c",
+      "text": "Nylon conducts electricity",
+      "feedback": "Nylon is an insulator."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.choose",
+    "sub_lesson": "props",
+    "depth": "reason",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "multiple_choice",
+    "prompt": "Ali says all metals are magnetic. Why is that wrong?",
+    "hint": "Test copper.",
+    "explanation": "Copper is not.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Magnets only attract plastic",
+      "feedback": "Magnets attract some metals."
+     },
+     {
+      "id": "b",
+      "text": "Some, like copper, are not magnetic"
+     },
+     {
+      "id": "c",
+      "text": "All metals are wood",
+      "feedback": "Wrong."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.woods",
+    "sub_lesson": "props",
+    "depth": "reason",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "multiple_choice",
+    "prompt": "Why does a jumper keep you warm?",
+    "hint": "Heat flows out.",
+    "explanation": "Trapped air.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The jumper makes heat",
+      "feedback": "It does not make heat."
+     },
+     {
+      "id": "b",
+      "text": "It blocks cold entering only",
+      "feedback": "Heat flows out of you."
+     },
+     {
+      "id": "c",
+      "text": "Trapped air slows your heat leaving"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.ice",
+    "sub_lesson": "insulate",
+    "depth": "reason",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "Why does dissolving differ from melting?",
+    "hint": "Think of chocolate and sugar.",
+    "explanation": "Liquid vs heat.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They are the same",
+      "feedback": "They are different changes."
+     },
+     {
+      "id": "b",
+      "text": "Dissolving needs a liquid; melting needs heat"
+     },
+     {
+      "id": "c",
+      "text": "Melting needs water",
+      "feedback": "Melting needs heat."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.sugar",
+    "sub_lesson": "solve",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "Why repeat a test three times?",
+    "hint": "One result may be a fluke.",
+    "explanation": "Reliable.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To change the answer",
+      "feedback": "Repeats check, not change."
+     },
+     {
+      "id": "b",
+      "text": "To check the results are reliable"
+     },
+     {
+      "id": "c",
+      "text": "To use more water",
+      "feedback": "Not the point."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.fair",
+    "sub_lesson": "tests",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "Why are electric wires covered in plastic?",
+    "hint": "Safety.",
+    "explanation": "Insulator.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Plastic conducts electricity",
+      "feedback": "That would be unsafe."
+     },
+     {
+      "id": "b",
+      "text": "Plastic is magnetic",
+      "feedback": "It is not."
+     },
+     {
+      "id": "c",
+      "text": "Plastic is an electrical insulator"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "reason.handle",
+    "sub_lesson": "tests",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "Why do polar bears have thick fur?",
+    "hint": "Cold places.",
+    "explanation": "Trapped air.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Fur creates heat",
+      "feedback": "Body creates heat."
+     },
+     {
+      "id": "b",
+      "text": "Fur traps air and slows heat loss"
+     },
+     {
+      "id": "c",
+      "text": "Fur cools them",
+      "feedback": "It insulates."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "reason.windows",
+    "sub_lesson": "insulate",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "true_false",
+    "prompt": "Changing two things at once still gives a fair test.",
+    "hint": "Which one caused it?",
+    "explanation": "It is not fair.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "fair.tf",
+    "sub_lesson": "tests",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "Cup D started at 10 degrees and gained 15. Slide to its new temperature.",
+    "hint": "10 plus 15.",
+    "explanation": "25.",
+    "range": {
+     "step": 5,
+     "min": 0,
+     "max": 40
+    },
+    "answer": {
+     "value": 25,
+     "tolerance": 0
+    },
+    "skill_tag": "insulate.temperature",
+    "sub_lesson": "insulate",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "number",
+    "prompt": "Out of sugar, gravel and cork, how many dissolve?",
+    "hint": "Only one.",
+    "explanation": "1.",
+    "answer": {
+     "value": 1,
+     "tolerance": 0
+    },
+    "skill_tag": "solve.count",
+    "sub_lesson": "solve",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

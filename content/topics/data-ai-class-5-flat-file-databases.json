@@ -1,0 +1,2857 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-5-flat-file-databases",
+  "subject": "data-ai",
+  "title": "Flat-File Databases",
+  "summary": "Build a database with records and fields, sort and search it with AND and OR, then chart the answers.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Data and information",
+  "learning_objectives": [
+   "Explain records and fields",
+   "Sort and search a database",
+   "Use AND and OR",
+   "Choose a chart to answer a question"
+  ],
+  "tags": [
+   "topic",
+   "topic-4"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-5-topics",
+   "semester": 1,
+   "topic": 4
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-DA-06",
+    "text": "Organize and present collected data visually to highlight relationships and support a claim"
+   },
+   {
+    "framework": "nc_england",
+    "code": "KS2.C6",
+    "text": "Select, use and combine software to collect, analyse, evaluate and present data"
+   }
+  ],
+  "success_criteria": [
+   "I can set up records and fields",
+   "I can sort to answer a question",
+   "I can search with two criteria",
+   "I can pick a helpful chart"
+  ],
+  "real_life": "Libraries, shops and clinics use databases every day.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "A function is...",
+    "hint": "Last topic.",
+    "explanation": "Reusable steps.",
+    "options": [
+     {
+      "id": "a",
+      "text": "only a number",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a named set of steps you can reuse"
+     },
+     {
+      "id": "c",
+      "text": "a type of fruit",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "A variable stores...",
+    "hint": "Box.",
+    "explanation": "Value.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a sound only",
+      "feedback": "Many types."
+     },
+     {
+      "id": "b",
+      "text": "a value that can change"
+     },
+     {
+      "id": "c",
+      "text": "only words forever",
+      "feedback": "It can change."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Sorting puts things in order.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "records",
+   "kind": "learn",
+   "title": "Records and fields",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "One row, one item"
+    },
+    {
+     "type": "text",
+     "markdown": "A **database** holds many **record** entries.",
+     "say": "Think of a class list. Each row is one pupil. Each row is a record."
+    },
+    {
+     "type": "explainer",
+     "title": "A class table",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Record",
+       "say": "One row holds one pupil.",
+       "items": [
+        {
+         "id": "2quf_1",
+         "emoji": "👧",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "Sana"
+        }
+       ]
+      },
+      {
+       "caption": "More",
+       "say": "Another row holds another pupil.",
+       "items": [
+        {
+         "id": "2quf_1",
+         "emoji": "👧",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "Sana"
+        },
+        {
+         "id": "2que_1",
+         "emoji": "👦",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "Ali"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "In a pet database, what is one record?",
+      "hint": "One item.",
+      "explanation": "One pet.",
+      "options": [
+       {
+        "id": "a",
+        "text": "The word pet",
+        "feedback": "That is a title."
+       },
+       {
+        "id": "b",
+        "text": "All the pets' names",
+        "feedback": "That is one field."
+       },
+       {
+        "id": "c",
+        "text": "All the information about one pet"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Columns are fields"
+    },
+    {
+     "type": "text",
+     "markdown": "Each column is a **field**.",
+     "say": "Name, age and animal type are fields. Every record has the same fields."
+    },
+    {
+     "type": "image",
+     "emoji": "🗂️",
+     "alt": "Fields are columns.",
+     "caption": "Fields are columns.",
+     "say": "A table with headed columns."
+    },
+    {
+     "type": "activity",
+     "title": "Card database",
+     "materials": [
+      "Five cards",
+      "Pen"
+     ],
+     "instructions": [
+      "Write name, age and favourite food.",
+      "Use the same fields on each card.",
+      "Sort cards by age."
+     ],
+     "say": "Make a paper database of five family members."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Every record in a database should use the same fields.",
+      "hint": "That keeps it tidy.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Fatima runs the library",
+     "asset": "clip-data-ai-class-5-flat-file-databases-d74efff1.mp4",
+     "poster": "clip-data-ai-class-5-flat-file-databases-d74efff1.webp",
+     "seconds": 36,
+     "transcript": "Fatima has hundreds of books to track. Each book gets its own record. Title, author and year are fields. She sorts them by year. She searches for animal stories. A bar chart shows popular kinds. Readers find books quickly.",
+     "caption": "Fatima uses a database to find books."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "A record is one item",
+      "A field is one detail",
+      "Use the same fields"
+     ],
+     "say": "Remember. A record is one item. A field is one detail. Use the same fields."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "database",
+       "meaning": "An organised store of information on a computer or paper."
+      },
+      {
+       "term": "record",
+       "meaning": "All the information about one item."
+      },
+      {
+       "term": "field",
+       "meaning": "One type of information, such as name or age."
+      },
+      {
+       "term": "value",
+       "meaning": "The piece of information in one box."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is a field?",
+     "hint": "A column heading.",
+     "explanation": "Age.",
+     "options": [
+      {
+       "id": "a",
+       "text": "The whole table",
+       "feedback": "That is the database."
+      },
+      {
+       "id": "b",
+       "text": "Age"
+      },
+      {
+       "id": "c",
+       "text": "Sana",
+       "feedback": "That is a value."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A table has 10 pupils. How many records?",
+     "hint": "Each pupil.",
+     "explanation": "10.",
+     "options": [
+      {
+       "id": "a",
+       "text": "3",
+       "feedback": "Count pupils."
+      },
+      {
+       "id": "b",
+       "text": "10"
+      },
+      {
+       "id": "c",
+       "text": "1",
+       "feedback": "One per pupil."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A value like 9 can sit in an age field.",
+     "hint": "A number.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorting",
+   "kind": "try",
+   "title": "Sort and search",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Sorting finds answers"
+    },
+    {
+     "type": "text",
+     "markdown": "**Sort** records to answer questions quickly.",
+     "say": "Sort by age, smallest first. The youngest pupil jumps to the top."
+    },
+    {
+     "type": "explainer",
+     "title": "Sort by age",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Messy",
+       "say": "Ages are mixed up.",
+       "items": [
+        {
+         "id": "1d1e6n6hv_1",
+         "emoji": "1️⃣",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "9"
+        },
+        {
+         "id": "1e1e6n6hv_1",
+         "emoji": "2️⃣",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "7"
+        },
+        {
+         "id": "1f1e6n6hv_1",
+         "emoji": "3️⃣",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "8"
+        }
+       ]
+      },
+      {
+       "caption": "Sorted",
+       "say": "Now they are in order.",
+       "items": [
+        {
+         "id": "1d1e6n6hv_1",
+         "emoji": "1️⃣",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "7"
+        },
+        {
+         "id": "1e1e6n6hv_1",
+         "emoji": "2️⃣",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "8"
+        },
+        {
+         "id": "1f1e6n6hv_1",
+         "emoji": "3️⃣",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "You want the tallest child at the top. How do you sort by height?",
+      "hint": "Big to small.",
+      "explanation": "Largest first.",
+      "options": [
+       {
+        "id": "a",
+        "text": "By name",
+        "feedback": "That sorts letters."
+       },
+       {
+        "id": "b",
+        "text": "Largest first"
+       },
+       {
+        "id": "c",
+        "text": "Smallest first",
+        "feedback": "That puts the shortest at the top."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Search with criteria"
+    },
+    {
+     "type": "text",
+     "markdown": "**Search** shows only matching records.",
+     "say": "Criteria such as age equals 9 show only nine-year-olds. The data stays unchanged."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-flat-file-databases-1-653b742a.jpg",
+     "alt": "A person using a laptop",
+     "caption": "A person using a laptop.",
+     "credit": "Photo by Glenn Carstens-Peters on Unsplash",
+     "say": "Searching quickly finds what you need."
+    },
+    {
+     "type": "image",
+     "emoji": "🔍",
+     "alt": "Show matches.",
+     "caption": "Show matches.",
+     "say": "A magnifying glass filters a list."
+    },
+    {
+     "type": "activity",
+     "title": "Card search",
+     "materials": [
+      "Five database cards",
+      "A helper"
+     ],
+     "instructions": [
+      "Ask for every card aged nine.",
+      "Put those cards in one pile.",
+      "Check the other cards are still safe."
+     ],
+     "say": "Search a card database by hand."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Searching deletes the records that do not match.",
+      "hint": "It only hides them.",
+      "explanation": "No.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Sort to order",
+      "Search to filter",
+      "Data stays the same"
+     ],
+     "say": "Remember. Sort to order. Search to filter. Data stays the same."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "sort",
+       "meaning": "To put records in order."
+      },
+      {
+       "term": "search",
+       "meaning": "To find records that match something."
+      },
+      {
+       "term": "criteria",
+       "meaning": "The rules a record must meet."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "What does a search for colour = red show?",
+     "hint": "Matching.",
+     "explanation": "Red.",
+     "options": [
+      {
+       "id": "a",
+       "text": "All items",
+       "feedback": "Only matches."
+      },
+      {
+       "id": "b",
+       "text": "Only blue items",
+       "feedback": "Criteria says red."
+      },
+      {
+       "id": "c",
+       "text": "Only red items"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which helps find the oldest book?",
+     "hint": "Year.",
+     "explanation": "Oldest year is smallest.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Delete books",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "Sort by year, smallest first"
+      },
+      {
+       "id": "c",
+       "text": "Sort by title",
+       "feedback": "That sorts letters."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Criteria are the rules records must meet.",
+     "hint": "Rules.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "andor",
+   "kind": "play",
+   "title": "AND and OR",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Narrow with AND"
+    },
+    {
+     "type": "text",
+     "markdown": "**And** means both rules must be true.",
+     "say": "Age equals 9 AND likes cricket finds fewer records than either rule alone."
+    },
+    {
+     "type": "explainer",
+     "title": "Two filters",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "All",
+       "say": "Ten pupils.",
+       "items": [
+        {
+         "id": "2qud_1",
+         "emoji": "👥",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "10"
+        }
+       ]
+      },
+      {
+       "caption": "Age",
+       "say": "Six are aged 9.",
+       "items": [
+        {
+         "id": "2qud_1",
+         "emoji": "👥",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "6"
+        }
+       ]
+      },
+      {
+       "caption": "And",
+       "say": "Two also like cricket.",
+       "items": [
+        {
+         "id": "2qud_1",
+         "emoji": "👥",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Data pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🔍",
+      "🗂️",
+      "📊",
+      "🧾",
+      "✅",
+      "📋"
+     ],
+     "say": "Match the pairs to keep your brain sharp."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which gives fewer results?",
+      "hint": "Both rules.",
+      "explanation": "AND.",
+      "options": [
+       {
+        "id": "a",
+        "text": "age = 9 OR likes cricket",
+        "feedback": "OR finds more."
+       },
+       {
+        "id": "b",
+        "text": "age = 9 AND likes cricket"
+       },
+       {
+        "id": "c",
+        "text": "age = 9",
+        "feedback": "AND adds another rule."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Widen with OR"
+    },
+    {
+     "type": "text",
+     "markdown": "**Or** means either rule is enough.",
+     "say": "Likes cricket OR likes football finds pupils who like either one."
+    },
+    {
+     "type": "image",
+     "emoji": "⭕",
+     "alt": "Either one.",
+     "caption": "Either one.",
+     "say": "Two circles joining into a bigger group."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "OR usually finds at least as many records as AND.",
+      "hint": "It is wider.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "AND needs both",
+      "OR needs one",
+      "AND narrows, OR widens"
+     ],
+     "say": "Remember. AND needs both. OR needs one. AND narrows, OR widens."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "and",
+       "meaning": "Both rules must be true."
+      },
+      {
+       "term": "or",
+       "meaning": "At least one rule must be true."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "cats AND black shows...",
+     "hint": "Both.",
+     "explanation": "Black cats.",
+     "options": [
+      {
+       "id": "a",
+       "text": "all black things",
+       "feedback": "Both rules needed."
+      },
+      {
+       "id": "b",
+       "text": "cats that are black"
+      },
+      {
+       "id": "c",
+       "text": "all cats",
+       "feedback": "Both rules needed."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "cats OR dogs shows...",
+     "hint": "Either.",
+     "explanation": "Cats or dogs.",
+     "options": [
+      {
+       "id": "a",
+       "text": "nothing",
+       "feedback": "It shows matches."
+      },
+      {
+       "id": "b",
+       "text": "pets that are cats or dogs"
+      },
+      {
+       "id": "c",
+       "text": "only pets that are both",
+       "feedback": "OR needs one."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "AND makes a search broader.",
+     "hint": "It narrows.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "charts",
+   "kind": "use",
+   "title": "Charts and questions",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Turn data into pictures"
+    },
+    {
+     "type": "text",
+     "markdown": "A **chart** shows patterns at a glance.",
+     "say": "Choose a bar chart to compare amounts. Choose it to answer your question."
+    },
+    {
+     "type": "explainer",
+     "title": "Bar chart of pets",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Data",
+       "say": "Cats 4, dogs 2, fish 6.",
+       "items": [
+        {
+         "id": "2qrs_1",
+         "emoji": "🐈",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4"
+        },
+        {
+         "id": "2qs5_1",
+         "emoji": "🐕",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        },
+        {
+         "id": "2qsg_1",
+         "emoji": "🐠",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "6"
+        }
+       ]
+      },
+      {
+       "caption": "Chart",
+       "say": "Fish has the tallest bar.",
+       "items": [
+        {
+         "id": "2qx6_1",
+         "emoji": "📊",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which chart compares counts of pets well?",
+      "hint": "Bars.",
+      "explanation": "Bar chart.",
+      "options": [
+       {
+        "id": "a",
+        "text": "A single number",
+        "feedback": "That hides the comparison."
+       },
+       {
+        "id": "b",
+        "text": "A bar chart"
+       },
+       {
+        "id": "c",
+        "text": "A blank page",
+        "feedback": "No data shown."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Check it is right"
+    },
+    {
+     "type": "text",
+     "markdown": "An **accurate** database gives useful answers.",
+     "say": "Wrong values give wrong answers. Check entries before you trust a chart."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-flat-file-databases-2-4190a235.jpg",
+     "alt": "Books on library shelves",
+     "caption": "Shelves in a library.",
+     "credit": "Photo by Eilis Garvey on Unsplash",
+     "say": "Accurate records matter, for example in a library."
+    },
+    {
+     "type": "image",
+     "emoji": "✅",
+     "alt": "Check entries.",
+     "caption": "Check entries.",
+     "say": "A tick for checked data."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Wrong data can give a wrong answer.",
+      "hint": "Rubbish in, rubbish out.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Charts show patterns",
+      "Choose the right chart",
+      "Check data"
+     ],
+     "say": "Remember. Charts show patterns. Choose the right chart. Check data."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "chart",
+       "meaning": "A picture that shows data."
+      },
+      {
+       "term": "accurate",
+       "meaning": "Correct and without mistakes."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Fish 6, cats 4, dogs 2. Which is most?",
+     "hint": "Biggest.",
+     "explanation": "Fish.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Cats",
+       "feedback": "4 is less than 6."
+      },
+      {
+       "id": "b",
+       "text": "Fish"
+      },
+      {
+       "id": "c",
+       "text": "Dogs",
+       "feedback": "2 is least."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Why check entries?",
+     "hint": "Accuracy.",
+     "explanation": "Correct answers.",
+     "options": [
+      {
+       "id": "a",
+       "text": "To make the file big",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "Wrong data gives wrong results"
+      },
+      {
+       "id": "c",
+       "text": "To colour it",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Every chart is equally useful for every question.",
+     "hint": "Choose well.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "A record is...",
+    "hint": "One item.",
+    "explanation": "All its details.",
+    "options": [
+     {
+      "id": "a",
+      "text": "one column heading",
+      "feedback": "That is a field."
+     },
+     {
+      "id": "b",
+      "text": "all the information about one item"
+     },
+     {
+      "id": "c",
+      "text": "a chart",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "records",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Which is a value in an age field?",
+    "hint": "A box entry.",
+    "explanation": "9.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Age",
+      "feedback": "That is the field name."
+     },
+     {
+      "id": "b",
+      "text": "Name",
+      "feedback": "That is a field name."
+     },
+     {
+      "id": "c",
+      "text": "9"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.value",
+    "sub_lesson": "records",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "Sorting means...",
+    "hint": "Order.",
+    "explanation": "In order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "deleting records",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "putting records in order"
+     },
+     {
+      "id": "c",
+      "text": "drawing pictures",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "sorting",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "AND means...",
+    "hint": "Both.",
+    "explanation": "Both.",
+    "options": [
+     {
+      "id": "a",
+      "text": "one rule is enough",
+      "feedback": "That is OR."
+     },
+     {
+      "id": "b",
+      "text": "both rules must be true"
+     },
+     {
+      "id": "c",
+      "text": "neither rule",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "a.fact",
+    "sub_lesson": "andor",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "A chart is...",
+    "hint": "Picture.",
+    "explanation": "Data picture.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a type of record",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a picture that shows data"
+     },
+     {
+      "id": "c",
+      "text": "a password",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "c.fact",
+    "sub_lesson": "charts",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why should every record use the same fields?",
+    "hint": "Compare.",
+    "explanation": "Search.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So the file is small only",
+      "feedback": "Not the main reason."
+     },
+     {
+      "id": "b",
+      "text": "Fields do not matter",
+      "feedback": "They do."
+     },
+     {
+      "id": "c",
+      "text": "So records can be compared and searched"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "records",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Why sort by date to find the newest item?",
+    "hint": "Ends.",
+    "explanation": "Top or bottom.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Sorting deletes old items",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "The newest goes to one end of the list"
+     },
+     {
+      "id": "c",
+      "text": "It changes dates",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.sort",
+    "sub_lesson": "sorting",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "After a search, what happens to the other records?",
+    "hint": "Filter.",
+    "explanation": "Hidden.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They move to another computer",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "They are still there, just hidden"
+     },
+     {
+      "id": "c",
+      "text": "They are deleted",
+      "feedback": "Search only filters."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.change",
+    "sub_lesson": "sorting",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "Why does adding AND usually give fewer results?",
+    "hint": "More rules.",
+    "explanation": "Narrower.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It ignores rules",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "A record must meet one more rule"
+     },
+     {
+      "id": "c",
+      "text": "It adds more records",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.and",
+    "sub_lesson": "andor",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "Why does OR usually give more results?",
+    "hint": "Wider.",
+    "explanation": "Either.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It needs both",
+      "feedback": "That is AND."
+     },
+     {
+      "id": "b",
+      "text": "Meeting either rule is enough"
+     },
+     {
+      "id": "c",
+      "text": "It removes records",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.or",
+    "sub_lesson": "andor",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "true_false",
+    "prompt": "A record can have more than one field.",
+    "hint": "Many details.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "r.tf",
+    "sub_lesson": "records",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "true_false",
+    "prompt": "A chart can help compare amounts.",
+    "hint": "Picture.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "charts",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "short_text",
+    "prompt": "Type the word for putting records in order.",
+    "hint": "Starts with s.",
+    "explanation": "sort.",
+    "answer": {
+     "accepted": [
+      "sort",
+      "sorting"
+     ]
+    },
+    "skill_tag": "s.st",
+    "sub_lesson": "sorting",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "short_text",
+    "prompt": "Type the word for all information about one item.",
+    "hint": "Starts with r.",
+    "explanation": "record.",
+    "answer": {
+     "accepted": [
+      "record"
+     ]
+    },
+    "skill_tag": "r.st",
+    "sub_lesson": "records",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "short_text",
+    "prompt": "Type the word meaning both must be true.",
+    "hint": "Three letters.",
+    "explanation": "AND.",
+    "answer": {
+     "accepted": [
+      "and"
+     ]
+    },
+    "skill_tag": "a.st",
+    "sub_lesson": "andor",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "fill_blank",
+    "prompt": "Complete the sentence.",
+    "hint": "Row and column.",
+    "explanation": "record, field.",
+    "points": 2,
+    "text": "A {b1} holds one item and a {b2} holds one detail.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "field"
+       },
+       {
+        "id": "b",
+        "text": "chart"
+       },
+       {
+        "id": "c",
+        "text": "record"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "record"
+       },
+       {
+        "id": "b",
+        "text": "field"
+       },
+       {
+        "id": "c",
+        "text": "search"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "r.fill",
+    "sub_lesson": "records",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "fill_blank",
+    "prompt": "Choose words.",
+    "hint": "Cheap is small.",
+    "explanation": "smallest, search.",
+    "points": 2,
+    "text": "To find the cheapest, sort price {b1} first; to find only red, {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "largest"
+       },
+       {
+        "id": "b",
+        "text": "smallest"
+       },
+       {
+        "id": "c",
+        "text": "random"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "delete"
+       },
+       {
+        "id": "b",
+        "text": "search"
+       },
+       {
+        "id": "c",
+        "text": "print"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "s.fill",
+    "sub_lesson": "sorting",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "match",
+    "prompt": "Match the search to the result.",
+    "hint": "Read the rules.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "cat AND black"
+     },
+     {
+      "id": "l2",
+      "text": "cat OR dog"
+     },
+     {
+      "id": "l3",
+      "text": "age = 9"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "any cat or dog"
+     },
+     {
+      "id": "r1",
+      "text": "black cats"
+     },
+     {
+      "id": "r3",
+      "text": "nine-year-olds"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "a.match",
+    "sub_lesson": "andor",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "match",
+    "prompt": "Match the question to the tool.",
+    "hint": "Which helps?",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Oldest first?"
+     },
+     {
+      "id": "l2",
+      "text": "Only red ones?"
+     },
+     {
+      "id": "l3",
+      "text": "Compare totals?"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "Bar chart"
+     },
+     {
+      "id": "r1",
+      "text": "Sort"
+     },
+     {
+      "id": "r2",
+      "text": "Search"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "c.match",
+    "sub_lesson": "charts",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "order",
+    "prompt": "Order the steps to answer a question.",
+    "hint": "Start with data.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Make records"
+     },
+     {
+      "id": "i4",
+      "text": "Show a chart"
+     },
+     {
+      "id": "i3",
+      "text": "Search or sort"
+     },
+     {
+      "id": "i1",
+      "text": "Collect data"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3",
+     "i4"
+    ],
+    "skill_tag": "c.order",
+    "sub_lesson": "charts",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "order",
+    "prompt": "Order ages from youngest.",
+    "hint": "Small first.",
+    "explanation": "7, 9, 11.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "9"
+     },
+     {
+      "id": "i3",
+      "text": "11"
+     },
+     {
+      "id": "i1",
+      "text": "7"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "s.order",
+    "sub_lesson": "sorting",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "hotspot",
+    "prompt": "Tap the field name.",
+    "hint": "Heading.",
+    "explanation": "Name.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🏷️",
+       "label": "Name",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "👧",
+       "label": "Sana",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "9️⃣",
+       "label": "9",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "r.hot",
+    "sub_lesson": "records",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "hotspot",
+    "prompt": "Tap the narrowest search.",
+    "hint": "Two rules.",
+    "explanation": "AND.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔍",
+       "label": "A AND B",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔍",
+       "label": "A OR B",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🔍",
+       "label": "A",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "a.hot",
+    "sub_lesson": "andor",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "slider",
+    "prompt": "12 pupils are aged 10. 5 also swim. Slide to 10 AND swim.",
+    "hint": "Both.",
+    "explanation": "5.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 20
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "a.slider",
+    "sub_lesson": "andor",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "slider",
+    "prompt": "Slide to the number of fish if fish is 3 more than cats at 4.",
+    "hint": "4 + 3.",
+    "explanation": "7.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 12
+    },
+    "answer": {
+     "value": 7,
+     "tolerance": 0
+    },
+    "skill_tag": "c.slider",
+    "sub_lesson": "charts",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "A shop wants to find items under 100 rupees. Which field is needed?",
+    "hint": "Money.",
+    "explanation": "Price.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Shop owner",
+      "feedback": "Not about items."
+     },
+     {
+      "id": "b",
+      "text": "Price"
+     },
+     {
+      "id": "c",
+      "text": "Colour of the door",
+      "feedback": "Not about price."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.design",
+    "sub_lesson": "records",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multi_select",
+    "prompt": "Which are good uses of a database? Pick two.",
+    "hint": "Lots of records.",
+    "explanation": "Library and clinic.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Clinic patient lists"
+     },
+     {
+      "id": "b",
+      "text": "Singing a song"
+     },
+     {
+      "id": "c",
+      "text": "Drawing a doodle"
+     },
+     {
+      "id": "d",
+      "text": "Library books"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "c.pick",
+    "sub_lesson": "charts",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multi_select",
+    "prompt": "Which answer 'which pupil is oldest?' Pick two.",
+    "hint": "Order.",
+    "explanation": "Sort and look.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Look at the top after sorting"
+     },
+     {
+      "id": "b",
+      "text": "Delete names"
+     },
+     {
+      "id": "c",
+      "text": "Change ages"
+     },
+     {
+      "id": "d",
+      "text": "Sort by age"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "sorting",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "multiple_choice",
+    "prompt": "Why choose clear field names like Date of birth?",
+    "hint": "Meaning.",
+    "explanation": "Clear entry.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So the table is colourful",
+      "feedback": "Names are about meaning."
+     },
+     {
+      "id": "b",
+      "text": "So everyone knows what to type"
+     },
+     {
+      "id": "c",
+      "text": "So records delete themselves",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.clear",
+    "sub_lesson": "records",
+    "depth": "reason"
+   },
+   {
+    "ref": "q30",
+    "type": "multiple_choice",
+    "prompt": "You want to compare books read by five pupils. Which helps most?",
+    "hint": "Compare.",
+    "explanation": "Bars.",
+    "options": [
+     {
+      "id": "a",
+      "text": "One large number",
+      "feedback": "It hides the comparison."
+     },
+     {
+      "id": "b",
+      "text": "A bar chart with one bar per pupil"
+     },
+     {
+      "id": "c",
+      "text": "An unsorted pile of cards",
+      "feedback": "Hard to compare."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "c.which",
+    "sub_lesson": "charts",
+    "depth": "reason"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "A field is...",
+    "hint": "Column.",
+    "explanation": "One type.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a printer",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "one type of information"
+     },
+     {
+      "id": "c",
+      "text": "all the pets",
+      "feedback": "That is many records."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "records",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Which is a field name?",
+    "hint": "Heading.",
+    "explanation": "Favourite colour.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Blue",
+      "feedback": "That is a value."
+     },
+     {
+      "id": "b",
+      "text": "Seven",
+      "feedback": "That is a value."
+     },
+     {
+      "id": "c",
+      "text": "Favourite colour"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.value",
+    "sub_lesson": "records",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "Searching means...",
+    "hint": "Find.",
+    "explanation": "Matching.",
+    "options": [
+     {
+      "id": "a",
+      "text": "changing every record",
+      "feedback": "It does not."
+     },
+     {
+      "id": "b",
+      "text": "finding records that match"
+     },
+     {
+      "id": "c",
+      "text": "making a new computer",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "sorting",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "OR means...",
+    "hint": "Either.",
+    "explanation": "At least one.",
+    "options": [
+     {
+      "id": "a",
+      "text": "both must be false",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "at least one rule is true"
+     },
+     {
+      "id": "c",
+      "text": "nothing",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "a.fact",
+    "sub_lesson": "andor",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "Which chart shows bars for amounts?",
+    "hint": "Bars.",
+    "explanation": "Bar.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Word list",
+      "feedback": "No bars."
+     },
+     {
+      "id": "b",
+      "text": "Bar chart"
+     },
+     {
+      "id": "c",
+      "text": "Single number",
+      "feedback": "No bars."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "c.fact",
+    "sub_lesson": "charts",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "A database stores age as 'nine' and '9'. What is the problem?",
+    "hint": "Same format.",
+    "explanation": "Mismatch.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It gets faster",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Sorting and searching may not work properly"
+     },
+     {
+      "id": "c",
+      "text": "Nothing",
+      "feedback": "They are written differently."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "records",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Why is a computer database faster than cards for searching?",
+    "hint": "Automatic.",
+    "explanation": "Fast.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Cards are too colourful",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Computers have no records",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "It checks records automatically"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.sort",
+    "sub_lesson": "sorting",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "Why might you search rather than delete?",
+    "hint": "Safe.",
+    "explanation": "Keeps data.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Search removes faster",
+      "feedback": "No removal."
+     },
+     {
+      "id": "b",
+      "text": "Delete is the same",
+      "feedback": "It loses data."
+     },
+     {
+      "id": "c",
+      "text": "Search keeps all the data safe"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.change",
+    "sub_lesson": "sorting",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "Out of 20 pupils, 8 like maths and 6 of them also like art. How many match maths AND art?",
+    "hint": "Both.",
+    "explanation": "6.",
+    "options": [
+     {
+      "id": "a",
+      "text": "14",
+      "feedback": "That adds."
+     },
+     {
+      "id": "b",
+      "text": "6"
+     },
+     {
+      "id": "c",
+      "text": "8",
+      "feedback": "That is maths only."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.and",
+    "sub_lesson": "andor",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "5 like apples only, 3 like mangoes only, 2 like both. How many match apples OR mangoes?",
+    "hint": "5+3+2.",
+    "explanation": "10.",
+    "options": [
+     {
+      "id": "a",
+      "text": "8",
+      "feedback": "Count the ones who like both too."
+     },
+     {
+      "id": "b",
+      "text": "10"
+     },
+     {
+      "id": "c",
+      "text": "2",
+      "feedback": "That is both."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.or",
+    "sub_lesson": "andor",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "true_false",
+    "prompt": "A field is the same thing as a record.",
+    "hint": "Field is one detail.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "r.tf",
+    "sub_lesson": "records",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "true_false",
+    "prompt": "Any chart answers every question well.",
+    "hint": "Choose well.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "charts",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "short_text",
+    "prompt": "Type the word for finding records that match.",
+    "hint": "Starts with s.",
+    "explanation": "search.",
+    "answer": {
+     "accepted": [
+      "search",
+      "searching"
+     ]
+    },
+    "skill_tag": "s.st",
+    "sub_lesson": "sorting",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "short_text",
+    "prompt": "Type the word for one type of information.",
+    "hint": "Starts with f.",
+    "explanation": "field.",
+    "answer": {
+     "accepted": [
+      "field"
+     ]
+    },
+    "skill_tag": "r.st",
+    "sub_lesson": "records",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "short_text",
+    "prompt": "Type the word meaning either is enough.",
+    "hint": "Two letters.",
+    "explanation": "OR.",
+    "answer": {
+     "accepted": [
+      "or"
+     ]
+    },
+    "skill_tag": "a.st",
+    "sub_lesson": "andor",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "fill_blank",
+    "prompt": "Fill in.",
+    "hint": "Across, down.",
+    "explanation": "row, column.",
+    "points": 2,
+    "text": "A table has one {b1} per item and one {b2} per detail.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "column"
+       },
+       {
+        "id": "b",
+        "text": "page"
+       },
+       {
+        "id": "c",
+        "text": "row"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "row"
+       },
+       {
+        "id": "b",
+        "text": "column"
+       },
+       {
+        "id": "c",
+        "text": "cell"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "r.fill",
+    "sub_lesson": "records",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "fill_blank",
+    "prompt": "Finish it.",
+    "hint": "Rules.",
+    "explanation": "rules, meet.",
+    "points": 2,
+    "text": "Criteria are {b1} that records must {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "colours"
+       },
+       {
+        "id": "b",
+        "text": "pens"
+       },
+       {
+        "id": "c",
+        "text": "rules"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "hide"
+       },
+       {
+        "id": "b",
+        "text": "meet"
+       },
+       {
+        "id": "c",
+        "text": "break"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "s.fill",
+    "sub_lesson": "sorting",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "match",
+    "prompt": "Match the word.",
+    "hint": "Meaning.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "AND"
+     },
+     {
+      "id": "l2",
+      "text": "OR"
+     },
+     {
+      "id": "l3",
+      "text": "Sort"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "one is enough"
+     },
+     {
+      "id": "r3",
+      "text": "put in order"
+     },
+     {
+      "id": "r1",
+      "text": "both true"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "a.match",
+    "sub_lesson": "andor",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "match",
+    "prompt": "Match the pet counts.",
+    "hint": "Recall the chart.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Fish"
+     },
+     {
+      "id": "l2",
+      "text": "Cats"
+     },
+     {
+      "id": "l3",
+      "text": "Dogs"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "4"
+     },
+     {
+      "id": "r1",
+      "text": "6"
+     },
+     {
+      "id": "r3",
+      "text": "2"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "c.match",
+    "sub_lesson": "charts",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "order",
+    "prompt": "Order by count, smallest first.",
+    "hint": "Small first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Cats 4"
+     },
+     {
+      "id": "i3",
+      "text": "Fish 6"
+     },
+     {
+      "id": "i1",
+      "text": "Dogs 2"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "c.order",
+    "sub_lesson": "charts",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "order",
+    "prompt": "Order names A to Z.",
+    "hint": "A, H, Z.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Hina"
+     },
+     {
+      "id": "i3",
+      "text": "Zara"
+     },
+     {
+      "id": "i1",
+      "text": "Ali"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "s.order",
+    "sub_lesson": "sorting",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "hotspot",
+    "prompt": "Tap the value.",
+    "hint": "Entry.",
+    "explanation": "blue.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🏷️",
+       "label": "Colour",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔵",
+       "label": "blue",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🏷️",
+       "label": "Age",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "r.hot",
+    "sub_lesson": "records",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "hotspot",
+    "prompt": "Tap the widest search.",
+    "hint": "Either.",
+    "explanation": "OR.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔍",
+       "label": "A AND B",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔍",
+       "label": "A OR B",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🔍",
+       "label": "A",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "a.hot",
+    "sub_lesson": "andor",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "slider",
+    "prompt": "7 like art only, 4 both, 3 sport only. Slide to art OR sport.",
+    "hint": "7+4+3.",
+    "explanation": "14.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 20
+    },
+    "answer": {
+     "value": 14,
+     "tolerance": 0
+    },
+    "skill_tag": "a.slider",
+    "sub_lesson": "andor",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "slider",
+    "prompt": "Cats 4, dogs 2. Slide to the total.",
+    "hint": "Add.",
+    "explanation": "6.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 12
+    },
+    "answer": {
+     "value": 6,
+     "tolerance": 0
+    },
+    "skill_tag": "c.slider",
+    "sub_lesson": "charts",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "Why add a unique ID number to each record?",
+    "hint": "Tell apart.",
+    "explanation": "Unique.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To make it colourful",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "To delete records",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "So two items with the same name can be told apart"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.design",
+    "sub_lesson": "records",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multi_select",
+    "prompt": "Which make data more trustworthy? Pick two.",
+    "hint": "Care.",
+    "explanation": "Check and format.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Use the same format"
+     },
+     {
+      "id": "b",
+      "text": "Mix up fields"
+     },
+     {
+      "id": "c",
+      "text": "Guess missing values"
+     },
+     {
+      "id": "d",
+      "text": "Check entries"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "c.pick",
+    "sub_lesson": "charts",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multi_select",
+    "prompt": "Which are search criteria? Pick two.",
+    "hint": "Rules.",
+    "explanation": "colour and price.",
+    "options": [
+     {
+      "id": "a",
+      "text": "price < 50"
+     },
+     {
+      "id": "b",
+      "text": "a picture"
+     },
+     {
+      "id": "c",
+      "text": "a title"
+     },
+     {
+      "id": "d",
+      "text": "colour = green"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "sorting",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "multiple_choice",
+    "prompt": "Two pupils are both called Ali. What keeps their records apart?",
+    "hint": "Unique.",
+    "explanation": "ID.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The same record",
+      "feedback": "Each needs its own."
+     },
+     {
+      "id": "b",
+      "text": "A different ID number for each"
+     },
+     {
+      "id": "c",
+      "text": "No name at all",
+      "feedback": "Names still help."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.clear",
+    "sub_lesson": "records",
+    "depth": "reason",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "multiple_choice",
+    "prompt": "A bar chart looks wrong. What should you check first?",
+    "hint": "Source.",
+    "explanation": "Data.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The screen colour",
+      "feedback": "Data matters more."
+     },
+     {
+      "id": "b",
+      "text": "The pupil's height",
+      "feedback": "Unrelated unless recorded."
+     },
+     {
+      "id": "c",
+      "text": "The values in the records"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "c.which",
+    "sub_lesson": "charts",
+    "depth": "reason",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

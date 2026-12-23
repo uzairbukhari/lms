@@ -1,0 +1,2774 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "maths-class-2-column-subtraction",
+  "subject": "maths",
+  "title": "Column Subtraction",
+  "summary": "Subtract in columns, exchange a ten when needed, and check by adding back.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Addition and subtraction",
+  "learning_objectives": [
+   "Line up digits to subtract",
+   "Exchange a ten",
+   "Subtract 3-digit numbers",
+   "Check with addition"
+  ],
+  "tags": [
+   "topic",
+   "topic-5"
+  ],
+  "curriculum": {
+   "course": "maths-class-2-topics",
+   "semester": 1,
+   "topic": 5
+  },
+  "standards": [
+   {
+    "framework": "nc_england",
+    "code": "3C2",
+    "text": "Add and subtract numbers with up to three digits, using formal written methods"
+   },
+   {
+    "framework": "nc_england",
+    "code": "3C3",
+    "text": "Estimate and use inverse operations to check answers"
+   }
+  ],
+  "success_criteria": [
+   "I can subtract in columns",
+   "I can exchange a ten",
+   "I can subtract hundreds",
+   "I can check my answer"
+  ],
+  "real_life": "Working out change at a shop is subtraction.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "34 add 25 is...",
+    "hint": "Last topic.",
+    "explanation": "59.",
+    "options": [
+     {
+      "id": "a",
+      "text": "99",
+      "feedback": "Check again."
+     },
+     {
+      "id": "b",
+      "text": "59"
+     },
+     {
+      "id": "c",
+      "text": "11",
+      "feedback": "Add the tens too."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "How many ones in one ten?",
+    "hint": "Bundle.",
+    "explanation": "10.",
+    "options": [
+     {
+      "id": "a",
+      "text": "100",
+      "feedback": "That is a hundred."
+     },
+     {
+      "id": "b",
+      "text": "10"
+     },
+     {
+      "id": "c",
+      "text": "1",
+      "feedback": "Ten ones."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "20 take 5 is 15.",
+    "hint": "Count back.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "simple",
+   "kind": "learn",
+   "title": "Take away in columns",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Bigger on top"
+    },
+    {
+     "type": "text",
+     "markdown": "To **subtract**, write the bigger number on top.",
+     "say": "Line up ones and tens. Each **column** holds one place."
+    },
+    {
+     "type": "explainer",
+     "title": "57 take 23",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Top",
+       "say": "57 sits on top.",
+       "items": [
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 35,
+         "y": 40,
+         "size": 3,
+         "anim": "none",
+         "label": "5 tens"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 65,
+         "y": 40,
+         "size": 3,
+         "anim": "none",
+         "label": "7 ones"
+        }
+       ]
+      },
+      {
+       "caption": "Take",
+       "say": "Take away 23.",
+       "items": [
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 35,
+         "y": 70,
+         "size": 3,
+         "anim": "none",
+         "label": "2 tens"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 65,
+         "y": 70,
+         "size": 3,
+         "anim": "none",
+         "label": "3 ones"
+        }
+       ]
+      },
+      {
+       "caption": "Left",
+       "say": "34 are left.",
+       "items": [
+        {
+         "id": "7ph_1",
+         "emoji": "✅",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "34"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "In 68 take 25, which number goes on top?",
+      "hint": "Bigger first.",
+      "explanation": "68.",
+      "options": [
+       {
+        "id": "a",
+        "text": "25",
+        "feedback": "The bigger one goes on top."
+       },
+       {
+        "id": "b",
+        "text": "93",
+        "feedback": "That is adding."
+       },
+       {
+        "id": "c",
+        "text": "68"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Ones first"
+    },
+    {
+     "type": "text",
+     "markdown": "Take the ones first, then the tens.",
+     "say": "7 take 3 is 4. 5 take 2 is 3. The answer is 34."
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-2-column-subtraction-1-3854c5cb.jpg",
+     "alt": "A pile of coins",
+     "caption": "Coins on a table.",
+     "credit": "Photo by pina messina on Unsplash",
+     "say": "Counting change is taking away."
+    },
+    {
+     "type": "activity",
+     "title": "Stick take away",
+     "materials": [
+      "Sticks or straws",
+      "Rubber bands"
+     ],
+     "instructions": [
+      "Make 57 with bundles.",
+      "Take 3 loose sticks.",
+      "Take 2 bundles.",
+      "Count what is left."
+     ],
+     "say": "Take away with sticks and a grown-up."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "We take away the ones first.",
+      "hint": "Start on the right.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Ayaan's marble count",
+     "asset": "clip-maths-class-2-column-subtraction-78eb2d30.mp4",
+     "poster": "clip-maths-class-2-column-subtraction-78eb2d30.webp",
+     "seconds": 36,
+     "transcript": "Ayaan has fifty-two marbles. He gives twenty-seven to Sara. Two ones are not enough for seven. He swaps one ten for ten ones. Twelve take seven is five. Four tens take two is two. Twenty-five marbles stay with him.",
+     "caption": "Ayaan takes away and checks by adding."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Bigger on top",
+      "Ones first",
+      "Then tens"
+     ],
+     "say": "Remember. Bigger on top. Ones first. Then tens."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "subtract",
+       "meaning": "To take away."
+      },
+      {
+       "term": "difference",
+       "meaning": "The gap between two numbers."
+      },
+      {
+       "term": "column",
+       "meaning": "A line of numbers going down."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "76 take 24 is...",
+     "hint": "6-4 and 7-2.",
+     "explanation": "52.",
+     "options": [
+      {
+       "id": "a",
+       "text": "42",
+       "feedback": "Check the tens."
+      },
+      {
+       "id": "b",
+       "text": "52"
+      },
+      {
+       "id": "c",
+       "text": "100",
+       "feedback": "That is adding."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Where do we start?",
+     "hint": "Right.",
+     "explanation": "Ones.",
+     "options": [
+      {
+       "id": "a",
+       "text": "The tens column",
+       "feedback": "Start on the right."
+      },
+      {
+       "id": "b",
+       "text": "The middle",
+       "feedback": "Right side."
+      },
+      {
+       "id": "c",
+       "text": "The ones column"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "48 take 8 is 40.",
+     "hint": "No ones left.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exchange",
+   "kind": "try",
+   "title": "Exchange a ten",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Not enough ones"
+    },
+    {
+     "type": "text",
+     "markdown": "If there are too few ones, **exchange** a **ten**.",
+     "say": "For 52 take 27, we cannot take 7 from 2. Swap one ten for ten ones."
+    },
+    {
+     "type": "explainer",
+     "title": "Swap a ten",
+     "backdrop": "kitchen",
+     "scenes": [
+      {
+       "caption": "Short",
+       "say": "Only 2 ones.",
+       "items": [
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        }
+       ]
+      },
+      {
+       "caption": "Swap",
+       "say": "A ten becomes ten ones.",
+       "items": [
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4 tens"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "In 43 take 18, why do we exchange?",
+      "hint": "Look at ones.",
+      "explanation": "3 is less than 8.",
+      "options": [
+       {
+        "id": "a",
+        "text": "4 tens are fewer than 1",
+        "feedback": "Tens are fine."
+       },
+       {
+        "id": "b",
+        "text": "Because 18 is even",
+        "feedback": "Not the reason."
+       },
+       {
+        "id": "c",
+        "text": "3 ones are fewer than 8 ones"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Now subtract"
+    },
+    {
+     "type": "text",
+     "markdown": "Take away the ones, then the tens.",
+     "say": "12 take 7 is 5. 4 tens take 2 tens is 2 tens. Answer 25."
+    },
+    {
+     "type": "image",
+     "emoji": "✏️",
+     "alt": "5 tens become 4.",
+     "caption": "5 tens become 4.",
+     "say": "A crossed-out 5 with a small 4 above."
+    },
+    {
+     "type": "activity",
+     "title": "Break a bundle",
+     "materials": [
+      "Straws",
+      "Rubber bands"
+     ],
+     "instructions": [
+      "Make 52.",
+      "Open one bundle.",
+      "Take 7 loose ones.",
+      "Take 2 bundles."
+     ],
+     "say": "Do 52 take 27 with straws."
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-2-column-subtraction-d1-e1c13c14.png",
+     "alt": "Column subtraction 342 take away 127 with one ten exchanged, giving 215",
+     "caption": "Swap 1 ten for 10 ones, then take away.",
+     "say": "Two ones are not enough. Swap one ten for ten ones."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "52 take 27 is 25.",
+      "hint": "Swap then take.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Too few ones",
+      "Exchange a ten",
+      "Then take away"
+     ],
+     "say": "Remember. Too few ones. Exchange a ten. Then take away."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "exchange",
+       "meaning": "Swap one ten for ten ones."
+      },
+      {
+       "term": "ten",
+       "meaning": "A group of ten ones."
+      },
+      {
+       "term": "ones",
+       "meaning": "Single units, 0 to 9."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "62 take 35 is...",
+     "hint": "Exchange.",
+     "explanation": "27.",
+     "options": [
+      {
+       "id": "a",
+       "text": "37",
+       "feedback": "Tens drop by one."
+      },
+      {
+       "id": "b",
+       "text": "27"
+      },
+      {
+       "id": "c",
+       "text": "33",
+       "feedback": "Do not swap the digits round."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "One ten is the same as...",
+     "hint": "Bundle.",
+     "explanation": "10.",
+     "options": [
+      {
+       "id": "a",
+       "text": "100 ones",
+       "feedback": "That is a hundred."
+      },
+      {
+       "id": "b",
+       "text": "10 ones"
+      },
+      {
+       "id": "c",
+       "text": "1 one",
+       "feedback": "Ten is bigger."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "71 take 8 is 63.",
+     "hint": "11 take 8.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "big",
+   "kind": "play",
+   "title": "Hundreds too",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Three columns"
+    },
+    {
+     "type": "text",
+     "markdown": "The same rules work with a **hundred**.",
+     "say": "For 357 take 124, take ones, tens and hundreds. The answer is 233."
+    },
+    {
+     "type": "explainer",
+     "title": "Three columns",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Ones",
+       "say": "7 take 4 is 3.",
+       "items": [
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3"
+        }
+       ]
+      },
+      {
+       "caption": "Tens",
+       "say": "5 take 2 is 3.",
+       "items": [
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3"
+        }
+       ]
+      },
+      {
+       "caption": "Hundreds",
+       "say": "3 take 1 is 2.",
+       "items": [
+        {
+         "id": "2qxy_1",
+         "emoji": "📦",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        },
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Number pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "1️⃣",
+      "2️⃣",
+      "3️⃣",
+      "4️⃣",
+      "5️⃣",
+      "➖"
+     ],
+     "say": "Match the pairs to warm up your memory."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "468 take 135 is...",
+      "hint": "Column by column.",
+      "explanation": "333.",
+      "options": [
+       {
+        "id": "a",
+        "text": "603",
+        "feedback": "That is adding."
+       },
+       {
+        "id": "b",
+        "text": "323",
+        "feedback": "Check the ones."
+       },
+       {
+        "id": "c",
+        "text": "333"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Watch each **digit**"
+    },
+    {
+     "type": "text",
+     "markdown": "Each **digit** stays in its own column.",
+     "say": "When you take 6 from 89, the 6 goes under the 9."
+    },
+    {
+     "type": "image",
+     "emoji": "6️⃣",
+     "alt": "Under the ones.",
+     "caption": "Under the ones.",
+     "say": "A small number in the ones column."
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-2-column-subtraction-d2-d0041ac3.png",
+     "alt": "A number line counting back from 342 by 100, 20 and 7 to land on 215",
+     "caption": "Count back: hundreds, tens, then ones.",
+     "say": "Start at 342. Jump back 100, then 20, then 7."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "In 89 take 6, the 6 sits under the 8.",
+      "hint": "Six is ones.",
+      "explanation": "Under the 9.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Rules work with hundreds",
+      "Line up digits",
+      "Check each column"
+     ],
+     "say": "Remember. Rules work with hundreds. Line up digits. Check each column."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "hundred",
+       "meaning": "Ten tens."
+      },
+      {
+       "term": "digit",
+       "meaning": "A single number sign."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "245 take 123 is...",
+     "hint": "Column by column.",
+     "explanation": "122.",
+     "options": [
+      {
+       "id": "a",
+       "text": "368",
+       "feedback": "That is adding."
+      },
+      {
+       "id": "b",
+       "text": "122"
+      },
+      {
+       "id": "c",
+       "text": "112",
+       "feedback": "Check tens."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "89 take 6 is...",
+     "hint": "9-6.",
+     "explanation": "83.",
+     "options": [
+      {
+       "id": "a",
+       "text": "95",
+       "feedback": "Take, do not add."
+      },
+      {
+       "id": "b",
+       "text": "83"
+      },
+      {
+       "id": "c",
+       "text": "29",
+       "feedback": "Line up ones."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "500 take 200 is 300.",
+     "hint": "Five take two hundreds.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "kind": "use",
+   "title": "Check and solve",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Check by adding"
+    },
+    {
+     "type": "text",
+     "markdown": "Adding is the **inverse** of taking away.",
+     "say": "If 52 take 27 is 25, then 25 add 27 should be 52."
+    },
+    {
+     "type": "explainer",
+     "title": "Undo it",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Take",
+       "say": "52 take 27 is 25.",
+       "items": [
+        {
+         "id": "7ti_1",
+         "emoji": "➖",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7ph_1",
+         "emoji": "✅",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "25"
+        }
+       ]
+      },
+      {
+       "caption": "Add",
+       "say": "25 add 27 is 52.",
+       "items": [
+        {
+         "id": "7th_1",
+         "emoji": "➕",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7ph_1",
+         "emoji": "✅",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "52"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "How can you check 63 take 28 is 35?",
+      "hint": "Undo it.",
+      "explanation": "Add.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Count the digits",
+        "feedback": "That does not check."
+       },
+       {
+        "id": "b",
+        "text": "Add 35 and 28"
+       },
+       {
+        "id": "c",
+        "text": "Take 35 from 28",
+        "feedback": "Add instead."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Solve the **problem**"
+    },
+    {
+     "type": "text",
+     "markdown": "Read the story, then take away.",
+     "say": "Zara had 45 marbles and gave away 18. Zara has 27 now."
+    },
+    {
+     "type": "image",
+     "emoji": "🔮",
+     "alt": "45 take 18",
+     "caption": "45 take 18",
+     "say": "Marbles in a jar."
+    },
+    {
+     "type": "activity",
+     "title": "Pocket money shop",
+     "materials": [
+      "Coins or buttons",
+      "Small toys"
+     ],
+     "instructions": [
+      "Start with 40 buttons.",
+      "Buy a toy for 15.",
+      "Count your change."
+     ],
+     "say": "Act out a shop with a grown-up."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "45 take 18 is 27.",
+      "hint": "Exchange a ten.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Check by adding",
+      "Read stories carefully",
+      "Exchange when needed"
+     ],
+     "say": "Remember. Check by adding. Read stories carefully. Exchange when needed."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "check",
+       "meaning": "To see if it is right."
+      },
+      {
+       "term": "inverse",
+       "meaning": "The opposite operation."
+      },
+      {
+       "term": "problem",
+       "meaning": "A question to solve."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A jar has 50 sweets. 16 are eaten. How many left?",
+     "hint": "50 take 16.",
+     "explanation": "34.",
+     "options": [
+      {
+       "id": "a",
+       "text": "44",
+       "feedback": "Exchange a ten."
+      },
+      {
+       "id": "b",
+       "text": "34"
+      },
+      {
+       "id": "c",
+       "text": "66",
+       "feedback": "That is adding."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "The inverse of take away is...",
+     "hint": "Opposite.",
+     "explanation": "Adding.",
+     "options": [
+      {
+       "id": "a",
+       "text": "sharing",
+       "feedback": "Not this one."
+      },
+      {
+       "id": "b",
+       "text": "adding"
+      },
+      {
+       "id": "c",
+       "text": "counting down",
+       "feedback": "That is take away."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "To find the difference, we subtract.",
+     "hint": "Gap.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "To subtract means to...",
+    "hint": "Less.",
+    "explanation": "Take away.",
+    "options": [
+     {
+      "id": "a",
+      "text": "add on",
+      "feedback": "That is adding."
+     },
+     {
+      "id": "b",
+      "text": "share out",
+      "feedback": "That is dividing."
+     },
+     {
+      "id": "c",
+      "text": "take away"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "simple",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Exchanging means swapping one ten for...",
+    "hint": "Bundle.",
+    "explanation": "Ten ones.",
+    "options": [
+     {
+      "id": "a",
+      "text": "one one",
+      "feedback": "Ten."
+     },
+     {
+      "id": "b",
+      "text": "a hundred",
+      "feedback": "Too big."
+     },
+     {
+      "id": "c",
+      "text": "ten ones"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "x.fact",
+    "sub_lesson": "exchange",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "number",
+    "prompt": "67 take 23 = ?",
+    "hint": "7-3 then 6-2.",
+    "explanation": "44.",
+    "answer": {
+     "value": 44,
+     "tolerance": 0
+    },
+    "skill_tag": "s.num",
+    "sub_lesson": "simple",
+    "depth": "apply"
+   },
+   {
+    "ref": "q4",
+    "type": "number",
+    "prompt": "53 take 28 = ?",
+    "hint": "Exchange.",
+    "explanation": "25.",
+    "answer": {
+     "value": 25,
+     "tolerance": 0
+    },
+    "skill_tag": "x.num",
+    "sub_lesson": "exchange",
+    "depth": "apply"
+   },
+   {
+    "ref": "q5",
+    "type": "number",
+    "prompt": "456 take 123 = ?",
+    "hint": "Column by column.",
+    "explanation": "333.",
+    "answer": {
+     "value": 333,
+     "tolerance": 0
+    },
+    "skill_tag": "b.num",
+    "sub_lesson": "big",
+    "depth": "apply"
+   },
+   {
+    "ref": "q6",
+    "type": "number",
+    "prompt": "A box holds 40 pencils. 12 are used. How many left?",
+    "hint": "Exchange.",
+    "explanation": "28.",
+    "answer": {
+     "value": 28,
+     "tolerance": 0
+    },
+    "skill_tag": "u.num",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q7",
+    "type": "true_false",
+    "prompt": "99 take 45 is 54.",
+    "hint": "Column.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "s.tf",
+    "sub_lesson": "simple",
+    "depth": "apply"
+   },
+   {
+    "ref": "q8",
+    "type": "true_false",
+    "prompt": "81 take 6 is 75.",
+    "hint": "11 take 6.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "x.tf",
+    "sub_lesson": "exchange",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "short_text",
+    "prompt": "Type the ones digit of 68 take 25.",
+    "hint": "8-5.",
+    "explanation": "43.",
+    "answer": {
+     "accepted": [
+      "3"
+     ]
+    },
+    "skill_tag": "s.st",
+    "sub_lesson": "simple",
+    "depth": "apply"
+   },
+   {
+    "ref": "q10",
+    "type": "short_text",
+    "prompt": "Type the missing word: swap one ten for ten ...",
+    "hint": "Single units.",
+    "explanation": "ones.",
+    "answer": {
+     "accepted": [
+      "ones"
+     ]
+    },
+    "skill_tag": "x.st",
+    "sub_lesson": "exchange",
+    "depth": "recall"
+   },
+   {
+    "ref": "q11",
+    "type": "short_text",
+    "prompt": "Type the answer: 600 take 200.",
+    "hint": "Hundreds.",
+    "explanation": "400.",
+    "answer": {
+     "accepted": [
+      "400"
+     ]
+    },
+    "skill_tag": "b.st",
+    "sub_lesson": "big",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "fill_blank",
+    "prompt": "Complete the check.",
+    "hint": "Add back.",
+    "explanation": "35, 90.",
+    "points": 2,
+    "text": "If 90 take 35 is 55, then 55 add {b1} is {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "90"
+       },
+       {
+        "id": "b",
+        "text": "35"
+       },
+       {
+        "id": "c",
+        "text": "55"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "55"
+       },
+       {
+        "id": "b",
+        "text": "90"
+       },
+       {
+        "id": "c",
+        "text": "35"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "u.fill",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "fill_blank",
+    "prompt": "Fill the steps.",
+    "hint": "Swap a ten.",
+    "explanation": "11, 3.",
+    "points": 2,
+    "text": "For 41 take 6, write {b1} ones and {b2} tens.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "1"
+       },
+       {
+        "id": "b",
+        "text": "11"
+       },
+       {
+        "id": "c",
+        "text": "6"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "5"
+       },
+       {
+        "id": "b",
+        "text": "3"
+       },
+       {
+        "id": "c",
+        "text": "4"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "x.fill",
+    "sub_lesson": "exchange",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "match",
+    "prompt": "Match the sum to its answer.",
+    "hint": "Column.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "58 - 26"
+     },
+     {
+      "id": "l2",
+      "text": "47 - 12"
+     },
+     {
+      "id": "l3",
+      "text": "90 - 40"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "35"
+     },
+     {
+      "id": "r1",
+      "text": "32"
+     },
+     {
+      "id": "r3",
+      "text": "50"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "s.match",
+    "sub_lesson": "simple",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "match",
+    "prompt": "Match each to its total.",
+    "hint": "Places.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "300 - 100"
+     },
+     {
+      "id": "l2",
+      "text": "450 - 50"
+     },
+     {
+      "id": "l3",
+      "text": "999 - 111"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "400"
+     },
+     {
+      "id": "r3",
+      "text": "888"
+     },
+     {
+      "id": "r1",
+      "text": "200"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "b.match",
+    "sub_lesson": "big",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "order",
+    "prompt": "Put the steps in order.",
+    "hint": "Ones first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Exchange a ten"
+     },
+     {
+      "id": "i1",
+      "text": "Look at the ones"
+     },
+     {
+      "id": "i3",
+      "text": "Take away"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "x.order",
+    "sub_lesson": "exchange",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "order",
+    "prompt": "Order the story.",
+    "hint": "Start first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "30 are left"
+     },
+     {
+      "id": "i1",
+      "text": "Start with 50"
+     },
+     {
+      "id": "i2",
+      "text": "Give away 20"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "u.order",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "hotspot",
+    "prompt": "Tap the column we subtract first.",
+    "hint": "Right.",
+    "explanation": "Ones.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔵",
+       "label": "ones",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🧱",
+       "label": "tens",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📦",
+       "label": "hundreds",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "s.hot",
+    "sub_lesson": "simple",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "hotspot",
+    "prompt": "Tap the sum that checks 40 - 15.",
+    "hint": "Add back.",
+    "explanation": "25+15.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "➕",
+       "label": "25 + 15",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "➖",
+       "label": "25 - 15",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "➕",
+       "label": "40 + 15",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "u.hot",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "slider",
+    "prompt": "Slide to 34 take 16.",
+    "hint": "Exchange.",
+    "explanation": "18.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 40
+    },
+    "answer": {
+     "value": 18,
+     "tolerance": 0
+    },
+    "skill_tag": "x.slider",
+    "sub_lesson": "exchange",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "slider",
+    "prompt": "A rope is 90 cm. Cut 30. Slide to what is left.",
+    "hint": "90-30.",
+    "explanation": "60.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 100
+    },
+    "answer": {
+     "value": 60,
+     "tolerance": 0
+    },
+    "skill_tag": "u.slider",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "multiple_choice",
+    "prompt": "Why does the bigger number go on top?",
+    "hint": "Meaning.",
+    "explanation": "Take from bigger.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is the rule for adding",
+      "feedback": "This is taking away."
+     },
+     {
+      "id": "b",
+      "text": "We take the smaller amount from the bigger one"
+     },
+     {
+      "id": "c",
+      "text": "It looks neater",
+      "feedback": "Not the reason."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.top",
+    "sub_lesson": "simple",
+    "depth": "reason"
+   },
+   {
+    "ref": "q23",
+    "type": "multiple_choice",
+    "prompt": "Why can we swap a ten for ten ones?",
+    "hint": "Same value.",
+    "explanation": "Equal.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The ten is bigger",
+      "feedback": "Value is equal."
+     },
+     {
+      "id": "b",
+      "text": "It makes the answer bigger",
+      "feedback": "Value stays."
+     },
+     {
+      "id": "c",
+      "text": "They are worth the same"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "exchange",
+    "depth": "reason"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "After exchanging in 64 take 39, how many tens are left to use?",
+    "hint": "One less.",
+    "explanation": "5.",
+    "options": [
+     {
+      "id": "a",
+      "text": "3 tens",
+      "feedback": "That is the number taken."
+     },
+     {
+      "id": "b",
+      "text": "5 tens"
+     },
+     {
+      "id": "c",
+      "text": "6 tens",
+      "feedback": "One was swapped."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.value",
+    "sub_lesson": "exchange",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "How is 500 take 200 like 5 take 2?",
+    "hint": "Hundreds.",
+    "explanation": "3 hundreds.",
+    "options": [
+     {
+      "id": "a",
+      "text": "500 is 5",
+      "feedback": "It is 5 hundreds."
+     },
+     {
+      "id": "b",
+      "text": "It is 5 hundreds take 2 hundreds"
+     },
+     {
+      "id": "c",
+      "text": "It is not alike",
+      "feedback": "It is."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.hundred",
+    "sub_lesson": "big",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Why does adding check a take away?",
+    "hint": "Undo.",
+    "explanation": "Inverse.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It gives a bigger number",
+      "feedback": "Not the reason."
+     },
+     {
+      "id": "b",
+      "text": "It uses the same digits",
+      "feedback": "Not the point."
+     },
+     {
+      "id": "c",
+      "text": "It undoes the taking away"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.check",
+    "sub_lesson": "use",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Which story needs taking away?",
+    "hint": "Gave.",
+    "explanation": "Take away.",
+    "options": [
+     {
+      "id": "a",
+      "text": "12 friends bring 1 each",
+      "feedback": "That adds."
+     },
+     {
+      "id": "b",
+      "text": "You had 30 and gave 12 away"
+     },
+     {
+      "id": "c",
+      "text": "You had 30 and got 12 more",
+      "feedback": "That adds."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.story",
+    "sub_lesson": "use",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multi_select",
+    "prompt": "Which make 20? Pick two.",
+    "hint": "Work them out.",
+    "explanation": "Both 20.",
+    "options": [
+     {
+      "id": "a",
+      "text": "68 - 48"
+     },
+     {
+      "id": "b",
+      "text": "31 - 12"
+     },
+     {
+      "id": "c",
+      "text": "90 - 60"
+     },
+     {
+      "id": "d",
+      "text": "45 - 25"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "simple",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "multi_select",
+    "prompt": "Which need exchange? Pick two.",
+    "hint": "Ones too small.",
+    "explanation": "2 and 0.",
+    "options": [
+     {
+      "id": "a",
+      "text": "70 - 6"
+     },
+     {
+      "id": "b",
+      "text": "58 - 23"
+     },
+     {
+      "id": "c",
+      "text": "96 - 41"
+     },
+     {
+      "id": "d",
+      "text": "42 - 15"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "x.pick",
+    "sub_lesson": "exchange",
+    "depth": "reason"
+   },
+   {
+    "ref": "q30",
+    "type": "multi_select",
+    "prompt": "Which make 100? Pick two.",
+    "hint": "Work them out.",
+    "explanation": "Both 100.",
+    "options": [
+     {
+      "id": "a",
+      "text": "450 - 350"
+     },
+     {
+      "id": "b",
+      "text": "250 - 100"
+     },
+     {
+      "id": "c",
+      "text": "600 - 400"
+     },
+     {
+      "id": "d",
+      "text": "300 - 200"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "big",
+    "depth": "reason"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "The bigger number goes...",
+    "hint": "Top.",
+    "explanation": "On top.",
+    "options": [
+     {
+      "id": "a",
+      "text": "nowhere",
+      "feedback": "It is written."
+     },
+     {
+      "id": "b",
+      "text": "on top"
+     },
+     {
+      "id": "c",
+      "text": "underneath",
+      "feedback": "Top."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "simple",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "We exchange when the top ones are...",
+    "hint": "Short.",
+    "explanation": "Fewer.",
+    "options": [
+     {
+      "id": "a",
+      "text": "more than the bottom",
+      "feedback": "Then no need."
+     },
+     {
+      "id": "b",
+      "text": "the same",
+      "feedback": "Then it is zero."
+     },
+     {
+      "id": "c",
+      "text": "fewer than the bottom ones"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "x.fact",
+    "sub_lesson": "exchange",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "number",
+    "prompt": "85 take 41 = ?",
+    "hint": "5-1 then 8-4.",
+    "explanation": "44.",
+    "answer": {
+     "value": 44,
+     "tolerance": 0
+    },
+    "skill_tag": "s.num",
+    "sub_lesson": "simple",
+    "depth": "apply",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "number",
+    "prompt": "62 take 37 = ?",
+    "hint": "Exchange.",
+    "explanation": "25.",
+    "answer": {
+     "value": 25,
+     "tolerance": 0
+    },
+    "skill_tag": "x.num",
+    "sub_lesson": "exchange",
+    "depth": "apply",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "number",
+    "prompt": "789 take 345 = ?",
+    "hint": "Column by column.",
+    "explanation": "444.",
+    "answer": {
+     "value": 444,
+     "tolerance": 0
+    },
+    "skill_tag": "b.num",
+    "sub_lesson": "big",
+    "depth": "apply",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "number",
+    "prompt": "Sara had 70 stickers and gave 25. How many now?",
+    "hint": "Exchange.",
+    "explanation": "45.",
+    "answer": {
+     "value": 45,
+     "tolerance": 0
+    },
+    "skill_tag": "u.num",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "true_false",
+    "prompt": "64 take 31 is 95.",
+    "hint": "Take away, not add.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "s.tf",
+    "sub_lesson": "simple",
+    "depth": "apply",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "true_false",
+    "prompt": "50 take 7 is 57.",
+    "hint": "It is 43.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "x.tf",
+    "sub_lesson": "exchange",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "short_text",
+    "prompt": "Type the tens digit of 79 take 46.",
+    "hint": "7-4.",
+    "explanation": "33.",
+    "answer": {
+     "accepted": [
+      "3"
+     ]
+    },
+    "skill_tag": "s.st",
+    "sub_lesson": "simple",
+    "depth": "apply",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "short_text",
+    "prompt": "Type the word for swapping a ten.",
+    "hint": "Starts with e.",
+    "explanation": "exchange.",
+    "answer": {
+     "accepted": [
+      "exchange"
+     ]
+    },
+    "skill_tag": "x.st",
+    "sub_lesson": "exchange",
+    "depth": "recall",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "short_text",
+    "prompt": "Type the answer: 550 take 50.",
+    "hint": "Tens.",
+    "explanation": "500.",
+    "answer": {
+     "accepted": [
+      "500"
+     ]
+    },
+    "skill_tag": "b.st",
+    "sub_lesson": "big",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "fill_blank",
+    "prompt": "Fill in.",
+    "hint": "Opposite.",
+    "explanation": "Adding, away.",
+    "points": 2,
+    "text": "{b1} is the inverse of taking {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "Sharing"
+       },
+       {
+        "id": "b",
+        "text": "Halving"
+       },
+       {
+        "id": "c",
+        "text": "Adding"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "apart"
+       },
+       {
+        "id": "b",
+        "text": "away"
+       },
+       {
+        "id": "c",
+        "text": "home"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "u.fill",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "fill_blank",
+    "prompt": "Fill the steps again.",
+    "hint": "Swap a ten.",
+    "explanation": "10, 2.",
+    "points": 2,
+    "text": "For 30 take 8, write {b1} ones and {b2} tens.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "0"
+       },
+       {
+        "id": "b",
+        "text": "8"
+       },
+       {
+        "id": "c",
+        "text": "10"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "3"
+       },
+       {
+        "id": "b",
+        "text": "2"
+       },
+       {
+        "id": "c",
+        "text": "1"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "x.fill",
+    "sub_lesson": "exchange",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "match",
+    "prompt": "Match each one.",
+    "hint": "Column.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "75 - 25"
+     },
+     {
+      "id": "l2",
+      "text": "88 - 44"
+     },
+     {
+      "id": "l3",
+      "text": "69 - 9"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "60"
+     },
+     {
+      "id": "r1",
+      "text": "50"
+     },
+     {
+      "id": "r2",
+      "text": "44"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "s.match",
+    "sub_lesson": "simple",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "match",
+    "prompt": "Match the answer.",
+    "hint": "Places.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "500 - 250"
+     },
+     {
+      "id": "l2",
+      "text": "360 - 60"
+     },
+     {
+      "id": "l3",
+      "text": "725 - 25"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "300"
+     },
+     {
+      "id": "r3",
+      "text": "700"
+     },
+     {
+      "id": "r1",
+      "text": "250"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "b.match",
+    "sub_lesson": "big",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "order",
+    "prompt": "Order the answers from small to big.",
+    "hint": "Small first.",
+    "explanation": "25, 33, 41.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "41"
+     },
+     {
+      "id": "i1",
+      "text": "25"
+     },
+     {
+      "id": "i2",
+      "text": "33"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "x.order",
+    "sub_lesson": "exchange",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "order",
+    "prompt": "Order these from smallest.",
+    "hint": "Tens first.",
+    "explanation": "18, 27, 81.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "27"
+     },
+     {
+      "id": "i1",
+      "text": "18"
+     },
+     {
+      "id": "i3",
+      "text": "81"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "u.order",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "hotspot",
+    "prompt": "Tap the column we subtract last.",
+    "hint": "Left.",
+    "explanation": "Hundreds.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔵",
+       "label": "ones",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🧱",
+       "label": "tens",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📦",
+       "label": "hundreds",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h3"
+    ],
+    "skill_tag": "s.hot",
+    "sub_lesson": "simple",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "hotspot",
+    "prompt": "Tap the sum that checks 60 - 45.",
+    "hint": "Add back.",
+    "explanation": "15+45.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "➕",
+       "label": "15 + 45",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "➖",
+       "label": "45 - 15",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "➕",
+       "label": "60 + 45",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "u.hot",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "slider",
+    "prompt": "Slide to 45 take 27.",
+    "hint": "Exchange.",
+    "explanation": "18.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 40
+    },
+    "answer": {
+     "value": 18,
+     "tolerance": 0
+    },
+    "skill_tag": "x.slider",
+    "sub_lesson": "exchange",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "slider",
+    "prompt": "A jug has 80 cups. Pour 50. Slide to what is left.",
+    "hint": "80-50.",
+    "explanation": "30.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 100
+    },
+    "answer": {
+     "value": 30,
+     "tolerance": 0
+    },
+    "skill_tag": "u.slider",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "multiple_choice",
+    "prompt": "Ali writes 23 take 58. What should Ali check?",
+    "hint": "Order.",
+    "explanation": "Which is bigger.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The colour of the pen",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Which number is being taken from which"
+     },
+     {
+      "id": "c",
+      "text": "Nothing",
+      "feedback": "Check the order."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.top",
+    "sub_lesson": "simple",
+    "depth": "reason",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "multiple_choice",
+    "prompt": "Hina did 52 take 27 and got 35. What went wrong?",
+    "hint": "Ones.",
+    "explanation": "Exchange.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The sum is too hard",
+      "feedback": "It can be done."
+     },
+     {
+      "id": "b",
+      "text": "Hina took 2 from 7 instead of exchanging"
+     },
+     {
+      "id": "c",
+      "text": "Hina added",
+      "feedback": "Check the ones."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "exchange",
+    "depth": "reason",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "What is 40 worth after swapping one ten for ones?",
+    "hint": "Same total.",
+    "explanation": "3 tens, 10 ones.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4 tens and 10 ones",
+      "feedback": "A ten went."
+     },
+     {
+      "id": "b",
+      "text": "3 tens and 10 ones"
+     },
+     {
+      "id": "c",
+      "text": "30 ones",
+      "feedback": "Value is still 40."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.value",
+    "sub_lesson": "exchange",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "Why keep 7 under the ones in 345 take 7?",
+    "hint": "Places.",
+    "explanation": "Ones.",
+    "options": [
+     {
+      "id": "a",
+      "text": "7 is a tens digit",
+      "feedback": "It is ones."
+     },
+     {
+      "id": "b",
+      "text": "7 is a ones digit"
+     },
+     {
+      "id": "c",
+      "text": "It looks nicer",
+      "feedback": "Place value."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.hundred",
+    "sub_lesson": "big",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "25 add 27 is 53. What does it say about 52 take 27 = 25?",
+    "hint": "Compare.",
+    "explanation": "Mistake.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is right",
+      "feedback": "53 is not 52."
+     },
+     {
+      "id": "b",
+      "text": "Something is wrong: it should be 52"
+     },
+     {
+      "id": "c",
+      "text": "Nothing",
+      "feedback": "It tells us a lot."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.check",
+    "sub_lesson": "use",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "Which question asks for a difference?",
+    "hint": "Gap.",
+    "explanation": "Difference.",
+    "options": [
+     {
+      "id": "a",
+      "text": "How many apples in all?",
+      "feedback": "That adds."
+     },
+     {
+      "id": "b",
+      "text": "How much taller is Ali than Sana?"
+     },
+     {
+      "id": "c",
+      "text": "How many children altogether?",
+      "feedback": "That adds."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.story",
+    "sub_lesson": "use",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multi_select",
+    "prompt": "Which make 11? Pick two.",
+    "hint": "Work them out.",
+    "explanation": "Both 11.",
+    "options": [
+     {
+      "id": "a",
+      "text": "59 - 48"
+     },
+     {
+      "id": "b",
+      "text": "22 - 12"
+     },
+     {
+      "id": "c",
+      "text": "40 - 30"
+     },
+     {
+      "id": "d",
+      "text": "36 - 25"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "simple",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "multi_select",
+    "prompt": "Which do not need exchange? Pick two.",
+    "hint": "Ones big enough.",
+    "explanation": "67-23, 89-45.",
+    "options": [
+     {
+      "id": "a",
+      "text": "41 - 9"
+     },
+     {
+      "id": "b",
+      "text": "50 - 18"
+     },
+     {
+      "id": "c",
+      "text": "89 - 45"
+     },
+     {
+      "id": "d",
+      "text": "67 - 23"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "x.pick",
+    "sub_lesson": "exchange",
+    "depth": "reason",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "multi_select",
+    "prompt": "Which make 222? Pick two.",
+    "hint": "Work them out.",
+    "explanation": "Both 222.",
+    "options": [
+     {
+      "id": "a",
+      "text": "555 - 333"
+     },
+     {
+      "id": "b",
+      "text": "600 - 200"
+     },
+     {
+      "id": "c",
+      "text": "300 - 100"
+     },
+     {
+      "id": "d",
+      "text": "444 - 222"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "big",
+    "depth": "reason",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

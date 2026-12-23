@@ -1,0 +1,2695 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-5-how-ai-makes-decisions",
+  "subject": "data-ai",
+  "title": "How AI Makes Decisions",
+  "summary": "Use decision trees, compare rules with learning, spot bias and keep people in charge.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Artificial Intelligence",
+  "learning_objectives": [
+   "Follow a decision tree",
+   "Compare rules and learning",
+   "Explain bias",
+   "Say why people must check"
+  ],
+  "tags": [
+   "topic",
+   "topic-10"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-5-topics",
+   "semester": 1,
+   "topic": 10
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "2-AP-10",
+    "text": "Use flowcharts and pseudocode to address complex problems"
+   },
+   {
+    "framework": "csta",
+    "code": "2-IC-21",
+    "text": "Discuss issues of bias and accessibility in the design of existing technologies"
+   }
+  ],
+  "success_criteria": [
+   "I can use a decision tree",
+   "I can explain training data",
+   "I can spot bias",
+   "I can say who decides"
+  ],
+  "real_life": "Apps suggest videos, filter spam and help doctors, so checking matters.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "Turning data into secret code is...",
+    "hint": "Last topic.",
+    "explanation": "Encryption.",
+    "options": [
+     {
+      "id": "a",
+      "text": "erasing",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "encryption"
+     },
+     {
+      "id": "c",
+      "text": "decoration",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "Which is a yes/no question?",
+    "hint": "Yes/no.",
+    "explanation": "Raining.",
+    "options": [
+     {
+      "id": "a",
+      "text": "What is your name?",
+      "feedback": "Open."
+     },
+     {
+      "id": "b",
+      "text": "Is it raining?"
+     },
+     {
+      "id": "c",
+      "text": "Where are you?",
+      "feedback": "Open."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Computers follow instructions.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "tree",
+   "kind": "learn",
+   "title": "Decision trees",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Yes or no"
+    },
+    {
+     "type": "text",
+     "markdown": "A **decision tree** asks questions.",
+     "say": "Each **condition** leads down a branch."
+    },
+    {
+     "type": "explainer",
+     "title": "Choosing a pet",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Fly?",
+       "say": "Can it fly?",
+       "items": [
+        {
+         "id": "7rn_1",
+         "emoji": "❓",
+         "x": 50,
+         "y": 25,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Yes",
+       "say": "Yes leads to bird.",
+       "items": [
+        {
+         "id": "2qsm_1",
+         "emoji": "🐦",
+         "x": 25,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "No",
+       "say": "No leads to another question.",
+       "items": [
+        {
+         "id": "2qsg_1",
+         "emoji": "🐠",
+         "x": 75,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A decision tree mainly uses...",
+      "hint": "Questions.",
+      "explanation": "Yes/no.",
+      "options": [
+       {
+        "id": "a",
+        "text": "colouring",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "singing",
+        "feedback": "No."
+       },
+       {
+        "id": "c",
+        "text": "questions with yes or no"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Following the path"
+    },
+    {
+     "type": "text",
+     "markdown": "Start at the top and answer each question.",
+     "say": "The last box is the decision."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-how-ai-makes-decisions-1-f158d645.jpg",
+     "alt": "A branching tree.",
+     "caption": "A branching tree.",
+     "credit": "Photo by Jan Huber on Unsplash",
+     "say": "Branches split like paths."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A tree can lead to one final answer.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Sara's fruit sorter",
+     "asset": "clip-data-ai-class-5-how-ai-makes-decisions-bc784958.mp4",
+     "poster": "clip-data-ai-class-5-how-ai-makes-decisions-bc784958.webp",
+     "seconds": 32,
+     "transcript": "Sara wants a fruit sorter. Is it round? Is it yellow? A banana fits the long path. A yellow ball fools it. She adds another question. Sara checks its answers.",
+     "caption": "Sara builds a sorting tree."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Questions branch",
+      "Follow the answers",
+      "Leaf is the decision"
+     ],
+     "say": "Remember. Questions branch. Follow the answers. Leaf is the decision."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "decision tree",
+       "meaning": "A diagram of yes or no questions leading to an answer."
+      },
+      {
+       "term": "condition",
+       "meaning": "A question that is true or false."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A question that is true or false is a...",
+     "hint": "Test.",
+     "explanation": "Condition.",
+     "options": [
+      {
+       "id": "a",
+       "text": "colour",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "countdown",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "condition"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Where do you start in a decision tree?",
+     "hint": "Top.",
+     "explanation": "Top.",
+     "options": [
+      {
+       "id": "a",
+       "text": "at the end",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "anywhere",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "at the top"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Each answer picks a branch.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "kind": "try",
+   "title": "Rules and learning",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Two ways"
+    },
+    {
+     "type": "text",
+     "markdown": "Some programs follow written **rule**s.",
+     "say": "Others learn **pattern**s from **training data**."
+    },
+    {
+     "type": "explainer",
+     "title": "Spam filter",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Rule",
+       "say": "If it says 'free prize', flag it.",
+       "items": [
+        {
+         "id": "2qxo_1",
+         "emoji": "📜",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Learn",
+       "say": "Or learn from many examples.",
+       "items": [
+        {
+         "id": "2qxm_1",
+         "emoji": "📚",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "activity",
+     "title": "Guess the rule",
+     "materials": [
+      "Cards with pictures",
+      "Two boxes"
+     ],
+     "instructions": [
+      "One person thinks of a rule.",
+      "Sort cards one by one.",
+      "Guess the rule.",
+      "Test with new cards."
+     ],
+     "say": "Play with a family member."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Learning from examples means...",
+      "hint": "Patterns.",
+      "explanation": "Patterns.",
+      "options": [
+       {
+        "id": "a",
+        "text": "deleting files",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "finding patterns in data"
+       },
+       {
+        "id": "c",
+        "text": "guessing at random",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Confidence"
+    },
+    {
+     "type": "text",
+     "markdown": "A system may say '90% sure'.",
+     "say": "That is not the same as certain."
+    },
+    {
+     "type": "image",
+     "emoji": "🎚️",
+     "alt": "How sure.",
+     "caption": "How sure.",
+     "say": "A dial."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "An AI can be fairly sure and still wrong.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Rules or learning",
+      "Data shapes it",
+      "Sure is not certain"
+     ],
+     "say": "Remember. Rules or learning. Data shapes it. Sure is not certain."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "rule",
+       "meaning": "An instruction a system follows."
+      },
+      {
+       "term": "training data",
+       "meaning": "Examples used to teach a system."
+      },
+      {
+       "term": "pattern",
+       "meaning": "Something that repeats or shows a link."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Examples used to teach are...",
+     "hint": "Teach.",
+     "explanation": "Training.",
+     "options": [
+      {
+       "id": "a",
+       "text": "test tubes",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "training data"
+      },
+      {
+       "id": "c",
+       "text": "rain data",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "90% sure means...",
+     "hint": "Likely.",
+     "explanation": "Not certain.",
+     "options": [
+      {
+       "id": "a",
+       "text": "always wrong",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "likely but not certain"
+      },
+      {
+       "id": "c",
+       "text": "always right",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "All programs learn from examples.",
+     "hint": "Some follow rules.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bias",
+   "kind": "play",
+   "title": "Unfair decisions",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Uneven data"
+    },
+    {
+     "type": "text",
+     "markdown": "A poor **sample** can cause **bias**.",
+     "say": "If only tall people teach it, short people may be missed."
+    },
+    {
+     "type": "explainer",
+     "title": "Uneven voices",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Few",
+       "say": "Only some voices used.",
+       "items": [
+        {
+         "id": "2r4z1e6n_1",
+         "emoji": "🗣️",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Miss",
+       "say": "Others are not understood.",
+       "items": [
+        {
+         "id": "7rg_1",
+         "emoji": "❌",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Fair pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "⚖️",
+      "📊",
+      "👥",
+      "🔍",
+      "🤖",
+      "✅"
+     ],
+     "say": "Match the fairness ideas."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What can cause bias?",
+      "hint": "Data.",
+      "explanation": "Missing.",
+      "options": [
+       {
+        "id": "a",
+        "text": "a bright screen",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "a long cable",
+        "feedback": "No."
+       },
+       {
+        "id": "c",
+        "text": "data that misses some groups"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Fix it"
+    },
+    {
+     "type": "text",
+     "markdown": "Collect fairer data.",
+     "say": "Test the system on many groups."
+    },
+    {
+     "type": "image",
+     "emoji": "👥",
+     "alt": "Include all.",
+     "caption": "Include all.",
+     "say": "Many faces."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Testing on many groups can reveal bias.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Data can be unfair",
+      "Include everyone",
+      "Test widely"
+     ],
+     "say": "Remember. Data can be unfair. Include everyone. Test widely."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "bias",
+       "meaning": "Unfair leaning towards some results."
+      },
+      {
+       "term": "sample",
+       "meaning": "The group of examples collected."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Unfair leaning is...",
+     "hint": "Tilt.",
+     "explanation": "Bias.",
+     "options": [
+      {
+       "id": "a",
+       "text": "balance",
+       "feedback": "Fair."
+      },
+      {
+       "id": "b",
+       "text": "beat",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "bias"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "How do you reduce bias?",
+     "hint": "Variety.",
+     "explanation": "Varied.",
+     "options": [
+      {
+       "id": "a",
+       "text": "never test",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "use more varied data"
+      },
+      {
+       "id": "c",
+       "text": "use less data",
+       "feedback": "Worse."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Bias can come from people or data.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "human",
+   "kind": "use",
+   "title": "People stay in charge",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Ask why"
+    },
+    {
+     "type": "text",
+     "markdown": "Good systems can **explain** choices.",
+     "say": "Then people can question them."
+    },
+    {
+     "type": "explainer",
+     "title": "Library helper",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Suggest",
+       "say": "It suggests a book.",
+       "items": [
+        {
+         "id": "2qxm_1",
+         "emoji": "📚",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Why",
+       "say": "Because you liked animal stories.",
+       "items": [
+        {
+         "id": "7rn_1",
+         "emoji": "❓",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Why should a system explain itself?",
+      "hint": "Check.",
+      "explanation": "Check.",
+      "options": [
+       {
+        "id": "a",
+        "text": "so it can boast",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "so people can check it"
+       },
+       {
+        "id": "c",
+        "text": "so it runs slower",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Important choices"
+    },
+    {
+     "type": "text",
+     "markdown": "For health or school, a **human check** matters.",
+     "say": "A person decides."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-5-how-ai-makes-decisions-2-fb6758bb.jpg",
+     "alt": "A doctor with a tablet.",
+     "caption": "A doctor with a tablet.",
+     "credit": "Photo by Nappy on Unsplash",
+     "say": "A doctor still makes the final choice."
+    },
+    {
+     "type": "image",
+     "emoji": "✋",
+     "alt": "People decide.",
+     "caption": "People decide.",
+     "say": "A raised hand."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "People should review important AI decisions.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Ask why",
+      "Humans decide",
+      "Stay responsible"
+     ],
+     "say": "Remember. Ask why. Humans decide. Stay responsible."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "human check",
+       "meaning": "A person reviewing a computer's decision."
+      },
+      {
+       "term": "explain",
+       "meaning": "Say clearly why something happened."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A person reviewing a choice is a...",
+     "hint": "Person.",
+     "explanation": "Human check.",
+     "options": [
+      {
+       "id": "a",
+       "text": "robot rest",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "human check"
+      },
+      {
+       "id": "c",
+       "text": "data dump",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Who is responsible for a big decision?",
+     "hint": "Us.",
+     "explanation": "People.",
+     "options": [
+      {
+       "id": "a",
+       "text": "the computer alone",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "nobody",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "people"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A computer's answer should never be questioned.",
+     "hint": "Question it.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "A branching diagram of yes/no questions is a...",
+    "hint": "Branches.",
+    "explanation": "Tree.",
+    "options": [
+     {
+      "id": "a",
+      "text": "family album",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "decision tree"
+     },
+     {
+      "id": "c",
+      "text": "bar chart",
+      "feedback": "Data."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "t.fact",
+    "sub_lesson": "tree",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Examples that teach a system are...",
+    "hint": "Teach.",
+    "explanation": "Data.",
+    "options": [
+     {
+      "id": "a",
+      "text": "blank files",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "training data"
+     },
+     {
+      "id": "c",
+      "text": "training shoes",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "rules",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "An unfair tilt in results is...",
+    "hint": "Unfair.",
+    "explanation": "Bias.",
+    "options": [
+     {
+      "id": "a",
+      "text": "brightness",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "bias"
+     },
+     {
+      "id": "c",
+      "text": "bytes",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "b.fact",
+    "sub_lesson": "bias",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "To say why something happened is to...",
+    "hint": "Why.",
+    "explanation": "Explain.",
+    "options": [
+     {
+      "id": "a",
+      "text": "erase",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "explain"
+     },
+     {
+      "id": "c",
+      "text": "export",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "h.fact",
+    "sub_lesson": "human",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "The last box in a tree shows the...",
+    "hint": "Leaf.",
+    "explanation": "Decision.",
+    "options": [
+     {
+      "id": "a",
+      "text": "start",
+      "feedback": "Top."
+     },
+     {
+      "id": "b",
+      "text": "decision"
+     },
+     {
+      "id": "c",
+      "text": "question only",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "t.fact2",
+    "sub_lesson": "tree",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Tree: Can it fly? Yes: bird. No: fish. A sparrow is...",
+    "hint": "Fly.",
+    "explanation": "Bird.",
+    "options": [
+     {
+      "id": "a",
+      "text": "fish",
+      "feedback": "It can fly."
+     },
+     {
+      "id": "b",
+      "text": "bird"
+     },
+     {
+      "id": "c",
+      "text": "neither",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.path",
+    "sub_lesson": "tree",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "How could you improve that tree?",
+    "hint": "More.",
+    "explanation": "More questions.",
+    "options": [
+     {
+      "id": "a",
+      "text": "make it shorter only",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "add more questions"
+     },
+     {
+      "id": "c",
+      "text": "remove all questions",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.more",
+    "sub_lesson": "tree",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "How is learning different from written rules?",
+    "hint": "Patterns.",
+    "explanation": "Examples.",
+    "options": [
+     {
+      "id": "a",
+      "text": "it needs no data",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "it cannot make mistakes",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "it finds patterns in examples"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.diff",
+    "sub_lesson": "rules",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "A sorter is '99% sure' it is a cat. It is...",
+    "hint": "Likely.",
+    "explanation": "Could be.",
+    "options": [
+     {
+      "id": "a",
+      "text": "certainly wrong",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "very likely but could be wrong"
+     },
+     {
+      "id": "c",
+      "text": "certainly right",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.sure",
+    "sub_lesson": "rules",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "A face unlock works for some people only. Likely cause?",
+    "hint": "Data.",
+    "explanation": "Variety.",
+    "options": [
+     {
+      "id": "a",
+      "text": "screen is small",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "training data lacked variety"
+     },
+     {
+      "id": "c",
+      "text": "battery is full",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.bias",
+    "sub_lesson": "bias",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multiple_choice",
+    "prompt": "Why keep humans in charge of health choices?",
+    "hint": "Harm.",
+    "explanation": "Risk.",
+    "options": [
+     {
+      "id": "a",
+      "text": "doctors like buttons",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "mistakes can hurt people"
+     },
+     {
+      "id": "c",
+      "text": "computers cannot switch on",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "human",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which decisions need a human check? Pick two.",
+    "hint": "Important.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "school marks"
+     },
+     {
+      "id": "b",
+      "text": "choosing a font colour"
+     },
+     {
+      "id": "c",
+      "text": "picking a ringtone"
+     },
+     {
+      "id": "d",
+      "text": "medical advice"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "h.pick",
+    "sub_lesson": "human",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which make data fairer? Pick two.",
+    "hint": "All.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "check for gaps"
+     },
+     {
+      "id": "b",
+      "text": "hide results"
+     },
+     {
+      "id": "c",
+      "text": "only one group"
+     },
+     {
+      "id": "d",
+      "text": "include many groups"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "bias",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which are good tree questions? Pick two.",
+    "hint": "Yes/no.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Does it have wings?"
+     },
+     {
+      "id": "b",
+      "text": "Think hard."
+     },
+     {
+      "id": "c",
+      "text": "Tell me everything."
+     },
+     {
+      "id": "d",
+      "text": "Is it alive?"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "t.pick",
+    "sub_lesson": "tree",
+    "depth": "reason"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "Decision trees can sort animals.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "tree",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "Some programs follow rules written by people.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "rules",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "Unbalanced data can lead to unfair results.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "d.tf",
+    "sub_lesson": "bias",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Type the word for a true/false test in a program.",
+    "hint": "con...",
+    "explanation": "condition.",
+    "answer": {
+     "accepted": [
+      "condition"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "tree",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "short_text",
+    "prompt": "Type the word for unfair leaning.",
+    "hint": "b...",
+    "explanation": "bias.",
+    "answer": {
+     "accepted": [
+      "bias"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "bias",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "short_text",
+    "prompt": "Type the word for say why.",
+    "hint": "exp...",
+    "explanation": "explain.",
+    "answer": {
+     "accepted": [
+      "explain"
+     ]
+    },
+    "skill_tag": "g.st",
+    "sub_lesson": "human",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Finish the learning idea.",
+    "hint": "Learn.",
+    "explanation": "patterns, training.",
+    "points": 2,
+    "text": "A system learns {b1} from {b2} data.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "songs"
+       },
+       {
+        "id": "b",
+        "text": "socks"
+       },
+       {
+        "id": "c",
+        "text": "patterns"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "sleeping"
+       },
+       {
+        "id": "b",
+        "text": "training"
+       },
+       {
+        "id": "c",
+        "text": "raining"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "rules",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "fill_blank",
+    "prompt": "Finish the safety rule.",
+    "hint": "Human.",
+    "explanation": "person, decision.",
+    "points": 2,
+    "text": "A {b1} should check a big {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "puddle"
+       },
+       {
+        "id": "b",
+        "text": "person"
+       },
+       {
+        "id": "c",
+        "text": "printer"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "door"
+       },
+       {
+        "id": "b",
+        "text": "decision"
+       },
+       {
+        "id": "c",
+        "text": "drawing"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "i.fill",
+    "sub_lesson": "human",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Tree: match animal to leaf.",
+    "hint": "Path.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "sparrow"
+     },
+     {
+      "id": "l2",
+      "text": "salmon"
+     },
+     {
+      "id": "l3",
+      "text": "frog"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "amphibian"
+     },
+     {
+      "id": "r1",
+      "text": "bird"
+     },
+     {
+      "id": "r2",
+      "text": "fish"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "tree",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "match",
+    "prompt": "Match term to meaning.",
+    "hint": "Words.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "rule"
+     },
+     {
+      "id": "l2",
+      "text": "data"
+     },
+     {
+      "id": "l3",
+      "text": "pattern"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "repeating link"
+     },
+     {
+      "id": "r1",
+      "text": "written instruction"
+     },
+     {
+      "id": "r2",
+      "text": "examples"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "k.match",
+    "sub_lesson": "rules",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order using a tree.",
+    "hint": "Top first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "follow answer"
+     },
+     {
+      "id": "i3",
+      "text": "reach decision"
+     },
+     {
+      "id": "i1",
+      "text": "read top question"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "tree",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "order",
+    "prompt": "Order fixing bias.",
+    "hint": "Notice first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "add varied data"
+     },
+     {
+      "id": "i1",
+      "text": "notice unfairness"
+     },
+     {
+      "id": "i3",
+      "text": "test again"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "m.order",
+    "sub_lesson": "bias",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap who makes the final health choice.",
+    "hint": "Human.",
+    "explanation": "doctor.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🧑‍⚕️",
+       "label": "doctor",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🤖",
+       "label": "computer",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "human",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "hotspot",
+    "prompt": "Tap the start of a decision tree.",
+    "hint": "Top.",
+    "explanation": "question.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "❓",
+       "label": "first question",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🏁",
+       "label": "final answer",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "q.hot",
+    "sub_lesson": "tree",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "A sorter got 18 of 20 right. Slide mistakes.",
+    "hint": "20−18.",
+    "explanation": "2.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 20
+    },
+    "answer": {
+     "value": 2,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "rules",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "slider",
+    "prompt": "Group A: 80 examples, group B: 20. Slide the difference.",
+    "hint": "80−20.",
+    "explanation": "60.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 100
+    },
+    "answer": {
+     "value": 60,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "bias",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "A true or false question in a program is a...",
+    "hint": "Test.",
+    "explanation": "Condition.",
+    "options": [
+     {
+      "id": "a",
+      "text": "colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "condition"
+     },
+     {
+      "id": "c",
+      "text": "comment",
+      "feedback": "Note."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "t.fact",
+    "sub_lesson": "tree",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "A repeating link in data is a...",
+    "hint": "Repeat.",
+    "explanation": "Pattern.",
+    "options": [
+     {
+      "id": "a",
+      "text": "puzzle box",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "pattern"
+     },
+     {
+      "id": "c",
+      "text": "pause",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "rules",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "A collected group of examples is a...",
+    "hint": "Collected.",
+    "explanation": "Sample.",
+    "options": [
+     {
+      "id": "a",
+      "text": "sandwich",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "sample"
+     },
+     {
+      "id": "c",
+      "text": "sentence",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "b.fact",
+    "sub_lesson": "bias",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "A person reviewing a result does a...",
+    "hint": "Person.",
+    "explanation": "Check.",
+    "options": [
+     {
+      "id": "a",
+      "text": "hard reset",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "human check"
+     },
+     {
+      "id": "c",
+      "text": "heat test",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "h.fact",
+    "sub_lesson": "human",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "Which comes first in a decision tree?",
+    "hint": "Root.",
+    "explanation": "Top.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the final answer",
+      "feedback": "Last."
+     },
+     {
+      "id": "b",
+      "text": "the second branch",
+      "feedback": "Later."
+     },
+     {
+      "id": "c",
+      "text": "the top question"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "t.fact2",
+    "sub_lesson": "tree",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Why might a penguin confuse this tree?",
+    "hint": "Bird, no fly.",
+    "explanation": "Penguin.",
+    "options": [
+     {
+      "id": "a",
+      "text": "trees cannot read",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "it is a bird that cannot fly"
+     },
+     {
+      "id": "c",
+      "text": "penguins are fish",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.path",
+    "sub_lesson": "tree",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Why are clear questions important?",
+    "hint": "Clear.",
+    "explanation": "Wrong paths.",
+    "options": [
+     {
+      "id": "a",
+      "text": "they are longer",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "they colour the boxes",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "vague ones give wrong paths"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.more",
+    "sub_lesson": "tree",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "A filter learned only from English emails. A Urdu email may be...",
+    "hint": "Unseen.",
+    "explanation": "Badly.",
+    "options": [
+     {
+      "id": "a",
+      "text": "always perfect",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "judged badly"
+     },
+     {
+      "id": "c",
+      "text": "ignored always",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.diff",
+    "sub_lesson": "rules",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "Why test on new data?",
+    "hint": "Generalise.",
+    "explanation": "Real.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to waste data",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to change colours",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "to see if it really learned the pattern"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.sure",
+    "sub_lesson": "rules",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "How can a team reduce bias?",
+    "hint": "Many.",
+    "explanation": "Many people.",
+    "options": [
+     {
+      "id": "a",
+      "text": "skip testing",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "test with many different people"
+     },
+     {
+      "id": "c",
+      "text": "test with one friend",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.bias",
+    "sub_lesson": "bias",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multiple_choice",
+    "prompt": "A video app recommends strange videos. You should...",
+    "hint": "Choose.",
+    "explanation": "Choose.",
+    "options": [
+     {
+      "id": "a",
+      "text": "watch all of them",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "trust it completely",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "choose what you watch and tell a grown-up"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "human",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which help people trust a system? Pick two.",
+    "hint": "Open.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "testing"
+     },
+     {
+      "id": "b",
+      "text": "no feedback"
+     },
+     {
+      "id": "c",
+      "text": "secrets only"
+     },
+     {
+      "id": "d",
+      "text": "explanations"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "h.pick",
+    "sub_lesson": "human",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which can cause bias? Pick two.",
+    "hint": "Data.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "unfair labels"
+     },
+     {
+      "id": "b",
+      "text": "a quiet room"
+     },
+     {
+      "id": "c",
+      "text": "a new charger"
+     },
+     {
+      "id": "d",
+      "text": "uneven sample"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "bias",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which may be in a tree for weather? Pick two.",
+    "hint": "Yes/no.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Is it very hot?"
+     },
+     {
+      "id": "b",
+      "text": "Paint it?"
+     },
+     {
+      "id": "c",
+      "text": "Sing a song?"
+     },
+     {
+      "id": "d",
+      "text": "Is it raining?"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "t.pick",
+    "sub_lesson": "tree",
+    "depth": "reason",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "A tree question should usually be open-ended.",
+    "hint": "Yes/no.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "tree",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "AI always understands like a person does.",
+    "hint": "Finds patterns.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "rules",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "A computer can never be unfair.",
+    "hint": "It can.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "d.tf",
+    "sub_lesson": "bias",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Type the word for a branching diagram: decision...",
+    "hint": "t...",
+    "explanation": "tree.",
+    "answer": {
+     "accepted": [
+      "tree"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "tree",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "short_text",
+    "prompt": "Type the word for a repeating link in data.",
+    "hint": "pat...",
+    "explanation": "pattern.",
+    "answer": {
+     "accepted": [
+      "pattern"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "bias",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "short_text",
+    "prompt": "Type who should decide important things: h...",
+    "hint": "hum...",
+    "explanation": "humans.",
+    "answer": {
+     "accepted": [
+      "humans",
+      "people",
+      "human"
+     ]
+    },
+    "skill_tag": "g.st",
+    "sub_lesson": "human",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Finish the certainty idea.",
+    "hint": "Chance.",
+    "explanation": "likely, certain.",
+    "points": 2,
+    "text": "90% sure is {b1}, not {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "impossible"
+       },
+       {
+        "id": "b",
+        "text": "likely"
+       },
+       {
+        "id": "c",
+        "text": "never"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "small"
+       },
+       {
+        "id": "b",
+        "text": "certain"
+       },
+       {
+        "id": "c",
+        "text": "green"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "rules",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "fill_blank",
+    "prompt": "Finish the fairness rule.",
+    "hint": "Fair.",
+    "explanation": "many, bias.",
+    "points": 2,
+    "text": "Test with {b1} groups to find {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "one"
+       },
+       {
+        "id": "b",
+        "text": "no"
+       },
+       {
+        "id": "c",
+        "text": "many"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "bananas"
+       },
+       {
+        "id": "b",
+        "text": "bias"
+       },
+       {
+        "id": "c",
+        "text": "batteries"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "i.fill",
+    "sub_lesson": "human",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match part to role.",
+    "hint": "Parts.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "top question"
+     },
+     {
+      "id": "l2",
+      "text": "branch"
+     },
+     {
+      "id": "l3",
+      "text": "leaf"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "answer path"
+     },
+     {
+      "id": "r3",
+      "text": "decision"
+     },
+     {
+      "id": "r1",
+      "text": "start"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "tree",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "match",
+    "prompt": "Match problem to fix.",
+    "hint": "Fix.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "missing group"
+     },
+     {
+      "id": "l2",
+      "text": "no testing"
+     },
+     {
+      "id": "l3",
+      "text": "no reason given"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "test widely"
+     },
+     {
+      "id": "r3",
+      "text": "ask to explain"
+     },
+     {
+      "id": "r1",
+      "text": "add data"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "k.match",
+    "sub_lesson": "rules",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order building a learner.",
+    "hint": "Data first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "test"
+     },
+     {
+      "id": "i1",
+      "text": "collect data"
+     },
+     {
+      "id": "i2",
+      "text": "train"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "tree",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "order",
+    "prompt": "Order by certainty, lowest first.",
+    "hint": "Small first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "60% sure"
+     },
+     {
+      "id": "i3",
+      "text": "99% sure"
+     },
+     {
+      "id": "i1",
+      "text": "10% sure"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "m.order",
+    "sub_lesson": "bias",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap the fairer data.",
+    "hint": "Variety.",
+    "explanation": "many.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "👥",
+       "label": "many people",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "👤",
+       "label": "one person",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "human",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "hotspot",
+    "prompt": "Tap the leaf, the decision.",
+    "hint": "End.",
+    "explanation": "answer.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🍃",
+       "label": "answer box",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "❔",
+       "label": "question box",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "q.hot",
+    "sub_lesson": "tree",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "It got 45 of 50 right. Slide mistakes.",
+    "hint": "50−45.",
+    "explanation": "5.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 20
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "rules",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "slider",
+    "prompt": "Add 30 to B's 20. Slide B.",
+    "hint": "20+30.",
+    "explanation": "50.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 100
+    },
+    "answer": {
+     "value": 50,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "bias",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

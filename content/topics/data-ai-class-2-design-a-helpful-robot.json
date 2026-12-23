@@ -1,0 +1,2715 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-2-design-a-helpful-robot",
+  "subject": "data-ai",
+  "title": "Design a Helpful Robot",
+  "summary": "Find a user's need, plan robot parts and steps, think about safety and improve with feedback.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Design project",
+  "learning_objectives": [
+   "Find a need",
+   "Plan parts",
+   "Write instructions",
+   "Improve safely"
+  ],
+  "tags": [
+   "topic",
+   "topic-12"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-2-topics",
+   "semester": 1,
+   "topic": 12
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-AP-11",
+    "text": "Decompose problems into smaller, manageable subproblems"
+   },
+   {
+    "framework": "csta",
+    "code": "1B-IC-19",
+    "text": "Brainstorm ways to improve accessibility and usability"
+   }
+  ],
+  "success_criteria": [
+   "I can find a user",
+   "I can plan sensors and motors",
+   "I can write clear steps",
+   "I can use feedback"
+  ],
+  "real_life": "Robots help in hospitals, farms and homes.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "Which is a clear instruction?",
+    "hint": "Exact.",
+    "explanation": "Left.",
+    "options": [
+     {
+      "id": "a",
+      "text": "be nice",
+      "feedback": "Not a step."
+     },
+     {
+      "id": "b",
+      "text": "turn left"
+     },
+     {
+      "id": "c",
+      "text": "go somewhere",
+      "feedback": "Vague."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "A computer follows...",
+    "hint": "Steps.",
+    "explanation": "Instructions.",
+    "options": [
+     {
+      "id": "a",
+      "text": "dreams",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "instructions"
+     },
+     {
+      "id": "c",
+      "text": "wishes",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Robots are built by people.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "need",
+   "kind": "learn",
+   "title": "Find a need",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Who needs help?"
+    },
+    {
+     "type": "text",
+     "markdown": "A good **design** starts with a person.",
+     "say": "Who is the **user**?"
+    },
+    {
+     "type": "explainer",
+     "title": "Home",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Gran",
+       "say": "Gran cannot reach the shelf.",
+       "items": [
+        {
+         "id": "2qut_1",
+         "emoji": "👵",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qxm_1",
+         "emoji": "📚",
+         "x": 70,
+         "y": 25,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Help",
+       "say": "A robot could help.",
+       "items": [
+        {
+         "id": "2rrq_1",
+         "emoji": "🤖",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Who is the user of a design?",
+      "hint": "Person.",
+      "explanation": "User.",
+      "options": [
+       {
+        "id": "a",
+        "text": "the box",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "the person who will use it"
+       },
+       {
+        "id": "c",
+        "text": "the screw",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Ask first"
+    },
+    {
+     "type": "text",
+     "markdown": "Ask what is hard for them.",
+     "say": "Then plan your robot."
+    },
+    {
+     "type": "image",
+     "emoji": "❓",
+     "alt": "What is hard?",
+     "caption": "What is hard?",
+     "say": "A question bubble."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Asking the user helps you design well.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Bilal's robot helper",
+     "asset": "clip-data-ai-class-2-design-a-helpful-robot-093f7977.mp4",
+     "poster": "clip-data-ai-class-2-design-a-helpful-robot-093f7977.webp",
+     "seconds": 32,
+     "transcript": "Dada's back hurts. He cannot pick things up. Bilal draws a robot. A sensor and a grabber arm. The model goes forward. Dada asks for a gentle grip. Bilal improves it!",
+     "caption": "Bilal designs a robot for Dada."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Find a user",
+      "Ask them",
+      "Then plan"
+     ],
+     "say": "Remember. Find a user. Ask them. Then plan."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "design",
+       "meaning": "Plan how something will work."
+      },
+      {
+       "term": "user",
+       "meaning": "The person who will use it."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Planning how something works is to...",
+     "hint": "Plan.",
+     "explanation": "Design.",
+     "options": [
+      {
+       "id": "a",
+       "text": "digest",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "design"
+      },
+      {
+       "id": "c",
+       "text": "dig",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "The person who uses it is the...",
+     "hint": "Use.",
+     "explanation": "User.",
+     "options": [
+      {
+       "id": "a",
+       "text": "usher",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "uncle only",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "user"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A design should help someone.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "kind": "try",
+   "title": "Robot parts",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Senses"
+    },
+    {
+     "type": "text",
+     "markdown": "A **sensor** notices light or touch.",
+     "say": "A **motor** moves arms and wheels."
+    },
+    {
+     "type": "explainer",
+     "title": "Parts",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "Eye",
+       "say": "A sensor looks.",
+       "items": [
+        {
+         "id": "2qtd1e6n_1",
+         "emoji": "👁️",
+         "x": 30,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Wheel",
+       "say": "A motor turns the wheel.",
+       "items": [
+        {
+         "id": "2rby_1",
+         "emoji": "🛞",
+         "x": 70,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which part notices light?",
+      "hint": "Notice.",
+      "explanation": "Sensor.",
+      "options": [
+       {
+        "id": "a",
+        "text": "a box",
+        "feedback": "Holds."
+       },
+       {
+        "id": "b",
+        "text": "a sensor"
+       },
+       {
+        "id": "c",
+        "text": "a motor",
+        "feedback": "Moves."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Build a model"
+    },
+    {
+     "type": "text",
+     "markdown": "Make a model with boxes.",
+     "say": "Label each part."
+    },
+    {
+     "type": "activity",
+     "title": "Cardboard robot",
+     "materials": [
+      "A small box",
+      "Paper",
+      "Crayons"
+     ],
+     "instructions": [
+      "Draw your robot.",
+      "Add a sensor.",
+      "Add a motor.",
+      "Say what it helps with."
+     ],
+     "say": "Make with a grown-up."
+    },
+    {
+     "type": "image",
+     "emoji": "🧰",
+     "alt": "Build.",
+     "caption": "Build.",
+     "say": "A toolbox."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A model helps us show an idea.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Sensors notice",
+      "Motors move",
+      "Models show ideas"
+     ],
+     "say": "Remember. Sensors notice. Motors move. Models show ideas."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "sensor",
+       "meaning": "A part that notices things."
+      },
+      {
+       "term": "motor",
+       "meaning": "A part that makes things move."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "The part that moves a robot is a...",
+     "hint": "Move.",
+     "explanation": "Motor.",
+     "options": [
+      {
+       "id": "a",
+       "text": "mirror",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "map",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "motor"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A part that notices touch is a...",
+     "hint": "Notice.",
+     "explanation": "Sensor.",
+     "options": [
+      {
+       "id": "a",
+       "text": "sticker",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "sensor"
+      },
+      {
+       "id": "c",
+       "text": "seed",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A sensor can notice things.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "kind": "play",
+   "title": "Robot steps",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Clear steps"
+    },
+    {
+     "type": "text",
+     "markdown": "Give one **instruction** at a time.",
+     "say": "Robots need exact words."
+    },
+    {
+     "type": "explainer",
+     "title": "Path",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Start",
+       "say": "Robot starts here.",
+       "items": [
+        {
+         "id": "2rrq_1",
+         "emoji": "🤖",
+         "x": 20,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Go",
+       "say": "Forward three steps.",
+       "items": [
+        {
+         "id": "7tt1e6n_1",
+         "emoji": "➡️",
+         "x": 50,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "End",
+       "say": "Pick up the cup.",
+       "items": [
+        {
+         "id": "2rtw_1",
+         "emoji": "🥤",
+         "x": 80,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Robot pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🤖",
+      "👁️",
+      "🛞",
+      "📋",
+      "🔋",
+      "💡"
+     ],
+     "say": "Match robot ideas."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which instruction is clear?",
+      "hint": "Exact.",
+      "explanation": "Three steps.",
+      "options": [
+       {
+        "id": "a",
+        "text": "go over there-ish",
+        "feedback": "Vague."
+       },
+       {
+        "id": "b",
+        "text": "move forward three steps"
+       },
+       {
+        "id": "c",
+        "text": "do things",
+        "feedback": "Vague."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "If then"
+    },
+    {
+     "type": "text",
+     "markdown": "A **condition** helps it choose.",
+     "say": "If it rains, then close the window."
+    },
+    {
+     "type": "image",
+     "emoji": "🌧️",
+     "alt": "If rain.",
+     "caption": "If rain.",
+     "say": "A raindrop."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A robot can follow 'if then' rules.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "One step each",
+      "Be exact",
+      "If then"
+     ],
+     "say": "Remember. One step each. Be exact. If then."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "instruction",
+       "meaning": "A clear step to follow."
+      },
+      {
+       "term": "condition",
+       "meaning": "A rule that says 'if this'."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A clear step to follow is an...",
+     "hint": "Step.",
+     "explanation": "Instruction.",
+     "options": [
+      {
+       "id": "a",
+       "text": "icicle",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "instruction"
+      },
+      {
+       "id": "c",
+       "text": "island",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A rule that says 'if' is a...",
+     "hint": "If.",
+     "explanation": "Condition.",
+     "options": [
+      {
+       "id": "a",
+       "text": "collection",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "condition"
+      },
+      {
+       "id": "c",
+       "text": "cupboard",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Robots guess what we mean.",
+     "hint": "They need clear steps.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "kind": "use",
+   "title": "Safe and kind",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Safe"
+    },
+    {
+     "type": "text",
+     "markdown": "A robot must think about **safety**.",
+     "say": "It should stop near people."
+    },
+    {
+     "type": "explainer",
+     "title": "Stop",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Near",
+       "say": "A child walks by.",
+       "items": [
+        {
+         "id": "2rwy_1",
+         "emoji": "🧒",
+         "x": 70,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Stop",
+       "say": "The robot waits.",
+       "items": [
+        {
+         "id": "2rrq_1",
+         "emoji": "🤖",
+         "x": 35,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7pn_1",
+         "emoji": "✋",
+         "x": 50,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A safe robot near a child should...",
+      "hint": "Safe.",
+      "explanation": "Stop.",
+      "options": [
+       {
+        "id": "a",
+        "text": "hide",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "slow down or stop"
+       },
+       {
+        "id": "c",
+        "text": "speed up",
+        "feedback": "Unsafe."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Improve"
+    },
+    {
+     "type": "text",
+     "markdown": "Ask for **feedback**.",
+     "say": "Then make it better."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-design-a-helpful-robot-1-f89d865b.jpg",
+     "alt": "A small toy robot.",
+     "caption": "A small toy robot.",
+     "credit": "Photo by Emilipothèse on Unsplash",
+     "say": "Robots can be built to help people."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-design-a-helpful-robot-2-d32656bc.jpg",
+     "alt": "Hands building a machine.",
+     "caption": "Hands building a robot.",
+     "credit": "Photo by Aedrian Salazar on Unsplash",
+     "say": "Engineers build and test their ideas."
+    },
+    {
+     "type": "image",
+     "emoji": "⭐",
+     "alt": "Better.",
+     "caption": "Better.",
+     "say": "A star."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Feedback helps improve a design.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Safety first",
+      "Ask people",
+      "Improve"
+     ],
+     "say": "Remember. Safety first. Ask people. Improve."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "safety",
+       "meaning": "Keeping people from harm."
+      },
+      {
+       "term": "feedback",
+       "meaning": "What people say to help improve."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Keeping people from harm is...",
+     "hint": "Safe.",
+     "explanation": "Safety.",
+     "options": [
+      {
+       "id": "a",
+       "text": "salad",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "sleep",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "safety"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Ideas from users to improve it are...",
+     "hint": "Say.",
+     "explanation": "Feedback.",
+     "options": [
+      {
+       "id": "a",
+       "text": "fuel",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "feedback"
+      },
+      {
+       "id": "c",
+       "text": "flags",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A robot should be kind and safe to use.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "The person a design helps is the...",
+    "hint": "Use.",
+    "explanation": "User.",
+    "options": [
+     {
+      "id": "a",
+      "text": "motor",
+      "feedback": "Part."
+     },
+     {
+      "id": "b",
+      "text": "user"
+     },
+     {
+      "id": "c",
+      "text": "wheel",
+      "feedback": "Part."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "n.fact",
+    "sub_lesson": "need",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "A part that notices things is a...",
+    "hint": "Notice.",
+    "explanation": "Sensor.",
+    "options": [
+     {
+      "id": "a",
+      "text": "battery",
+      "feedback": "Power."
+     },
+     {
+      "id": "b",
+      "text": "sensor"
+     },
+     {
+      "id": "c",
+      "text": "label",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "p.fact",
+    "sub_lesson": "parts",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "A step a robot follows is an...",
+    "hint": "Step.",
+    "explanation": "Instruction.",
+    "options": [
+     {
+      "id": "a",
+      "text": "illusion",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "instruction"
+     },
+     {
+      "id": "c",
+      "text": "insect",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "steps",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "Stopping harm is about...",
+    "hint": "Safe.",
+    "explanation": "Safety.",
+    "options": [
+     {
+      "id": "a",
+      "text": "speed",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "style only",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "safety"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "a.fact",
+    "sub_lesson": "safe",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "What gives a robot power?",
+    "hint": "Power.",
+    "explanation": "Battery.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a pillow",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a battery"
+     },
+     {
+      "id": "c",
+      "text": "a crayon",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "p.fact2",
+    "sub_lesson": "parts",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why ask the user first?",
+    "hint": "Real.",
+    "explanation": "Real.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to make it bigger",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to solve their real problem"
+     },
+     {
+      "id": "c",
+      "text": "to skip planning",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.user",
+    "sub_lesson": "need",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "A robot must not bump walls. It needs a...",
+    "hint": "Notice.",
+    "explanation": "Sensor.",
+    "options": [
+     {
+      "id": "a",
+      "text": "louder speaker",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "distance sensor"
+     },
+     {
+      "id": "c",
+      "text": "bigger box",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.sense",
+    "sub_lesson": "parts",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "Why be exact with robots?",
+    "hint": "No guess.",
+    "explanation": "Exact.",
+    "options": [
+     {
+      "id": "a",
+      "text": "they get bored",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "they read minds",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "they cannot guess"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.clear",
+    "sub_lesson": "steps",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "Do robots think like children?",
+    "hint": "Rules.",
+    "explanation": "Rules.",
+    "options": [
+     {
+      "id": "a",
+      "text": "yes, exactly",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "no, they follow rules people make"
+     },
+     {
+      "id": "c",
+      "text": "yes, they feel hungry",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.think",
+    "sub_lesson": "steps",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "Why should a robot stop near a baby?",
+    "hint": "Safe.",
+    "explanation": "Safety.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to save paint",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to keep the baby safe"
+     },
+     {
+      "id": "c",
+      "text": "to look sleepy",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.safe",
+    "sub_lesson": "safe",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multiple_choice",
+    "prompt": "Why test the model?",
+    "hint": "Find.",
+    "explanation": "Improve.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to hide it",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to find what to improve"
+     },
+     {
+      "id": "c",
+      "text": "to stop all ideas",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.better",
+    "sub_lesson": "safe",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which are good needs for a robot? Pick two.",
+    "hint": "Real.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "making rain"
+     },
+     {
+      "id": "b",
+      "text": "stopping Monday"
+     },
+     {
+      "id": "c",
+      "text": "reminding about medicine"
+     },
+     {
+      "id": "d",
+      "text": "reaching a high shelf"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "n.pick",
+    "sub_lesson": "need",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which are sensors? Pick two.",
+    "hint": "Notice.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "touch sensor"
+     },
+     {
+      "id": "b",
+      "text": "wheel"
+     },
+     {
+      "id": "c",
+      "text": "battery"
+     },
+     {
+      "id": "d",
+      "text": "light sensor"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "p.pick",
+    "sub_lesson": "parts",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which are clear steps? Pick two.",
+    "hint": "Exact.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "turn right"
+     },
+     {
+      "id": "b",
+      "text": "do it nicely"
+     },
+     {
+      "id": "c",
+      "text": "go over there somewhere"
+     },
+     {
+      "id": "d",
+      "text": "go forward two steps"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "steps",
+    "depth": "reason"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "A robot idea should solve a problem.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "need",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "A motor helps a robot move.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "parts",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "Steps should be in the right order.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "steps",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Type the word for the person who uses it.",
+    "hint": "us...",
+    "explanation": "user.",
+    "answer": {
+     "accepted": [
+      "user"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "need",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "short_text",
+    "prompt": "Type the part that notices things.",
+    "hint": "sen...",
+    "explanation": "sensor.",
+    "answer": {
+     "accepted": [
+      "sensor"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "parts",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "short_text",
+    "prompt": "Type the word for keeping people from harm.",
+    "hint": "saf...",
+    "explanation": "safety.",
+    "answer": {
+     "accepted": [
+      "safety",
+      "safe"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "safe",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Finish the plan.",
+    "hint": "Parts.",
+    "explanation": "sensor motor.",
+    "points": 2,
+    "text": "A {b1} notices, a {b2} moves.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "sock"
+       },
+       {
+        "id": "b",
+        "text": "spoon"
+       },
+       {
+        "id": "c",
+        "text": "sensor"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "mango"
+       },
+       {
+        "id": "b",
+        "text": "moon"
+       },
+       {
+        "id": "c",
+        "text": "motor"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "parts",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "fill_blank",
+    "prompt": "Finish the rule.",
+    "hint": "If.",
+    "explanation": "If then.",
+    "points": 2,
+    "text": "{b1} it is dark, {b2} turn on the light.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "Never"
+       },
+       {
+        "id": "b",
+        "text": "If"
+       },
+       {
+        "id": "c",
+        "text": "Why"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "no"
+       },
+       {
+        "id": "b",
+        "text": "then"
+       },
+       {
+        "id": "c",
+        "text": "not"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "steps",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Match part to job.",
+    "hint": "Jobs.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "sensor"
+     },
+     {
+      "id": "l2",
+      "text": "motor"
+     },
+     {
+      "id": "l3",
+      "text": "battery"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "moves"
+     },
+     {
+      "id": "r3",
+      "text": "powers"
+     },
+     {
+      "id": "r1",
+      "text": "notices"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "steps",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "match",
+    "prompt": "Match user to need.",
+    "hint": "Needs.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Gran"
+     },
+     {
+      "id": "l2",
+      "text": "Ali"
+     },
+     {
+      "id": "l3",
+      "text": "Dad"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "reaches shelf"
+     },
+     {
+      "id": "r3",
+      "text": "remembers keys"
+     },
+     {
+      "id": "r1",
+      "text": "reads small print"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "need",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order designing.",
+    "hint": "Need first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "draw a plan"
+     },
+     {
+      "id": "i1",
+      "text": "find a need"
+     },
+     {
+      "id": "i3",
+      "text": "build a model"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "steps",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "order",
+    "prompt": "Order fetching a cup.",
+    "hint": "Move first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "bring it back"
+     },
+     {
+      "id": "i1",
+      "text": "move to table"
+     },
+     {
+      "id": "i2",
+      "text": "grab the cup"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "steps",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap the part that sees.",
+    "hint": "See.",
+    "explanation": "sensor.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "👁️",
+       "label": "sensor",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🛞",
+       "label": "wheel",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "parts",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "hotspot",
+    "prompt": "Tap the safe robot.",
+    "hint": "Safe.",
+    "explanation": "slow.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🐢",
+       "label": "slow and gentle",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⚡",
+       "label": "fast and sharp",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "safe",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "Forward 2 steps, then 3 more. Slide.",
+    "hint": "2+3.",
+    "explanation": "5.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "steps",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "slider",
+    "prompt": "Robot has 2 wheels and 2 arms. Slide parts.",
+    "hint": "2+2.",
+    "explanation": "4.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 8
+    },
+    "answer": {
+     "value": 4,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "parts",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Planning how it will work is...",
+    "hint": "Plan.",
+    "explanation": "Designing.",
+    "options": [
+     {
+      "id": "a",
+      "text": "destroying",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "designing"
+     },
+     {
+      "id": "c",
+      "text": "sleeping",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "n.fact",
+    "sub_lesson": "need",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "A part that turns wheels is a...",
+    "hint": "Move.",
+    "explanation": "Motor.",
+    "options": [
+     {
+      "id": "a",
+      "text": "mirror",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "motor"
+     },
+     {
+      "id": "c",
+      "text": "microphone",
+      "feedback": "Hears."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "p.fact",
+    "sub_lesson": "parts",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "'If it is dark, turn on the light' is a...",
+    "hint": "If.",
+    "explanation": "Condition.",
+    "options": [
+     {
+      "id": "a",
+      "text": "colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "condition"
+     },
+     {
+      "id": "c",
+      "text": "cable",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "steps",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "What users tell us to make it better is...",
+    "hint": "Say.",
+    "explanation": "Feedback.",
+    "options": [
+     {
+      "id": "a",
+      "text": "fiction",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "fruit",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "feedback"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "a.fact",
+    "sub_lesson": "safe",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "Which part could 'hear'?",
+    "hint": "Sound.",
+    "explanation": "Mic.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a wheel",
+      "feedback": "Moves."
+     },
+     {
+      "id": "b",
+      "text": "a microphone"
+     },
+     {
+      "id": "c",
+      "text": "a lid",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "p.fact2",
+    "sub_lesson": "parts",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Gran struggles to read small print. Best idea?",
+    "hint": "Read.",
+    "explanation": "Aloud.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a robot that runs fast",
+      "feedback": "Not the need."
+     },
+     {
+      "id": "b",
+      "text": "a robot that paints walls",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "a robot that reads aloud"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.user",
+    "sub_lesson": "need",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Why add a motor?",
+    "hint": "Move.",
+    "explanation": "Move.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to see colours",
+      "feedback": "Sensor."
+     },
+     {
+      "id": "b",
+      "text": "so parts can move"
+     },
+     {
+      "id": "c",
+      "text": "to store paper",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.sense",
+    "sub_lesson": "parts",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "The robot walked into the table. Best fix?",
+    "hint": "Improve.",
+    "explanation": "Step.",
+    "options": [
+     {
+      "id": "a",
+      "text": "paint it red",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "add a clearer step or sensor"
+     },
+     {
+      "id": "c",
+      "text": "shout at it",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.clear",
+    "sub_lesson": "steps",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "Who decides what the robot does?",
+    "hint": "People.",
+    "explanation": "People.",
+    "options": [
+     {
+      "id": "a",
+      "text": "nobody",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "the people who design it"
+     },
+     {
+      "id": "c",
+      "text": "the wall",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.think",
+    "sub_lesson": "steps",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "Which design is kindest?",
+    "hint": "Gentle.",
+    "explanation": "Soft.",
+    "options": [
+     {
+      "id": "a",
+      "text": "sharp edges",
+      "feedback": "Unsafe."
+     },
+     {
+      "id": "b",
+      "text": "very fast arm",
+      "feedback": "Unsafe."
+     },
+     {
+      "id": "c",
+      "text": "soft grip and slow moves"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.safe",
+    "sub_lesson": "safe",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multiple_choice",
+    "prompt": "A user says it is too loud. You should...",
+    "hint": "Listen.",
+    "explanation": "Quieter.",
+    "options": [
+     {
+      "id": "a",
+      "text": "ignore them",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "make it quieter"
+     },
+     {
+      "id": "c",
+      "text": "make it louder",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.better",
+    "sub_lesson": "safe",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which help you design well? Pick two.",
+    "hint": "Good.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "guess and hide"
+     },
+     {
+      "id": "b",
+      "text": "skip testing"
+     },
+     {
+      "id": "c",
+      "text": "draw a plan"
+     },
+     {
+      "id": "d",
+      "text": "ask the user"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "n.pick",
+    "sub_lesson": "need",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which make movement? Pick two.",
+    "hint": "Move.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a paper label"
+     },
+     {
+      "id": "b",
+      "text": "a sticker"
+     },
+     {
+      "id": "c",
+      "text": "motor moving arm"
+     },
+     {
+      "id": "d",
+      "text": "motor turning wheels"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "p.pick",
+    "sub_lesson": "parts",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which are 'if then' rules? Pick two.",
+    "hint": "If.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "If full, stop pouring."
+     },
+     {
+      "id": "b",
+      "text": "I like robots."
+     },
+     {
+      "id": "c",
+      "text": "The sky is blue."
+     },
+     {
+      "id": "d",
+      "text": "If dark, turn light on."
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "s.pick",
+    "sub_lesson": "steps",
+    "depth": "reason",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "The user's opinion never matters.",
+    "hint": "It matters.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "need",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "A battery notices light.",
+    "hint": "Power.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "parts",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "Vague words are best for robots.",
+    "hint": "Exact.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "steps",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Type the word for planning how it works.",
+    "hint": "des...",
+    "explanation": "design.",
+    "answer": {
+     "accepted": [
+      "design",
+      "designing"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "need",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "short_text",
+    "prompt": "Type the part that moves things.",
+    "hint": "mot...",
+    "explanation": "motor.",
+    "answer": {
+     "accepted": [
+      "motor"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "parts",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "short_text",
+    "prompt": "Type the word for comments that help improve.",
+    "hint": "feed...",
+    "explanation": "feedback.",
+    "answer": {
+     "accepted": [
+      "feedback"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "safe",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Finish the power fact.",
+    "hint": "Power.",
+    "explanation": "battery power.",
+    "points": 2,
+    "text": "A {b1} gives {b2} to the robot.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "balloon"
+       },
+       {
+        "id": "b",
+        "text": "battery"
+       },
+       {
+        "id": "c",
+        "text": "bell"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "paint"
+       },
+       {
+        "id": "b",
+        "text": "power"
+       },
+       {
+        "id": "c",
+        "text": "pictures"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "parts",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "fill_blank",
+    "prompt": "Finish this step.",
+    "hint": "Step.",
+    "explanation": "forward steps.",
+    "points": 2,
+    "text": "Move {b1} two {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "purple"
+       },
+       {
+        "id": "b",
+        "text": "forward"
+       },
+       {
+        "id": "c",
+        "text": "quiet"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "socks"
+       },
+       {
+        "id": "b",
+        "text": "songs"
+       },
+       {
+        "id": "c",
+        "text": "steps"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "steps",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match rule to action.",
+    "hint": "If.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "if dark"
+     },
+     {
+      "id": "l2",
+      "text": "if hot"
+     },
+     {
+      "id": "l3",
+      "text": "if near"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "fan on"
+     },
+     {
+      "id": "r1",
+      "text": "light on"
+     },
+     {
+      "id": "r3",
+      "text": "stop"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "steps",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "match",
+    "prompt": "Match word to meaning.",
+    "hint": "Words.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "design"
+     },
+     {
+      "id": "l2",
+      "text": "user"
+     },
+     {
+      "id": "l3",
+      "text": "safety"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "no harm"
+     },
+     {
+      "id": "r1",
+      "text": "plan"
+     },
+     {
+      "id": "r2",
+      "text": "who uses"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "need",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order improving.",
+    "hint": "Test first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "hear feedback"
+     },
+     {
+      "id": "i1",
+      "text": "test it"
+     },
+     {
+      "id": "i3",
+      "text": "change it"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "steps",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "order",
+    "prompt": "Order robot steps.",
+    "hint": "On first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "move forward"
+     },
+     {
+      "id": "i1",
+      "text": "switch on"
+     },
+     {
+      "id": "i3",
+      "text": "stop"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "steps",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap the power.",
+    "hint": "Power.",
+    "explanation": "battery.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔋",
+       "label": "battery",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "📄",
+       "label": "paper",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "parts",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "hotspot",
+    "prompt": "Tap who gives feedback.",
+    "hint": "People.",
+    "explanation": "user.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "👵",
+       "label": "user",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🧱",
+       "label": "brick",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "safe",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "4 steps, back 1. Slide where it is.",
+    "hint": "4−1.",
+    "explanation": "3.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 3,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "steps",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "slider",
+    "prompt": "3 sensors, add 2 more. Slide.",
+    "hint": "3+2.",
+    "explanation": "5.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 8
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "parts",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

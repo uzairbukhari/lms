@@ -1,0 +1,2734 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-2-events-when-this-do-that",
+  "subject": "data-ai",
+  "title": "Events: When This, Do That",
+  "summary": "Use events like key presses to start actions, build moves and turns, and test a small game.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Programming: events",
+  "learning_objectives": [
+   "Explain events and actions",
+   "Use event blocks",
+   "Move and turn sprites",
+   "Test and debug"
+  ],
+  "tags": [
+   "topic",
+   "topic-3"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-2-topics",
+   "semester": 1,
+   "topic": 3
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-AP-10",
+    "text": "Create programs that include sequences, events, loops and conditionals"
+   },
+   {
+    "framework": "csta",
+    "code": "1B-AP-15",
+    "text": "Test and debug a program"
+   }
+  ],
+  "success_criteria": [
+   "I can spot an event",
+   "I can start code with a key",
+   "I can move and turn",
+   "I can fix a bug"
+  ],
+  "real_life": "Doorbells, lifts and games all wait for events.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "Blocks usually run...",
+    "hint": "Last topic.",
+    "explanation": "Top down.",
+    "options": [
+     {
+      "id": "a",
+      "text": "bottom to top",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "from top to bottom"
+     },
+     {
+      "id": "c",
+      "text": "randomly",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "A repeat block...",
+    "hint": "Last topic.",
+    "explanation": "Again.",
+    "options": [
+     {
+      "id": "a",
+      "text": "stops the code",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "deletes blocks",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "does steps again"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Order of blocks matters.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "event",
+   "kind": "learn",
+   "title": "What is an event?",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "When this happens"
+    },
+    {
+     "type": "text",
+     "markdown": "An **event** starts an **action**.",
+     "say": "When you press the doorbell, it rings. Pressing is the event. Ringing is the action."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-events-when-this-do-that-1-52a18ccf.jpg",
+     "alt": "A finger pressing a doorbell button.",
+     "caption": "A finger pressing a doorbell.",
+     "credit": "Photo by Jack Gardner on Unsplash",
+     "say": "Pressing a doorbell is an event."
+    },
+    {
+     "type": "explainer",
+     "title": "Event then action",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Event",
+       "say": "You press the button.",
+       "items": [
+        {
+         "id": "2qti_1",
+         "emoji": "👆",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "press"
+        }
+       ]
+      },
+      {
+       "caption": "Action",
+       "say": "The bell rings.",
+       "items": [
+        {
+         "id": "2qz8_1",
+         "emoji": "🔔",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "ring"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Pressing a doorbell is the...",
+      "hint": "What starts it.",
+      "explanation": "Event.",
+      "options": [
+       {
+        "id": "a",
+        "text": "sprite",
+        "feedback": "Not here."
+       },
+       {
+        "id": "b",
+        "text": "event"
+       },
+       {
+        "id": "c",
+        "text": "action",
+        "feedback": "The ring is the action."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "In a game"
+    },
+    {
+     "type": "text",
+     "markdown": "In games, keys can be **events**.",
+     "say": "When the up key is pressed, the hero jumps. The press starts the code."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-events-when-this-do-that-2-7ae6da32.jpg",
+     "alt": "A game controller with buttons.",
+     "caption": "A game controller.",
+     "credit": "Photo by Javier Martínez on Unsplash",
+     "say": "Game controllers send button events."
+    },
+    {
+     "type": "activity",
+     "title": "Event robot",
+     "materials": [
+      "A grown-up",
+      "A bell or clap"
+     ],
+     "instructions": [
+      "Say: when I clap, you jump.",
+      "Clap and jump.",
+      "Make up a new rule."
+     ],
+     "say": "Play robot with a grown-up."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A button press can be an event.",
+      "hint": "It starts code.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Zain's jumping frog",
+     "asset": "clip-data-ai-class-2-events-when-this-do-that-be385f50.mp4",
+     "poster": "clip-data-ai-class-2-events-when-this-do-that-be385f50.webp",
+     "seconds": 41,
+     "transcript": "Zain draws a frog on the screen. He wants it to jump when he presses space. He adds a when space pressed block. Then a jump action below it. He presses space. Nothing happens. He had chosen the wrong key. Now the frog hops and Zain cheers.",
+     "caption": "Zain uses events to make a frog jump."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Events start actions",
+      "Presses are events",
+      "Games use many events"
+     ],
+     "say": "Remember. Events start actions. Presses are events. Games use many events."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "event",
+       "meaning": "Something that happens and starts code."
+      },
+      {
+       "term": "action",
+       "meaning": "What happens in response."
+      },
+      {
+       "term": "program",
+       "meaning": "A list of instructions."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "In 'when I clap, you jump', the action is...",
+     "hint": "What happens.",
+     "explanation": "Jump.",
+     "options": [
+      {
+       "id": "a",
+       "text": "I",
+       "feedback": "A person."
+      },
+      {
+       "id": "b",
+       "text": "jump"
+      },
+      {
+       "id": "c",
+       "text": "clap",
+       "feedback": "That is the event."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is an event?",
+     "hint": "Starts.",
+     "explanation": "Key press.",
+     "options": [
+      {
+       "id": "a",
+       "text": "a jumping hero",
+       "feedback": "That is an action."
+      },
+      {
+       "id": "b",
+       "text": "a red colour",
+       "feedback": "Not an event."
+      },
+      {
+       "id": "c",
+       "text": "a key press"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "An event can start code.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blocks",
+   "kind": "try",
+   "title": "Event blocks",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Hat blocks"
+    },
+    {
+     "type": "text",
+     "markdown": "Event **blocks** sit on top.",
+     "say": "A flag block or a key block starts the code. It runs the blocks below."
+    },
+    {
+     "type": "explainer",
+     "title": "Under the event",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Event",
+       "say": "When space key is pressed.",
+       "items": [
+        {
+         "id": "6y01e6n_1",
+         "emoji": "⌨️",
+         "x": 45,
+         "y": 40,
+         "size": 3,
+         "anim": "none",
+         "label": "space"
+        }
+       ]
+      },
+      {
+       "caption": "Action",
+       "say": "Sprite says hello.",
+       "items": [
+        {
+         "id": "2qsx_1",
+         "emoji": "🐱",
+         "x": 45,
+         "y": 70,
+         "size": 3,
+         "anim": "none",
+         "label": "hello"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Where does an event block go?",
+      "hint": "It starts.",
+      "explanation": "Top.",
+      "options": [
+       {
+        "id": "a",
+        "text": "at the bottom",
+        "feedback": "It starts the code."
+       },
+       {
+        "id": "b",
+        "text": "in the middle always",
+        "feedback": "It goes first."
+       },
+       {
+        "id": "c",
+        "text": "at the top of the code"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Many events"
+    },
+    {
+     "type": "text",
+     "markdown": "One sprite can have many **events**.",
+     "say": "When the left key is pressed, it moves left. When the right key is pressed, it moves right."
+    },
+    {
+     "type": "explainer",
+     "title": "Two keys",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Left",
+       "say": "Left key moves left.",
+       "items": [
+        {
+         "id": "8hx1e6n_1",
+         "emoji": "⬅️",
+         "x": 30,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qsx_1",
+         "emoji": "🐱",
+         "x": 55,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Right",
+       "say": "Right key moves right.",
+       "items": [
+        {
+         "id": "7tt1e6n_1",
+         "emoji": "➡️",
+         "x": 70,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qsx_1",
+         "emoji": "🐱",
+         "x": 55,
+         "y": 65,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "activity",
+     "title": "Key cards",
+     "materials": [
+      "Paper",
+      "Pencil"
+     ],
+     "instructions": [
+      "Draw a left arrow and an action.",
+      "Draw a right arrow and an action.",
+      "Act them out."
+     ],
+     "say": "Draw two event cards."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A sprite can have only one event.",
+      "hint": "Many.",
+      "explanation": "No.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Event blocks go on top",
+      "Code below runs after the event",
+      "Sprites can have many events"
+     ],
+     "say": "Remember. Event blocks go on top. Code below runs after the event. Sprites can have many events."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "block",
+       "meaning": "A piece of code you can snap together."
+      },
+      {
+       "term": "key",
+       "meaning": "A button on a keyboard."
+      },
+      {
+       "term": "sprite",
+       "meaning": "A character on the screen."
+      },
+      {
+       "term": "click",
+       "meaning": "Pressing the mouse button."
+      },
+      {
+       "term": "events",
+       "meaning": "Things that happen and start code."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which starts code when you press space?",
+     "hint": "Event.",
+     "explanation": "Space.",
+     "options": [
+      {
+       "id": "a",
+       "text": "say hello",
+       "feedback": "That is an action."
+      },
+      {
+       "id": "b",
+       "text": "when space key pressed"
+      },
+      {
+       "id": "c",
+       "text": "move 10 steps",
+       "feedback": "Action."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A sprite moves when...",
+     "hint": "Event.",
+     "explanation": "Happens.",
+     "options": [
+      {
+       "id": "a",
+       "text": "it wants to",
+       "feedback": "Code decides."
+      },
+      {
+       "id": "b",
+       "text": "its event happens"
+      },
+      {
+       "id": "c",
+       "text": "never",
+       "feedback": "Events move it."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Code under an event waits for the event.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "action",
+   "kind": "play",
+   "title": "Actions and movement",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Moving"
+    },
+    {
+     "type": "text",
+     "markdown": "**Actions** can **move** or turn.",
+     "say": "Move 10 steps changes where the sprite is. Turn 90 degrees changes where it faces."
+    },
+    {
+     "type": "explainer",
+     "title": "Move and turn",
+     "backdrop": "farm",
+     "scenes": [
+      {
+       "caption": "Move",
+       "say": "Move ten steps.",
+       "items": [
+        {
+         "id": "2qsi_1",
+         "emoji": "🐢",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7tt1e6n_1",
+         "emoji": "➡️",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qsi_2",
+         "emoji": "🐢",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Turn",
+       "say": "Turn to face up.",
+       "items": [
+        {
+         "id": "2qsi_1",
+         "emoji": "🐢",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "8501e6n_1",
+         "emoji": "⤴️",
+         "x": 70,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Event pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "👆",
+      "🔔",
+      "⌨️",
+      "🐢",
+      "➡️",
+      "🐱"
+     ],
+     "say": "Match events to actions."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which changes where a sprite faces?",
+      "hint": "Face.",
+      "explanation": "Turn.",
+      "options": [
+       {
+        "id": "a",
+        "text": "say",
+        "feedback": "That speaks."
+       },
+       {
+        "id": "b",
+        "text": "wait",
+        "feedback": "That pauses."
+       },
+       {
+        "id": "c",
+        "text": "turn"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Order matters"
+    },
+    {
+     "type": "text",
+     "markdown": "Actions run in **order** after the event.",
+     "say": "Move then turn gives a different path to turn then move."
+    },
+    {
+     "type": "image",
+     "emoji": "🗺️👣",
+     "alt": "Order changes the path.",
+     "caption": "Order changes the path.",
+     "say": "Two paths on a map."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "The order of actions can change what happens.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Move changes place",
+      "Turn changes direction",
+      "Order matters"
+     ],
+     "say": "Remember. Move changes place. Turn changes direction. Order matters."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "move",
+       "meaning": "To change place."
+      },
+      {
+       "term": "turn",
+       "meaning": "To change the way you face."
+      },
+      {
+       "term": "step",
+       "meaning": "One small movement."
+      },
+      {
+       "term": "actions",
+       "meaning": "Things that happen in response."
+      },
+      {
+       "term": "order",
+       "meaning": "What comes first, next and last."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Move 10 steps changes...",
+     "hint": "Place.",
+     "explanation": "Position.",
+     "options": [
+      {
+       "id": "a",
+       "text": "its colour",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "where the sprite is"
+      },
+      {
+       "id": "c",
+       "text": "its sound",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Move 10, then 10 more is...",
+     "hint": "Add.",
+     "explanation": "20.",
+     "options": [
+      {
+       "id": "a",
+       "text": "10 steps",
+       "feedback": "Add."
+      },
+      {
+       "id": "b",
+       "text": "20 steps"
+      },
+      {
+       "id": "c",
+       "text": "100 steps",
+       "feedback": "Add, not multiply."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Turning changes the facing direction.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debug",
+   "kind": "use",
+   "title": "Test your game",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Plan and test"
+    },
+    {
+     "type": "text",
+     "markdown": "**Design**, build, then **test**.",
+     "say": "Plan what each key does. Build it. Press the keys and check."
+    },
+    {
+     "type": "image",
+     "emoji": "📝⌨️✅",
+     "alt": "Plan, build, test.",
+     "caption": "Plan, build, test.",
+     "say": "Draw the plan then press keys to test."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "How do you test a key event?",
+      "hint": "Try it.",
+      "explanation": "Press.",
+      "options": [
+       {
+        "id": "a",
+        "text": "draw the key",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "press the key and watch"
+       },
+       {
+        "id": "c",
+        "text": "hide the screen",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Fix a bug"
+    },
+    {
+     "type": "text",
+     "markdown": "If nothing happens, **debug**.",
+     "say": "Check the event block is there. Check the right key is chosen."
+    },
+    {
+     "type": "explainer",
+     "title": "Debug steps",
+     "backdrop": "lab",
+     "scenes": [
+      {
+       "caption": "Look",
+       "say": "Is the event block there?",
+       "items": [
+        {
+         "id": "2qz1_1",
+         "emoji": "🔍",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Fix",
+       "say": "Choose the right key.",
+       "items": [
+        {
+         "id": "2qzr_1",
+         "emoji": "🔧",
+         "x": 60,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A wrong key in the event can stop your code from running.",
+      "hint": "Check it.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Plan first",
+      "Test keys",
+      "Check the event block"
+     ],
+     "say": "Remember. Plan first. Test keys. Check the event block."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "test",
+       "meaning": "To try it and see."
+      },
+      {
+       "term": "bug",
+       "meaning": "A mistake in code."
+      },
+      {
+       "term": "debug",
+       "meaning": "To find and fix mistakes."
+      },
+      {
+       "term": "design",
+       "meaning": "A plan before building."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "The sprite does not move. First check...",
+     "hint": "Start.",
+     "explanation": "Event.",
+     "options": [
+      {
+       "id": "a",
+       "text": "the wallpaper",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "the event block and key"
+      },
+      {
+       "id": "c",
+       "text": "your shoes",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Testing helps find bugs.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A plan before building is a...",
+     "hint": "Plan.",
+     "explanation": "Design.",
+     "options": [
+      {
+       "id": "a",
+       "text": "bug",
+       "feedback": "A mistake."
+      },
+      {
+       "id": "b",
+       "text": "design"
+      },
+      {
+       "id": "c",
+       "text": "sprite",
+       "feedback": "A character."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "An event is...",
+    "hint": "Trigger.",
+    "explanation": "Starts code.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a sprite",
+      "feedback": "A character."
+     },
+     {
+      "id": "c",
+      "text": "something that starts code"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "ev.def",
+    "sub_lesson": "event",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "short_text",
+    "prompt": "Type the word for something that starts code.",
+    "hint": "Starts with e.",
+    "explanation": "Event.",
+    "answer": {
+     "accepted": [
+      "event",
+      "an event"
+     ]
+    },
+    "skill_tag": "ev.word",
+    "sub_lesson": "event",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "short_text",
+    "prompt": "Type the word for a character on screen.",
+    "hint": "Starts with s.",
+    "explanation": "Sprite.",
+    "answer": {
+     "accepted": [
+      "sprite",
+      "a sprite"
+     ]
+    },
+    "skill_tag": "bl.word",
+    "sub_lesson": "blocks",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "short_text",
+    "prompt": "Type the word for changing the way you face.",
+    "hint": "Starts with t.",
+    "explanation": "Turn.",
+    "answer": {
+     "accepted": [
+      "turn",
+      "turning"
+     ]
+    },
+    "skill_tag": "ac.word",
+    "sub_lesson": "action",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "short_text",
+    "prompt": "Type the word for a mistake in code.",
+    "hint": "3 letters.",
+    "explanation": "Bug.",
+    "answer": {
+     "accepted": [
+      "bug",
+      "a bug"
+     ]
+    },
+    "skill_tag": "db.word",
+    "sub_lesson": "debug",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "match",
+    "prompt": "Match the event to what you do.",
+    "hint": "Look.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "when flag clicked"
+     },
+     {
+      "id": "l2",
+      "text": "when space pressed"
+     },
+     {
+      "id": "l3",
+      "text": "when sprite clicked"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "press space"
+     },
+     {
+      "id": "r3",
+      "text": "click the sprite"
+     },
+     {
+      "id": "r1",
+      "text": "click the flag"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "bl.match",
+    "sub_lesson": "blocks",
+    "depth": "apply"
+   },
+   {
+    "ref": "q7",
+    "type": "match",
+    "prompt": "Match event and action.",
+    "hint": "Cause, result.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "press bell"
+     },
+     {
+      "id": "l2",
+      "text": "flick switch"
+     },
+     {
+      "id": "l3",
+      "text": "tap screen"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "light on"
+     },
+     {
+      "id": "r3",
+      "text": "opens app"
+     },
+     {
+      "id": "r1",
+      "text": "rings"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "ev.match",
+    "sub_lesson": "event",
+    "depth": "apply"
+   },
+   {
+    "ref": "q8",
+    "type": "order",
+    "prompt": "Order what happens.",
+    "hint": "Press first.",
+    "explanation": "Press, jump, land.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Sprite jumps"
+     },
+     {
+      "id": "i1",
+      "text": "Press space"
+     },
+     {
+      "id": "i3",
+      "text": "Sprite lands"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "ac.order",
+    "sub_lesson": "action",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "order",
+    "prompt": "Order a debugging step.",
+    "hint": "Notice first.",
+    "explanation": "Notice, check, fix.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Check the event block"
+     },
+     {
+      "id": "i1",
+      "text": "Notice the problem"
+     },
+     {
+      "id": "i3",
+      "text": "Fix and test again"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "db.order",
+    "sub_lesson": "debug",
+    "depth": "apply"
+   },
+   {
+    "ref": "q10",
+    "type": "hotspot",
+    "prompt": "Tap the event block.",
+    "hint": "Starts.",
+    "explanation": "Key press.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "⌨️",
+       "label": "key press",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "👣",
+       "label": "move",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "💬",
+       "label": "say",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "bl.hot",
+    "sub_lesson": "blocks",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "hotspot",
+    "prompt": "Tap the block that changes facing.",
+    "hint": "Face.",
+    "explanation": "Turn.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "➡️",
+       "label": "move",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔄",
+       "label": "turn",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "💬",
+       "label": "say",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "ac.hot",
+    "sub_lesson": "action",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "number",
+    "prompt": "Move 10 steps, then 30 more. How many steps?",
+    "hint": "Add.",
+    "explanation": "40.",
+    "answer": {
+     "value": 40,
+     "tolerance": 0
+    },
+    "skill_tag": "ac.num",
+    "sub_lesson": "action",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "number",
+    "prompt": "Two 90 degree turns make how many degrees?",
+    "hint": "Add.",
+    "explanation": "180.",
+    "answer": {
+     "value": 180,
+     "tolerance": 0
+    },
+    "skill_tag": "ac.turns",
+    "sub_lesson": "action",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "slider",
+    "prompt": "Slide to count events: flag, space, click.",
+    "hint": "Three.",
+    "explanation": "3.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 6
+    },
+    "answer": {
+     "value": 3,
+     "tolerance": 0
+    },
+    "skill_tag": "bl.slider",
+    "sub_lesson": "blocks",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "slider",
+    "prompt": "Slide to show how far after 3 moves of 10.",
+    "hint": "3 times 10.",
+    "explanation": "30.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 50
+    },
+    "answer": {
+     "value": 30,
+     "tolerance": 0
+    },
+    "skill_tag": "ac.slider",
+    "sub_lesson": "action",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "fill_blank",
+    "prompt": "Complete the rule.",
+    "hint": "Order.",
+    "explanation": "Event, action.",
+    "points": 2,
+    "text": "The {b1} block starts the code and the {b2} happens after.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "sound"
+       },
+       {
+        "id": "b",
+        "text": "event"
+       },
+       {
+        "id": "c",
+        "text": "colour"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "screen"
+       },
+       {
+        "id": "b",
+        "text": "action"
+       },
+       {
+        "id": "c",
+        "text": "mouse"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "bl.fill",
+    "sub_lesson": "blocks",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "fill_blank",
+    "prompt": "Complete the debugging sentence.",
+    "hint": "Start of code.",
+    "explanation": "Event, key.",
+    "points": 2,
+    "text": "If nothing happens, check the {b1} block and the chosen {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "colour"
+       },
+       {
+        "id": "b",
+        "text": "name"
+       },
+       {
+        "id": "c",
+        "text": "event"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "cloud"
+       },
+       {
+        "id": "b",
+        "text": "key"
+       },
+       {
+        "id": "c",
+        "text": "hat"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "db.fill",
+    "sub_lesson": "debug",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "true_false",
+    "prompt": "Clicking the flag can be an event.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "ev.tf",
+    "sub_lesson": "event",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "true_false",
+    "prompt": "Turning makes a sprite face another way.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "ac.tf",
+    "sub_lesson": "action",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "multi_select",
+    "prompt": "Which are events? Pick two.",
+    "hint": "Start code.",
+    "explanation": "Click and press.",
+    "options": [
+     {
+      "id": "a",
+      "text": "pressing a key"
+     },
+     {
+      "id": "b",
+      "text": "moving 10 steps"
+     },
+     {
+      "id": "c",
+      "text": "saying hello"
+     },
+     {
+      "id": "d",
+      "text": "clicking the flag"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "ev.pick",
+    "sub_lesson": "event",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "multi_select",
+    "prompt": "Which can a sprite have? Pick two.",
+    "hint": "Code.",
+    "explanation": "Events.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a right key event"
+     },
+     {
+      "id": "b",
+      "text": "a birthday"
+     },
+     {
+      "id": "c",
+      "text": "a height"
+     },
+     {
+      "id": "d",
+      "text": "a left key event"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "bl.pick",
+    "sub_lesson": "blocks",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "multiple_choice",
+    "prompt": "Why is the press the event and the ring the action?",
+    "hint": "Cause.",
+    "explanation": "Press first.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The ring comes first",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "The press starts it and the ring is the result"
+     },
+     {
+      "id": "c",
+      "text": "They are the same",
+      "feedback": "Different."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.event",
+    "sub_lesson": "event",
+    "depth": "reason"
+   },
+   {
+    "ref": "q23",
+    "type": "multiple_choice",
+    "prompt": "Why does code under an event not run straight away?",
+    "hint": "Waits.",
+    "explanation": "Event.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It runs backwards",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It waits until the event happens"
+     },
+     {
+      "id": "c",
+      "text": "It is broken",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.wait",
+    "sub_lesson": "blocks",
+    "depth": "reason"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "Why give each arrow key its own event?",
+    "hint": "Separate.",
+    "explanation": "Each key.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So nothing moves",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "So the screen is bigger",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "So each press does its own action"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.many",
+    "sub_lesson": "blocks",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "Why can 'move then turn' differ from 'turn then move'?",
+    "hint": "Direction.",
+    "explanation": "Path differs.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Both are identical",
+      "feedback": "Not always."
+     },
+     {
+      "id": "b",
+      "text": "The direction changes before or after moving"
+     },
+     {
+      "id": "c",
+      "text": "Turning stops all moves",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "action",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Why test after adding one new event?",
+    "hint": "Small steps.",
+    "explanation": "Find easily.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It deletes the game",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "A new bug is easy to find"
+     },
+     {
+      "id": "c",
+      "text": "Testing adds bugs",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.test",
+    "sub_lesson": "debug",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Why design before building a game?",
+    "hint": "Know the aim.",
+    "explanation": "Clear plan.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It avoids all testing",
+      "feedback": "Still test."
+     },
+     {
+      "id": "b",
+      "text": "You know what each key should do"
+     },
+     {
+      "id": "c",
+      "text": "Design makes code run alone",
+      "feedback": "Build still needed."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.plan",
+    "sub_lesson": "debug",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multiple_choice",
+    "prompt": "Why do games move in small steps?",
+    "hint": "Control.",
+    "explanation": "Smooth.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Steps have no size",
+      "feedback": "They do."
+     },
+     {
+      "id": "b",
+      "text": "Small steps make movement smooth and easy to control"
+     },
+     {
+      "id": "c",
+      "text": "Big steps are banned",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.steps",
+    "sub_lesson": "action",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "multiple_choice",
+    "prompt": "Why turn before moving?",
+    "hint": "Face then move.",
+    "explanation": "Direction.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So it stands still",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "So the sprite moves in the new direction"
+     },
+     {
+      "id": "c",
+      "text": "So its colour changes",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.turn",
+    "sub_lesson": "action",
+    "depth": "reason"
+   },
+   {
+    "ref": "q30",
+    "type": "true_false",
+    "prompt": "A bug can be fixed by checking blocks.",
+    "hint": "Look closely.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "db.tf",
+    "sub_lesson": "debug",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Which describes an action?",
+    "hint": "Response.",
+    "explanation": "What happens.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the screen",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "what happens after the event"
+     },
+     {
+      "id": "c",
+      "text": "the thing that starts it",
+      "feedback": "That is the event."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "ev.def",
+    "sub_lesson": "event",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "short_text",
+    "prompt": "Type the word for what happens in response.",
+    "hint": "Starts with a.",
+    "explanation": "Action.",
+    "answer": {
+     "accepted": [
+      "action",
+      "an action"
+     ]
+    },
+    "skill_tag": "ev.word",
+    "sub_lesson": "event",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "short_text",
+    "prompt": "Type the word for a button on a keyboard.",
+    "hint": "3 letters.",
+    "explanation": "Key.",
+    "answer": {
+     "accepted": [
+      "key",
+      "a key"
+     ]
+    },
+    "skill_tag": "bl.word",
+    "sub_lesson": "blocks",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "short_text",
+    "prompt": "Type the word for changing place.",
+    "hint": "Starts with m.",
+    "explanation": "Move.",
+    "answer": {
+     "accepted": [
+      "move",
+      "moving"
+     ]
+    },
+    "skill_tag": "ac.word",
+    "sub_lesson": "action",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "short_text",
+    "prompt": "Type the word for a plan made before building.",
+    "hint": "Starts with des.",
+    "explanation": "Design.",
+    "answer": {
+     "accepted": [
+      "design",
+      "a design"
+     ]
+    },
+    "skill_tag": "db.word",
+    "sub_lesson": "debug",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "match",
+    "prompt": "Match the key to the action.",
+    "hint": "Direction.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "left key"
+     },
+     {
+      "id": "l2",
+      "text": "right key"
+     },
+     {
+      "id": "l3",
+      "text": "up key"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "move right"
+     },
+     {
+      "id": "r1",
+      "text": "move left"
+     },
+     {
+      "id": "r3",
+      "text": "jump"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "bl.match",
+    "sub_lesson": "blocks",
+    "depth": "apply",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "match",
+    "prompt": "Match the part.",
+    "hint": "Glossary.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "event"
+     },
+     {
+      "id": "l2",
+      "text": "action"
+     },
+     {
+      "id": "l3",
+      "text": "program"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "happens"
+     },
+     {
+      "id": "r1",
+      "text": "starts"
+     },
+     {
+      "id": "r3",
+      "text": "instructions"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "ev.match",
+    "sub_lesson": "event",
+    "depth": "apply",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "order",
+    "prompt": "Order a building plan.",
+    "hint": "Plan first.",
+    "explanation": "Plan, snap, test.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Snap the blocks"
+     },
+     {
+      "id": "i3",
+      "text": "Test the keys"
+     },
+     {
+      "id": "i1",
+      "text": "Draw the plan"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "ac.order",
+    "sub_lesson": "action",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "order",
+    "prompt": "Order an event program.",
+    "hint": "Event first.",
+    "explanation": "Event, move, say.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Move 10 steps"
+     },
+     {
+      "id": "i3",
+      "text": "Say hello"
+     },
+     {
+      "id": "i1",
+      "text": "When space pressed"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "db.order",
+    "sub_lesson": "debug",
+    "depth": "apply",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "hotspot",
+    "prompt": "Tap the action block.",
+    "hint": "Happens.",
+    "explanation": "Jump.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🚩",
+       "label": "flag click",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⬆️",
+       "label": "jump",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "bl.hot",
+    "sub_lesson": "blocks",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "hotspot",
+    "prompt": "Tap the block that changes place.",
+    "hint": "Place.",
+    "explanation": "Move.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "➡️",
+       "label": "move",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🔄",
+       "label": "turn",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "⏳",
+       "label": "wait",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "ac.hot",
+    "sub_lesson": "action",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "number",
+    "prompt": "Move 20, then 15. How many?",
+    "hint": "Add.",
+    "explanation": "35.",
+    "answer": {
+     "value": 35,
+     "tolerance": 0
+    },
+    "skill_tag": "ac.num",
+    "sub_lesson": "action",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "number",
+    "prompt": "Four 90 degree turns make how many degrees?",
+    "hint": "Full turn.",
+    "explanation": "360.",
+    "answer": {
+     "value": 360,
+     "tolerance": 0
+    },
+    "skill_tag": "ac.turns",
+    "sub_lesson": "action",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "slider",
+    "prompt": "Slide to count the arrow key events.",
+    "hint": "Up, down, left, right.",
+    "explanation": "4.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 8
+    },
+    "answer": {
+     "value": 4,
+     "tolerance": 0
+    },
+    "skill_tag": "bl.slider",
+    "sub_lesson": "blocks",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "slider",
+    "prompt": "Slide to show how far after 5 moves of 10.",
+    "hint": "5 times 10.",
+    "explanation": "50.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 80
+    },
+    "answer": {
+     "value": 50,
+     "tolerance": 0
+    },
+    "skill_tag": "ac.slider",
+    "sub_lesson": "action",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "fill_blank",
+    "prompt": "Fill in.",
+    "hint": "Key, action.",
+    "explanation": "space, jump.",
+    "points": 2,
+    "text": "When I press {b1}, the sprite should {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "nothing"
+       },
+       {
+        "id": "b",
+        "text": "floor"
+       },
+       {
+        "id": "c",
+        "text": "space"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "eat"
+       },
+       {
+        "id": "b",
+        "text": "jump"
+       },
+       {
+        "id": "c",
+        "text": "sleep"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "bl.fill",
+    "sub_lesson": "blocks",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "fill_blank",
+    "prompt": "Fill the plan.",
+    "hint": "Steps.",
+    "explanation": "Design, test.",
+    "points": 2,
+    "text": "First {b1}, then build, then {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "delete"
+       },
+       {
+        "id": "b",
+        "text": "design"
+       },
+       {
+        "id": "c",
+        "text": "hide"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "sleep"
+       },
+       {
+        "id": "b",
+        "text": "paint"
+       },
+       {
+        "id": "c",
+        "text": "test"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "db.fill",
+    "sub_lesson": "debug",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "true_false",
+    "prompt": "A jumping sprite is an event, not an action.",
+    "hint": "Jumping is the action.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "ev.tf",
+    "sub_lesson": "event",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "true_false",
+    "prompt": "Move 10 changes the sprite's colour.",
+    "hint": "Place only.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "ac.tf",
+    "sub_lesson": "action",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "multi_select",
+    "prompt": "Which are actions? Pick two.",
+    "hint": "Happens.",
+    "explanation": "Jump, say.",
+    "options": [
+     {
+      "id": "a",
+      "text": "key press"
+     },
+     {
+      "id": "b",
+      "text": "flag click"
+     },
+     {
+      "id": "c",
+      "text": "say hi"
+     },
+     {
+      "id": "d",
+      "text": "jump"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "ev.pick",
+    "sub_lesson": "event",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "multi_select",
+    "prompt": "Which are event blocks? Pick two.",
+    "hint": "Start.",
+    "explanation": "Both when.",
+    "options": [
+     {
+      "id": "a",
+      "text": "when key pressed"
+     },
+     {
+      "id": "b",
+      "text": "wait 1"
+     },
+     {
+      "id": "c",
+      "text": "turn 90"
+     },
+     {
+      "id": "d",
+      "text": "when flag clicked"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "bl.pick",
+    "sub_lesson": "blocks",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "multiple_choice",
+    "prompt": "Why do games need events?",
+    "hint": "Control.",
+    "explanation": "Player.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So the game never starts",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "So sprites hide",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "So the player can control what happens"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.event",
+    "sub_lesson": "event",
+    "depth": "reason",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "multiple_choice",
+    "prompt": "A program has no event block. What happens?",
+    "hint": "Trigger.",
+    "explanation": "No start.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It starts itself twice",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "The code may never start"
+     },
+     {
+      "id": "c",
+      "text": "The sprite flies",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.wait",
+    "sub_lesson": "blocks",
+    "depth": "reason",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "How can one sprite move left and right?",
+    "hint": "Two keys.",
+    "explanation": "Two events.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Use two sprites always",
+      "feedback": "One is enough."
+     },
+     {
+      "id": "b",
+      "text": "Use two key events"
+     },
+     {
+      "id": "c",
+      "text": "Draw it twice",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.many",
+    "sub_lesson": "blocks",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "A sprite ends in the wrong place. What might be wrong?",
+    "hint": "Sequence.",
+    "explanation": "Order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The wallpaper",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "The volume",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "The actions are in the wrong order"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "action",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "Why check the chosen key first?",
+    "hint": "Match.",
+    "explanation": "Right key.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Keys change colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "A wrong key means your press does nothing"
+     },
+     {
+      "id": "c",
+      "text": "Sprites prefer keys",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.test",
+    "sub_lesson": "debug",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "Which helps you find a bug?",
+    "hint": "Plan.",
+    "explanation": "Compare.",
+    "options": [
+     {
+      "id": "a",
+      "text": "ignore the plan",
+      "feedback": "Compare."
+     },
+     {
+      "id": "b",
+      "text": "compare what happens with your plan"
+     },
+     {
+      "id": "c",
+      "text": "change everything",
+      "feedback": "One thing at a time."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.plan",
+    "sub_lesson": "debug",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multiple_choice",
+    "prompt": "You want to go farther. What do you change?",
+    "hint": "Number.",
+    "explanation": "Steps.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "the sound",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "the number of steps"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.steps",
+    "sub_lesson": "action",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "multiple_choice",
+    "prompt": "After two 90 degree turns, the sprite faces...",
+    "hint": "180.",
+    "explanation": "Opposite.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the same way",
+      "feedback": "That is four turns."
+     },
+     {
+      "id": "b",
+      "text": "upside down only",
+      "feedback": "Direction is opposite."
+     },
+     {
+      "id": "c",
+      "text": "the opposite way"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.turn",
+    "sub_lesson": "action",
+    "depth": "reason",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "true_false",
+    "prompt": "You never need to test after a fix.",
+    "hint": "Test again.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "db.tf",
+    "sub_lesson": "debug",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2714 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-2-debugging-detective",
+  "subject": "data-ai",
+  "title": "Debugging Detective",
+  "summary": "Find, test and fix mistakes in simple instructions like a detective.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Algorithms and programs",
+  "learning_objectives": [
+   "Know what a bug is",
+   "Test step by step",
+   "Spot order and missing bugs",
+   "Keep trying"
+  ],
+  "tags": [
+   "topic",
+   "topic-11"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-2-topics",
+   "semester": 1,
+   "topic": 11
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-AP-15",
+    "text": "Test and debug a program or algorithm to ensure it runs as intended"
+   },
+   {
+    "framework": "csta",
+    "code": "1A-AP-14",
+    "text": "Debug errors in an algorithm or program that includes sequences and simple loops"
+   }
+  ],
+  "success_criteria": [
+   "I can find a bug",
+   "I can test steps",
+   "I can fix order",
+   "I can stay patient"
+  ],
+  "real_life": "Games and apps are fixed by people who debug.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "A list of steps is an...",
+    "hint": "Steps.",
+    "explanation": "Algorithm.",
+    "options": [
+     {
+      "id": "a",
+      "text": "animal",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "alphabet",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "algorithm"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "Which comes first when washing hands?",
+    "hint": "Start.",
+    "explanation": "Wet.",
+    "options": [
+     {
+      "id": "a",
+      "text": "put towel away",
+      "feedback": "Last."
+     },
+     {
+      "id": "b",
+      "text": "wet your hands"
+     },
+     {
+      "id": "c",
+      "text": "dry them",
+      "feedback": "Last."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Computers follow steps exactly.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "bugs",
+   "kind": "learn",
+   "title": "What is a bug?",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Something is wrong"
+    },
+    {
+     "type": "text",
+     "markdown": "A **bug** is a mistake.",
+     "say": "The robot goes the wrong way."
+    },
+    {
+     "type": "explainer",
+     "title": "Oops",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Plan",
+       "say": "Go to the star.",
+       "items": [
+        {
+         "id": "2rrq_1",
+         "emoji": "🤖",
+         "x": 20,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "8k0_1",
+         "emoji": "⭐",
+         "x": 80,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Oops",
+       "say": "It bumps the wall.",
+       "items": [
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 55,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What is a bug in a program?",
+      "hint": "Mistake.",
+      "explanation": "Bug.",
+      "options": [
+       {
+        "id": "a",
+        "text": "a green insect",
+        "feedback": "Not here."
+       },
+       {
+        "id": "b",
+        "text": "a new screen",
+        "feedback": "No."
+       },
+       {
+        "id": "c",
+        "text": "a mistake"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Fix it"
+    },
+    {
+     "type": "text",
+     "markdown": "To **debug** means find and fix.",
+     "say": "Detectives look for clues."
+    },
+    {
+     "type": "image",
+     "emoji": "🔍",
+     "alt": "Look.",
+     "caption": "Look.",
+     "say": "A magnifying glass."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Debug means find and fix mistakes.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Bo the robot gets lost",
+     "asset": "clip-data-ai-class-2-debugging-detective-32497749.mp4",
+     "poster": "clip-data-ai-class-2-debugging-detective-32497749.webp",
+     "seconds": 31,
+     "transcript": "Bo wants the star. Bo moves forward. Oh no, a wall! Sana checks each step. Turn left should be right. She swaps one card. Bo reaches the star!",
+     "caption": "Help Bo find the star."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Bugs are mistakes",
+      "Debug to fix",
+      "Look for clues"
+     ],
+     "say": "Remember. Bugs are mistakes. Debug to fix. Look for clues."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "bug",
+       "meaning": "A mistake that stops a program working."
+      },
+      {
+       "term": "debug",
+       "meaning": "Find and fix a mistake."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Finding and fixing mistakes is to...",
+     "hint": "Fix.",
+     "explanation": "Debug.",
+     "options": [
+      {
+       "id": "a",
+       "text": "delete",
+       "feedback": "Erase."
+      },
+      {
+       "id": "b",
+       "text": "debug"
+      },
+      {
+       "id": "c",
+       "text": "design",
+       "feedback": "Plan."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A program that goes wrong has a...",
+     "hint": "Mistake.",
+     "explanation": "Bug.",
+     "options": [
+      {
+       "id": "a",
+       "text": "bag",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "bell",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "bug"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Everyone makes mistakes when coding.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "kind": "try",
+   "title": "Test step by step",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Run it"
+    },
+    {
+     "type": "text",
+     "markdown": "**Test** your steps.",
+     "say": "Watch what happens."
+    },
+    {
+     "type": "explainer",
+     "title": "Test run",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Step",
+       "say": "Forward two.",
+       "items": [
+        {
+         "id": "2rrq_1",
+         "emoji": "🤖",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7tt1e6n_1",
+         "emoji": "➡️",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Step",
+       "say": "Turn left.",
+       "items": [
+        {
+         "id": "6ne1e6n_1",
+         "emoji": "↪️",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Why do we test a program?",
+      "hint": "Check.",
+      "explanation": "Works.",
+      "options": [
+       {
+        "id": "a",
+        "text": "to make it louder",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "to see if it works"
+       },
+       {
+        "id": "c",
+        "text": "to hide it",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "One at a time"
+    },
+    {
+     "type": "text",
+     "markdown": "Check one **step** at a time.",
+     "say": "Find where it goes wrong."
+    },
+    {
+     "type": "activity",
+     "title": "Debug the walk",
+     "materials": [
+      "Arrow cards",
+      "A small space"
+     ],
+     "instructions": [
+      "One person is the robot.",
+      "Lay arrow cards.",
+      "Follow exactly.",
+      "Fix the wrong card."
+     ],
+     "say": "Play robot with a grown-up."
+    },
+    {
+     "type": "image",
+     "emoji": "👣",
+     "alt": "One step.",
+     "caption": "One step.",
+     "say": "A footprint."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Checking one step at a time helps find bugs.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Test it",
+      "Go step by step",
+      "Find the wrong one"
+     ],
+     "say": "Remember. Test it. Go step by step. Find the wrong one."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "test",
+       "meaning": "Try it to see what happens."
+      },
+      {
+       "term": "step",
+       "meaning": "One instruction."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Trying something to see if it works is to...",
+     "hint": "Try.",
+     "explanation": "Test.",
+     "options": [
+      {
+       "id": "a",
+       "text": "taste",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "tear",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "test"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "One instruction is a...",
+     "hint": "One.",
+     "explanation": "Step.",
+     "options": [
+      {
+       "id": "a",
+       "text": "stamp",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "step"
+      },
+      {
+       "id": "c",
+       "text": "stop",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "It is best to change everything at once.",
+     "hint": "One at a time.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinds",
+   "kind": "play",
+   "title": "Kinds of bug",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Wrong order"
+    },
+    {
+     "type": "text",
+     "markdown": "Socks after shoes is the wrong **order**.",
+     "say": "Computers need the right order."
+    },
+    {
+     "type": "explainer",
+     "title": "Silly",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "Shoes",
+       "say": "Shoes first?",
+       "items": [
+        {
+         "id": "2qu7_1",
+         "emoji": "👟",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Socks",
+       "say": "Socks should be first.",
+       "items": [
+        {
+         "id": "2rxi_1",
+         "emoji": "🧦",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Bug pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🤖",
+      "🔍",
+      "🧦",
+      "👟",
+      "⭐",
+      "🧱"
+     ],
+     "say": "Match the bug pictures."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which order is right?",
+      "hint": "First.",
+      "explanation": "Socks.",
+      "options": [
+       {
+        "id": "a",
+        "text": "shoes, then socks",
+        "feedback": "Backwards."
+       },
+       {
+        "id": "b",
+        "text": "hat, then feet",
+        "feedback": "Odd."
+       },
+       {
+        "id": "c",
+        "text": "socks, then shoes"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Missing or extra"
+    },
+    {
+     "type": "text",
+     "markdown": "A **missing** step also breaks things.",
+     "say": "So does an extra one."
+    },
+    {
+     "type": "image",
+     "emoji": "🧩",
+     "alt": "Missing?",
+     "caption": "Missing?",
+     "say": "A puzzle piece."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A missing step can be a bug.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Order matters",
+      "Missing steps",
+      "Extra steps"
+     ],
+     "say": "Remember. Order matters. Missing steps. Extra steps."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "order",
+       "meaning": "Which comes first, second and next."
+      },
+      {
+       "term": "missing",
+       "meaning": "Not there."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which comes first, second, third is the...",
+     "hint": "First.",
+     "explanation": "Order.",
+     "options": [
+      {
+       "id": "a",
+       "text": "odour",
+       "feedback": "Smell."
+      },
+      {
+       "id": "b",
+       "text": "oven",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "order"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A step that is not there is...",
+     "hint": "Gone.",
+     "explanation": "Missing.",
+     "options": [
+      {
+       "id": "a",
+       "text": "magic",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "missing"
+      },
+      {
+       "id": "c",
+       "text": "messy",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Extra steps can cause problems.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keep",
+   "kind": "use",
+   "title": "Never give up",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Stay calm"
+    },
+    {
+     "type": "text",
+     "markdown": "Good coders are **patient**.",
+     "say": "A bug is a chance to learn."
+    },
+    {
+     "type": "explainer",
+     "title": "Try again",
+     "backdrop": "farm",
+     "scenes": [
+      {
+       "caption": "Try",
+       "say": "First try fails.",
+       "items": [
+        {
+         "id": "2r6d_1",
+         "emoji": "😕",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Think",
+       "say": "Think and change.",
+       "items": [
+        {
+         "id": "2qwd_1",
+         "emoji": "💭",
+         "x": 55,
+         "y": 45,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Win",
+       "say": "It works!",
+       "items": [
+        {
+         "id": "2qo9_1",
+         "emoji": "🎉",
+         "x": 80,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "If your program fails, you should...",
+      "hint": "Calm.",
+      "explanation": "Retry.",
+      "options": [
+       {
+        "id": "a",
+        "text": "throw it away",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "look and try again"
+       },
+       {
+        "id": "c",
+        "text": "shout",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Make it better"
+    },
+    {
+     "type": "text",
+     "markdown": "Then **improve** it.",
+     "say": "Ask a friend to check too."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-debugging-detective-1-dacaed67.jpg",
+     "alt": "Two people looking at a laptop.",
+     "caption": "Two people looking at a laptop.",
+     "credit": "Photo by KOBU Agency on Unsplash",
+     "say": "Coding together helps us find mistakes."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-debugging-detective-2-f89d865b.jpg",
+     "alt": "A toy robot.",
+     "caption": "A toy robot.",
+     "credit": "Photo by Emilipothèse on Unsplash",
+     "say": "A toy robot follows our instructions."
+    },
+    {
+     "type": "image",
+     "emoji": "🤝",
+     "alt": "Team.",
+     "caption": "Team.",
+     "say": "Two friends."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A friend can spot a mistake you missed.",
+      "hint": "Yes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Stay patient",
+      "Try again",
+      "Ask for help"
+     ],
+     "say": "Remember. Stay patient. Try again. Ask for help."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "patient",
+       "meaning": "Calm and willing to keep trying."
+      },
+      {
+       "term": "improve",
+       "meaning": "Make better."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Calm and keeps trying is...",
+     "hint": "Calm.",
+     "explanation": "Patient.",
+     "options": [
+      {
+       "id": "a",
+       "text": "pointy",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "patient"
+      },
+      {
+       "id": "c",
+       "text": "quick only",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "To make better is to...",
+     "hint": "Better.",
+     "explanation": "Improve.",
+     "options": [
+      {
+       "id": "a",
+       "text": "ignore",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "empty",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "improve"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Mistakes help us learn.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "A mistake in a program is a...",
+    "hint": "Mistake.",
+    "explanation": "Bug.",
+    "options": [
+     {
+      "id": "a",
+      "text": "button",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "box",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "bug"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "b.fact",
+    "sub_lesson": "bugs",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Trying a program to see what happens is a...",
+    "hint": "Try.",
+    "explanation": "Test.",
+    "options": [
+     {
+      "id": "a",
+      "text": "tent",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "tale",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "test"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "steps",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "Which is first, then next, is the...",
+    "hint": "First.",
+    "explanation": "Order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "order"
+     },
+     {
+      "id": "c",
+      "text": "sound",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "k.fact",
+    "sub_lesson": "kinds",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "Someone who keeps calmly trying is...",
+    "hint": "Calm.",
+    "explanation": "Patient.",
+    "options": [
+     {
+      "id": "a",
+      "text": "angry",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "lazy",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "patient"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "p.fact",
+    "sub_lesson": "keep",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "Which tool word describes a detective hunting bugs?",
+    "hint": "Clues.",
+    "explanation": "Look.",
+    "options": [
+     {
+      "id": "a",
+      "text": "close your eyes",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "skip the code",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "look for clues"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "b.fact2",
+    "sub_lesson": "bugs",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why do bugs happen?",
+    "hint": "Steps.",
+    "explanation": "Wrong step.",
+    "options": [
+     {
+      "id": "a",
+      "text": "computers are tired",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a step was wrong or unclear"
+     },
+     {
+      "id": "c",
+      "text": "screens are dirty",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "bugs",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Why test after changing one step?",
+    "hint": "See.",
+    "explanation": "Helped.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to make noise",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to see if that change helped"
+     },
+     {
+      "id": "c",
+      "text": "to waste time",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.test",
+    "sub_lesson": "steps",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "Why change one thing at a time?",
+    "hint": "Know.",
+    "explanation": "Know.",
+    "options": [
+     {
+      "id": "a",
+      "text": "so it takes longer",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to use more cards",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "so you know what fixed it"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.one",
+    "sub_lesson": "steps",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "Making toast: eat, then toast, then butter. What is wrong?",
+    "hint": "Order.",
+    "explanation": "Order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the bread is blue",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "the order"
+     },
+     {
+      "id": "c",
+      "text": "nothing",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "kinds",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "The robot never picks up the ball. Likely bug?",
+    "hint": "Gone.",
+    "explanation": "Missing.",
+    "options": [
+     {
+      "id": "a",
+      "text": "too many stars",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "a new floor",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "a missing pick-up step"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.miss",
+    "sub_lesson": "kinds",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multiple_choice",
+    "prompt": "Why is failing sometimes useful?",
+    "hint": "Shows.",
+    "explanation": "Fix.",
+    "options": [
+     {
+      "id": "a",
+      "text": "it ends the work",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "it shows what to fix"
+     },
+     {
+      "id": "c",
+      "text": "it is fun to fail forever",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.keep",
+    "sub_lesson": "keep",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which are bugs? Pick two.",
+    "hint": "Mistakes.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a missing step"
+     },
+     {
+      "id": "b",
+      "text": "a correct step"
+     },
+     {
+      "id": "c",
+      "text": "a working game"
+     },
+     {
+      "id": "d",
+      "text": "turning the wrong way"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "bugs",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which are order bugs? Pick two.",
+    "hint": "Order.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "eat before cooking"
+     },
+     {
+      "id": "b",
+      "text": "socks before shoes"
+     },
+     {
+      "id": "c",
+      "text": "wash then dry"
+     },
+     {
+      "id": "d",
+      "text": "shoes before socks"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "k.pick",
+    "sub_lesson": "kinds",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "How should a good coder behave? Pick two.",
+    "hint": "Calm.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "give up at once"
+     },
+     {
+      "id": "b",
+      "text": "blame others"
+     },
+     {
+      "id": "c",
+      "text": "keep trying"
+     },
+     {
+      "id": "d",
+      "text": "patient"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "p.pick",
+    "sub_lesson": "keep",
+    "depth": "reason"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "A bug can make a game act strangely.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "bugs",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "Testing shows whether steps work.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "steps",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "The order of steps can matter.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "d.tf",
+    "sub_lesson": "kinds",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Type the word for a mistake in a program.",
+    "hint": "b...",
+    "explanation": "bug.",
+    "answer": {
+     "accepted": [
+      "bug"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "bugs",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "short_text",
+    "prompt": "Type the word for trying it out.",
+    "hint": "t...",
+    "explanation": "test.",
+    "answer": {
+     "accepted": [
+      "test",
+      "testing"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "steps",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "short_text",
+    "prompt": "Type the word for calm and keeps trying.",
+    "hint": "pat...",
+    "explanation": "patient.",
+    "answer": {
+     "accepted": [
+      "patient"
+     ]
+    },
+    "skill_tag": "g.st",
+    "sub_lesson": "keep",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Finish the rule.",
+    "hint": "Check.",
+    "explanation": "Test look.",
+    "points": 2,
+    "text": "{b1} one step, then {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "Toss"
+       },
+       {
+        "id": "b",
+        "text": "Test"
+       },
+       {
+        "id": "c",
+        "text": "Tie"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "sing"
+       },
+       {
+        "id": "b",
+        "text": "look"
+       },
+       {
+        "id": "c",
+        "text": "sleep"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "steps",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "fill_blank",
+    "prompt": "Finish the bug name.",
+    "hint": "Kinds.",
+    "explanation": "order missing.",
+    "points": 2,
+    "text": "The steps are in the wrong {b1}, or one is {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "owl"
+       },
+       {
+        "id": "b",
+        "text": "order"
+       },
+       {
+        "id": "c",
+        "text": "oven"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "merry"
+       },
+       {
+        "id": "b",
+        "text": "missing"
+       },
+       {
+        "id": "c",
+        "text": "misty"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "i.fill",
+    "sub_lesson": "kinds",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Match word to meaning.",
+    "hint": "Words.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "bug"
+     },
+     {
+      "id": "l2",
+      "text": "debug"
+     },
+     {
+      "id": "l3",
+      "text": "test"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "try it"
+     },
+     {
+      "id": "r1",
+      "text": "mistake"
+     },
+     {
+      "id": "r2",
+      "text": "fix it"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "bugs",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "match",
+    "prompt": "Match feeling to action.",
+    "hint": "Act.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "stuck"
+     },
+     {
+      "id": "l2",
+      "text": "confused"
+     },
+     {
+      "id": "l3",
+      "text": "proud"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "test one step"
+     },
+     {
+      "id": "r3",
+      "text": "share it"
+     },
+     {
+      "id": "r1",
+      "text": "ask for help"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "k.match",
+    "sub_lesson": "keep",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order debugging.",
+    "hint": "Find first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "fix one step"
+     },
+     {
+      "id": "i1",
+      "text": "find the bug"
+     },
+     {
+      "id": "i3",
+      "text": "test again"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "steps",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "order",
+    "prompt": "Order making cereal.",
+    "hint": "Bowl first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "add milk"
+     },
+     {
+      "id": "i1",
+      "text": "take a bowl"
+     },
+     {
+      "id": "i2",
+      "text": "pour cereal"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "m.order",
+    "sub_lesson": "kinds",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap the detective tool.",
+    "hint": "Look.",
+    "explanation": "magnifier.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔍",
+       "label": "magnifier",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🎈",
+       "label": "balloon",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "bugs",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "hotspot",
+    "prompt": "Tap what goes on first.",
+    "hint": "First.",
+    "explanation": "socks.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🧦",
+       "label": "socks",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "👟",
+       "label": "shoes",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "q.hot",
+    "sub_lesson": "kinds",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "Tried 3 times, then 2 more. Slide tries.",
+    "hint": "3+2.",
+    "explanation": "5.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "keep",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "slider",
+    "prompt": "Robot goes forward 2, then 3. Slide squares.",
+    "hint": "2+3.",
+    "explanation": "5.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 8
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "steps",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "To find and fix a mistake is to...",
+    "hint": "Fix.",
+    "explanation": "Debug.",
+    "options": [
+     {
+      "id": "a",
+      "text": "dance",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "debug"
+     },
+     {
+      "id": "c",
+      "text": "draw",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "b.fact",
+    "sub_lesson": "bugs",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "One instruction in a list is a...",
+    "hint": "One.",
+    "explanation": "Step.",
+    "options": [
+     {
+      "id": "a",
+      "text": "sport",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "step"
+     },
+     {
+      "id": "c",
+      "text": "spoon",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "steps",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "A step left out is...",
+    "hint": "Gone.",
+    "explanation": "Missing.",
+    "options": [
+     {
+      "id": "a",
+      "text": "correct",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "missing"
+     },
+     {
+      "id": "c",
+      "text": "extra",
+      "feedback": "Added."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "k.fact",
+    "sub_lesson": "kinds",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "Making a program better is to...",
+    "hint": "Better.",
+    "explanation": "Improve.",
+    "options": [
+     {
+      "id": "a",
+      "text": "break it",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "hide it",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "improve it"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "p.fact",
+    "sub_lesson": "keep",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "The robot turned the wrong way. That is a...",
+    "hint": "Mistake.",
+    "explanation": "Bug.",
+    "options": [
+     {
+      "id": "a",
+      "text": "prize",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "sticker",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "bug"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "b.fact2",
+    "sub_lesson": "bugs",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Why can't the computer guess what you meant?",
+    "hint": "Exact.",
+    "explanation": "Exact.",
+    "options": [
+     {
+      "id": "a",
+      "text": "it is asleep",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "it follows steps exactly"
+     },
+     {
+      "id": "c",
+      "text": "it has ears",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "bugs",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Which helps find where it breaks?",
+    "hint": "Slow.",
+    "explanation": "One step.",
+    "options": [
+     {
+      "id": "a",
+      "text": "do nothing",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "run one step, then look"
+     },
+     {
+      "id": "c",
+      "text": "run it very fast",
+      "feedback": "Hard to see."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.test",
+    "sub_lesson": "steps",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "You changed three cards and it works. Problem?",
+    "hint": "Unsure.",
+    "explanation": "Which?",
+    "options": [
+     {
+      "id": "a",
+      "text": "it is too good",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "you do not know which fixed it"
+     },
+     {
+      "id": "c",
+      "text": "cards get tired",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.one",
+    "sub_lesson": "steps",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "Which order makes sense to brush teeth?",
+    "hint": "Paste first.",
+    "explanation": "Order.",
+    "options": [
+     {
+      "id": "a",
+      "text": "rinse, paste, brush",
+      "feedback": "Mixed up."
+     },
+     {
+      "id": "b",
+      "text": "brush, rinse, paste",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "paste, brush, rinse"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "kinds",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "The robot picks up twice. Likely bug?",
+    "hint": "More.",
+    "explanation": "Extra.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a missing wall",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "an extra step"
+     },
+     {
+      "id": "c",
+      "text": "a new room",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.miss",
+    "sub_lesson": "kinds",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multiple_choice",
+    "prompt": "Why ask a friend to check?",
+    "hint": "Fresh eyes.",
+    "explanation": "Spot.",
+    "options": [
+     {
+      "id": "a",
+      "text": "to do all your work",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "to hide bugs",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "they may spot what you missed"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.keep",
+    "sub_lesson": "keep",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "What helps debug? Pick two.",
+    "hint": "Fix.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "looking closely"
+     },
+     {
+      "id": "b",
+      "text": "closing eyes"
+     },
+     {
+      "id": "c",
+      "text": "shouting"
+     },
+     {
+      "id": "d",
+      "text": "testing"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "bugs",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which can be a bug? Pick two.",
+    "hint": "Cards.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a tidy desk"
+     },
+     {
+      "id": "b",
+      "text": "a quiet room"
+     },
+     {
+      "id": "c",
+      "text": "an extra card"
+     },
+     {
+      "id": "d",
+      "text": "a missing card"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "k.pick",
+    "sub_lesson": "kinds",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Who can help you debug? Pick two.",
+    "hint": "Help.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a teacher"
+     },
+     {
+      "id": "b",
+      "text": "a shoe"
+     },
+     {
+      "id": "c",
+      "text": "a pillow"
+     },
+     {
+      "id": "d",
+      "text": "a friend"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "p.pick",
+    "sub_lesson": "keep",
+    "depth": "reason",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "A bug is always a living insect.",
+    "hint": "Mistake.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "bugs",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "You never need to test.",
+    "hint": "Always test.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "steps",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "Missing steps never cause trouble.",
+    "hint": "They do.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "d.tf",
+    "sub_lesson": "kinds",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Type the word for find and fix.",
+    "hint": "de...",
+    "explanation": "debug.",
+    "answer": {
+     "accepted": [
+      "debug",
+      "debugging"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "bugs",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "short_text",
+    "prompt": "Type the word for one instruction.",
+    "hint": "s...",
+    "explanation": "step.",
+    "answer": {
+     "accepted": [
+      "step"
+     ]
+    },
+    "skill_tag": "f.st",
+    "sub_lesson": "steps",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "short_text",
+    "prompt": "Type the word for make better.",
+    "hint": "imp...",
+    "explanation": "improve.",
+    "answer": {
+     "accepted": [
+      "improve"
+     ]
+    },
+    "skill_tag": "g.st",
+    "sub_lesson": "keep",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Finish this.",
+    "hint": "One.",
+    "explanation": "one time.",
+    "points": 2,
+    "text": "Change {b1} thing at a {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "ten"
+       },
+       {
+        "id": "b",
+        "text": "one"
+       },
+       {
+        "id": "c",
+        "text": "no"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "toy"
+       },
+       {
+        "id": "b",
+        "text": "time"
+       },
+       {
+        "id": "c",
+        "text": "tree"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "steps",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "fill_blank",
+    "prompt": "Finish the plan.",
+    "hint": "Debug.",
+    "explanation": "find fix.",
+    "points": 2,
+    "text": "First {b1}, then {b2} it.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "fry"
+       },
+       {
+        "id": "b",
+        "text": "fold"
+       },
+       {
+        "id": "c",
+        "text": "find"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "fill"
+       },
+       {
+        "id": "b",
+        "text": "fan"
+       },
+       {
+        "id": "c",
+        "text": "fix"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "i.fill",
+    "sub_lesson": "kinds",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match bug to fix.",
+    "hint": "Fix.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "wrong turn"
+     },
+     {
+      "id": "l2",
+      "text": "missing step"
+     },
+     {
+      "id": "l3",
+      "text": "extra step"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "add a card"
+     },
+     {
+      "id": "r1",
+      "text": "change arrow"
+     },
+     {
+      "id": "r3",
+      "text": "take one out"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "bugs",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "match",
+    "prompt": "Match habit to reason.",
+    "hint": "Why.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "test often"
+     },
+     {
+      "id": "l2",
+      "text": "one change"
+     },
+     {
+      "id": "l3",
+      "text": "friend check"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "know cause"
+     },
+     {
+      "id": "r1",
+      "text": "find early"
+     },
+     {
+      "id": "r3",
+      "text": "fresh eyes"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "k.match",
+    "sub_lesson": "keep",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order writing a program.",
+    "hint": "Plan first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "write steps"
+     },
+     {
+      "id": "i1",
+      "text": "plan"
+     },
+     {
+      "id": "i3",
+      "text": "run it"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "steps",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "order",
+    "prompt": "Order planting a seed.",
+    "hint": "Dig first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "drop the seed"
+     },
+     {
+      "id": "i1",
+      "text": "dig a hole"
+     },
+     {
+      "id": "i3",
+      "text": "water it"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "m.order",
+    "sub_lesson": "kinds",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap the bug-maker picture.",
+    "hint": "Mistake.",
+    "explanation": "turn.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "↪️",
+       "label": "wrong turn",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "✅",
+       "label": "right step",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "bugs",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "hotspot",
+    "prompt": "Tap the missing piece picture.",
+    "hint": "Gap.",
+    "explanation": "piece.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🧩",
+       "label": "puzzle piece",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🍌",
+       "label": "banana",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "q.hot",
+    "sub_lesson": "kinds",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "5 steps, 1 is wrong. Slide correct steps.",
+    "hint": "5−1.",
+    "explanation": "4.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 6
+    },
+    "answer": {
+     "value": 4,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "keep",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "slider",
+    "prompt": "It should move 6 but moves 4. Slide missing.",
+    "hint": "6−4.",
+    "explanation": "2.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 6
+    },
+    "answer": {
+     "value": 2,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "steps",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

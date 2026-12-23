@@ -1,0 +1,2761 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "data-ai-class-2-bar-charts-and-tables",
+  "subject": "data-ai",
+  "title": "Bar Charts and Tables",
+  "summary": "Tally, tabulate and draw bar charts, then compare amounts to answer a question.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Data and information",
+  "learning_objectives": [
+   "Use tally marks",
+   "Make a table",
+   "Read and draw bar charts",
+   "Compare amounts"
+  ],
+  "tags": [
+   "topic",
+   "topic-5"
+  ],
+  "curriculum": {
+   "course": "data-ai-class-2-topics",
+   "semester": 1,
+   "topic": 5
+  },
+  "standards": [
+   {
+    "framework": "csta",
+    "code": "1B-DA-06",
+    "text": "Organize and present collected data visually to highlight relationships and support a claim"
+   },
+   {
+    "framework": "nc_england",
+    "code": "MA.3.S1",
+    "text": "Interpret and present data using bar charts, pictograms and tables"
+   }
+  ],
+  "success_criteria": [
+   "I can tally in fives",
+   "I can fill a table",
+   "I can read a bar chart",
+   "I can find a difference"
+  ],
+  "real_life": "Shops use charts to see what sells.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "A yes or no question has...",
+    "hint": "Last topic.",
+    "explanation": "Two.",
+    "options": [
+     {
+      "id": "a",
+      "text": "ten answers",
+      "feedback": "Only two."
+     },
+     {
+      "id": "b",
+      "text": "no answers",
+      "feedback": "It has two."
+     },
+     {
+      "id": "c",
+      "text": "two answers"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "How many is 5 add 2?",
+    "hint": "Count on.",
+    "explanation": "7.",
+    "options": [
+     {
+      "id": "a",
+      "text": "3",
+      "feedback": "Add."
+     },
+     {
+      "id": "b",
+      "text": "10",
+      "feedback": "Too many."
+     },
+     {
+      "id": "c",
+      "text": "7"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "A tree can sort animals.",
+    "hint": "Branching.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "tally",
+   "kind": "learn",
+   "title": "Count with tallies",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "One mark each"
+    },
+    {
+     "type": "text",
+     "markdown": "A **tally** mark counts one thing.",
+     "say": "Make four lines, then cross them with the fifth. That is five."
+    },
+    {
+     "type": "explainer",
+     "title": "Counting cats",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "One",
+       "say": "One cat, one line.",
+       "items": [
+        {
+         "id": "2qrs_1",
+         "emoji": "🐈",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "1d1e6n6hv_1",
+         "emoji": "1️⃣",
+         "x": 60,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Five",
+       "say": "The fifth line crosses the four.",
+       "items": [
+        {
+         "id": "2qrs_1",
+         "emoji": "🐈",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "1h1e6n6hv_1",
+         "emoji": "5️⃣",
+         "x": 60,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "How many is one bundle of crossed tally marks?",
+      "hint": "Four and one.",
+      "explanation": "5.",
+      "options": [
+       {
+        "id": "a",
+        "text": "4",
+        "feedback": "The cross is the fifth."
+       },
+       {
+        "id": "b",
+        "text": "10",
+        "feedback": "That is two bundles."
+       },
+       {
+        "id": "c",
+        "text": "5"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Make a table"
+    },
+    {
+     "type": "text",
+     "markdown": "A **table** keeps **data** neat.",
+     "say": "Write each pet, then its count. Read across one row."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-bar-charts-and-tables-1-1fd21ac5.jpg",
+     "alt": "A cat and a dog on grass",
+     "caption": "A cat and a dog sitting together.",
+     "credit": "Photo by Andrew S on Unsplash",
+     "say": "Counting pets to make a table."
+    },
+    {
+     "type": "activity",
+     "title": "Fruit survey",
+     "materials": [
+      "Paper",
+      "Pencil",
+      "Family members"
+     ],
+     "instructions": [
+      "Make two columns.",
+      "Write three fruits.",
+      "Tally each answer.",
+      "Count the totals."
+     ],
+     "say": "Survey your family about a favourite fruit."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A table has rows and columns.",
+      "hint": "Neat boxes.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Ayesha's fruit survey",
+     "asset": "clip-data-ai-class-2-bar-charts-and-tables-0dfcc1cf.mp4",
+     "poster": "clip-data-ai-class-2-bar-charts-and-tables-0dfcc1cf.webp",
+     "seconds": 35,
+     "transcript": "Ayesha wonders which fruit is best. She asks her friends. She marks a line for each. Then she fills a neat table. Next she draws tall bars. Mango has the tallest bar. Ayesha shares her chart.",
+     "caption": "Ayesha asks, counts and charts."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Tally in fives",
+      "Tables tidy data",
+      "Count totals"
+     ],
+     "say": "Remember. Tally in fives. Tables tidy data. Count totals."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "tally",
+       "meaning": "A mark for each thing you count."
+      },
+      {
+       "term": "data",
+       "meaning": "Facts or numbers you collect."
+      },
+      {
+       "term": "table",
+       "meaning": "Data in rows and columns."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which shows seven as tallies?",
+     "hint": "5+2.",
+     "explanation": "Bundle plus two.",
+     "options": [
+      {
+       "id": "a",
+       "text": "two bundles",
+       "feedback": "That is ten."
+      },
+      {
+       "id": "b",
+       "text": "one crossed bundle and two lines"
+      },
+      {
+       "id": "c",
+       "text": "seven bundles",
+       "feedback": "Too many."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Data means...",
+     "hint": "Facts.",
+     "explanation": "Facts.",
+     "options": [
+      {
+       "id": "a",
+       "text": "a game",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "facts you collect"
+      },
+      {
+       "id": "c",
+       "text": "a colour",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Tallies help count quickly.",
+     "hint": "Fives.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bars",
+   "kind": "try",
+   "title": "Draw bar charts",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Taller means more"
+    },
+    {
+     "type": "text",
+     "markdown": "A **bar chart** shows amounts with bars.",
+     "say": "The taller the bar, the bigger the number. Check the **scale**."
+    },
+    {
+     "type": "explainer",
+     "title": "Fruit bars",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Data",
+       "say": "3 apples, 5 bananas.",
+       "items": [
+        {
+         "id": "2qmm_1",
+         "emoji": "🍎",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3"
+        },
+        {
+         "id": "2qmk_1",
+         "emoji": "🍌",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "5"
+        }
+       ]
+      },
+      {
+       "caption": "Bars",
+       "say": "Banana bar is taller.",
+       "items": [
+        {
+         "id": "2qx6_1",
+         "emoji": "📊",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which bar is tallest if bananas are 5 and apples are 3?",
+      "hint": "5 is more.",
+      "explanation": "bananas.",
+      "options": [
+       {
+        "id": "a",
+        "text": "both",
+        "feedback": "They differ."
+       },
+       {
+        "id": "b",
+        "text": "bananas"
+       },
+       {
+        "id": "c",
+        "text": "apples",
+        "feedback": "3 is less."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Read the scale"
+    },
+    {
+     "type": "text",
+     "markdown": "Each step on the **axis** has a number.",
+     "say": "Look across from the top of a bar to read its value."
+    },
+    {
+     "type": "activity",
+     "title": "Block bar chart",
+     "materials": [
+      "Blocks or boxes",
+      "Paper labels"
+     ],
+     "instructions": [
+      "Make one stack per fruit.",
+      "Put labels below.",
+      "Count each stack.",
+      "Say which is most."
+     ],
+     "say": "Build bars from blocks."
+    },
+    {
+     "type": "image",
+     "emoji": "📏",
+     "alt": "Read it.",
+     "caption": "Read it.",
+     "say": "A ruler measures a bar."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "The scale helps you read the bar's value.",
+      "hint": "Look across.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Bars show amounts",
+      "Taller is more",
+      "Read the scale"
+     ],
+     "say": "Remember. Bars show amounts. Taller is more. Read the scale."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "bar chart",
+       "meaning": "A picture using bars to show amounts."
+      },
+      {
+       "term": "axis",
+       "meaning": "A line along the side or bottom."
+      },
+      {
+       "term": "scale",
+       "meaning": "The numbers on the side."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A bar reaches 6. It shows...",
+     "hint": "Height.",
+     "explanation": "6.",
+     "options": [
+      {
+       "id": "a",
+       "text": "1 thing",
+       "feedback": "It reaches 6."
+      },
+      {
+       "id": "b",
+       "text": "6 things"
+      },
+      {
+       "id": "c",
+       "text": "60 things",
+       "feedback": "Read the scale."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Labels on a bar chart tell...",
+     "hint": "Names.",
+     "explanation": "Names.",
+     "options": [
+      {
+       "id": "a",
+       "text": "the price",
+       "feedback": "Not usually."
+      },
+      {
+       "id": "b",
+       "text": "what each bar shows"
+      },
+      {
+       "id": "c",
+       "text": "the weather",
+       "feedback": "Not this."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A taller bar means fewer.",
+     "hint": "More.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "kind": "play",
+   "title": "Compare amounts",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Most and fewest"
+    },
+    {
+     "type": "text",
+     "markdown": "Find the **most** and the **fewest**.",
+     "say": "Look for the tallest and shortest bars. That tells the story."
+    },
+    {
+     "type": "explainer",
+     "title": "Which wins?",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Cats",
+       "say": "4 cats.",
+       "items": [
+        {
+         "id": "2qrs_1",
+         "emoji": "🐈",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4"
+        }
+       ]
+      },
+      {
+       "caption": "Dogs",
+       "say": "2 dogs.",
+       "items": [
+        {
+         "id": "2qrs_1",
+         "emoji": "🐈",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4"
+        },
+        {
+         "id": "2qs5_1",
+         "emoji": "🐕",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        }
+       ]
+      },
+      {
+       "caption": "Fish",
+       "say": "6 fish.",
+       "items": [
+        {
+         "id": "2qrs_1",
+         "emoji": "🐈",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4"
+        },
+        {
+         "id": "2qs5_1",
+         "emoji": "🐕",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        },
+        {
+         "id": "2qsg_1",
+         "emoji": "🐠",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Chart pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "📊",
+      "📋",
+      "✏️",
+      "🔢",
+      "🍎",
+      "🐈"
+     ],
+     "say": "Match pairs to sharpen your eyes."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Fish 6, cats 4, dogs 2. Which is fewest?",
+      "hint": "Smallest.",
+      "explanation": "dogs.",
+      "options": [
+       {
+        "id": "a",
+        "text": "fish",
+        "feedback": "Fish is most."
+       },
+       {
+        "id": "b",
+        "text": "dogs"
+       },
+       {
+        "id": "c",
+        "text": "cats",
+        "feedback": "4 is more than 2."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "How many more?"
+    },
+    {
+     "type": "text",
+     "markdown": "Subtract to find the **difference**.",
+     "say": "Fish 6 and dogs 2. The difference is 4."
+    },
+    {
+     "type": "image",
+     "emoji": "📊",
+     "alt": "6 take 2.",
+     "caption": "6 take 2.",
+     "say": "Two bars side by side."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "The difference between 6 and 2 is 4.",
+      "hint": "6-2.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Tallest is most",
+      "Shortest is fewest",
+      "Subtract to compare"
+     ],
+     "say": "Remember. Tallest is most. Shortest is fewest. Subtract to compare."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "most",
+       "meaning": "The biggest number."
+      },
+      {
+       "term": "fewest",
+       "meaning": "The smallest number."
+      },
+      {
+       "term": "difference",
+       "meaning": "How many more or fewer."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "How many more is 8 than 5?",
+     "hint": "8-5.",
+     "explanation": "3.",
+     "options": [
+      {
+       "id": "a",
+       "text": "13",
+       "feedback": "That adds."
+      },
+      {
+       "id": "b",
+       "text": "3"
+      },
+      {
+       "id": "c",
+       "text": "8",
+       "feedback": "Subtract."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "The shortest bar shows the...",
+     "hint": "Small.",
+     "explanation": "fewest.",
+     "options": [
+      {
+       "id": "a",
+       "text": "most",
+       "feedback": "Tallest is most."
+      },
+      {
+       "id": "b",
+       "text": "middle",
+       "feedback": "Not this."
+      },
+      {
+       "id": "c",
+       "text": "fewest"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Charts help us compare.",
+     "hint": "See quickly.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "real",
+   "kind": "use",
+   "title": "Ask with data",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Start with a question"
+    },
+    {
+     "type": "text",
+     "markdown": "First ask a **question**.",
+     "say": "Which fruit do we like best? Then **survey** people to find out."
+    },
+    {
+     "type": "explainer",
+     "title": "Class survey",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Ask",
+       "say": "Favourite fruit?",
+       "items": [
+        {
+         "id": "7rn_1",
+         "emoji": "❓",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Count",
+       "say": "Tally answers.",
+       "items": [
+        {
+         "id": "7pr1e6n_1",
+         "emoji": "✏️",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Chart",
+       "say": "Draw bars.",
+       "items": [
+        {
+         "id": "2qx6_1",
+         "emoji": "📊",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What comes first in a survey?",
+      "hint": "Ask.",
+      "explanation": "Question.",
+      "options": [
+       {
+        "id": "a",
+        "text": "a chart",
+        "feedback": "That comes later."
+       },
+       {
+        "id": "b",
+        "text": "a total",
+        "feedback": "That comes later."
+       },
+       {
+        "id": "c",
+        "text": "a question"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Use the answer"
+    },
+    {
+     "type": "text",
+     "markdown": "The chart helps you decide.",
+     "say": "If mango wins, a class might buy mangoes for a party."
+    },
+    {
+     "type": "image",
+     "asset": "data-ai-class-2-bar-charts-and-tables-2-5a123633.jpg",
+     "alt": "A basket of mangoes",
+     "caption": "Mangoes in a basket.",
+     "credit": "Photo by fatemeh zakeri on Unsplash",
+     "say": "Fruit at a stall can be counted."
+    },
+    {
+     "type": "image",
+     "emoji": "⭐",
+     "alt": "Mango wins.",
+     "caption": "Mango wins.",
+     "say": "A star for the winner."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A chart can help make a choice.",
+      "hint": "Data helps.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Ask a question",
+      "Collect answers",
+      "Use the chart"
+     ],
+     "say": "Remember. Ask a question. Collect answers. Use the chart."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "question",
+       "meaning": "Something you want to find out."
+      },
+      {
+       "term": "survey",
+       "meaning": "Asking people to collect answers."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A survey is...",
+     "hint": "Ask.",
+     "explanation": "Ask.",
+     "options": [
+      {
+       "id": "a",
+       "text": "a kind of bird",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "asking people to collect answers"
+      },
+      {
+       "id": "c",
+       "text": "a rain gauge",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Why draw a chart?",
+     "hint": "Picture.",
+     "explanation": "See.",
+     "options": [
+      {
+       "id": "a",
+       "text": "to hide data",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "to see the answer easily"
+      },
+      {
+       "id": "c",
+       "text": "to waste paper",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Data can help us decide.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "A tally mark counts...",
+    "hint": "One line.",
+    "explanation": "One.",
+    "options": [
+     {
+      "id": "a",
+      "text": "no thing",
+      "feedback": "It counts one."
+     },
+     {
+      "id": "b",
+      "text": "one thing"
+     },
+     {
+      "id": "c",
+      "text": "ten things",
+      "feedback": "One."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "t.fact",
+    "sub_lesson": "tally",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "A table has...",
+    "hint": "Boxes.",
+    "explanation": "Rows and columns.",
+    "options": [
+     {
+      "id": "a",
+      "text": "only one word",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "rows and columns"
+     },
+     {
+      "id": "c",
+      "text": "only circles",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "t.data",
+    "sub_lesson": "tally",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "A bar chart uses...",
+    "hint": "Name.",
+    "explanation": "Bars.",
+    "options": [
+     {
+      "id": "a",
+      "text": "rings",
+      "feedback": "That is a pie."
+     },
+     {
+      "id": "b",
+      "text": "bars"
+     },
+     {
+      "id": "c",
+      "text": "songs",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "b.fact",
+    "sub_lesson": "bars",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "Most means...",
+    "hint": "Top.",
+    "explanation": "Biggest.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the smallest",
+      "feedback": "That is fewest."
+     },
+     {
+      "id": "b",
+      "text": "the middle",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "the biggest number"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "c.fact",
+    "sub_lesson": "compare",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "Asking people to collect answers is a...",
+    "hint": "Ask.",
+    "explanation": "survey.",
+    "options": [
+     {
+      "id": "a",
+      "text": "story",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "survey"
+     },
+     {
+      "id": "c",
+      "text": "drawing",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "real",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "number",
+    "prompt": "A bar reaches 7. How many?",
+    "hint": "Read the top.",
+    "explanation": "7.",
+    "answer": {
+     "value": 7,
+     "tolerance": 0
+    },
+    "skill_tag": "b.num",
+    "sub_lesson": "bars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q7",
+    "type": "number",
+    "prompt": "Cats 8, dogs 3. How many more cats?",
+    "hint": "8-3.",
+    "explanation": "5.",
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "c.num",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q8",
+    "type": "number",
+    "prompt": "Two crossed groups and 3 lines make how many?",
+    "hint": "5+5+3.",
+    "explanation": "13.",
+    "answer": {
+     "value": 13,
+     "tolerance": 0
+    },
+    "skill_tag": "t.num",
+    "sub_lesson": "tally",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "true_false",
+    "prompt": "Six is one group and one line.",
+    "hint": "5+1.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "t.tf",
+    "sub_lesson": "tally",
+    "depth": "apply"
+   },
+   {
+    "ref": "q10",
+    "type": "true_false",
+    "prompt": "A bar of 4 is shorter than a bar of 6.",
+    "hint": "Less.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "bars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "short_text",
+    "prompt": "Type the word for the biggest amount.",
+    "hint": "Starts with m.",
+    "explanation": "most.",
+    "answer": {
+     "accepted": [
+      "most"
+     ]
+    },
+    "skill_tag": "c.st",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "short_text",
+    "prompt": "Type the word for a mark that counts.",
+    "hint": "Starts with t.",
+    "explanation": "tally.",
+    "answer": {
+     "accepted": [
+      "tally"
+     ]
+    },
+    "skill_tag": "t.st",
+    "sub_lesson": "tally",
+    "depth": "apply"
+   },
+   {
+    "ref": "q13",
+    "type": "short_text",
+    "prompt": "Type the word for asking lots of people.",
+    "hint": "Starts with s.",
+    "explanation": "survey.",
+    "answer": {
+     "accepted": [
+      "survey"
+     ]
+    },
+    "skill_tag": "r.st",
+    "sub_lesson": "real",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "fill_blank",
+    "prompt": "Complete the sentence.",
+    "hint": "Height.",
+    "explanation": "more, less.",
+    "points": 2,
+    "text": "A taller bar shows {b1} and a shorter shows {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "less"
+       },
+       {
+        "id": "b",
+        "text": "none"
+       },
+       {
+        "id": "c",
+        "text": "more"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "more"
+       },
+       {
+        "id": "b",
+        "text": "less"
+       },
+       {
+        "id": "c",
+        "text": "all"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "b.fill",
+    "sub_lesson": "bars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "fill_blank",
+    "prompt": "Choose the words.",
+    "hint": "Order.",
+    "explanation": "question, tally.",
+    "points": 2,
+    "text": "First ask a {b1}, then {b2} the answers.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "title"
+       },
+       {
+        "id": "b",
+        "text": "question"
+       },
+       {
+        "id": "c",
+        "text": "chart"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "eat"
+       },
+       {
+        "id": "b",
+        "text": "lose"
+       },
+       {
+        "id": "c",
+        "text": "tally"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "r.fill",
+    "sub_lesson": "real",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "match",
+    "prompt": "Match the pet to its count.",
+    "hint": "Recall.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Fish"
+     },
+     {
+      "id": "l2",
+      "text": "Cats"
+     },
+     {
+      "id": "l3",
+      "text": "Dogs"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "4"
+     },
+     {
+      "id": "r1",
+      "text": "6"
+     },
+     {
+      "id": "r3",
+      "text": "2"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "c.match",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "match",
+    "prompt": "Match tallies to numbers.",
+    "hint": "Fives.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "One group"
+     },
+     {
+      "id": "l2",
+      "text": "Two groups"
+     },
+     {
+      "id": "l3",
+      "text": "Three groups"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "10"
+     },
+     {
+      "id": "r1",
+      "text": "5"
+     },
+     {
+      "id": "r3",
+      "text": "15"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "t.match",
+    "sub_lesson": "tally",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "order",
+    "prompt": "Put the survey in order.",
+    "hint": "Ask first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Tally answers"
+     },
+     {
+      "id": "i3",
+      "text": "Draw a chart"
+     },
+     {
+      "id": "i1",
+      "text": "Ask a question"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "real",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "order",
+    "prompt": "Order from fewest.",
+    "hint": "Small first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Cats 4"
+     },
+     {
+      "id": "i1",
+      "text": "Dogs 2"
+     },
+     {
+      "id": "i3",
+      "text": "Fish 6"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "b.order",
+    "sub_lesson": "bars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "hotspot",
+    "prompt": "Tap the most.",
+    "hint": "Biggest.",
+    "explanation": "7.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🍎",
+       "label": "3",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🍌",
+       "label": "7",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🥭",
+       "label": "5",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "c.hot",
+    "sub_lesson": "compare",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "hotspot",
+    "prompt": "Tap the tool that shows bars.",
+    "hint": "Bars.",
+    "explanation": "Bar chart.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📊",
+       "label": "bar chart",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "📅",
+       "label": "calendar",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🕰️",
+       "label": "clock",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "b.hot",
+    "sub_lesson": "bars",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "slider",
+    "prompt": "Slide to the tallies for 2 groups.",
+    "hint": "5+5.",
+    "explanation": "10.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 20
+    },
+    "answer": {
+     "value": 10,
+     "tolerance": 0
+    },
+    "skill_tag": "t.slider",
+    "sub_lesson": "tally",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "slider",
+    "prompt": "Apples 3, bananas 8. Slide to the difference.",
+    "hint": "8-3.",
+    "explanation": "5.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 5,
+     "tolerance": 0
+    },
+    "skill_tag": "c.slider",
+    "sub_lesson": "compare",
+    "depth": "reason"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "Why check the scale before reading a bar?",
+    "hint": "Steps.",
+    "explanation": "Steps vary.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It tells the colour",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Each step might count more than one"
+     },
+     {
+      "id": "c",
+      "text": "It names the pet",
+      "feedback": "That is the label."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.scale",
+    "sub_lesson": "bars",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "Why is a chart quicker than a long list?",
+    "hint": "Picture.",
+    "explanation": "See.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It has more words",
+      "feedback": "Fewer."
+     },
+     {
+      "id": "b",
+      "text": "You can see the tallest bar at once"
+     },
+     {
+      "id": "c",
+      "text": "It hides data",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "compare",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Why ask many people in a survey?",
+    "hint": "More answers.",
+    "explanation": "Clearer.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To finish faster",
+      "feedback": "It takes longer."
+     },
+     {
+      "id": "b",
+      "text": "To get a clearer answer"
+     },
+     {
+      "id": "c",
+      "text": "To use more paper",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.fair",
+    "sub_lesson": "real",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "Why cross the fifth tally mark?",
+    "hint": "Fives.",
+    "explanation": "Quick count.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To erase it",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "So bundles of five are quick to count"
+     },
+     {
+      "id": "c",
+      "text": "To make it pretty",
+      "feedback": "Not the reason."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.group",
+    "sub_lesson": "tally",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multi_select",
+    "prompt": "Which can be counted in a survey? Pick two.",
+    "hint": "Countable.",
+    "explanation": "Fruit and travel.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Ways to travel to school"
+     },
+     {
+      "id": "b",
+      "text": "How blue is nice"
+     },
+     {
+      "id": "c",
+      "text": "What a cloud thinks"
+     },
+     {
+      "id": "d",
+      "text": "Favourite fruit"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "r.pick",
+    "sub_lesson": "real",
+    "depth": "reason"
+   },
+   {
+    "ref": "q29",
+    "type": "multi_select",
+    "prompt": "Which are true if A=5 and B=8? Pick two.",
+    "hint": "Subtract.",
+    "explanation": "B more, diff 3.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The difference is 3"
+     },
+     {
+      "id": "b",
+      "text": "They are equal"
+     },
+     {
+      "id": "c",
+      "text": "A is the most"
+     },
+     {
+      "id": "d",
+      "text": "B has more"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "c.pick",
+    "sub_lesson": "compare",
+    "depth": "reason"
+   },
+   {
+    "ref": "q30",
+    "type": "multi_select",
+    "prompt": "Which make a fair chart? Pick two.",
+    "hint": "Even.",
+    "explanation": "Steps and labels.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A label under each bar"
+     },
+     {
+      "id": "b",
+      "text": "Uneven steps"
+     },
+     {
+      "id": "c",
+      "text": "Missing numbers"
+     },
+     {
+      "id": "d",
+      "text": "Even steps on the scale"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "bars",
+    "depth": "reason"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "A crossed group of tallies is worth...",
+    "hint": "Five.",
+    "explanation": "5.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4",
+      "feedback": "The cross counts."
+     },
+     {
+      "id": "b",
+      "text": "5"
+     },
+     {
+      "id": "c",
+      "text": "1",
+      "feedback": "A group."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "t.fact",
+    "sub_lesson": "tally",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Collected facts are called...",
+    "hint": "Facts.",
+    "explanation": "data.",
+    "options": [
+     {
+      "id": "a",
+      "text": "drama",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "dinner",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "data"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "t.data",
+    "sub_lesson": "tally",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "The numbers along the side are the...",
+    "hint": "Numbers.",
+    "explanation": "scale.",
+    "options": [
+     {
+      "id": "a",
+      "text": "title",
+      "feedback": "That is the name."
+     },
+     {
+      "id": "b",
+      "text": "labels of bars",
+      "feedback": "Those are names."
+     },
+     {
+      "id": "c",
+      "text": "scale"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "b.fact",
+    "sub_lesson": "bars",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "Fewest means...",
+    "hint": "Few.",
+    "explanation": "Smallest.",
+    "options": [
+     {
+      "id": "a",
+      "text": "the biggest",
+      "feedback": "That is most."
+     },
+     {
+      "id": "b",
+      "text": "the smallest number"
+     },
+     {
+      "id": "c",
+      "text": "the last",
+      "feedback": "Not the meaning."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "c.fact",
+    "sub_lesson": "compare",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "A survey starts with a...",
+    "hint": "Ask.",
+    "explanation": "question.",
+    "options": [
+     {
+      "id": "a",
+      "text": "chart",
+      "feedback": "Later."
+     },
+     {
+      "id": "b",
+      "text": "total",
+      "feedback": "Later."
+     },
+     {
+      "id": "c",
+      "text": "question"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "real",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "number",
+    "prompt": "A bar reaches 9. How many?",
+    "hint": "Read the top.",
+    "explanation": "9.",
+    "answer": {
+     "value": 9,
+     "tolerance": 0
+    },
+    "skill_tag": "b.num",
+    "sub_lesson": "bars",
+    "depth": "apply",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "number",
+    "prompt": "Red 10, blue 4. How many more red?",
+    "hint": "10-4.",
+    "explanation": "6.",
+    "answer": {
+     "value": 6,
+     "tolerance": 0
+    },
+    "skill_tag": "c.num",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "number",
+    "prompt": "Three crossed groups and 1 line make how many?",
+    "hint": "5+5+5+1.",
+    "explanation": "16.",
+    "answer": {
+     "value": 16,
+     "tolerance": 0
+    },
+    "skill_tag": "t.num",
+    "sub_lesson": "tally",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "true_false",
+    "prompt": "Ten is one group.",
+    "hint": "Two groups.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "t.tf",
+    "sub_lesson": "tally",
+    "depth": "apply",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "true_false",
+    "prompt": "Bar labels tell what each bar shows.",
+    "hint": "Names.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "bars",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "short_text",
+    "prompt": "Type the word for how much bigger one is.",
+    "hint": "Starts with d.",
+    "explanation": "difference.",
+    "answer": {
+     "accepted": [
+      "difference"
+     ]
+    },
+    "skill_tag": "c.st",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "short_text",
+    "prompt": "Type the word for data in rows and columns.",
+    "hint": "Starts with t.",
+    "explanation": "table.",
+    "answer": {
+     "accepted": [
+      "table"
+     ]
+    },
+    "skill_tag": "t.st",
+    "sub_lesson": "tally",
+    "depth": "apply",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "short_text",
+    "prompt": "Type the word for what you ask first.",
+    "hint": "Starts with q.",
+    "explanation": "question.",
+    "answer": {
+     "accepted": [
+      "question"
+     ]
+    },
+    "skill_tag": "r.st",
+    "sub_lesson": "real",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "fill_blank",
+    "prompt": "Fill in.",
+    "hint": "Numbers.",
+    "explanation": "scale, value.",
+    "points": 2,
+    "text": "Read the {b1} to find each bar's {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "title"
+       },
+       {
+        "id": "b",
+        "text": "sky"
+       },
+       {
+        "id": "c",
+        "text": "scale"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "colour"
+       },
+       {
+        "id": "b",
+        "text": "value"
+       },
+       {
+        "id": "c",
+        "text": "name"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "b.fill",
+    "sub_lesson": "bars",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "fill_blank",
+    "prompt": "Finish it.",
+    "hint": "Tools.",
+    "explanation": "table, chart.",
+    "points": 2,
+    "text": "Put tallies in a {b1} and draw a {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "bowl"
+       },
+       {
+        "id": "b",
+        "text": "bag"
+       },
+       {
+        "id": "c",
+        "text": "table"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "tree"
+       },
+       {
+        "id": "b",
+        "text": "chart"
+       },
+       {
+        "id": "c",
+        "text": "song"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "r.fill",
+    "sub_lesson": "real",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "match",
+    "prompt": "Match the sum to the difference.",
+    "hint": "Subtract.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "9 and 4"
+     },
+     {
+      "id": "l2",
+      "text": "8 and 2"
+     },
+     {
+      "id": "l3",
+      "text": "7 and 3"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "6"
+     },
+     {
+      "id": "r3",
+      "text": "4"
+     },
+     {
+      "id": "r1",
+      "text": "5"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "c.match",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "match",
+    "prompt": "Match word to meaning.",
+    "hint": "Words.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Data"
+     },
+     {
+      "id": "l2",
+      "text": "Table"
+     },
+     {
+      "id": "l3",
+      "text": "Scale"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "numbers on side"
+     },
+     {
+      "id": "r1",
+      "text": "facts"
+     },
+     {
+      "id": "r2",
+      "text": "rows and columns"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "t.match",
+    "sub_lesson": "tally",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "order",
+    "prompt": "Order the steps.",
+    "hint": "Pick first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "Share the result"
+     },
+     {
+      "id": "i1",
+      "text": "Pick a topic"
+     },
+     {
+      "id": "i2",
+      "text": "Collect data"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "r.order",
+    "sub_lesson": "real",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "order",
+    "prompt": "Order by height, shortest first.",
+    "hint": "Numbers.",
+    "explanation": "3, 5, 8.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "5"
+     },
+     {
+      "id": "i3",
+      "text": "8"
+     },
+     {
+      "id": "i1",
+      "text": "3"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "b.order",
+    "sub_lesson": "bars",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "hotspot",
+    "prompt": "Tap the fewest.",
+    "hint": "Smallest.",
+    "explanation": "2.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🍎",
+       "label": "4",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🍌",
+       "label": "2",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🥭",
+       "label": "6",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "c.hot",
+    "sub_lesson": "compare",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "hotspot",
+    "prompt": "Tap where numbers are written.",
+    "hint": "Side.",
+    "explanation": "Scale.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "📏",
+       "label": "scale",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🏷️",
+       "label": "label",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📌",
+       "label": "title",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "b.hot",
+    "sub_lesson": "bars",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "slider",
+    "prompt": "Slide to 1 group and 4 lines.",
+    "hint": "5+4.",
+    "explanation": "9.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 20
+    },
+    "answer": {
+     "value": 9,
+     "tolerance": 0
+    },
+    "skill_tag": "t.slider",
+    "sub_lesson": "tally",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "slider",
+    "prompt": "Stars 9, moons 2. Slide to the difference.",
+    "hint": "9-2.",
+    "explanation": "7.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 7,
+     "tolerance": 0
+    },
+    "skill_tag": "c.slider",
+    "sub_lesson": "compare",
+    "depth": "reason",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "Two charts have different scales. What should you do?",
+    "hint": "Numbers.",
+    "explanation": "Read.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Ignore the chart",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Read the numbers on each"
+     },
+     {
+      "id": "c",
+      "text": "Compare heights only",
+      "feedback": "Scales differ."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.scale",
+    "sub_lesson": "bars",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "Sara says 9 is more than 7 because 9 is taller on the chart. Is it right?",
+    "hint": "Height.",
+    "explanation": "Yes.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It depends on colour",
+      "feedback": "Colour does not count."
+     },
+     {
+      "id": "b",
+      "text": "Yes, taller shows more"
+     },
+     {
+      "id": "c",
+      "text": "No, taller shows fewer",
+      "feedback": "Taller means more."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.why",
+    "sub_lesson": "compare",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "Ali only asked one friend. Why is that weak?",
+    "hint": "Few.",
+    "explanation": "Ask more.",
+    "options": [
+     {
+      "id": "a",
+      "text": "One is too many",
+      "feedback": "It is few."
+     },
+     {
+      "id": "b",
+      "text": "One person may not speak for all"
+     },
+     {
+      "id": "c",
+      "text": "Friends never answer",
+      "feedback": "They can."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.fair",
+    "sub_lesson": "real",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "A table has a mistake in one row. What should you do?",
+    "hint": "Check.",
+    "explanation": "Fix.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Hide the table",
+      "feedback": "Fix it."
+     },
+     {
+      "id": "b",
+      "text": "Recount and fix it"
+     },
+     {
+      "id": "c",
+      "text": "Keep it",
+      "feedback": "Mistakes mislead."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.group",
+    "sub_lesson": "tally",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multi_select",
+    "prompt": "Which help make a chart clear? Pick two.",
+    "hint": "Clear.",
+    "explanation": "Labels, title.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A title"
+     },
+     {
+      "id": "b",
+      "text": "Random bars"
+     },
+     {
+      "id": "c",
+      "text": "Blank axis"
+     },
+     {
+      "id": "d",
+      "text": "Labels"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "r.pick",
+    "sub_lesson": "real",
+    "depth": "reason",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "multi_select",
+    "prompt": "Which show 12? Pick two.",
+    "hint": "5+5+2.",
+    "explanation": "Both 12.",
+    "options": [
+     {
+      "id": "a",
+      "text": "One group"
+     },
+     {
+      "id": "b",
+      "text": "A bar reaching 2"
+     },
+     {
+      "id": "c",
+      "text": "A bar reaching 12"
+     },
+     {
+      "id": "d",
+      "text": "Two groups and two lines"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "c.pick",
+    "sub_lesson": "compare",
+    "depth": "reason",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "multi_select",
+    "prompt": "Which could a bar chart show? Pick two.",
+    "hint": "Counts.",
+    "explanation": "Pets and rain.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A poem"
+     },
+     {
+      "id": "b",
+      "text": "A joke"
+     },
+     {
+      "id": "c",
+      "text": "Rainy days per month"
+     },
+     {
+      "id": "d",
+      "text": "Pets in a class"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "b.pick",
+    "sub_lesson": "bars",
+    "depth": "reason",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

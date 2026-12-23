@@ -1,0 +1,2738 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "maths-class-2-column-addition",
+  "subject": "maths",
+  "title": "Column Addition",
+  "summary": "Line up places, add ones first, carry ten ones into the tens, and check with a guess.",
+  "age_band": "7-8",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Addition and subtraction",
+  "learning_objectives": [
+   "Line up digits by place value",
+   "Add with regrouping",
+   "Add 3-digit numbers",
+   "Estimate and check"
+  ],
+  "tags": [
+   "topic",
+   "topic-4"
+  ],
+  "curriculum": {
+   "course": "maths-class-2-topics",
+   "semester": 1,
+   "topic": 4
+  },
+  "standards": [
+   {
+    "framework": "nc_england",
+    "code": "3C2",
+    "text": "Add numbers with up to three digits, using the formal written method of columnar addition"
+   },
+   {
+    "framework": "nc_england",
+    "code": "3C3",
+    "text": "Estimate the answer to a calculation and use inverse operations to check"
+   }
+  ],
+  "success_criteria": [
+   "I can line up ones and tens",
+   "I can carry a ten",
+   "I can add three-digit numbers",
+   "I can guess before I add"
+  ],
+  "real_life": "Adding up prices at the shop uses column addition.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "10 + 6 is...",
+    "hint": "Ten and six.",
+    "explanation": "16.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4",
+      "feedback": "That takes away."
+     },
+     {
+      "id": "b",
+      "text": "16"
+     },
+     {
+      "id": "c",
+      "text": "106",
+      "feedback": "Add them, do not join."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "How many tens in 50?",
+    "hint": "10, 20, 30, 40, 50.",
+    "explanation": "5.",
+    "options": [
+     {
+      "id": "a",
+      "text": "50",
+      "feedback": "That is ones."
+     },
+     {
+      "id": "b",
+      "text": "5"
+     },
+     {
+      "id": "c",
+      "text": "10",
+      "feedback": "Count tens."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "3 times 8 is 24.",
+    "hint": "Last topic.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "layout",
+   "kind": "learn",
+   "title": "Line up the places",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Ones under ones"
+    },
+    {
+     "type": "text",
+     "markdown": "Put **ones** under ones and **tens** under tens.",
+     "say": "Each **column** holds one place. We start adding on the right."
+    },
+    {
+     "type": "explainer",
+     "title": "Build 34 and 25",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Top",
+       "say": "34 is 3 tens and 4 ones.",
+       "items": [
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 35,
+         "y": 40,
+         "size": 3,
+         "anim": "none",
+         "label": "3 tens"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 65,
+         "y": 40,
+         "size": 3,
+         "anim": "none",
+         "label": "4 ones"
+        }
+       ]
+      },
+      {
+       "caption": "Bottom",
+       "say": "25 sits underneath, lined up.",
+       "items": [
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 35,
+         "y": 70,
+         "size": 3,
+         "anim": "none",
+         "label": "2 tens"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 65,
+         "y": 70,
+         "size": 3,
+         "anim": "none",
+         "label": "5 ones"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "In 47, the 4 means...",
+      "hint": "Look at its place.",
+      "explanation": "4 tens.",
+      "options": [
+       {
+        "id": "a",
+        "text": "47 tens",
+        "feedback": "Only the 4 is tens."
+       },
+       {
+        "id": "b",
+        "text": "4 tens"
+       },
+       {
+        "id": "c",
+        "text": "4 ones",
+        "feedback": "That digit is in the tens place."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Add the ones first"
+    },
+    {
+     "type": "text",
+     "markdown": "Add the ones, then add the tens.",
+     "say": "For 34 plus 25, the ones make 9. The tens make 5. The answer is 59."
+    },
+    {
+     "type": "image",
+     "emoji": "➕",
+     "alt": "34 + 25 = 59",
+     "caption": "34 + 25 = 59",
+     "say": "Two numbers stacked in a column."
+    },
+    {
+     "type": "activity",
+     "title": "Sticks and bundles",
+     "materials": [
+      "Sticks or straws",
+      "Rubber bands"
+     ],
+     "instructions": [
+      "Make bundles of ten.",
+      "Put ones together.",
+      "Put tens together."
+     ],
+     "say": "Build 34 and 25 with sticks and a grown-up."
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-2-column-addition-d1-1f320535.png",
+     "alt": "Column addition of 27 add 15 with the carried ten above the tens column",
+     "caption": "Add the ones first. Carry the ten.",
+     "say": "Seven and five make twelve. Write two and carry one ten."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "We add the ones column first.",
+      "hint": "Start on the right.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Hina counts the mangoes",
+     "asset": "clip-maths-class-2-column-addition-72936267.mp4",
+     "poster": "clip-maths-class-2-column-addition-72936267.webp",
+     "seconds": 36,
+     "transcript": "Hina picks mangoes with her Abu. The first basket has 36 mangoes. The second basket has 27. Six and seven make thirteen. Ten ones become one ten. Three, two and one more make six. There are sixty-three mangoes.",
+     "caption": "Hina adds two baskets using columns."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Line up places",
+      "Ones first",
+      "Then tens"
+     ],
+     "say": "Remember. Line up places. Ones first. Then tens."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "column",
+       "meaning": "A straight line of numbers going down."
+      },
+      {
+       "term": "ones",
+       "meaning": "Single units, from 0 to 9."
+      },
+      {
+       "term": "tens",
+       "meaning": "Groups of ten."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "23 + 14 is...",
+     "hint": "3+4 then 2+1.",
+     "explanation": "37.",
+     "options": [
+      {
+       "id": "a",
+       "text": "27",
+       "feedback": "Add the tens too."
+      },
+      {
+       "id": "b",
+       "text": "37"
+      },
+      {
+       "id": "c",
+       "text": "9",
+       "feedback": "Do not add all the digits."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Where do the ones go?",
+     "hint": "Right side.",
+     "explanation": "Right.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Anywhere",
+       "feedback": "They must line up."
+      },
+      {
+       "id": "b",
+       "text": "On the right"
+      },
+      {
+       "id": "c",
+       "text": "On the left",
+       "feedback": "Left holds bigger places."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "In 60, there are 0 ones.",
+     "hint": "Six tens only.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carry",
+   "kind": "try",
+   "title": "Regroup the ones",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Ten ones make a ten"
+    },
+    {
+     "type": "text",
+     "markdown": "Ten ones can **regroup** into one ten.",
+     "say": "For 27 plus 15, seven and five make twelve. Keep 2 ones. **Carry** 1 ten."
+    },
+    {
+     "type": "explainer",
+     "title": "Swap ten ones",
+     "backdrop": "kitchen",
+     "scenes": [
+      {
+       "caption": "Twelve",
+       "say": "There are 12 ones.",
+       "items": [
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "12"
+        }
+       ]
+      },
+      {
+       "caption": "Swap",
+       "say": "Ten of them become one ten.",
+       "items": [
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1 ten"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-2-column-addition-d2-e804c663.png",
+     "alt": "Base ten blocks showing twelve ones regrouped as one ten rod and two ones",
+     "caption": "12 ones make 1 ten and 2 ones.",
+     "say": "Twelve ones can regroup. That is one ten and two ones."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "8 + 6 ones makes...",
+      "hint": "14 = 10 + 4.",
+      "explanation": "One ten, four ones.",
+      "options": [
+       {
+        "id": "a",
+        "text": "8 tens and 6",
+        "feedback": "Add them first."
+       },
+       {
+        "id": "b",
+        "text": "1 ten and 4 ones"
+       },
+       {
+        "id": "c",
+        "text": "14 tens",
+        "feedback": "They are ones, not tens."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Finish the tens"
+    },
+    {
+     "type": "text",
+     "markdown": "Add the carried ten with the other tens.",
+     "say": "For 27 plus 15, tens are 2 and 1 and 1. That makes 4 tens. Answer 42."
+    },
+    {
+     "type": "activity",
+     "title": "Make a new bundle",
+     "materials": [
+      "Straws",
+      "Rubber bands"
+     ],
+     "instructions": [
+      "Build 27 and 15.",
+      "Join the loose straws.",
+      "Bundle ten of them."
+     ],
+     "say": "Do 27 plus 15 with straw bundles."
+    },
+    {
+     "type": "image",
+     "emoji": "1️⃣",
+     "alt": "Do not forget it.",
+     "caption": "Do not forget it.",
+     "say": "A small one above the tens column."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "27 + 15 = 42.",
+      "hint": "Carry the ten.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Ten ones make a ten",
+      "Carry it to the tens",
+      "Add it in"
+     ],
+     "say": "Remember. Ten ones make a ten. Carry it to the tens. Add it in."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "regroup",
+       "meaning": "Swap ten ones for one ten."
+      },
+      {
+       "term": "carry",
+       "meaning": "To move a new ten to the next column."
+      },
+      {
+       "term": "ten",
+       "meaning": "A group of ten ones."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "36 + 27 is...",
+     "hint": "6+7=13.",
+     "explanation": "63.",
+     "options": [
+      {
+       "id": "a",
+       "text": "513",
+       "feedback": "Do not write 13 ones."
+      },
+      {
+       "id": "b",
+       "text": "63"
+      },
+      {
+       "id": "c",
+       "text": "53",
+       "feedback": "You forgot the new ten."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "When do you regroup?",
+     "hint": "Ten or more.",
+     "explanation": "Yes.",
+     "options": [
+      {
+       "id": "a",
+       "text": "When tens are small",
+       "feedback": "Look at the ones."
+      },
+      {
+       "id": "b",
+       "text": "When ones reach ten or more"
+      },
+      {
+       "id": "c",
+       "text": "Every time",
+       "feedback": "Only when ten or more."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "48 + 5 = 53.",
+     "hint": "8+5=13.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "big",
+   "kind": "play",
+   "title": "Three-digit sums",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Add hundreds too"
+    },
+    {
+     "type": "text",
+     "markdown": "Same rules work with a **hundred**.",
+     "say": "For 245 plus 132, add ones, then tens, then hundreds. The **total** is 377."
+    },
+    {
+     "type": "explainer",
+     "title": "Three columns",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Ones",
+       "say": "5 plus 2 is 7.",
+       "items": [
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "7"
+        }
+       ]
+      },
+      {
+       "caption": "Tens",
+       "say": "4 plus 3 is 7.",
+       "items": [
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "7"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "7"
+        }
+       ]
+      },
+      {
+       "caption": "Hundreds",
+       "say": "2 plus 1 is 3.",
+       "items": [
+        {
+         "id": "2qxy_1",
+         "emoji": "📦",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3"
+        },
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "7"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Number pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "1️⃣",
+      "2️⃣",
+      "3️⃣",
+      "4️⃣",
+      "5️⃣",
+      "➕"
+     ],
+     "say": "Match the pairs and warm up your memory."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "321 + 254 is...",
+      "hint": "Column by column.",
+      "explanation": "575.",
+      "options": [
+       {
+        "id": "a",
+        "text": "557",
+        "feedback": "Check each column."
+       },
+       {
+        "id": "b",
+        "text": "675",
+        "feedback": "Hundreds are 3 and 2."
+       },
+       {
+        "id": "c",
+        "text": "575"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Watch each **digit**"
+    },
+    {
+     "type": "text",
+     "markdown": "Every **digit** stays in its own column.",
+     "say": "When you add 58 and 7, the 7 goes under the 8. The answer is 65."
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-2-column-addition-1-710175f9.jpg",
+     "alt": "Fruit for sale at a market stall",
+     "caption": "Fruit for sale at a market.",
+     "credit": "Photo by SOCIAL.CUT on Unsplash",
+     "say": "Shop prices add up in columns."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "In 58 + 7, the 7 sits under the 5.",
+      "hint": "Seven is ones.",
+      "explanation": "Under the 8.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Same rules for hundreds",
+      "Keep digits lined up",
+      "Check the total"
+     ],
+     "say": "Remember. Same rules for hundreds. Keep digits lined up. Check the total."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "hundred",
+       "meaning": "Ten tens."
+      },
+      {
+       "term": "digit",
+       "meaning": "A single number sign, 0 to 9."
+      },
+      {
+       "term": "total",
+       "meaning": "The answer when you add."
+      },
+      {
+       "term": "ones",
+       "meaning": "Single units, from 0 to 9."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "140 + 130 is...",
+     "hint": "1+1 hundreds.",
+     "explanation": "270.",
+     "options": [
+      {
+       "id": "a",
+       "text": "170",
+       "feedback": "Add both hundreds."
+      },
+      {
+       "id": "b",
+       "text": "270"
+      },
+      {
+       "id": "c",
+       "text": "2070",
+       "feedback": "Tens stay tens."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "58 + 7 is...",
+     "hint": "8+7=15.",
+     "explanation": "65.",
+     "options": [
+      {
+       "id": "a",
+       "text": "128",
+       "feedback": "Line up the ones."
+      },
+      {
+       "id": "b",
+       "text": "55",
+       "feedback": "Add, do not take."
+      },
+      {
+       "id": "c",
+       "text": "65"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "200 + 345 = 545.",
+     "hint": "Two more hundreds.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "kind": "use",
+   "title": "Real problems",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Guess first"
+    },
+    {
+     "type": "text",
+     "markdown": "**Estimate** first, then add and **check**.",
+     "say": "For 49 plus 32, think 50 plus 30 is 80. The exact answer is 81."
+    },
+    {
+     "type": "explainer",
+     "title": "At the market",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Guess",
+       "say": "About 80 rupees.",
+       "items": [
+        {
+         "id": "2ru5_1",
+         "emoji": "🥭",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "49"
+        },
+        {
+         "id": "2qmk_1",
+         "emoji": "🍌",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "32"
+        }
+       ]
+      },
+      {
+       "caption": "Add",
+       "say": "Exactly 81 rupees.",
+       "items": [
+        {
+         "id": "2ry2_1",
+         "emoji": "🧺",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "81"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which is the best guess for 61 + 28?",
+      "hint": "60 + 30.",
+      "explanation": "90.",
+      "options": [
+       {
+        "id": "a",
+        "text": "40",
+        "feedback": "That is too small."
+       },
+       {
+        "id": "b",
+        "text": "900",
+        "feedback": "That is too big."
+       },
+       {
+        "id": "c",
+        "text": "90"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Solve the **problem**"
+    },
+    {
+     "type": "text",
+     "markdown": "Read the story and add the numbers.",
+     "say": "Ayaan has 45 stickers and gets 27 more. Now Ayaan has 72."
+    },
+    {
+     "type": "image",
+     "emoji": "📒",
+     "alt": "45 + 27 = 72",
+     "caption": "45 + 27 = 72",
+     "say": "A boy with a sticker book."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "45 + 27 = 72.",
+      "hint": "Carry one ten.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Estimate first",
+      "Add in columns",
+      "Check the answer"
+     ],
+     "say": "Remember. Estimate first. Add in columns. Check the answer."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "estimate",
+       "meaning": "A quick, close guess."
+      },
+      {
+       "term": "check",
+       "meaning": "To see if an answer is right."
+      },
+      {
+       "term": "problem",
+       "meaning": "A question to solve."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A shelf has 36 books and 18 more arrive. Total?",
+     "hint": "6+8=14.",
+     "explanation": "54.",
+     "options": [
+      {
+       "id": "a",
+       "text": "44",
+       "feedback": "Carry the ten."
+      },
+      {
+       "id": "b",
+       "text": "54"
+      },
+      {
+       "id": "c",
+       "text": "18",
+       "feedback": "Add both numbers."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which guess fits 298 + 101?",
+     "hint": "300 + 100.",
+     "explanation": "400.",
+     "options": [
+      {
+       "id": "a",
+       "text": "200",
+       "feedback": "Add both."
+      },
+      {
+       "id": "b",
+       "text": "4000",
+       "feedback": "Far too big."
+      },
+      {
+       "id": "c",
+       "text": "400"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "A guess helps you spot big mistakes.",
+     "hint": "Compare.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "In 58, the 5 means...",
+    "hint": "Second place from right.",
+    "explanation": "Tens.",
+    "options": [
+     {
+      "id": "a",
+      "text": "58 tens",
+      "feedback": "Only the 5."
+     },
+     {
+      "id": "b",
+      "text": "5 tens"
+     },
+     {
+      "id": "c",
+      "text": "5 ones",
+      "feedback": "Look at the place."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "lay.fact",
+    "sub_lesson": "layout",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Ten ones make...",
+    "hint": "Bundle them.",
+    "explanation": "1 ten.",
+    "options": [
+     {
+      "id": "a",
+      "text": "10 tens",
+      "feedback": "Ten ones are one ten."
+     },
+     {
+      "id": "b",
+      "text": "1 ten"
+     },
+     {
+      "id": "c",
+      "text": "1 hundred",
+      "feedback": "That is ten tens."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "rg.fact",
+    "sub_lesson": "carry",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "Why must 34 and 5 line up on the right?",
+    "hint": "Same places.",
+    "explanation": "Ones with ones.",
+    "options": [
+     {
+      "id": "a",
+      "text": "So it looks neat only",
+      "feedback": "Places matter."
+     },
+     {
+      "id": "b",
+      "text": "So ones add to ones"
+     },
+     {
+      "id": "c",
+      "text": "So tens add to ones",
+      "feedback": "That mixes places."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.line",
+    "sub_lesson": "layout",
+    "depth": "reason"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "Why does 27 + 5 need carrying?",
+    "hint": "Look at ones.",
+    "explanation": "12.",
+    "options": [
+     {
+      "id": "a",
+      "text": "2 + 5 makes 7",
+      "feedback": "Ones are 7 and 5."
+     },
+     {
+      "id": "b",
+      "text": "7 + 5 makes 12, more than 9"
+     },
+     {
+      "id": "c",
+      "text": "The numbers are odd",
+      "feedback": "Not the reason."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.carry",
+    "sub_lesson": "carry",
+    "depth": "reason"
+   },
+   {
+    "ref": "q5",
+    "type": "number",
+    "prompt": "214 + 135 = ?",
+    "hint": "Column by column.",
+    "explanation": "349.",
+    "answer": {
+     "value": 349,
+     "tolerance": 0
+    },
+    "skill_tag": "b.fact",
+    "sub_lesson": "big",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "number",
+    "prompt": "42 + 35 = ?",
+    "hint": "2+5 then 4+3.",
+    "explanation": "77.",
+    "answer": {
+     "value": 77,
+     "tolerance": 0
+    },
+    "skill_tag": "lay.num",
+    "sub_lesson": "layout",
+    "depth": "apply"
+   },
+   {
+    "ref": "q7",
+    "type": "number",
+    "prompt": "38 + 45 = ?",
+    "hint": "Carry one.",
+    "explanation": "83.",
+    "answer": {
+     "value": 83,
+     "tolerance": 0
+    },
+    "skill_tag": "rg.num",
+    "sub_lesson": "carry",
+    "depth": "apply"
+   },
+   {
+    "ref": "q8",
+    "type": "number",
+    "prompt": "268 + 125 = ?",
+    "hint": "Carry one ten.",
+    "explanation": "393.",
+    "answer": {
+     "value": 393,
+     "tolerance": 0
+    },
+    "skill_tag": "b.num",
+    "sub_lesson": "big",
+    "depth": "apply"
+   },
+   {
+    "ref": "q9",
+    "type": "true_false",
+    "prompt": "24 + 31 = 55.",
+    "hint": "Add places.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "lay.tf",
+    "sub_lesson": "layout",
+    "depth": "apply"
+   },
+   {
+    "ref": "q10",
+    "type": "true_false",
+    "prompt": "19 + 19 = 38.",
+    "hint": "Carry.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "rg.tf",
+    "sub_lesson": "carry",
+    "depth": "apply"
+   },
+   {
+    "ref": "q11",
+    "type": "short_text",
+    "prompt": "Type the tens digit of 26 + 31.",
+    "hint": "Add first.",
+    "explanation": "57.",
+    "answer": {
+     "accepted": [
+      "5"
+     ]
+    },
+    "skill_tag": "lay.st",
+    "sub_lesson": "layout",
+    "depth": "apply"
+   },
+   {
+    "ref": "q12",
+    "type": "short_text",
+    "prompt": "Type the missing word: ten ones make one ...",
+    "hint": "Bundle.",
+    "explanation": "ten.",
+    "answer": {
+     "accepted": [
+      "ten"
+     ]
+    },
+    "skill_tag": "rg.st",
+    "sub_lesson": "carry",
+    "depth": "recall"
+   },
+   {
+    "ref": "q13",
+    "type": "short_text",
+    "prompt": "Type the answer: 100 + 250.",
+    "hint": "Add hundreds.",
+    "explanation": "350.",
+    "answer": {
+     "accepted": [
+      "350"
+     ]
+    },
+    "skill_tag": "b.st",
+    "sub_lesson": "big",
+    "depth": "apply"
+   },
+   {
+    "ref": "q14",
+    "type": "fill_blank",
+    "prompt": "Complete the sum.",
+    "hint": "Ten and five.",
+    "explanation": "5, 1.",
+    "points": 2,
+    "text": "9 + 6 = 15, so write {b1} and carry {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "15"
+       },
+       {
+        "id": "b",
+        "text": "1"
+       },
+       {
+        "id": "c",
+        "text": "5"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "5"
+       },
+       {
+        "id": "b",
+        "text": "10"
+       },
+       {
+        "id": "c",
+        "text": "1"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "u.fill",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "fill_blank",
+    "prompt": "Fill the guess.",
+    "hint": "Nearest ten.",
+    "explanation": "60, 30.",
+    "points": 2,
+    "text": "59 is about {b1} and 31 is about {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "50"
+       },
+       {
+        "id": "b",
+        "text": "90"
+       },
+       {
+        "id": "c",
+        "text": "60"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "40"
+       },
+       {
+        "id": "b",
+        "text": "30"
+       },
+       {
+        "id": "c",
+        "text": "10"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "u.fill2",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "match",
+    "prompt": "Match the sum to its total.",
+    "hint": "Carry carefully.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "27 + 15"
+     },
+     {
+      "id": "l2",
+      "text": "36 + 36"
+     },
+     {
+      "id": "l3",
+      "text": "49 + 3"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "52"
+     },
+     {
+      "id": "r1",
+      "text": "42"
+     },
+     {
+      "id": "r2",
+      "text": "72"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "rg.match",
+    "sub_lesson": "carry",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "match",
+    "prompt": "Match each to its answer.",
+    "hint": "Add places.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "120 + 30"
+     },
+     {
+      "id": "l2",
+      "text": "300 + 45"
+     },
+     {
+      "id": "l3",
+      "text": "250 + 250"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "345"
+     },
+     {
+      "id": "r3",
+      "text": "500"
+     },
+     {
+      "id": "r1",
+      "text": "150"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "b.match",
+    "sub_lesson": "big",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "order",
+    "prompt": "Put the steps in order.",
+    "hint": "Right to left.",
+    "explanation": "Line up first.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Add the ones"
+     },
+     {
+      "id": "i1",
+      "text": "Line up the digits"
+     },
+     {
+      "id": "i3",
+      "text": "Add the tens"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "lay.order",
+    "sub_lesson": "layout",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "order",
+    "prompt": "Order the totals from smallest.",
+    "hint": "Hundreds first.",
+    "explanation": "149, 194, 419.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i3",
+      "text": "419"
+     },
+     {
+      "id": "i1",
+      "text": "149"
+     },
+     {
+      "id": "i2",
+      "text": "194"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "b.order",
+    "sub_lesson": "big",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "hotspot",
+    "prompt": "Tap the column you add first.",
+    "hint": "Start right.",
+    "explanation": "Ones.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔵",
+       "label": "ones",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🧱",
+       "label": "tens",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📦",
+       "label": "hundreds",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "lay.hot",
+    "sub_lesson": "layout",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "hotspot",
+    "prompt": "Tap the best guess for 52 + 19.",
+    "hint": "50 + 20.",
+    "explanation": "70.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "⭐",
+       "label": "30",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⭐",
+       "label": "70",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "⭐",
+       "label": "700",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "u.hot",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "slider",
+    "prompt": "Slide to 17 + 15.",
+    "hint": "Carry one.",
+    "explanation": "32.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 60
+    },
+    "answer": {
+     "value": 32,
+     "tolerance": 0
+    },
+    "skill_tag": "rg.slider",
+    "sub_lesson": "carry",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "slider",
+    "prompt": "A guess for 48 + 33: slide to the nearest tens total.",
+    "hint": "50 + 30.",
+    "explanation": "80.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 100
+    },
+    "answer": {
+     "value": 80,
+     "tolerance": 0
+    },
+    "skill_tag": "u.slider",
+    "sub_lesson": "use",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "multiple_choice",
+    "prompt": "Sana gets 36 + 27 = 53. What went wrong?",
+    "hint": "Count tens.",
+    "explanation": "63.",
+    "options": [
+     {
+      "id": "a",
+      "text": "36 is wrong",
+      "feedback": "Check the tens."
+     },
+     {
+      "id": "b",
+      "text": "The carried ten was not added"
+     },
+     {
+      "id": "c",
+      "text": "The ones are wrong",
+      "feedback": "3 ones is right."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.forget",
+    "sub_lesson": "carry",
+    "depth": "reason"
+   },
+   {
+    "ref": "q25",
+    "type": "multiple_choice",
+    "prompt": "How is 250 + 130 like 25 + 13?",
+    "hint": "Think tens.",
+    "explanation": "380.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is take away",
+      "feedback": "It is adding."
+     },
+     {
+      "id": "b",
+      "text": "They are equal",
+      "feedback": "One is ten times bigger."
+     },
+     {
+      "id": "c",
+      "text": "It is the same adding with tens places"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.three",
+    "sub_lesson": "big",
+    "depth": "reason"
+   },
+   {
+    "ref": "q26",
+    "type": "multiple_choice",
+    "prompt": "Zara says 39 + 42 = 111. How does a guess help?",
+    "hint": "Compare.",
+    "explanation": "Too big.",
+    "options": [
+     {
+      "id": "a",
+      "text": "40 + 40 is 111",
+      "feedback": "It is 80."
+     },
+     {
+      "id": "b",
+      "text": "40 + 40 is 80, so 111 is too big"
+     },
+     {
+      "id": "c",
+      "text": "It does not help",
+      "feedback": "It does."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.estimate",
+    "sub_lesson": "use",
+    "depth": "reason"
+   },
+   {
+    "ref": "q27",
+    "type": "multiple_choice",
+    "prompt": "How can you check 45 + 27 = 72?",
+    "hint": "Undo it.",
+    "explanation": "Take away.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Add 45 and 45",
+      "feedback": "That is different."
+     },
+     {
+      "id": "b",
+      "text": "Do 72 take 27 and get 45"
+     },
+     {
+      "id": "c",
+      "text": "Count the digits",
+      "feedback": "That does not check."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.check",
+    "sub_lesson": "use",
+    "depth": "reason"
+   },
+   {
+    "ref": "q28",
+    "type": "multi_select",
+    "prompt": "Which sums make 50? Pick two.",
+    "hint": "Add each.",
+    "explanation": "Both 50.",
+    "options": [
+     {
+      "id": "a",
+      "text": "25 + 25"
+     },
+     {
+      "id": "b",
+      "text": "40 + 20"
+     },
+     {
+      "id": "c",
+      "text": "15 + 30"
+     },
+     {
+      "id": "d",
+      "text": "20 + 30"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "lay.pick",
+    "sub_lesson": "layout",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "multi_select",
+    "prompt": "Which need carrying? Pick two.",
+    "hint": "Ones reach ten.",
+    "explanation": "7+6 and 8+9.",
+    "options": [
+     {
+      "id": "a",
+      "text": "38 + 29"
+     },
+     {
+      "id": "b",
+      "text": "64 + 3"
+     },
+     {
+      "id": "c",
+      "text": "31 + 25"
+     },
+     {
+      "id": "d",
+      "text": "47 + 6"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "rg.pick",
+    "sub_lesson": "carry",
+    "depth": "reason"
+   },
+   {
+    "ref": "q30",
+    "type": "multiple_choice",
+    "prompt": "Why does 90 + 20 give a hundred?",
+    "hint": "Count tens.",
+    "explanation": "11 tens.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Nine and two make ten",
+      "feedback": "They make eleven."
+     },
+     {
+      "id": "b",
+      "text": "It does not",
+      "feedback": "110 is more than 100."
+     },
+     {
+      "id": "c",
+      "text": "Nine tens and two tens make eleven tens"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.hundred",
+    "sub_lesson": "big",
+    "depth": "reason"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "In 73, the 3 means...",
+    "hint": "Right digit.",
+    "explanation": "Ones.",
+    "options": [
+     {
+      "id": "a",
+      "text": "73 ones",
+      "feedback": "Only the 3."
+     },
+     {
+      "id": "b",
+      "text": "3 ones"
+     },
+     {
+      "id": "c",
+      "text": "3 tens",
+      "feedback": "It is on the right."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "lay.fact",
+    "sub_lesson": "layout",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Ten tens make...",
+    "hint": "Count in tens.",
+    "explanation": "100.",
+    "options": [
+     {
+      "id": "a",
+      "text": "1 ten",
+      "feedback": "Ten tens are bigger."
+     },
+     {
+      "id": "b",
+      "text": "1 hundred"
+     },
+     {
+      "id": "c",
+      "text": "100 tens",
+      "feedback": "Too many."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "rg.fact",
+    "sub_lesson": "carry",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "Ali writes 4 under the 3 in 35 + 4. What is wrong?",
+    "hint": "Ones go right.",
+    "explanation": "Under 5.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4 is tens",
+      "feedback": "It is one digit."
+     },
+     {
+      "id": "b",
+      "text": "Nothing is wrong",
+      "feedback": "Check the places."
+     },
+     {
+      "id": "c",
+      "text": "4 is ones, so it goes under the 5"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.line",
+    "sub_lesson": "layout",
+    "depth": "reason",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "Which sum needs carrying?",
+    "hint": "Add ones.",
+    "explanation": "6+8=14.",
+    "options": [
+     {
+      "id": "a",
+      "text": "41 + 23",
+      "feedback": "Ones make 4."
+     },
+     {
+      "id": "b",
+      "text": "46 + 28"
+     },
+     {
+      "id": "c",
+      "text": "52 + 16",
+      "feedback": "Ones make 8."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.carry",
+    "sub_lesson": "carry",
+    "depth": "reason",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "number",
+    "prompt": "321 + 142 = ?",
+    "hint": "Ones first.",
+    "explanation": "463.",
+    "answer": {
+     "value": 463,
+     "tolerance": 0
+    },
+    "skill_tag": "b.fact",
+    "sub_lesson": "big",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "number",
+    "prompt": "53 + 24 = ?",
+    "hint": "3+4 then 5+2.",
+    "explanation": "77.",
+    "answer": {
+     "value": 77,
+     "tolerance": 0
+    },
+    "skill_tag": "lay.num",
+    "sub_lesson": "layout",
+    "depth": "apply",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "number",
+    "prompt": "56 + 27 = ?",
+    "hint": "Carry one.",
+    "explanation": "83.",
+    "answer": {
+     "value": 83,
+     "tolerance": 0
+    },
+    "skill_tag": "rg.num",
+    "sub_lesson": "carry",
+    "depth": "apply",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "number",
+    "prompt": "347 + 216 = ?",
+    "hint": "Carry one ten.",
+    "explanation": "563.",
+    "answer": {
+     "value": 563,
+     "tolerance": 0
+    },
+    "skill_tag": "b.num",
+    "sub_lesson": "big",
+    "depth": "apply",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "true_false",
+    "prompt": "24 + 31 = 37.",
+    "hint": "Add tens too.",
+    "explanation": "55.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "lay.tf",
+    "sub_lesson": "layout",
+    "depth": "apply",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "true_false",
+    "prompt": "47 + 8 = 45.",
+    "hint": "It is 55.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "rg.tf",
+    "sub_lesson": "carry",
+    "depth": "apply",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "short_text",
+    "prompt": "Type the ones digit of 23 + 45.",
+    "hint": "3 + 5.",
+    "explanation": "8.",
+    "answer": {
+     "accepted": [
+      "8"
+     ]
+    },
+    "skill_tag": "lay.st",
+    "sub_lesson": "layout",
+    "depth": "apply",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "short_text",
+    "prompt": "Type the missing word: ten tens make one ...",
+    "hint": "Big bundle.",
+    "explanation": "hundred.",
+    "answer": {
+     "accepted": [
+      "hundred"
+     ]
+    },
+    "skill_tag": "rg.st",
+    "sub_lesson": "carry",
+    "depth": "recall",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "short_text",
+    "prompt": "Type the answer: 400 + 320.",
+    "hint": "Add hundreds.",
+    "explanation": "720.",
+    "answer": {
+     "accepted": [
+      "720"
+     ]
+    },
+    "skill_tag": "b.st",
+    "sub_lesson": "big",
+    "depth": "apply",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "fill_blank",
+    "prompt": "Complete the facts.",
+    "hint": "Ten and five.",
+    "explanation": "5, 1.",
+    "points": 2,
+    "text": "8 + 7 = 15, so write {b1} and carry {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "1"
+       },
+       {
+        "id": "b",
+        "text": "15"
+       },
+       {
+        "id": "c",
+        "text": "5"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "7"
+       },
+       {
+        "id": "b",
+        "text": "10"
+       },
+       {
+        "id": "c",
+        "text": "1"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "u.fill",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "fill_blank",
+    "prompt": "Round each number.",
+    "hint": "Nearest ten.",
+    "explanation": "80, 20.",
+    "points": 2,
+    "text": "78 is about {b1} and 22 is about {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "70"
+       },
+       {
+        "id": "b",
+        "text": "90"
+       },
+       {
+        "id": "c",
+        "text": "80"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "10"
+       },
+       {
+        "id": "b",
+        "text": "20"
+       },
+       {
+        "id": "c",
+        "text": "30"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "b"
+    },
+    "skill_tag": "u.fill2",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "match",
+    "prompt": "Match the pairs.",
+    "hint": "Carry.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "18 + 5"
+     },
+     {
+      "id": "l2",
+      "text": "25 + 25"
+     },
+     {
+      "id": "l3",
+      "text": "67 + 4"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "50"
+     },
+     {
+      "id": "r3",
+      "text": "71"
+     },
+     {
+      "id": "r1",
+      "text": "23"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "rg.match",
+    "sub_lesson": "carry",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "match",
+    "prompt": "Match the sum.",
+    "hint": "Add places.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "111 + 111"
+     },
+     {
+      "id": "l2",
+      "text": "400 + 9"
+     },
+     {
+      "id": "l3",
+      "text": "150 + 60"
+     }
+    ],
+    "right": [
+     {
+      "id": "r3",
+      "text": "210"
+     },
+     {
+      "id": "r1",
+      "text": "222"
+     },
+     {
+      "id": "r2",
+      "text": "409"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "b.match",
+    "sub_lesson": "big",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "order",
+    "prompt": "Order these answers from small to big.",
+    "hint": "Small first.",
+    "explanation": "27, 45, 63.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "45"
+     },
+     {
+      "id": "i3",
+      "text": "63"
+     },
+     {
+      "id": "i1",
+      "text": "27"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "lay.order",
+    "sub_lesson": "layout",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "order",
+    "prompt": "Order the column steps for 3 digits.",
+    "hint": "Right to left.",
+    "explanation": "Ones, tens, hundreds.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Tens"
+     },
+     {
+      "id": "i1",
+      "text": "Ones"
+     },
+     {
+      "id": "i3",
+      "text": "Hundreds"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "b.order",
+    "sub_lesson": "big",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "hotspot",
+    "prompt": "Tap the tens column.",
+    "hint": "Middle.",
+    "explanation": "Tens.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🔵",
+       "label": "ones",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🧱",
+       "label": "tens",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "📦",
+       "label": "hundreds",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "lay.hot",
+    "sub_lesson": "layout",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "hotspot",
+    "prompt": "Tap the total of 40 + 40.",
+    "hint": "4 tens + 4 tens.",
+    "explanation": "80.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "⭐",
+       "label": "8",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⭐",
+       "label": "80",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "⭐",
+       "label": "440",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "u.hot",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "slider",
+    "prompt": "Slide to 26 + 25.",
+    "hint": "Carry one.",
+    "explanation": "51.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 60
+    },
+    "answer": {
+     "value": 51,
+     "tolerance": 0
+    },
+    "skill_tag": "rg.slider",
+    "sub_lesson": "carry",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "slider",
+    "prompt": "Guess 71 + 18 to the nearest tens.",
+    "hint": "70 + 20.",
+    "explanation": "90.",
+    "range": {
+     "step": 10,
+     "min": 0,
+     "max": 100
+    },
+    "answer": {
+     "value": 90,
+     "tolerance": 0
+    },
+    "skill_tag": "u.slider",
+    "sub_lesson": "use",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "multiple_choice",
+    "prompt": "Why is 58 + 6 not 514?",
+    "hint": "One digit per column.",
+    "explanation": "64.",
+    "options": [
+     {
+      "id": "a",
+      "text": "14 ones is fine",
+      "feedback": "Only one digit fits."
+     },
+     {
+      "id": "b",
+      "text": "Ten ones become one ten"
+     },
+     {
+      "id": "c",
+      "text": "Because 58 is even",
+      "feedback": "Not the reason."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.forget",
+    "sub_lesson": "carry",
+    "depth": "reason",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "multiple_choice",
+    "prompt": "A sum has 3 ones columns of work. What is wrong?",
+    "hint": "Count columns.",
+    "explanation": "One ones column.",
+    "options": [
+     {
+      "id": "a",
+      "text": "There are three ones",
+      "feedback": "Only one column."
+     },
+     {
+      "id": "b",
+      "text": "Ones come last",
+      "feedback": "They come first."
+     },
+     {
+      "id": "c",
+      "text": "There is only one ones column"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.three",
+    "sub_lesson": "big",
+    "depth": "reason",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "multiple_choice",
+    "prompt": "Why estimate before adding?",
+    "hint": "Check.",
+    "explanation": "Spot mistakes.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To skip adding",
+      "feedback": "You still add."
+     },
+     {
+      "id": "b",
+      "text": "To spot answers that are far off"
+     },
+     {
+      "id": "c",
+      "text": "To make numbers bigger",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.estimate",
+    "sub_lesson": "use",
+    "depth": "reason",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "multiple_choice",
+    "prompt": "Ben adds 27 + 45 instead. What does Ben get?",
+    "hint": "Order does not matter.",
+    "explanation": "72.",
+    "options": [
+     {
+      "id": "a",
+      "text": "45",
+      "feedback": "Add both."
+     },
+     {
+      "id": "b",
+      "text": "Also 72"
+     },
+     {
+      "id": "c",
+      "text": "18",
+      "feedback": "That takes away."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.check",
+    "sub_lesson": "use",
+    "depth": "reason",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "multi_select",
+    "prompt": "Which sums make 80? Pick two.",
+    "hint": "Add each.",
+    "explanation": "Both 80.",
+    "options": [
+     {
+      "id": "a",
+      "text": "55 + 25"
+     },
+     {
+      "id": "b",
+      "text": "60 + 10"
+     },
+     {
+      "id": "c",
+      "text": "30 + 40"
+     },
+     {
+      "id": "d",
+      "text": "40 + 40"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "lay.pick",
+    "sub_lesson": "layout",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "multi_select",
+    "prompt": "Which have 1 ten and more? Pick two.",
+    "hint": "Ten or more.",
+    "explanation": "15 and 14.",
+    "options": [
+     {
+      "id": "a",
+      "text": "3 + 4"
+     },
+     {
+      "id": "b",
+      "text": "2 + 6"
+     },
+     {
+      "id": "c",
+      "text": "9 + 5"
+     },
+     {
+      "id": "d",
+      "text": "7 + 8"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "rg.pick",
+    "sub_lesson": "carry",
+    "depth": "reason",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "multiple_choice",
+    "prompt": "Which makes a new hundred?",
+    "hint": "Ten tens or more.",
+    "explanation": "11 tens.",
+    "options": [
+     {
+      "id": "a",
+      "text": "20 + 30",
+      "feedback": "Only 5 tens."
+     },
+     {
+      "id": "b",
+      "text": "60 + 50"
+     },
+     {
+      "id": "c",
+      "text": "41 + 12",
+      "feedback": "Only 5 tens."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.hundred",
+    "sub_lesson": "big",
+    "depth": "reason",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}

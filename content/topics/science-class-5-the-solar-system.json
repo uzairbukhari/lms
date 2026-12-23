@@ -1,0 +1,2817 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "science-class-5-the-solar-system",
+  "subject": "science",
+  "title": "The Solar System",
+  "summary": "Meet the eight planets, how orbits work, moons and small bodies, and how we explore.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Earth and space",
+  "learning_objectives": [
+   "Order the planets",
+   "Explain orbits and years",
+   "Describe moons, asteroids and comets",
+   "Explain how we explore"
+  ],
+  "tags": [
+   "topic",
+   "topic-6"
+  ],
+  "curriculum": {
+   "course": "science-class-5-topics",
+   "semester": 1,
+   "topic": 6
+  },
+  "standards": [
+   {
+    "framework": "nc_england",
+    "code": "5S9",
+    "text": "Describe the movement of the Earth and other planets relative to the Sun in the solar system"
+   }
+  ],
+  "success_criteria": [
+   "I can name the planets in order",
+   "I can say why planets orbit",
+   "I can tell stars from planets",
+   "I can explain a probe"
+  ],
+  "real_life": "Satellites and probes help weather forecasts and maps.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "What pulls things to the ground?",
+    "hint": "Last topic.",
+    "explanation": "Gravity.",
+    "options": [
+     {
+      "id": "a",
+      "text": "magnets",
+      "feedback": "Not for most things."
+     },
+     {
+      "id": "b",
+      "text": "wind",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "gravity"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "What shape is the Earth?",
+    "hint": "Round.",
+    "explanation": "Sphere.",
+    "options": [
+     {
+      "id": "a",
+      "text": "flat",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "nearly a sphere"
+     },
+     {
+      "id": "c",
+      "text": "a cube",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "The Sun is a star.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "planets",
+   "kind": "learn",
+   "title": "Eight planets",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Around one star"
+    },
+    {
+     "type": "text",
+     "markdown": "Eight **planet** worlds circle our **star**, the Sun.",
+     "say": "In order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune."
+    },
+    {
+     "type": "explainer",
+     "title": "Travel outwards",
+     "backdrop": "space",
+     "scenes": [
+      {
+       "caption": "Inner",
+       "say": "Four small rocky planets.",
+       "items": [
+        {
+         "id": "7i81e6n_1",
+         "emoji": "☀️",
+         "x": 10,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rj8_1",
+         "emoji": "🟤",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qkt_1",
+         "emoji": "🌍",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Outer",
+       "say": "Four giant planets.",
+       "items": [
+        {
+         "id": "7i81e6n_1",
+         "emoji": "☀️",
+         "x": 8,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rj4_1",
+         "emoji": "🟠",
+         "x": 55,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2s28_1",
+         "emoji": "🪐",
+         "x": 72,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2r05_1",
+         "emoji": "🔵",
+         "x": 90,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "Which planet is third from the Sun?",
+      "hint": "Home.",
+      "explanation": "Earth.",
+      "options": [
+       {
+        "id": "a",
+        "text": "Venus",
+        "feedback": "That is second."
+       },
+       {
+        "id": "b",
+        "text": "Earth"
+       },
+       {
+        "id": "c",
+        "text": "Mars",
+        "feedback": "That is fourth."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Rocky and gas"
+    },
+    {
+     "type": "text",
+     "markdown": "Small rocky planets sit close. Giants sit far.",
+     "say": "Jupiter and Saturn are mostly gas. Uranus and Neptune are icy giants."
+    },
+    {
+     "type": "image",
+     "asset": "science-class-5-the-solar-system-1-339b0320.jpg",
+     "alt": "Planet Earth from space",
+     "caption": "Planet Earth from space.",
+     "credit": "Photo by NASA on Unsplash",
+     "say": "Earth is one of the rocky planets."
+    },
+    {
+     "type": "image",
+     "emoji": "🪐",
+     "alt": "Saturn.",
+     "caption": "Saturn.",
+     "say": "A ringed planet."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Jupiter is the largest planet.",
+      "hint": "Huge.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Ayesha's garden planets",
+     "asset": "clip-science-class-5-the-solar-system-7a06a83e.mp4",
+     "poster": "clip-science-class-5-the-solar-system-7a06a83e.webp",
+     "seconds": 36,
+     "transcript": "Ayesha puts a yellow ball down. Small rocks go close to it. Big balls go far away. Her brother walks the far path. His lap takes much longer. Far planets have longer years. Later they look for Jupiter.",
+     "caption": "Ayesha builds the planets in a garden."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Eight planets",
+      "Four rocky, four giants",
+      "All orbit the Sun"
+     ],
+     "say": "Remember. Eight planets. Four rocky, four giants. All orbit the Sun."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "planet",
+       "meaning": "A large round world that orbits a star."
+      },
+      {
+       "term": "star",
+       "meaning": "A giant ball of hot gas that shines."
+      },
+      {
+       "term": "orbit",
+       "meaning": "The path one body takes round another."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which planet is closest to the Sun?",
+     "hint": "First.",
+     "explanation": "Mercury.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Mars",
+       "feedback": "Fourth."
+      },
+      {
+       "id": "b",
+       "text": "Mercury"
+      },
+      {
+       "id": "c",
+       "text": "Venus",
+       "feedback": "Second."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A planet with bright rings is...",
+     "hint": "Rings.",
+     "explanation": "Saturn.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Mercury",
+       "feedback": "No rings."
+      },
+      {
+       "id": "b",
+       "text": "Saturn"
+      },
+      {
+       "id": "c",
+       "text": "Venus",
+       "feedback": "No rings."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "The Sun is a star.",
+     "hint": "It shines.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orbit",
+   "kind": "try",
+   "title": "Orbits and years",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Why they stay"
+    },
+    {
+     "type": "text",
+     "markdown": "The Sun's **gravity** holds planets in **orbit**.",
+     "say": "Planets move and are pulled, so they curve around."
+    },
+    {
+     "type": "explainer",
+     "title": "Ball on a string",
+     "backdrop": "space",
+     "scenes": [
+      {
+       "caption": "Pull",
+       "say": "The string pulls inward.",
+       "items": [
+        {
+         "id": "2r2o1e6n_1",
+         "emoji": "🖐️",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7ni_1",
+         "emoji": "⚾",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Circle",
+       "say": "The ball goes round.",
+       "items": [
+        {
+         "id": "2r2o1e6n_1",
+         "emoji": "🖐️",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "7ni_1",
+         "emoji": "⚾",
+         "x": 75,
+         "y": 35,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What keeps planets in orbit?",
+      "hint": "Pull.",
+      "explanation": "Gravity.",
+      "options": [
+       {
+        "id": "a",
+        "text": "ropes",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "the Sun's gravity"
+       },
+       {
+        "id": "c",
+        "text": "wind",
+        "feedback": "There is no wind in space."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Longer years"
+    },
+    {
+     "type": "text",
+     "markdown": "Farther planets take longer to orbit.",
+     "say": "Earth takes one **year**. Neptune takes about 165 Earth years."
+    },
+    {
+     "type": "activity",
+     "title": "Human orrery",
+     "materials": [
+      "An open space",
+      "A ball for the Sun",
+      "Friends or family"
+     ],
+     "instructions": [
+      "Put the Sun in the middle.",
+      "Walk a small circle.",
+      "Walk a bigger circle.",
+      "Compare the time."
+     ],
+     "say": "Walk the orbits in a garden with a grown-up."
+    },
+    {
+     "type": "image",
+     "emoji": "⏱️",
+     "alt": "Longer path.",
+     "caption": "Longer path.",
+     "say": "A clock and a path."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A planet farther out has a longer year.",
+      "hint": "Bigger path.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Gravity holds planets",
+      "One orbit is one year",
+      "Farther means longer"
+     ],
+     "say": "Remember. Gravity holds planets. One orbit is one year. Farther means longer."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "orbit",
+       "meaning": "The path one body takes round another."
+      },
+      {
+       "term": "year",
+       "meaning": "The time a planet takes to orbit the Sun once."
+      },
+      {
+       "term": "gravity",
+       "meaning": "The pull between masses."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "How long does Earth take to orbit the Sun?",
+     "hint": "A year.",
+     "explanation": "365.",
+     "options": [
+      {
+       "id": "a",
+       "text": "28 days",
+       "feedback": "Moon."
+      },
+      {
+       "id": "b",
+       "text": "about 365 days"
+      },
+      {
+       "id": "c",
+       "text": "24 hours",
+       "feedback": "That is one spin."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which has the longest year?",
+     "hint": "Far.",
+     "explanation": "Neptune.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Mercury",
+       "feedback": "The shortest."
+      },
+      {
+       "id": "b",
+       "text": "Earth",
+       "feedback": "Middle."
+      },
+      {
+       "id": "c",
+       "text": "Neptune"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Planets move in straight lines only.",
+     "hint": "They curve.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "others",
+   "kind": "play",
+   "title": "Moons and more",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Smaller bodies"
+    },
+    {
+     "type": "text",
+     "markdown": "A **moon** orbits a planet.",
+     "say": "Earth has one moon. Jupiter has many moons. **Asteroid** rocks sit mostly between Mars and Jupiter."
+    },
+    {
+     "type": "explainer",
+     "title": "Zoom in",
+     "backdrop": "space",
+     "scenes": [
+      {
+       "caption": "Moon",
+       "say": "Our moon orbits Earth.",
+       "items": [
+        {
+         "id": "2qkt_1",
+         "emoji": "🌍",
+         "x": 45,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2ql5_1",
+         "emoji": "🌙",
+         "x": 70,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Belt",
+       "say": "Asteroids orbit between planets.",
+       "items": [
+        {
+         "id": "2rj8_1",
+         "emoji": "🟤",
+         "x": 25,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2s2w_1",
+         "emoji": "🪨",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rj4_1",
+         "emoji": "🟠",
+         "x": 80,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Comet",
+       "say": "A comet has a bright tail.",
+       "items": [
+        {
+         "id": "7ic1e6n_1",
+         "emoji": "☄️",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Space pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🌙",
+      "☀️",
+      "🪐",
+      "☄️",
+      "🌍",
+      "🔭"
+     ],
+     "say": "Match the space objects."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A moon orbits...",
+      "hint": "Partner.",
+      "explanation": "planet.",
+      "options": [
+       {
+        "id": "a",
+        "text": "only the Sun",
+        "feedback": "It orbits a planet."
+       },
+       {
+        "id": "b",
+        "text": "a planet"
+       },
+       {
+        "id": "c",
+        "text": "a comet",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Seeing them"
+    },
+    {
+     "type": "text",
+     "markdown": "Planets shine by reflecting sunlight.",
+     "say": "Stars make their own light. Planets and the Moon do not."
+    },
+    {
+     "type": "image",
+     "asset": "science-class-5-the-solar-system-3-73b93b0b.jpg",
+     "alt": "A full moon behind branches",
+     "caption": "The Moon at night.",
+     "credit": "Photo by Aron Visuals on Unsplash",
+     "say": "The Moon shines by reflecting sunlight."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "The Moon makes its own light.",
+      "hint": "It reflects.",
+      "explanation": "No.",
+      "answer": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Moons orbit planets",
+      "Asteroids and comets orbit the Sun",
+      "Planets reflect light"
+     ],
+     "say": "Remember. Moons orbit planets. Asteroids and comets orbit the Sun. Planets reflect light."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "moon",
+       "meaning": "A body that orbits a planet."
+      },
+      {
+       "term": "asteroid",
+       "meaning": "A rocky object orbiting the Sun."
+      },
+      {
+       "term": "comet",
+       "meaning": "An icy body with a glowing tail near the Sun."
+      },
+      {
+       "term": "belt",
+       "meaning": "A band of many asteroids."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "A comet glows with a tail...",
+     "hint": "Heat.",
+     "explanation": "Near Sun.",
+     "options": [
+      {
+       "id": "a",
+       "text": "only in winter",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "near the Sun"
+      },
+      {
+       "id": "c",
+       "text": "in the ocean",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Where are most asteroids?",
+     "hint": "Belt.",
+     "explanation": "Mars-Jupiter.",
+     "options": [
+      {
+       "id": "a",
+       "text": "inside the Earth",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "beyond the stars",
+       "feedback": "No."
+      },
+      {
+       "id": "c",
+       "text": "between Mars and Jupiter"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Mercury has no moons.",
+     "hint": "None.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "explore",
+   "kind": "use",
+   "title": "Exploring space",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Robots go far"
+    },
+    {
+     "type": "text",
+     "markdown": "**Probe** machines visit other worlds.",
+     "say": "Some roll on Mars. Others fly past giants and send pictures home."
+    },
+    {
+     "type": "explainer",
+     "title": "Sending a probe",
+     "backdrop": "space",
+     "scenes": [
+      {
+       "caption": "Launch",
+       "say": "A rocket leaves Earth.",
+       "items": [
+        {
+         "id": "2r9c_1",
+         "emoji": "🚀",
+         "x": 30,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Visit",
+       "say": "The probe flies by a planet.",
+       "items": [
+        {
+         "id": "2r9c_1",
+         "emoji": "🚀",
+         "x": 30,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2s28_1",
+         "emoji": "🪐",
+         "x": 70,
+         "y": 40,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      },
+      {
+       "caption": "Send",
+       "say": "Pictures travel back.",
+       "items": [
+        {
+         "id": "2qxt_1",
+         "emoji": "📡",
+         "x": 30,
+         "y": 60,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2qkt_1",
+         "emoji": "🌍",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "A probe is...",
+      "hint": "Robot.",
+      "explanation": "Probe.",
+      "options": [
+       {
+        "id": "a",
+        "text": "a star",
+        "feedback": "No."
+       },
+       {
+        "id": "b",
+        "text": "a spacecraft with no crew"
+       },
+       {
+        "id": "c",
+        "text": "a moon",
+        "feedback": "No."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Think about scale"
+    },
+    {
+     "type": "text",
+     "markdown": "Space is huge. Models squeeze it down.",
+     "say": "Muslim astronomers once mapped stars and made careful tables."
+    },
+    {
+     "type": "image",
+     "asset": "science-class-5-the-solar-system-2-32a7895c.jpg",
+     "alt": "A telescope dish under the night sky",
+     "caption": "A telescope dish under the night sky.",
+     "credit": "Photo by Stephan Widua on Unsplash",
+     "say": "A telescope lets us see planets."
+    },
+    {
+     "type": "image",
+     "emoji": "🗺️",
+     "alt": "Careful mapping.",
+     "caption": "Careful mapping.",
+     "say": "An old star map."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Probes help us learn without sending people.",
+      "hint": "Safe and far.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Probes explore",
+      "Telescopes observe",
+      "Models show scale"
+     ],
+     "say": "Remember. Probes explore. Telescopes observe. Models show scale."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "probe",
+       "meaning": "An uncrewed spacecraft that studies space."
+      },
+      {
+       "term": "astronaut",
+       "meaning": "A person who travels in space."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Why use probes and not people for far planets?",
+     "hint": "Safety.",
+     "explanation": "Long and risky.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Probes are prettier",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "Trips are very long and dangerous"
+      },
+      {
+       "id": "c",
+       "text": "People cannot see",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "A telescope is used to...",
+     "hint": "Far.",
+     "explanation": "See.",
+     "options": [
+      {
+       "id": "a",
+       "text": "measure rain",
+       "feedback": "No."
+      },
+      {
+       "id": "b",
+       "text": "see distant objects"
+      },
+      {
+       "id": "c",
+       "text": "cook food",
+       "feedback": "No."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "Astronauts have walked on Mars.",
+     "hint": "Not yet.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "How many planets orbit the Sun?",
+    "hint": "Count.",
+    "explanation": "8.",
+    "options": [
+     {
+      "id": "a",
+      "text": "7",
+      "feedback": "One more."
+     },
+     {
+      "id": "b",
+      "text": "8"
+     },
+     {
+      "id": "c",
+      "text": "9",
+      "feedback": "Pluto is now a dwarf planet."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "p.fact",
+    "sub_lesson": "planets",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "The path around the Sun is an...",
+    "hint": "Path.",
+    "explanation": "orbit.",
+    "options": [
+     {
+      "id": "a",
+      "text": "axis",
+      "feedback": "Spinning line."
+     },
+     {
+      "id": "b",
+      "text": "orbit"
+     },
+     {
+      "id": "c",
+      "text": "angle",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "o.fact",
+    "sub_lesson": "orbit",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "A rocky object orbiting the Sun is an...",
+    "hint": "Rock.",
+    "explanation": "asteroid.",
+    "options": [
+     {
+      "id": "a",
+      "text": "astronaut",
+      "feedback": "A person."
+     },
+     {
+      "id": "b",
+      "text": "axis",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "asteroid"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "m.fact",
+    "sub_lesson": "others",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "A person who travels in space is an...",
+    "hint": "Travel.",
+    "explanation": "astronaut.",
+    "options": [
+     {
+      "id": "a",
+      "text": "astronomer",
+      "feedback": "Studies it from Earth."
+     },
+     {
+      "id": "b",
+      "text": "artist",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "astronaut"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "e.fact",
+    "sub_lesson": "explore",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "Which planet comes after Mars?",
+    "hint": "Order.",
+    "explanation": "Jupiter.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Earth",
+      "feedback": "Before Mars."
+     },
+     {
+      "id": "b",
+      "text": "Jupiter"
+     },
+     {
+      "id": "c",
+      "text": "Saturn",
+      "feedback": "After Jupiter."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "p.order",
+    "sub_lesson": "planets",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "Why does the Sun seem to cross the sky?",
+    "hint": "Spin.",
+    "explanation": "Earth turns.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The Sun circles Earth daily",
+      "feedback": "Earth moves."
+     },
+     {
+      "id": "b",
+      "text": "Earth spins, so our view changes"
+     },
+     {
+      "id": "c",
+      "text": "Clouds push it",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.sun",
+    "sub_lesson": "orbit",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Why is Mercury's year short?",
+    "hint": "Near.",
+    "explanation": "Short path.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is heavy",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It has a small orbit and moves fast"
+     },
+     {
+      "id": "c",
+      "text": "It spins quickly",
+      "feedback": "That is a day."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.year",
+    "sub_lesson": "orbit",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "Why group planets as rocky and giant?",
+    "hint": "Material.",
+    "explanation": "Make-up.",
+    "options": [
+     {
+      "id": "a",
+      "text": "By their days of week",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "They differ in what they are made of"
+     },
+     {
+      "id": "c",
+      "text": "By colour of names",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.group",
+    "sub_lesson": "planets",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "Why can we see the Moon at night?",
+    "hint": "Mirror.",
+    "explanation": "Reflect.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is a star",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It reflects sunlight"
+     },
+     {
+      "id": "c",
+      "text": "It is on fire",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.light",
+    "sub_lesson": "others",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "Why send a probe first?",
+    "hint": "Scout.",
+    "explanation": "Learn first.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To bring back rain",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "To move planets",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "To learn about a place before people go"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.probe",
+    "sub_lesson": "explore",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multi_select",
+    "prompt": "Which are rocky planets? Pick two.",
+    "hint": "Inner.",
+    "explanation": "Mercury, Mars.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Mars"
+     },
+     {
+      "id": "b",
+      "text": "Jupiter"
+     },
+     {
+      "id": "c",
+      "text": "Neptune"
+     },
+     {
+      "id": "d",
+      "text": "Mercury"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "p.pick",
+    "sub_lesson": "planets",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which orbit the Sun directly? Pick two.",
+    "hint": "Directly.",
+    "explanation": "Earth, comet.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a comet"
+     },
+     {
+      "id": "b",
+      "text": "our Moon"
+     },
+     {
+      "id": "c",
+      "text": "a satellite of Earth"
+     },
+     {
+      "id": "d",
+      "text": "Earth"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "m.pick",
+    "sub_lesson": "others",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which help us study space? Pick two.",
+    "hint": "Tools.",
+    "explanation": "Telescope, probe.",
+    "options": [
+     {
+      "id": "a",
+      "text": "a probe"
+     },
+     {
+      "id": "b",
+      "text": "a spoon"
+     },
+     {
+      "id": "c",
+      "text": "a drum"
+     },
+     {
+      "id": "d",
+      "text": "a telescope"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "e.pick",
+    "sub_lesson": "explore",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "true_false",
+    "prompt": "Venus is closer to the Sun than Earth.",
+    "hint": "Second.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "planets",
+    "depth": "apply"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "Gravity pulls planets towards the Sun.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "orbit",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "Jupiter has many moons.",
+    "hint": "Dozens.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "others",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "short_text",
+    "prompt": "Type the planet known for its rings.",
+    "hint": "Starts with S.",
+    "explanation": "Saturn.",
+    "answer": {
+     "accepted": [
+      "saturn"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "planets",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "short_text",
+    "prompt": "Type the pull that keeps planets in orbit.",
+    "hint": "Starts with g.",
+    "explanation": "gravity.",
+    "answer": {
+     "accepted": [
+      "gravity"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "orbit",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "number",
+    "prompt": "How many moons does Earth have?",
+    "hint": "Just the Moon.",
+    "explanation": "1.",
+    "answer": {
+     "value": 1,
+     "tolerance": 0
+    },
+    "skill_tag": "f.num",
+    "sub_lesson": "others",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "fill_blank",
+    "prompt": "Complete.",
+    "hint": "Kinds.",
+    "explanation": "star, planet.",
+    "points": 2,
+    "text": "The Sun is a {b1} and Mars is a {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "moon"
+       },
+       {
+        "id": "b",
+        "text": "comet"
+       },
+       {
+        "id": "c",
+        "text": "star"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "star"
+       },
+       {
+        "id": "b",
+        "text": "moon"
+       },
+       {
+        "id": "c",
+        "text": "planet"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "planets",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Choose words.",
+    "hint": "Path.",
+    "explanation": "orbits, year.",
+    "points": 2,
+    "text": "Earth {b1} round the Sun in one {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "spins"
+       },
+       {
+        "id": "b",
+        "text": "orbits"
+       },
+       {
+        "id": "c",
+        "text": "flies"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "day"
+       },
+       {
+        "id": "b",
+        "text": "year"
+       },
+       {
+        "id": "c",
+        "text": "hour"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "orbit",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "match",
+    "prompt": "Match the object.",
+    "hint": "Kinds.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "moon"
+     },
+     {
+      "id": "l2",
+      "text": "asteroid"
+     },
+     {
+      "id": "l3",
+      "text": "comet"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "rocky body"
+     },
+     {
+      "id": "r1",
+      "text": "orbits a planet"
+     },
+     {
+      "id": "r3",
+      "text": "icy with a tail"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "others",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Match the tool.",
+    "hint": "Uses.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "telescope"
+     },
+     {
+      "id": "l2",
+      "text": "rocket"
+     },
+     {
+      "id": "l3",
+      "text": "probe"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "leave Earth"
+     },
+     {
+      "id": "r1",
+      "text": "look far"
+     },
+     {
+      "id": "r3",
+      "text": "study planets"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "explore",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "order",
+    "prompt": "Order from the Sun.",
+    "hint": "Nearest first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Venus"
+     },
+     {
+      "id": "i3",
+      "text": "Earth"
+     },
+     {
+      "id": "i1",
+      "text": "Mercury"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "planets",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order by year length, shortest first.",
+    "hint": "Near is short.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Earth"
+     },
+     {
+      "id": "i1",
+      "text": "Mercury"
+     },
+     {
+      "id": "i3",
+      "text": "Neptune"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "orbit",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "hotspot",
+    "prompt": "Tap the comet.",
+    "hint": "Tail.",
+    "explanation": "comet.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "☄️",
+       "label": "comet",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🌙",
+       "label": "moon",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🪐",
+       "label": "planet",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "others",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap the Sun.",
+    "hint": "Star.",
+    "explanation": "Sun.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🌍",
+       "label": "Earth",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "☀️",
+       "label": "Sun",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🌙",
+       "label": "Moon",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "planets",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "slider",
+    "prompt": "Slide to the days in Earth's year (hundreds).",
+    "hint": "About 365.",
+    "explanation": "365.",
+    "range": {
+     "step": 5,
+     "min": 100,
+     "max": 500
+    },
+    "answer": {
+     "value": 365,
+     "tolerance": 5
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "orbit",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "Slide to the place of Earth from the Sun.",
+    "hint": "Third.",
+    "explanation": "3.",
+    "range": {
+     "step": 1,
+     "min": 1,
+     "max": 8
+    },
+    "answer": {
+     "value": 3,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "planets",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "true_false",
+    "prompt": "A probe can send pictures back to Earth.",
+    "hint": "Radio.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "q.tf",
+    "sub_lesson": "explore",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "Which planet do we live on?",
+    "hint": "Home.",
+    "explanation": "Earth.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Mars",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Venus",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "Earth"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "p.fact",
+    "sub_lesson": "planets",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "One orbit of Earth takes one...",
+    "hint": "Long.",
+    "explanation": "year.",
+    "options": [
+     {
+      "id": "a",
+      "text": "week",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "year"
+     },
+     {
+      "id": "c",
+      "text": "day",
+      "feedback": "One spin."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "o.fact",
+    "sub_lesson": "orbit",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "An icy body with a tail is a...",
+    "hint": "Tail.",
+    "explanation": "comet.",
+    "options": [
+     {
+      "id": "a",
+      "text": "planet",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "comet"
+     },
+     {
+      "id": "c",
+      "text": "moon",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "m.fact",
+    "sub_lesson": "others",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "An uncrewed spacecraft is a...",
+    "hint": "No crew.",
+    "explanation": "probe.",
+    "options": [
+     {
+      "id": "a",
+      "text": "kite",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "probe"
+     },
+     {
+      "id": "c",
+      "text": "moon",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "e.fact",
+    "sub_lesson": "explore",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "Which planet is farthest?",
+    "hint": "Last.",
+    "explanation": "Neptune.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Saturn",
+      "feedback": "Nearer."
+     },
+     {
+      "id": "b",
+      "text": "Neptune"
+     },
+     {
+      "id": "c",
+      "text": "Uranus",
+      "feedback": "Second farthest."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "p.order",
+    "sub_lesson": "planets",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "Which model is correct?",
+    "hint": "Sun centre.",
+    "explanation": "Planets move.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Nothing moves",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Planets orbit the Sun"
+     },
+     {
+      "id": "c",
+      "text": "The Sun orbits Earth",
+      "feedback": "Old idea."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.sun",
+    "sub_lesson": "orbit",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "Why does Saturn take longer than Mars?",
+    "hint": "Distance.",
+    "explanation": "Bigger path.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It has rings",
+      "feedback": "Rings do not slow it."
+     },
+     {
+      "id": "b",
+      "text": "Its orbit is much larger"
+     },
+     {
+      "id": "c",
+      "text": "It is colder",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.year",
+    "sub_lesson": "orbit",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "Venus is hotter than Mercury. A good reason is...",
+    "hint": "Blanket.",
+    "explanation": "Trapped heat.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It has no air",
+      "feedback": "It has thick air."
+     },
+     {
+      "id": "b",
+      "text": "Its thick clouds trap heat"
+     },
+     {
+      "id": "c",
+      "text": "It is closer",
+      "feedback": "Mercury is closer."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.group",
+    "sub_lesson": "planets",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "Planets look like stars but do not twinkle much. They...",
+    "hint": "Reflect.",
+    "explanation": "Sunlight.",
+    "options": [
+     {
+      "id": "a",
+      "text": "make sparks",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "reflect the Sun's light"
+     },
+     {
+      "id": "c",
+      "text": "burn like stars",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.light",
+    "sub_lesson": "others",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "Radio messages from Mars take minutes. Why?",
+    "hint": "Distance.",
+    "explanation": "Far.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Radios are old",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "Mars is very far away"
+     },
+     {
+      "id": "c",
+      "text": "Mars has no sky",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "r.probe",
+    "sub_lesson": "explore",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multi_select",
+    "prompt": "Which are giant planets? Pick two.",
+    "hint": "Outer.",
+    "explanation": "Saturn, Uranus.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Venus"
+     },
+     {
+      "id": "b",
+      "text": "Earth"
+     },
+     {
+      "id": "c",
+      "text": "Uranus"
+     },
+     {
+      "id": "d",
+      "text": "Saturn"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "p.pick",
+    "sub_lesson": "planets",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which make no light of their own? Pick two.",
+    "hint": "Reflectors.",
+    "explanation": "Moon, Mars.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Mars"
+     },
+     {
+      "id": "b",
+      "text": "the Sun"
+     },
+     {
+      "id": "c",
+      "text": "a distant star"
+     },
+     {
+      "id": "d",
+      "text": "the Moon"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "m.pick",
+    "sub_lesson": "others",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which are true of models? Pick two.",
+    "hint": "Simpler.",
+    "explanation": "Shrink, compare.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They help us compare"
+     },
+     {
+      "id": "b",
+      "text": "They are the real planet"
+     },
+     {
+      "id": "c",
+      "text": "They never leave anything out"
+     },
+     {
+      "id": "d",
+      "text": "They shrink huge sizes"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "e.pick",
+    "sub_lesson": "explore",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "true_false",
+    "prompt": "Uranus is closer to the Sun than Mars.",
+    "hint": "Much farther.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "planets",
+    "depth": "apply",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "Earth's year is one day long.",
+    "hint": "365 days.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "orbit",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "A comet is a type of star.",
+    "hint": "Icy body.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "others",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "short_text",
+    "prompt": "Type the largest planet.",
+    "hint": "Starts with J.",
+    "explanation": "Jupiter.",
+    "answer": {
+     "accepted": [
+      "jupiter"
+     ]
+    },
+    "skill_tag": "d.st",
+    "sub_lesson": "planets",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "short_text",
+    "prompt": "Type the word for the path round the Sun.",
+    "hint": "Starts with o.",
+    "explanation": "orbit.",
+    "answer": {
+     "accepted": [
+      "orbit"
+     ]
+    },
+    "skill_tag": "e.st",
+    "sub_lesson": "orbit",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "number",
+    "prompt": "How many moons does Mercury have?",
+    "hint": "None.",
+    "explanation": "0.",
+    "answer": {
+     "value": 0,
+     "tolerance": 0
+    },
+    "skill_tag": "f.num",
+    "sub_lesson": "others",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "fill_blank",
+    "prompt": "Complete again.",
+    "hint": "Order.",
+    "explanation": "Mercury, Neptune.",
+    "points": 2,
+    "text": "{b1} is nearest the Sun; {b2} is farthest.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "Venus"
+       },
+       {
+        "id": "b",
+        "text": "Mercury"
+       },
+       {
+        "id": "c",
+        "text": "Earth"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "Saturn"
+       },
+       {
+        "id": "b",
+        "text": "Neptune"
+       },
+       {
+        "id": "c",
+        "text": "Jupiter"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "g.fill",
+    "sub_lesson": "planets",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Finish.",
+    "hint": "Force.",
+    "explanation": "Sun, gravity.",
+    "points": 2,
+    "text": "The {b1} pulls planets with {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "Earth"
+       },
+       {
+        "id": "b",
+        "text": "Sun"
+       },
+       {
+        "id": "c",
+        "text": "Moon"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "wind"
+       },
+       {
+        "id": "b",
+        "text": "magnets"
+       },
+       {
+        "id": "c",
+        "text": "gravity"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "c"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "orbit",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "match",
+    "prompt": "Match the word.",
+    "hint": "Words.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "star"
+     },
+     {
+      "id": "l2",
+      "text": "planet"
+     },
+     {
+      "id": "l3",
+      "text": "probe"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "orbits a star"
+     },
+     {
+      "id": "r3",
+      "text": "no crew"
+     },
+     {
+      "id": "r1",
+      "text": "makes light"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "i.match",
+    "sub_lesson": "others",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match the number.",
+    "hint": "Count.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "planets"
+     },
+     {
+      "id": "l2",
+      "text": "moons of Earth"
+     },
+     {
+      "id": "l3",
+      "text": "rocky planets"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "1"
+     },
+     {
+      "id": "r3",
+      "text": "4"
+     },
+     {
+      "id": "r1",
+      "text": "8"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "explore",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "order",
+    "prompt": "Put these in order from the Sun.",
+    "hint": "Outward.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Jupiter"
+     },
+     {
+      "id": "i3",
+      "text": "Saturn"
+     },
+     {
+      "id": "i1",
+      "text": "Mars"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "k.order",
+    "sub_lesson": "planets",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order the probe mission.",
+    "hint": "Launch first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Travel"
+     },
+     {
+      "id": "i1",
+      "text": "Launch"
+     },
+     {
+      "id": "i3",
+      "text": "Send pictures"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "orbit",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "hotspot",
+    "prompt": "Tap what orbits Earth.",
+    "hint": "Our partner.",
+    "explanation": "Moon.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "☀️",
+       "label": "Sun",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🌙",
+       "label": "Moon",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🪐",
+       "label": "Saturn",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "m.hot",
+    "sub_lesson": "others",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap the ringed planet.",
+    "hint": "Rings.",
+    "explanation": "Saturn.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🪐",
+       "label": "Saturn",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🌍",
+       "label": "Earth",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🟤",
+       "label": "Mars",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "planets",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "slider",
+    "prompt": "Slide to the hours in one Earth day.",
+    "hint": "One spin.",
+    "explanation": "24.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 48
+    },
+    "answer": {
+     "value": 24,
+     "tolerance": 0
+    },
+    "skill_tag": "o.slider",
+    "sub_lesson": "orbit",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "Slide to the place of Saturn from the Sun.",
+    "hint": "Sixth.",
+    "explanation": "6.",
+    "range": {
+     "step": 1,
+     "min": 1,
+     "max": 8
+    },
+    "answer": {
+     "value": 6,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "planets",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "true_false",
+    "prompt": "Every probe carries astronauts.",
+    "hint": "No crew.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "q.tf",
+    "sub_lesson": "explore",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}
