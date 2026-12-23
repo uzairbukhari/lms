@@ -1,0 +1,15 @@
+{
+  "slug": "claude-architect",
+  "title": "Claude Architect Certification Prep",
+  "subtitle": "Design, build and judge production systems with Claude",
+  "description": "Preparation for the Claude Certified Architect, Foundations exam (CCAR-F), mapped to the five domains of the official guide, version 1.2 of December 2026. Each lesson teaches the engineering first and the exam reasoning second. Topics the exam leaves out but architects need, such as token economics, caching and retrieval, are taught too and marked as beyond the exam. Ends with a 60-question practice exam in the official proportions.",
+  "gating": "open",
+  "stages": [
+    { "id": "foundations", "title": "1. Foundations and prompting", "summary": "The exam, the models and what they cost, precise prompts and output you can parse. Domain 4, 20 %.", "lessons": ["the-exam-and-how-to-think", "models-and-token-economics", "prompts-with-explicit-criteria", "structured-output", "validation-and-batch"] },
+    { "id": "tools", "title": "2. Tools and MCP", "summary": "Tools a model can choose correctly, errors it can recover from, and the Model Context Protocol. Domain 2, 18 %.", "lessons": ["tool-design", "tool-errors", "model-context-protocol", "checkpoint-prompting-and-tools"] },
+    { "id": "agents", "title": "3. Agentic architecture", "summary": "The loop, coordinators and subagents, and rules enforced by code. Domain 1, 27 %.", "lessons": ["the-agentic-loop", "multi-agent-orchestration", "enforcement-hooks-and-handoffs"] },
+    { "id": "claude-code", "title": "4. Claude Code", "summary": "Configuration, daily workflows and use in CI. Domain 3, 20 %.", "lessons": ["configuring-claude-code", "working-with-claude-code", "claude-code-in-ci", "checkpoint-agents-and-claude-code"] },
+    { "id": "reliability", "title": "5. Context and reliability", "summary": "Long sessions, retrieval and caching, escalation, provenance, evaluation and safety. Domain 5, 15 %.", "lessons": ["managing-context", "retrieval-long-context-and-caching", "escalation-errors-and-provenance", "evaluation-guardrails-and-safety", "checkpoint-reliability"] },
+    { "id": "exam", "title": "6. Practice exam", "summary": "Sixty questions in four scenarios, in the official proportions.", "lessons": ["practice-exam"] }
+  ]
+}

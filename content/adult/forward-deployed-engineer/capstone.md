@@ -1,7 +1,7 @@
 ---
 title: Final case: the hospital that is full at eleven
 kind: capstone
-summary: A complete engagement in twenty decisions, from the first telephone call to the visit six weeks after handover.
+summary: A complete engagement in twenty-one decisions, from the first telephone call to the visit six weeks after handover.
 minutes: 60
 ---
 @objectives

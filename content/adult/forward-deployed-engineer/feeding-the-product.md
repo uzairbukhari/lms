@@ -39,7 +39,7 @@ At Meridian you built yard planning, at Northfield leak detection, at Sehat form
 
 None of the three customers would have asked for the right-hand column. Together they are a product.
 
-Public accounts from this field show the same movement. OpenAI has described how a customer needed a calculation of travel allowances according to many rules, and how the engineers did not generalise "allowances" but the way of describing such rules. The useful abstraction usually lies **one level below** what the customer called it.
+Public accounts from this field show the same movement. The expense platform Ramp has described how one customer's request for per diem allowances was turned into a building block that others could use. The useful abstraction usually lies **one level below** what the customer called it.
 
 :::key What to extract
 Extract what was **difficult, repeated and invisible to users**. Leave with the customer whatever is **specific to the domain and quickly changing**.
