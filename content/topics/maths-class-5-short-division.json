@@ -1,0 +1,2766 @@
+{
+ "schema_version": "3.0",
+ "lesson": {
+  "slug": "maths-class-5-short-division",
+  "subject": "maths",
+  "title": "Short Division",
+  "summary": "Divide numbers with up to four digits using short division, handle remainders and interpret them.",
+  "age_band": "9-10",
+  "difficulty": 2,
+  "estimated_minutes": 60,
+  "unit": "Multiplication and division",
+  "learning_objectives": [
+   "Use short division",
+   "Exchange leftovers",
+   "Find remainders",
+   "Interpret remainders in context"
+  ],
+  "tags": [
+   "topic",
+   "topic-6"
+  ],
+  "curriculum": {
+   "course": "maths-class-5-topics",
+   "semester": 1,
+   "topic": 6
+  },
+  "standards": [
+   {
+    "framework": "nc_england",
+    "code": "5C7b",
+    "text": "Divide numbers up to 4 digits by a one-digit number using short division, interpreting remainders"
+   }
+  ],
+  "success_criteria": [
+   "I can divide 3-digit numbers",
+   "I can exchange correctly",
+   "I can find remainders",
+   "I can decide to round up or down"
+  ],
+  "real_life": "Sharing costs, packing boxes and planning trips all use division.",
+  "warm_up": [
+   {
+    "type": "multiple_choice",
+    "prompt": "What is 30 × 40?",
+    "hint": "Last topic.",
+    "explanation": "1200.",
+    "options": [
+     {
+      "id": "a",
+      "text": "120",
+      "feedback": "A zero is missing."
+     },
+     {
+      "id": "b",
+      "text": "70",
+      "feedback": "Added."
+     },
+     {
+      "id": "c",
+      "text": "1200"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "multiple_choice",
+    "prompt": "What is 56 ÷ 7?",
+    "hint": "Tables.",
+    "explanation": "8.",
+    "options": [
+     {
+      "id": "a",
+      "text": "7",
+      "feedback": "7 × 7 = 49."
+     },
+     {
+      "id": "b",
+      "text": "9",
+      "feedback": "Too big."
+     },
+     {
+      "id": "c",
+      "text": "8"
+     }
+    ],
+    "answer": [
+     "c"
+    ]
+   },
+   {
+    "type": "true_false",
+    "prompt": "Division is the inverse of multiplication.",
+    "hint": "Yes.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ]
+   }
+  ]
+ },
+ "blocks": [],
+ "sub_lessons": [
+  {
+   "id": "sharing",
+   "kind": "learn",
+   "title": "Sharing by place value",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Name the parts"
+    },
+    {
+     "type": "text",
+     "markdown": "In 84 ÷ 4, 84 is the **dividend** and 4 the **divisor**.",
+     "say": "The answer, 21, is the **quotient**."
+    },
+    {
+     "type": "explainer",
+     "title": "Share into groups",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Tens",
+       "say": "Eight tens shared by four gives two tens.",
+       "items": [
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "8 tens"
+        }
+       ]
+      },
+      {
+       "caption": "Ones",
+       "say": "Four ones shared by four gives one.",
+       "items": [
+        {
+         "id": "2rxt_1",
+         "emoji": "🧱",
+         "x": 35,
+         "y": 55,
+         "size": 3,
+         "anim": "none"
+        },
+        {
+         "id": "2rjf_1",
+         "emoji": "🟫",
+         "x": 65,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "4 ones"
+        }
+       ]
+      },
+      {
+       "caption": "Answer",
+       "say": "Twenty one each.",
+       "items": [
+        {
+         "id": "8k0_1",
+         "emoji": "⭐",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "21"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "In 96 ÷ 3, which is the divisor?",
+      "hint": "Divide by.",
+      "explanation": "3.",
+      "options": [
+       {
+        "id": "a",
+        "text": "96",
+        "feedback": "That is the dividend."
+       },
+       {
+        "id": "b",
+        "text": "32",
+        "feedback": "That is the quotient."
+       },
+       {
+        "id": "c",
+        "text": "3"
+       }
+      ],
+      "answer": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Partition"
+    },
+    {
+     "type": "text",
+     "markdown": "Split the dividend into friendly parts.",
+     "say": "72 ÷ 3: split 72 into 60 and 12. Then add 20 and 4."
+    },
+    {
+     "type": "image",
+     "asset": "maths-class-5-short-division-1-8dedc502.jpg",
+     "alt": "A person stacking coins",
+     "caption": "Coins arranged in piles.",
+     "credit": "Photo by Towfiqu barbhuiya on Unsplash",
+     "say": "Money can be shared equally."
+    },
+    {
+     "type": "image",
+     "emoji": "🧱",
+     "alt": "Friendly parts.",
+     "caption": "Friendly parts.",
+     "say": "Splitting a tower of blocks."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Dividing 60 and 12 by 3 helps solve 72 ÷ 3.",
+      "hint": "20 + 4.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Movie time"
+    },
+    {
+     "type": "clip",
+     "title": "Hassan shares dates",
+     "asset": "clip-maths-class-5-short-division-83eca54f.mp4",
+     "poster": "clip-maths-class-5-short-division-83eca54f.webp",
+     "seconds": 34,
+     "transcript": "Hassan has ninety dates. He packs them in boxes of six. He divides ninety by six. Fifteen boxes, nothing left. A guest brings four more. Those four are a remainder. He gives them to neighbours.",
+     "caption": "Hassan shares dates for Ramadan gifts."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Know dividend, divisor, quotient",
+      "Partition into easy parts",
+      "Add the part answers"
+     ],
+     "say": "Remember. Know dividend, divisor, quotient. Partition into easy parts. Add the part answers."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "dividend",
+       "meaning": "The number being divided."
+      },
+      {
+       "term": "divisor",
+       "meaning": "The number you divide by."
+      },
+      {
+       "term": "quotient",
+       "meaning": "The answer to a division."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "What is 48 ÷ 4?",
+     "hint": "4 × 12.",
+     "explanation": "12.",
+     "options": [
+      {
+       "id": "a",
+       "text": "14",
+       "feedback": "Check 4 × 14."
+      },
+      {
+       "id": "b",
+       "text": "8",
+       "feedback": "Too small."
+      },
+      {
+       "id": "c",
+       "text": "12"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "The answer to a division is the...",
+     "hint": "Answer.",
+     "explanation": "quotient.",
+     "options": [
+      {
+       "id": "a",
+       "text": "divisor",
+       "feedback": "You divide by it."
+      },
+      {
+       "id": "b",
+       "text": "product",
+       "feedback": "That is multiplying."
+      },
+      {
+       "id": "c",
+       "text": "quotient"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "63 ÷ 3 = 21.",
+     "hint": "3 × 21.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "kind": "try",
+   "title": "The bus stop method",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Set it out"
+    },
+    {
+     "type": "text",
+     "markdown": "Write the **bus stop** and divide left to right.",
+     "say": "Divide the hundreds, then tens, then ones."
+    },
+    {
+     "type": "explainer",
+     "title": "Divide 852 by 4",
+     "backdrop": "classroom",
+     "scenes": [
+      {
+       "caption": "Hundreds",
+       "say": "8 hundreds gives 2 hundreds.",
+       "items": [
+        {
+         "id": "2rj9_1",
+         "emoji": "🟥",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        }
+       ]
+      },
+      {
+       "caption": "Tens",
+       "say": "5 tens gives 1 ten, 1 left.",
+       "items": [
+        {
+         "id": "2rj9_1",
+         "emoji": "🟥",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        },
+        {
+         "id": "2rjb_1",
+         "emoji": "🟧",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1"
+        }
+       ]
+      },
+      {
+       "caption": "Ones",
+       "say": "12 ones gives 3 ones.",
+       "items": [
+        {
+         "id": "2rj9_1",
+         "emoji": "🟥",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        },
+        {
+         "id": "2rjb_1",
+         "emoji": "🟧",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "1"
+        },
+        {
+         "id": "2rjc_1",
+         "emoji": "🟨",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What is 852 ÷ 4?",
+      "hint": "2, 1, 3.",
+      "explanation": "213.",
+      "options": [
+       {
+        "id": "a",
+        "text": "203",
+        "feedback": "The tens were lost."
+       },
+       {
+        "id": "b",
+        "text": "213"
+       },
+       {
+        "id": "c",
+        "text": "231",
+        "feedback": "Check the order."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Exchange leftovers"
+    },
+    {
+     "type": "text",
+     "markdown": "**Exchange** a leftover into the next column.",
+     "say": "A ten left over becomes ten ones."
+    },
+    {
+     "type": "activity",
+     "title": "Block sharing",
+     "materials": [
+      "Hundreds, tens and ones blocks or paper strips",
+      "Three plates"
+     ],
+     "instructions": [
+      "Start with hundreds.",
+      "Share equally.",
+      "Swap leftovers.",
+      "Record each column."
+     ],
+     "say": "Share blocks with a grown-up."
+    },
+    {
+     "type": "image",
+     "emoji": "🔁",
+     "alt": "Exchange.",
+     "caption": "Exchange.",
+     "say": "A ten turns into ones."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A leftover ten becomes ten ones.",
+      "hint": "Same value.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Left to right",
+      "Exchange leftovers",
+      "Check by multiplying"
+     ],
+     "say": "Remember. Left to right. Exchange leftovers. Check by multiplying."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "bus stop",
+       "meaning": "The layout used for short division."
+      },
+      {
+       "term": "exchange",
+       "meaning": "Swap a leftover into the next column."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "What is 936 ÷ 3?",
+     "hint": "3, 1, 2.",
+     "explanation": "312.",
+     "options": [
+      {
+       "id": "a",
+       "text": "321",
+       "feedback": "Check the columns."
+      },
+      {
+       "id": "b",
+       "text": "31",
+       "feedback": "A digit is missing."
+      },
+      {
+       "id": "c",
+       "text": "312"
+      }
+     ],
+     "answer": [
+      "c"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "Which checks 96 ÷ 4 = 24?",
+     "hint": "Multiply back.",
+     "explanation": "Yes.",
+     "options": [
+      {
+       "id": "a",
+       "text": "24 + 4",
+       "feedback": "Not a check."
+      },
+      {
+       "id": "b",
+       "text": "24 × 4 = 96"
+      },
+      {
+       "id": "c",
+       "text": "96 × 4",
+       "feedback": "Too big."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "You divide short division from the right.",
+     "hint": "From the left.",
+     "explanation": "No.",
+     "answer": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rem",
+   "kind": "play",
+   "title": "Remainders",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Leftovers"
+    },
+    {
+     "type": "text",
+     "markdown": "Sometimes there is a **remainder**.",
+     "say": "17 ÷ 5 is 3 remainder 2. The remainder is less than 5."
+    },
+    {
+     "type": "explainer",
+     "title": "Cookies on plates",
+     "backdrop": "home",
+     "scenes": [
+      {
+       "caption": "17",
+       "say": "Seventeen cookies.",
+       "items": [
+        {
+         "id": "2qne_1",
+         "emoji": "🍪",
+         "x": 40,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "17"
+        }
+       ]
+      },
+      {
+       "caption": "5 plates",
+       "say": "Three on each plate.",
+       "items": [
+        {
+         "id": "2qnx1e6n_1",
+         "emoji": "🍽️",
+         "x": 50,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "3 each"
+        }
+       ]
+      },
+      {
+       "caption": "Left",
+       "say": "Two are left.",
+       "items": [
+        {
+         "id": "2qne_1",
+         "emoji": "🍪",
+         "x": 70,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brain_game",
+     "game": "memory_match",
+     "title": "Remainder pairs",
+     "goal": "Find the matching pairs.",
+     "emojis": [
+      "🍪",
+      "🍎",
+      "🍇",
+      "🍓",
+      "🍌",
+      "🍊"
+     ],
+     "say": "Match the divisions to remainders."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "What is 29 ÷ 6?",
+      "hint": "6 × 4 = 24.",
+      "explanation": "r5.",
+      "options": [
+       {
+        "id": "a",
+        "text": "5 remainder 1",
+        "feedback": "6 × 5 is 30."
+       },
+       {
+        "id": "b",
+        "text": "4 remainder 5"
+       },
+       {
+        "id": "c",
+        "text": "4 remainder 4",
+        "feedback": "Check 29 − 24."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Factors"
+    },
+    {
+     "type": "text",
+     "markdown": "No remainder means the divisor is a **factor**.",
+     "say": "24 ÷ 6 = 4 with nothing left. So 6 is a factor."
+    },
+    {
+     "type": "image",
+     "emoji": "🔲",
+     "alt": "Exact fit.",
+     "caption": "Exact fit.",
+     "say": "A completed rectangle of dots."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "A remainder is always smaller than the divisor.",
+      "hint": "Else share again.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Remainder is what is left",
+      "Smaller than divisor",
+      "Zero remainder shows a factor"
+     ],
+     "say": "Remember. Remainder is what is left. Smaller than divisor. Zero remainder shows a factor."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "remainder",
+       "meaning": "What is left after sharing."
+      },
+      {
+       "term": "factor",
+       "meaning": "A number that divides another exactly."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "Which is a factor of 36?",
+     "hint": "9 × 4.",
+     "explanation": "9.",
+     "options": [
+      {
+       "id": "a",
+       "text": "7",
+       "feedback": "36 ÷ 7 leaves 1."
+      },
+      {
+       "id": "b",
+       "text": "9"
+      },
+      {
+       "id": "c",
+       "text": "8",
+       "feedback": "Leaves 4."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "What is the remainder of 50 ÷ 8?",
+     "hint": "8 × 6 = 48.",
+     "explanation": "2.",
+     "options": [
+      {
+       "id": "a",
+       "text": "8",
+       "feedback": "Too big."
+      },
+      {
+       "id": "b",
+       "text": "2"
+      },
+      {
+       "id": "c",
+       "text": "6",
+       "feedback": "Check 50 − 48."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "31 ÷ 4 leaves 3.",
+     "hint": "31 − 28.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "kind": "use",
+   "title": "What does the remainder mean?",
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "Round up"
+    },
+    {
+     "type": "text",
+     "markdown": "Sometimes we need to **round up**.",
+     "say": "45 children in buses of 8 need 6 buses."
+    },
+    {
+     "type": "explainer",
+     "title": "Trip to the zoo",
+     "backdrop": "town",
+     "scenes": [
+      {
+       "caption": "Full",
+       "say": "Five buses carry 40.",
+       "items": [
+        {
+         "id": "2r9o_1",
+         "emoji": "🚌",
+         "x": 30,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "40"
+        }
+       ]
+      },
+      {
+       "caption": "Rest",
+       "say": "Five children are left.",
+       "items": [
+        {
+         "id": "2rwy_1",
+         "emoji": "🧒",
+         "x": 60,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "5"
+        }
+       ]
+      },
+      {
+       "caption": "Six",
+       "say": "They need a sixth bus.",
+       "items": [
+        {
+         "id": "2r9o_1",
+         "emoji": "🚌",
+         "x": 75,
+         "y": 55,
+         "size": 3,
+         "anim": "none",
+         "label": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "multiple_choice",
+      "prompt": "45 children, 8 per bus. Buses needed?",
+      "hint": "Round up.",
+      "explanation": "6.",
+      "options": [
+       {
+        "id": "a",
+        "text": "5",
+        "feedback": "5 children have no bus."
+       },
+       {
+        "id": "b",
+        "text": "6"
+       },
+       {
+        "id": "c",
+        "text": "5 r 5",
+        "feedback": "Buses must be whole."
+       }
+      ],
+      "answer": [
+       "b"
+      ]
+     }
+    },
+    {
+     "type": "heading",
+     "text": "Round down"
+    },
+    {
+     "type": "text",
+     "markdown": "In **context**, sometimes we round down.",
+     "say": "20 flowers make 3 bunches of 6, with 2 spare."
+    },
+    {
+     "type": "image",
+     "emoji": "💐",
+     "alt": "Full bunches only.",
+     "caption": "Full bunches only.",
+     "say": "A small bunch of flowers."
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "true_false",
+      "prompt": "Only 3 full bunches of 6 come from 20 flowers.",
+      "hint": "Full ones.",
+      "explanation": "Yes.",
+      "answer": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Read the story",
+      "Round up or down",
+      "State the units"
+     ],
+     "say": "Remember. Read the story. Round up or down. State the units."
+    },
+    {
+     "type": "glossary",
+     "terms": [
+      {
+       "term": "round up",
+       "meaning": "Go to the next whole number."
+      },
+      {
+       "term": "context",
+       "meaning": "The real situation behind a sum."
+      }
+     ]
+    }
+   ],
+   "mini_quiz": [
+    {
+     "type": "multiple_choice",
+     "prompt": "30 eggs in boxes of 8. Full boxes?",
+     "hint": "Full only.",
+     "explanation": "3.",
+     "options": [
+      {
+       "id": "a",
+       "text": "4",
+       "feedback": "The fourth is not full."
+      },
+      {
+       "id": "b",
+       "text": "3"
+      },
+      {
+       "id": "c",
+       "text": "6",
+       "feedback": "Check 8 × 3."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "prompt": "22 people, tables of 4. Tables needed?",
+     "hint": "Round up.",
+     "explanation": "6.",
+     "options": [
+      {
+       "id": "a",
+       "text": "4",
+       "feedback": "Too few."
+      },
+      {
+       "id": "b",
+       "text": "6"
+      },
+      {
+       "id": "c",
+       "text": "5",
+       "feedback": "2 people need a table."
+      }
+     ],
+     "answer": [
+      "b"
+     ]
+    },
+    {
+     "type": "true_false",
+     "prompt": "The answer depends on the story.",
+     "hint": "Yes.",
+     "explanation": "Yes.",
+     "answer": [
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "pass_percent": 70,
+  "shuffle_questions": true,
+  "shuffle_options": true,
+  "max_attempts": null,
+  "questions": [
+   {
+    "ref": "q1",
+    "type": "multiple_choice",
+    "prompt": "The number being divided is the...",
+    "hint": "Divided.",
+    "explanation": "dividend.",
+    "options": [
+     {
+      "id": "a",
+      "text": "divisor",
+      "feedback": "You divide by it."
+     },
+     {
+      "id": "b",
+      "text": "dividend"
+     },
+     {
+      "id": "c",
+      "text": "quotient",
+      "feedback": "The answer."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "sharing",
+    "depth": "recall"
+   },
+   {
+    "ref": "q2",
+    "type": "multiple_choice",
+    "prompt": "Short division works from...",
+    "hint": "Biggest first.",
+    "explanation": "Left.",
+    "options": [
+     {
+      "id": "a",
+      "text": "right to left",
+      "feedback": "That is addition."
+     },
+     {
+      "id": "b",
+      "text": "left to right"
+     },
+     {
+      "id": "c",
+      "text": "middle outwards",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "h.fact",
+    "sub_lesson": "short",
+    "depth": "recall"
+   },
+   {
+    "ref": "q3",
+    "type": "multiple_choice",
+    "prompt": "What is left after sharing is the...",
+    "hint": "Spare.",
+    "explanation": "remainder.",
+    "options": [
+     {
+      "id": "a",
+      "text": "product",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "total",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "remainder"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "rem",
+    "depth": "recall"
+   },
+   {
+    "ref": "q4",
+    "type": "multiple_choice",
+    "prompt": "Going to the next whole number is to...",
+    "hint": "Higher.",
+    "explanation": "Round up.",
+    "options": [
+     {
+      "id": "a",
+      "text": "estimate nothing",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "round up"
+     },
+     {
+      "id": "c",
+      "text": "round down",
+      "feedback": "Lower."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "c.fact",
+    "sub_lesson": "context",
+    "depth": "recall"
+   },
+   {
+    "ref": "q5",
+    "type": "multiple_choice",
+    "prompt": "What is 24 ÷ 6?",
+    "hint": "Tables.",
+    "explanation": "4.",
+    "options": [
+     {
+      "id": "a",
+      "text": "3",
+      "feedback": "6 × 3 = 18."
+     },
+     {
+      "id": "b",
+      "text": "6",
+      "feedback": "That is the divisor."
+     },
+     {
+      "id": "c",
+      "text": "4"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "s.fact2",
+    "sub_lesson": "sharing",
+    "depth": "recall"
+   },
+   {
+    "ref": "q6",
+    "type": "multiple_choice",
+    "prompt": "How can you check 156 ÷ 4 = 39?",
+    "hint": "Inverse.",
+    "explanation": "39 × 4 = 156.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Add 39 and 4",
+      "feedback": "Not the inverse."
+     },
+     {
+      "id": "b",
+      "text": "Subtract 4 from 156",
+      "feedback": "Once is not enough."
+     },
+     {
+      "id": "c",
+      "text": "Multiply 39 by 4"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "q.check",
+    "sub_lesson": "short",
+    "depth": "reason"
+   },
+   {
+    "ref": "q7",
+    "type": "multiple_choice",
+    "prompt": "Why write 0 in the quotient sometimes?",
+    "hint": "Place value.",
+    "explanation": "Placeholder.",
+    "options": [
+     {
+      "id": "a",
+      "text": "To finish faster",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It never happens",
+      "feedback": "It can."
+     },
+     {
+      "id": "c",
+      "text": "That column has no full group"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "q.zero",
+    "sub_lesson": "short",
+    "depth": "reason"
+   },
+   {
+    "ref": "q8",
+    "type": "multiple_choice",
+    "prompt": "Sam got 5 remainder 7 dividing by 6. Why wrong?",
+    "hint": "Remainder < divisor.",
+    "explanation": "Share more.",
+    "options": [
+     {
+      "id": "a",
+      "text": "5 is too small",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "The remainder is bigger than 6"
+     },
+     {
+      "id": "c",
+      "text": "6 cannot divide",
+      "feedback": "It can."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "q.big",
+    "sub_lesson": "rem",
+    "depth": "reason"
+   },
+   {
+    "ref": "q9",
+    "type": "multiple_choice",
+    "prompt": "17 guests, cars take 4. Why 5 cars?",
+    "hint": "Everyone.",
+    "explanation": "Round up.",
+    "options": [
+     {
+      "id": "a",
+      "text": "4 cars is enough",
+      "feedback": "That holds 16."
+     },
+     {
+      "id": "b",
+      "text": "Cars can be split",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "The last guest needs a car"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "q.up",
+    "sub_lesson": "context",
+    "depth": "reason"
+   },
+   {
+    "ref": "q10",
+    "type": "multiple_choice",
+    "prompt": "Why split 96 into 90 and 6 for ÷ 3?",
+    "hint": "Friendly.",
+    "explanation": "30 + 2.",
+    "options": [
+     {
+      "id": "a",
+      "text": "They are prime",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "It changes the answer",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "Both parts divide easily by 3"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "q.part",
+    "sub_lesson": "sharing",
+    "depth": "reason"
+   },
+   {
+    "ref": "q11",
+    "type": "multiple_choice",
+    "prompt": "About what is 398 ÷ 4?",
+    "hint": "400 ÷ 4.",
+    "explanation": "100.",
+    "options": [
+     {
+      "id": "a",
+      "text": "400",
+      "feedback": "Too big."
+     },
+     {
+      "id": "b",
+      "text": "100"
+     },
+     {
+      "id": "c",
+      "text": "10",
+      "feedback": "Too small."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "q.est",
+    "sub_lesson": "short",
+    "depth": "reason"
+   },
+   {
+    "ref": "q12",
+    "type": "multi_select",
+    "prompt": "Which divide exactly by 6? Pick two.",
+    "hint": "Tables.",
+    "explanation": "42, 54.",
+    "options": [
+     {
+      "id": "a",
+      "text": "54"
+     },
+     {
+      "id": "b",
+      "text": "44"
+     },
+     {
+      "id": "c",
+      "text": "50"
+     },
+     {
+      "id": "d",
+      "text": "42"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "q.pick",
+    "sub_lesson": "rem",
+    "depth": "reason"
+   },
+   {
+    "ref": "q13",
+    "type": "multi_select",
+    "prompt": "Which need rounding up? Pick two.",
+    "hint": "Everything fits.",
+    "explanation": "Buses, boxes.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Full packs sold"
+     },
+     {
+      "id": "b",
+      "text": "Complete teams formed"
+     },
+     {
+      "id": "c",
+      "text": "Boxes to hold all eggs"
+     },
+     {
+      "id": "d",
+      "text": "Buses for children"
+     }
+    ],
+    "answer": [
+     "d",
+     "c"
+    ],
+    "skill_tag": "q.ctx",
+    "sub_lesson": "context",
+    "depth": "reason"
+   },
+   {
+    "ref": "q14",
+    "type": "multi_select",
+    "prompt": "Which equal 12? Pick two.",
+    "hint": "Work out.",
+    "explanation": "48÷4, 72÷6.",
+    "options": [
+     {
+      "id": "a",
+      "text": "72 ÷ 6"
+     },
+     {
+      "id": "b",
+      "text": "36 ÷ 4"
+     },
+     {
+      "id": "c",
+      "text": "60 ÷ 4"
+     },
+     {
+      "id": "d",
+      "text": "48 ÷ 4"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "q.sh",
+    "sub_lesson": "sharing",
+    "depth": "reason"
+   },
+   {
+    "ref": "q15",
+    "type": "true_false",
+    "prompt": "728 ÷ 8 = 91.",
+    "hint": "91 × 8 = 728.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "short",
+    "depth": "apply"
+   },
+   {
+    "ref": "q16",
+    "type": "true_false",
+    "prompt": "100 ÷ 7 has remainder 2.",
+    "hint": "7 × 14 = 98.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "rem",
+    "depth": "apply"
+   },
+   {
+    "ref": "q17",
+    "type": "true_false",
+    "prompt": "Sharing 50 among 6 gives 8 each, 2 left.",
+    "hint": "6 × 8.",
+    "explanation": "Yes.",
+    "answer": [
+     true
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "context",
+    "depth": "apply"
+   },
+   {
+    "ref": "q18",
+    "type": "number",
+    "prompt": "What is 69 ÷ 3?",
+    "hint": "3 × 23.",
+    "explanation": "23.",
+    "answer": {
+     "value": 23,
+     "tolerance": 0
+    },
+    "skill_tag": "d.num",
+    "sub_lesson": "sharing",
+    "depth": "apply"
+   },
+   {
+    "ref": "q19",
+    "type": "number",
+    "prompt": "What is 645 ÷ 5?",
+    "hint": "5 × 129.",
+    "explanation": "129.",
+    "answer": {
+     "value": 129,
+     "tolerance": 0
+    },
+    "skill_tag": "e.num",
+    "sub_lesson": "short",
+    "depth": "apply"
+   },
+   {
+    "ref": "q20",
+    "type": "number",
+    "prompt": "What is 1256 ÷ 4?",
+    "hint": "4 × 314.",
+    "explanation": "314.",
+    "answer": {
+     "value": 314,
+     "tolerance": 0
+    },
+    "skill_tag": "f.num",
+    "sub_lesson": "short",
+    "depth": "apply"
+   },
+   {
+    "ref": "q21",
+    "type": "fill_blank",
+    "prompt": "Fill in the steps.",
+    "hint": "6 × 1.",
+    "explanation": "1.",
+    "points": 1,
+    "text": "852 ÷ 6: 8 hundreds gives {b1} hundred, 2 left.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "2"
+       },
+       {
+        "id": "b",
+        "text": "1"
+       },
+       {
+        "id": "c",
+        "text": "3"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "short",
+    "depth": "apply"
+   },
+   {
+    "ref": "q22",
+    "type": "fill_blank",
+    "prompt": "Complete.",
+    "hint": "5 × 7 = 35.",
+    "explanation": "7 r 3.",
+    "points": 2,
+    "text": "38 ÷ 5 = {b1} remainder {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "8"
+       },
+       {
+        "id": "b",
+        "text": "6"
+       },
+       {
+        "id": "c",
+        "text": "7"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "2"
+       },
+       {
+        "id": "b",
+        "text": "5"
+       },
+       {
+        "id": "c",
+        "text": "3"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c",
+     "b2": "c"
+    },
+    "skill_tag": "i.fill",
+    "sub_lesson": "rem",
+    "depth": "apply"
+   },
+   {
+    "ref": "q23",
+    "type": "match",
+    "prompt": "Match to the answer.",
+    "hint": "Work out.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "36 ÷ 3"
+     },
+     {
+      "id": "l2",
+      "text": "84 ÷ 4"
+     },
+     {
+      "id": "l3",
+      "text": "75 ÷ 5"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "21"
+     },
+     {
+      "id": "r1",
+      "text": "12"
+     },
+     {
+      "id": "r3",
+      "text": "15"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "sharing",
+    "depth": "apply"
+   },
+   {
+    "ref": "q24",
+    "type": "match",
+    "prompt": "Match to the remainder.",
+    "hint": "Subtract.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "17 ÷ 5"
+     },
+     {
+      "id": "l2",
+      "text": "23 ÷ 4"
+     },
+     {
+      "id": "l3",
+      "text": "40 ÷ 6"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "3"
+     },
+     {
+      "id": "r3",
+      "text": "4"
+     },
+     {
+      "id": "r1",
+      "text": "2"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "k.match",
+    "sub_lesson": "rem",
+    "depth": "apply"
+   },
+   {
+    "ref": "q25",
+    "type": "order",
+    "prompt": "Order the short division steps.",
+    "hint": "Left first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Exchange leftover"
+     },
+     {
+      "id": "i3",
+      "text": "Divide the tens"
+     },
+     {
+      "id": "i1",
+      "text": "Divide the hundreds"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "short",
+    "depth": "apply"
+   },
+   {
+    "ref": "q26",
+    "type": "order",
+    "prompt": "Order how to solve a story.",
+    "hint": "Read first.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "Divide"
+     },
+     {
+      "id": "i3",
+      "text": "Decide what remainder means"
+     },
+     {
+      "id": "i1",
+      "text": "Read the story"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "m.order",
+    "sub_lesson": "context",
+    "depth": "apply"
+   },
+   {
+    "ref": "q27",
+    "type": "hotspot",
+    "prompt": "Tap 936 ÷ 3.",
+    "hint": "Columns.",
+    "explanation": "312.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "⭐",
+       "label": "312",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⭐",
+       "label": "321",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "⭐",
+       "label": "31",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "short",
+    "depth": "apply"
+   },
+   {
+    "ref": "q28",
+    "type": "hotspot",
+    "prompt": "Tap cars for 14 people, 4 per car.",
+    "hint": "Round up.",
+    "explanation": "4.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🚗",
+       "label": "3",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🚗",
+       "label": "4",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🚗",
+       "label": "2",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "o.hot",
+    "sub_lesson": "context",
+    "depth": "apply"
+   },
+   {
+    "ref": "q29",
+    "type": "slider",
+    "prompt": "Slide to the remainder of 26 ÷ 4.",
+    "hint": "26 − 24.",
+    "explanation": "2.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 2,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "rem",
+    "depth": "apply"
+   },
+   {
+    "ref": "q30",
+    "type": "slider",
+    "prompt": "Slide to 96 ÷ 8.",
+    "hint": "8 × 12.",
+    "explanation": "12.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 20
+    },
+    "answer": {
+     "value": 12,
+     "tolerance": 0
+    },
+    "skill_tag": "q.slider",
+    "sub_lesson": "sharing",
+    "depth": "apply"
+   },
+   {
+    "ref": "q1a",
+    "type": "multiple_choice",
+    "prompt": "In 40 ÷ 5 = 8, the quotient is...",
+    "hint": "Answer.",
+    "explanation": "8.",
+    "options": [
+     {
+      "id": "a",
+      "text": "5",
+      "feedback": "Divisor."
+     },
+     {
+      "id": "b",
+      "text": "8"
+     },
+     {
+      "id": "c",
+      "text": "40",
+      "feedback": "Dividend."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact",
+    "sub_lesson": "sharing",
+    "depth": "recall",
+    "variant_of": "q1"
+   },
+   {
+    "ref": "q2a",
+    "type": "multiple_choice",
+    "prompt": "Leftover in a column is...",
+    "hint": "Swap.",
+    "explanation": "Exchange.",
+    "options": [
+     {
+      "id": "a",
+      "text": "thrown away",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "exchanged into the next column"
+     },
+     {
+      "id": "c",
+      "text": "added at the end",
+      "feedback": "No."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "h.fact",
+    "sub_lesson": "short",
+    "depth": "recall",
+    "variant_of": "q2"
+   },
+   {
+    "ref": "q3a",
+    "type": "multiple_choice",
+    "prompt": "No remainder means the divisor is a...",
+    "hint": "Fits.",
+    "explanation": "factor.",
+    "options": [
+     {
+      "id": "a",
+      "text": "multiple",
+      "feedback": "The other way."
+     },
+     {
+      "id": "b",
+      "text": "prime",
+      "feedback": "Not necessarily."
+     },
+     {
+      "id": "c",
+      "text": "factor"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "r.fact",
+    "sub_lesson": "rem",
+    "depth": "recall",
+    "variant_of": "q3"
+   },
+   {
+    "ref": "q4a",
+    "type": "multiple_choice",
+    "prompt": "The real situation of a sum is its...",
+    "hint": "Story.",
+    "explanation": "context.",
+    "options": [
+     {
+      "id": "a",
+      "text": "column",
+      "feedback": "No."
+     },
+     {
+      "id": "b",
+      "text": "digit",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "context"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "c.fact",
+    "sub_lesson": "context",
+    "depth": "recall",
+    "variant_of": "q4"
+   },
+   {
+    "ref": "q5a",
+    "type": "multiple_choice",
+    "prompt": "What is 45 ÷ 5?",
+    "hint": "Tables.",
+    "explanation": "9.",
+    "options": [
+     {
+      "id": "a",
+      "text": "10",
+      "feedback": "Too big."
+     },
+     {
+      "id": "b",
+      "text": "9"
+     },
+     {
+      "id": "c",
+      "text": "8",
+      "feedback": "5 × 8 = 40."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "s.fact2",
+    "sub_lesson": "sharing",
+    "depth": "recall",
+    "variant_of": "q5"
+   },
+   {
+    "ref": "q6a",
+    "type": "multiple_choice",
+    "prompt": "A check shows 37 × 6 = 222. What division is true?",
+    "hint": "Inverse.",
+    "explanation": "222 ÷ 6.",
+    "options": [
+     {
+      "id": "a",
+      "text": "222 ÷ 37 = 7",
+      "feedback": "It is 6."
+     },
+     {
+      "id": "b",
+      "text": "6 ÷ 222 = 37",
+      "feedback": "Wrong way."
+     },
+     {
+      "id": "c",
+      "text": "222 ÷ 6 = 37"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "q.check",
+    "sub_lesson": "short",
+    "depth": "reason",
+    "variant_of": "q6"
+   },
+   {
+    "ref": "q7a",
+    "type": "multiple_choice",
+    "prompt": "What is 816 ÷ 4?",
+    "hint": "2, 0, 4.",
+    "explanation": "204.",
+    "options": [
+     {
+      "id": "a",
+      "text": "24",
+      "feedback": "The zero was lost."
+     },
+     {
+      "id": "b",
+      "text": "204"
+     },
+     {
+      "id": "c",
+      "text": "240",
+      "feedback": "Check the columns."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "q.zero",
+    "sub_lesson": "short",
+    "depth": "reason",
+    "variant_of": "q7"
+   },
+   {
+    "ref": "q8a",
+    "type": "multiple_choice",
+    "prompt": "What is the largest remainder when dividing by 9?",
+    "hint": "One less.",
+    "explanation": "8.",
+    "options": [
+     {
+      "id": "a",
+      "text": "9",
+      "feedback": "That is another group."
+     },
+     {
+      "id": "b",
+      "text": "8"
+     },
+     {
+      "id": "c",
+      "text": "10",
+      "feedback": "Too big."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "q.big",
+    "sub_lesson": "rem",
+    "depth": "reason",
+    "variant_of": "q8"
+   },
+   {
+    "ref": "q9a",
+    "type": "multiple_choice",
+    "prompt": "23 sweets in bags of 5. Why 4 full bags?",
+    "hint": "Full.",
+    "explanation": "4.",
+    "options": [
+     {
+      "id": "a",
+      "text": "5 bags are full",
+      "feedback": "Only 4."
+     },
+     {
+      "id": "b",
+      "text": "Bags stretch",
+      "feedback": "No."
+     },
+     {
+      "id": "c",
+      "text": "The leftover 3 do not fill a bag"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "q.up",
+    "sub_lesson": "context",
+    "depth": "reason",
+    "variant_of": "q9"
+   },
+   {
+    "ref": "q10a",
+    "type": "multiple_choice",
+    "prompt": "Which partition helps 84 ÷ 7?",
+    "hint": "Multiples.",
+    "explanation": "10 + 2.",
+    "options": [
+     {
+      "id": "a",
+      "text": "80 and 4",
+      "feedback": "Harder."
+     },
+     {
+      "id": "b",
+      "text": "50 and 34",
+      "feedback": "Not multiples."
+     },
+     {
+      "id": "c",
+      "text": "70 and 14"
+     }
+    ],
+    "answer": [
+     "c"
+    ],
+    "skill_tag": "q.part",
+    "sub_lesson": "sharing",
+    "depth": "reason",
+    "variant_of": "q10"
+   },
+   {
+    "ref": "q11a",
+    "type": "multiple_choice",
+    "prompt": "About what is 611 ÷ 3?",
+    "hint": "600 ÷ 3.",
+    "explanation": "200.",
+    "options": [
+     {
+      "id": "a",
+      "text": "20",
+      "feedback": "Too small."
+     },
+     {
+      "id": "b",
+      "text": "200"
+     },
+     {
+      "id": "c",
+      "text": "2000",
+      "feedback": "Too big."
+     }
+    ],
+    "answer": [
+     "b"
+    ],
+    "skill_tag": "q.est",
+    "sub_lesson": "short",
+    "depth": "reason",
+    "variant_of": "q11"
+   },
+   {
+    "ref": "q12a",
+    "type": "multi_select",
+    "prompt": "Which leave remainder 1 when divided by 5? Pick two.",
+    "hint": "Check.",
+    "explanation": "31, 46.",
+    "options": [
+     {
+      "id": "a",
+      "text": "46"
+     },
+     {
+      "id": "b",
+      "text": "43"
+     },
+     {
+      "id": "c",
+      "text": "30"
+     },
+     {
+      "id": "d",
+      "text": "31"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "q.pick",
+    "sub_lesson": "rem",
+    "depth": "reason",
+    "variant_of": "q12"
+   },
+   {
+    "ref": "q13a",
+    "type": "multi_select",
+    "prompt": "Which need rounding down? Pick two.",
+    "hint": "Only complete.",
+    "explanation": "Teams, tiles.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Whole tiles from a length"
+     },
+     {
+      "id": "b",
+      "text": "Tables for all guests"
+     },
+     {
+      "id": "c",
+      "text": "Cars for everyone"
+     },
+     {
+      "id": "d",
+      "text": "Full teams of 5"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "q.ctx",
+    "sub_lesson": "context",
+    "depth": "reason",
+    "variant_of": "q13"
+   },
+   {
+    "ref": "q14a",
+    "type": "multi_select",
+    "prompt": "Which have quotient 20? Pick two.",
+    "hint": "Work out.",
+    "explanation": "20 each.",
+    "options": [
+     {
+      "id": "a",
+      "text": "100 ÷ 5"
+     },
+     {
+      "id": "b",
+      "text": "60 ÷ 2"
+     },
+     {
+      "id": "c",
+      "text": "90 ÷ 3"
+     },
+     {
+      "id": "d",
+      "text": "80 ÷ 4"
+     }
+    ],
+    "answer": [
+     "d",
+     "a"
+    ],
+    "skill_tag": "q.sh",
+    "sub_lesson": "sharing",
+    "depth": "reason",
+    "variant_of": "q14"
+   },
+   {
+    "ref": "q15a",
+    "type": "true_false",
+    "prompt": "525 ÷ 5 = 15.",
+    "hint": "105.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "a.tf",
+    "sub_lesson": "short",
+    "depth": "apply",
+    "variant_of": "q15"
+   },
+   {
+    "ref": "q16a",
+    "type": "true_false",
+    "prompt": "64 ÷ 8 has remainder 2.",
+    "hint": "No remainder.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "b.tf",
+    "sub_lesson": "rem",
+    "depth": "apply",
+    "variant_of": "q16"
+   },
+   {
+    "ref": "q17a",
+    "type": "true_false",
+    "prompt": "Sharing 30 among 4 gives 8 each, none left.",
+    "hint": "7 r 2.",
+    "explanation": "No.",
+    "answer": [
+     false
+    ],
+    "skill_tag": "c.tf",
+    "sub_lesson": "context",
+    "depth": "apply",
+    "variant_of": "q17"
+   },
+   {
+    "ref": "q18a",
+    "type": "number",
+    "prompt": "What is 88 ÷ 4?",
+    "hint": "4 × 22.",
+    "explanation": "22.",
+    "answer": {
+     "value": 22,
+     "tolerance": 0
+    },
+    "skill_tag": "d.num",
+    "sub_lesson": "sharing",
+    "depth": "apply",
+    "variant_of": "q18"
+   },
+   {
+    "ref": "q19a",
+    "type": "number",
+    "prompt": "What is 872 ÷ 4?",
+    "hint": "4 × 218.",
+    "explanation": "218.",
+    "answer": {
+     "value": 218,
+     "tolerance": 0
+    },
+    "skill_tag": "e.num",
+    "sub_lesson": "short",
+    "depth": "apply",
+    "variant_of": "q19"
+   },
+   {
+    "ref": "q20a",
+    "type": "number",
+    "prompt": "What is 2163 ÷ 3?",
+    "hint": "3 × 721.",
+    "explanation": "721.",
+    "answer": {
+     "value": 721,
+     "tolerance": 0
+    },
+    "skill_tag": "f.num",
+    "sub_lesson": "short",
+    "depth": "apply",
+    "variant_of": "q20"
+   },
+   {
+    "ref": "q21a",
+    "type": "fill_blank",
+    "prompt": "Fill in again.",
+    "hint": "Exchange.",
+    "explanation": "20.",
+    "points": 1,
+    "text": "The 2 hundreds become {b1} tens.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "2"
+       },
+       {
+        "id": "b",
+        "text": "200"
+       },
+       {
+        "id": "c",
+        "text": "20"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "c"
+    },
+    "skill_tag": "h.fill",
+    "sub_lesson": "short",
+    "depth": "apply",
+    "variant_of": "q21"
+   },
+   {
+    "ref": "q22a",
+    "type": "fill_blank",
+    "prompt": "Complete again.",
+    "hint": "8 × 7 = 56.",
+    "explanation": "7 r 3.",
+    "points": 2,
+    "text": "59 ÷ 8 = {b1} remainder {b2}.",
+    "blanks": [
+     {
+      "id": "b1",
+      "options": [
+       {
+        "id": "a",
+        "text": "6"
+       },
+       {
+        "id": "b",
+        "text": "7"
+       },
+       {
+        "id": "c",
+        "text": "8"
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "options": [
+       {
+        "id": "a",
+        "text": "5"
+       },
+       {
+        "id": "b",
+        "text": "3"
+       },
+       {
+        "id": "c",
+        "text": "4"
+       }
+      ]
+     }
+    ],
+    "answer": {
+     "b1": "b",
+     "b2": "b"
+    },
+    "skill_tag": "i.fill",
+    "sub_lesson": "rem",
+    "depth": "apply",
+    "variant_of": "q22"
+   },
+   {
+    "ref": "q23a",
+    "type": "match",
+    "prompt": "Match the word.",
+    "hint": "Parts.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "Dividend"
+     },
+     {
+      "id": "l2",
+      "text": "Divisor"
+     },
+     {
+      "id": "l3",
+      "text": "Quotient"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "share by"
+     },
+     {
+      "id": "r3",
+      "text": "answer"
+     },
+     {
+      "id": "r1",
+      "text": "number shared"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "j.match",
+    "sub_lesson": "sharing",
+    "depth": "apply",
+    "variant_of": "q23"
+   },
+   {
+    "ref": "q24a",
+    "type": "match",
+    "prompt": "Match to the factor pair.",
+    "hint": "Multiply.",
+    "explanation": "Right pairs.",
+    "points": 2,
+    "left": [
+     {
+      "id": "l1",
+      "text": "24"
+     },
+     {
+      "id": "l2",
+      "text": "35"
+     },
+     {
+      "id": "l3",
+      "text": "63"
+     }
+    ],
+    "right": [
+     {
+      "id": "r2",
+      "text": "5 and 7"
+     },
+     {
+      "id": "r1",
+      "text": "4 and 6"
+     },
+     {
+      "id": "r3",
+      "text": "7 and 9"
+     }
+    ],
+    "answer": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "skill_tag": "k.match",
+    "sub_lesson": "rem",
+    "depth": "apply",
+    "variant_of": "q24"
+   },
+   {
+    "ref": "q25a",
+    "type": "order",
+    "prompt": "Order by quotient, smallest first.",
+    "hint": "10, 20, 30.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "80 ÷ 4"
+     },
+     {
+      "id": "i1",
+      "text": "60 ÷ 6"
+     },
+     {
+      "id": "i3",
+      "text": "90 ÷ 3"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "l.order",
+    "sub_lesson": "short",
+    "depth": "apply",
+    "variant_of": "q25"
+   },
+   {
+    "ref": "q26a",
+    "type": "order",
+    "prompt": "Order remainders, smallest first.",
+    "hint": "0, 1, 3.",
+    "explanation": "Right order.",
+    "points": 2,
+    "items": [
+     {
+      "id": "i2",
+      "text": "13 ÷ 4"
+     },
+     {
+      "id": "i3",
+      "text": "15 ÷ 4"
+     },
+     {
+      "id": "i1",
+      "text": "12 ÷ 4"
+     }
+    ],
+    "answer": [
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "skill_tag": "m.order",
+    "sub_lesson": "context",
+    "depth": "apply",
+    "variant_of": "q26"
+   },
+   {
+    "ref": "q27a",
+    "type": "hotspot",
+    "prompt": "Tap 484 ÷ 4.",
+    "hint": "1, 2, 1.",
+    "explanation": "121.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "⭐",
+       "label": "122",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "⭐",
+       "label": "121",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "⭐",
+       "label": "112",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h2"
+    ],
+    "skill_tag": "n.hot",
+    "sub_lesson": "short",
+    "depth": "apply",
+    "variant_of": "q27"
+   },
+   {
+    "ref": "q28a",
+    "type": "hotspot",
+    "prompt": "Tap full packs from 25 cards, 6 per pack.",
+    "hint": "Round down.",
+    "explanation": "4.",
+    "scene": {
+     "items": [
+      {
+       "id": "h1",
+       "emoji": "🃏",
+       "label": "4",
+       "x": 25,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h2",
+       "emoji": "🃏",
+       "label": "5",
+       "x": 50,
+       "y": 50,
+       "size": 3
+      },
+      {
+       "id": "h3",
+       "emoji": "🃏",
+       "label": "3",
+       "x": 75,
+       "y": 50,
+       "size": 3
+      }
+     ],
+     "show_labels": true
+    },
+    "answer": [
+     "h1"
+    ],
+    "skill_tag": "o.hot",
+    "sub_lesson": "context",
+    "depth": "apply",
+    "variant_of": "q28"
+   },
+   {
+    "ref": "q29a",
+    "type": "slider",
+    "prompt": "Slide to the remainder of 67 ÷ 10.",
+    "hint": "Last digit.",
+    "explanation": "7.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 10
+    },
+    "answer": {
+     "value": 7,
+     "tolerance": 0
+    },
+    "skill_tag": "p.slider",
+    "sub_lesson": "rem",
+    "depth": "apply",
+    "variant_of": "q29"
+   },
+   {
+    "ref": "q30a",
+    "type": "slider",
+    "prompt": "Slide to 90 ÷ 6.",
+    "hint": "6 × 15.",
+    "explanation": "15.",
+    "range": {
+     "step": 1,
+     "min": 0,
+     "max": 20
+    },
+    "answer": {
+     "value": 15,
+     "tolerance": 0
+    },
+    "skill_tag": "q.slider",
+    "sub_lesson": "sharing",
+    "depth": "apply",
+    "variant_of": "q30"
+   }
+  ]
+ }
+}
