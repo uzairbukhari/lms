@@ -49,12 +49,12 @@ Extract what was **difficult, repeated and invisible to users**. Leave with the 
 
 "Customers want better integration" helps no product team. Useful field feedback has five parts:
 
-```markdown
-**What we saw**  At 3 of 3 customers a load succeeded with 0 rows, and users acted on an empty page.
-**Frequency**    7 times in 5 months. Discovered by users 6 times.
-**Workaround**   40 lines of our own, copied three times, link: ...
-**Suggestion**   Freshness and minimum row count as standard settings per dataset.
-**Not needed**   A general rule engine. Two parameters would have covered all cases.
+```text
+What we saw  At 3 of 3 customers a load succeeded with 0 rows, and users acted on an empty page.
+Frequency    7 times in 5 months. Discovered by users 6 times.
+Workaround   40 lines of our own, copied three times, link: ...
+Suggestion   Freshness and minimum row count as standard settings per dataset.
+Not needed   A general rule engine. Two parameters would have covered all cases.
 ```
 
 The last line is unusual and valuable. You protect the product team from building too much, and next time they will read your note first.

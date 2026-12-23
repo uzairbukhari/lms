@@ -87,7 +87,7 @@ It consists of three words: {{إِنْ}} "if", {{شَاءَ}} "He willed", {{ا�
 لِذَٰلِكَ تَرَكَ عَمَلَهُ وَفَتَحَ مَكْتَبَةً صَغِيرَةً. | Therefore he left his job and opened a small bookshop.
 فِي الْبِدَايَةِ كَانَ الْأَمْرُ صَعْبًا، لِأَنَّ النَّاسَ لَمْ يَعْرِفُوا الْمَكَانَ. | At first it was hard, because people did not know the place.
 ثُمَّ بَدَأَ يَدْعُو الْكُتَّابَ إِلَى مَكْتَبَتِهِ، فَأَصْبَحَتْ مَشْهُورَةً. | Then he began to invite writers to his bookshop, and so it became famous.
-وَالْيَوْمَ هُوَ أَفْقَرُ مِنْ قَبْلُ، بَلْ أَسْعَدُ. | And today he is poorer than before, but in fact happier.
+وَالْيَوْمَ هُوَ لَيْسَ أَغْنَى مِنْ قَبْلُ، بَلْ أَسْعَدُ. | And today he is not richer than before, but happier.
 :::
 
 Now read only the connectors: *but … therefore … because … then … and so … rather*. That is the whole story. In a difficult text, underline these words first and you will know what each sentence is **doing** before you understand all of what it says.

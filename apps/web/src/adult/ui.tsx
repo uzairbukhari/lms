@@ -60,9 +60,9 @@ export function Dialog({ title, onClose, children, wide }: { title: string; onCl
   );
 }
 
-export function PageState({ error, onRetry }: { error?: Error; onRetry?: () => void }) {
+export function PageState({ error, onRetry, children }: { error?: Error; onRetry?: () => void; children?: ReactNode }) {
   if (!error) return <div className="sx-loading" role="status" aria-label="Loading"><i /><i /><i /></div>;
-  return <div className="sx-empty" role="alert"><p>{error.message}</p>{onRetry && <Btn onClick={onRetry}>Try again</Btn>}</div>;
+  return <div className="sx-empty" role="alert"><p>{error.message}</p><div className="sx-row">{children}{onRetry && <Btn onClick={onRetry}>Try again</Btn>}</div></div>;
 }
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;

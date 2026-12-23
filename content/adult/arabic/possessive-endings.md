@@ -43,7 +43,7 @@ Most endings echo the full pronouns: {{هُمْ}} gives *-hum*, {{هِيَ}} giv
 غُرْفَتُهَا | her room
 :::
 
-**After an *i* sound, -hu and -hum become -hi and -him**, for ease: {{فِي كِتَابِهِ}} "in his book", {{فِي بَيْتِهِمْ}} "in their house". {{هَا}} never changes.
+After an *i* sound, **-hu and -hum become -hi and -him**, for ease: {{فِي كِتَابِهِ}} "in his book", {{فِي بَيْتِهِمْ}} "in their house". {{هَا}} never changes.
 
 :::pitfall Two owners, one ending
 The ending agrees with the **owner** and not with the thing owned. {{سَيَّارَتُهُ}} is "his car" although a car is feminine, and {{بَيْتُهَا}} is "her house" although a house is masculine. French and Spanish speakers in particular need to watch this.

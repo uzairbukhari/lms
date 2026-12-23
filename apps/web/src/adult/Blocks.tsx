@@ -21,6 +21,9 @@ export function letterForms(l: string): string[] {
   return NON_JOINERS.includes(l) ? [l, l, `${j}${l}`, `${j}${l}`] : [l, `${l}${j}`, `${j}${l}${j}`, `${j}${l}`];
 }
 
+/** Letters are called by name without the case ending: "bāʾ", not "bāʾun". */
+export const letterName = (n: Arabic): Arabic => ({ ar: n.ar.replace(/[\u064C\u064F]$/, ""), tr: n.tr?.replace(/un?$/, "") });
+
 function BlockView({ b }: { b: Block }) {
   switch (b.type) {
     case "heading": {
@@ -62,7 +65,7 @@ function BlockView({ b }: { b: Block }) {
               <tr key={i}>
                 <td className="ar-col"><Word a={w.arabic} root={w.root} size="lg" /></td>
                 <td><span className="mean"><Rich text={w.meaning} /></span><Tr>{w.arabic.tr}</Tr></td>
-                {b.items.some((x) => x.root) && <td>{w.root && <Ar>{w.root.split(/\s+/).join(" ‑ ")}</Ar>}</td>}
+                {b.items.some((x) => x.root) && <td className="root-col">{w.root && <Ar>{w.root.split(/\s+/).join(" ‑ ")}</Ar>}</td>}
                 {b.items.some((x) => x.note) && <td className="soft"><Rich text={w.note ?? ""} tr /></td>}
               </tr>
             ))}</tbody>
@@ -72,15 +75,15 @@ function BlockView({ b }: { b: Block }) {
     case "letters":
       return (
         <section className="sx-letters">{b.title && <h4>{b.title}</h4>}
-          {b.items.map((l) => (
+          {b.items.map((l) => { const name = letterName(l.name); return (
             <article key={l.letter + l.sound} className="sx-letter">
               <div className="glyph"><Ar size="xl" keep>{l.letter}</Ar></div>
               <div className="forms" aria-label="Alone, first, middle, last">
                 {letterForms(l.letter).map((f, i) => <span key={i}><Ar keep>{f}</Ar><small>{["alone", "first", "middle", "last"][i]}</small></span>)}
               </div>
-              <div className="info"><strong><Tr>{l.name.tr}</Tr> <Ar>{l.name.ar}</Ar><Speak text={l.name.ar} /></strong><span className="sound">{l.sound}</span><p><Rich text={l.tip} tr /></p></div>
+              <div className="info"><strong><Tr>{name.tr}</Tr> <Ar>{name.ar}</Ar><Speak text={name.ar} /></strong><span className="sound">{l.sound}</span><p><Rich text={l.tip} tr /></p></div>
             </article>
-          ))}
+          ); })}
         </section>
       );
     case "breakdown":

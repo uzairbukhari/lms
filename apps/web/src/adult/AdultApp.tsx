@@ -8,6 +8,10 @@ import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
 import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource/ibm-plex-mono/400.css";
+// Plex has no ḥ ṣ ḍ ṭ ẓ, so those letters come from Noto Sans.
+import "@fontsource/noto-sans/latin-ext-400.css";
+import "@fontsource/noto-sans/latin-ext-500.css";
+import "@fontsource/noto-sans/latin-ext-600.css";
 import "./adult.css";
 import { api } from "../api";
 import { SessionCtx, useLoad, useSession } from "./context";

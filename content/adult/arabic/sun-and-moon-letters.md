@@ -173,7 +173,7 @@ The lām is part of the word "the" and is always written. The reader finds the p
 - {{وَالْقَمَرُ}} => wa-l-qamaru
 - {{وَالشَّمْسُ}} => wa-sh-shamsu
 - {{بِالْقَلَمِ}} => bi-l-qalami
-- {{لِلرَّجُلِ}} => li-r-rajuli
+- {{لِلرَّجُلِ}} => lir-rajuli
 > The article's *a* disappears after an attached word, and sun letters are still doubled.
 
 ? single: "Life is beautiful" starts in Arabic with {{الْحَيَاةُ}}. Why the article?

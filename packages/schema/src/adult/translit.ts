@@ -70,6 +70,7 @@ function wordToLatin(word: string): string {
   if (/^(ا|ٱ)\u064E?ل/.test(word)) {
     const u = units(word);
     const lam = u[1]!, next = u[2];
+    if (!next && has(lam, SUKUN)) return "al-"; // the article shown on its own
     if (next && next.shadda && SUN.has(next.c) && bare(lam)) {
       next.shadda = false;
       return `a${CONSONANTS[next.c]}-${body(u.slice(2))}`;

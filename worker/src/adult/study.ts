@@ -58,11 +58,16 @@ const totals = (stages: ReturnType<typeof outline>) => {
   const all = stages.flatMap((s) => s.lessons);
   return { total: all.length, done: all.filter((l) => l.status === "done").length };
 };
-/** Where to carry on: the most recently started unfinished lesson, else the first unfinished open one. */
+/**
+ * Where to carry on: the lesson started since the last one was finished, else the first open one after the furthest
+ * finished (someone who tested out of a stage continues in the next), else the first open one left behind.
+ */
 function nextLesson(stages: ReturnType<typeof outline>, progress: Map<string, Progress>) {
-  const open = stages.flatMap((s) => s.lessons.filter((l) => s.open && l.status !== "done"));
-  const started = open.filter((l) => l.status === "started").sort((a, b) => progress.get(b.id)!.updatedAt.localeCompare(progress.get(a.id)!.updatedAt));
-  return started[0] ?? open[0] ?? null;
+  const all = stages.flatMap((s) => s.lessons.map((l) => ({ ...l, open: s.open })));
+  const at = (id: string) => progress.get(id)!.updatedAt;
+  const furthest = all.map((l) => l.status).lastIndexOf("done");
+  const started = all.filter((l) => l.open && l.status === "started" && (furthest < 0 || at(l.id) >= at(all[furthest]!.id))).sort((a, b) => at(b.id).localeCompare(at(a.id)));
+  return started[0] ?? all.find((l, i) => i > furthest && l.open && l.status !== "done") ?? all.find((l) => l.open && l.status !== "done") ?? null;
 }
 
 async function touch(db: D1Database, userId: string, day: string) {

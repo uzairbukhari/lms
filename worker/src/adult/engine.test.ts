@@ -90,6 +90,14 @@ describe("studying", () => {
     await call("/api/adult/me/settings", { unlockAll: true }, "PATCH", other);
     expect((await call(`${L}/l2`, undefined, "GET", other)).status).toBe(200);
   });
+  it("sends someone who tests out of a stage on to the next one", async () => {
+    const other = await account("skipper", false);
+    const next = async () => (await json<{ next: { id: string } }>(call("/api/adult/courses/demo", undefined, "GET", other))).next.id;
+    expect(await next()).toBe("l1");
+    await call(`${L}/l1/open`, {}, "POST", other);
+    await call(`${L}/check1/quiz`, { answers: right }, "POST", other);
+    expect(await next()).toBe("l2");
+  });
   it("counts a streak across days", () => {
     expect(streakFrom(["2026-12-20", "2026-12-21", "2026-12-22"], "2026-12-22")).toBe(3);
     expect(streakFrom(["2026-12-20", "2026-12-21"], "2026-12-22")).toBe(2);

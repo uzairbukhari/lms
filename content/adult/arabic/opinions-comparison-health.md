@@ -102,7 +102,7 @@ When someone is ill you say {{سَلَامَتُكَ}} or {{شَفَاكَ ال�
 قَلْبٌ | a heart | ق ل ب |
 مَرِيضٌ | ill, a patient | م ر ض |
 دَوَاءٌ | medicine | د و ي | plural {{أَدْوِيَةٌ}}
-مُسْتَشْفَى | a hospital | ش ف ي | "place where one seeks healing"
+مُسْتَشْفًى | a hospital | ش ف ي | "place where one seeks healing"
 يُؤْلِمُنِي | … hurts me | ء ل م |
 :::
 

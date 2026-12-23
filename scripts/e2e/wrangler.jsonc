@@ -1,0 +1,14 @@
+// A throwaway copy of the whole site for browser checks: local database, no Cloudflare account, never production.
+// Usage: see the top of scripts/e2e/adult.cjs.
+{
+  "name": "lms-e2e",
+  "main": "entry.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+  "vars": { "ENVIRONMENT": "development", "DEV_ADMIN_EMAIL": "parent@example.com", "ADMIN_EMAIL": "parent@example.com", "TIMEZONE": "Asia/Karachi" },
+  "assets": { "directory": "../../apps/web/dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "e2e-db", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "../../migrations" }],
+  "r2_buckets": [{ "binding": "ASSETS_BUCKET", "bucket_name": "e2e-assets" }],
+  "kv_namespaces": [{ "binding": "SESSIONS", "id": "00000000000000000000000000000000" }]
+}

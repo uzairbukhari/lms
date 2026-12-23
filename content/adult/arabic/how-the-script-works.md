@@ -12,7 +12,7 @@ minutes: 25
 
 ## What the page tells you, and what it does not
 
-Arabic is written from right to left with 28 letters. All 28 are consonants. Three of them, {{ا}}, {{و}} and {{ي}}, also do a second job as long vowels. The short vowels *a*, *i* and *u* are not letters at all. They are small marks placed above or below the line, and most printed Arabic leaves them out.
+Arabic is written from right to left with 28 letters. They record consonants. Three of them, {{ا}}, {{و}} and {{ي}}, also mark the long vowels, and for {{ا}} that is the main job. The short vowels *a*, *i* and *u* are not letters at all. They are small marks placed above or below the line, and most printed Arabic leaves them out.
 
 That sounds like a design flaw until you see what the language does with it. Arabic words are built on a skeleton of consonants, usually three, that carries the core meaning. Vowels move around inside the skeleton to make related words. Writing the skeleton and leaving out the vowels keeps the meaning visible, and a fluent reader supplies the rest from grammar and context, much as you read "bldng" on a floor plan.
 

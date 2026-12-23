@@ -54,7 +54,7 @@ export function Tr({ children }: { children?: string }) {
   return children && user.settings.translit ? <span className="sx-tr" dir="ltr">{children}</span> : null;
 }
 
-const TOKEN = /(\{\{[^}]*\}\}|\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*|\[[^\]]+\]\([^)\s]+\))/g;
+const TOKEN = /(\{\{[^}]*\}\}|\*\*[^*]+\*\*|`[^`]+`|\*(?!\s)(?:[^*]|\*\*[^*]+\*\*)+\*|\[[^\]]+\]\([^)\s]+\))/g;
 
 /** Inline text: bold, italic, code, links and Arabic. With `tr`, {{...}} is followed by its transliteration. */
 export function Rich({ text, tr = false }: { text: string; tr?: boolean }): ReactNode {
@@ -72,7 +72,7 @@ export function Rich({ text, tr = false }: { text: string; tr?: boolean }): Reac
         </Fragment>
       );
     }
-    if (part.startsWith("**")) return <strong key={i}><Rich text={part.slice(2, -2)} tr={tr} /></strong>;
+    if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i}><Rich text={part.slice(2, -2)} tr={tr} /></strong>;
     if (part.startsWith("`") && part.length > 1) return <code key={i}>{part.slice(1, -1)}</code>;
     if (part.startsWith("*") && part.endsWith("*") && part.length > 2) return <em key={i}><Rich text={part.slice(1, -1)} tr={tr} /></em>;
     const link = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/.exec(part);

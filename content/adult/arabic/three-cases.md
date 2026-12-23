@@ -20,7 +20,7 @@ Compare "the dog bit the man" with "the man bit the dog". English uses **positio
 رَأَى الْكَلْبُ الرَّجُلَ | The dog saw the man
 :::
 
-In the first two, *ar-rajul**u*** has *-u*, so the man does the seeing. In the third the endings are swapped and so is the event. English keeps a trace of this in **he** and **him**.
+In the first two, *ar-rajul***u** has *-u*, so the man does the seeing. In the third the endings are swapped and so is the event. English keeps a trace of this in **he** and **him**.
 
 ## Three endings, three jobs
 

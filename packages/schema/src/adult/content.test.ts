@@ -41,6 +41,12 @@ describe.each(courses)("$slug", ({ slug, files, manifest }) => {
     expect(l.cards.length).toBeGreaterThanOrEqual(5);
     if (arabic) expect(kinds.has("anchor") && kinds.has("breakdown"), "a memory anchor and a word-by-word breakdown").toBe(true);
   });
+  it("has no emphasis marks that would show as asterisks", () => {
+    // The same tokens as Rich in apps/web/src/adult/Text.tsx.
+    const token = /(\{\{[^}]*\}\}|\*\*[^*]+\*\*|`[^`]+`|\*(?!\s)(?:[^*]|\*\*[^*]+\*\*)+\*|\[[^\]]+\]\([^)\s]+\))/g;
+    const strings = (x: unknown, key = ""): string[] => (key === "code" ? [] : typeof x === "string" ? [x] : x && typeof x === "object" ? Object.entries(x).flatMap(([k, v]) => strings(v, k)) : []);
+    expect(strings(lessons).filter((s) => /\*|\{\{|\}\}/.test(s.replace(token, "")))).toEqual([]);
+  });
   it("uses more than one kind of question", () => expect(new Set(lessons.flatMap((l) => l.questions.map((q) => q.type))).size).toBeGreaterThanOrEqual(arabic ? 5 : 3));
   it("has no repeated options", () => {
     // Options are shuffled and answered by their text, so two alike would be ambiguous.

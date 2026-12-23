@@ -6,12 +6,12 @@ import { useKeys, useLoad, useSession } from "./context";
 import { Quiz } from "./Quiz";
 import { Rich } from "./Text";
 import type { LessonView } from "./types";
-import { Btn, Dialog, Icon, Kbd, PageState, lessonPath } from "./ui";
+import { Btn, BtnLink, Dialog, Icon, Kbd, PageState, lessonPath } from "./ui";
 
 export function Reader() {
   const { course = "", lesson = "" } = useParams();
   const { data, error, reload } = useLoad<LessonView>(`/courses/${course}/lessons/${lesson}`);
-  if (!data) return <PageState error={error} onRetry={() => void reload()} />;
+  if (!data) return <PageState error={error} onRetry={() => void reload()}><BtnLink kind="primary" to={`/adult/courses/${course}`}>Open the course</BtnLink></PageState>;
   return <LessonPage key={`${course}/${lesson}`} view={data} />;
 }
 

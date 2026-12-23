@@ -55,7 +55,7 @@ In the present the original letter reappears as a long vowel. There are three ty
 | {{نَامَ}} he slept | {{نِمْتُ}} | {{يَنَامُ}} | {{ن}} {{و}} {{م}} |
 
 :::anchor The present tells the truth
-The past {{قَالَ}} hides its middle letter behind an alif. The present gives it away: *yaq**ū**lu* has {{و}}, *yab**ī**ʿu* has {{ي}}. Always learn a hollow verb with its present, and you have its root as well.
+The past {{قَالَ}} hides its middle letter behind an alif. The present gives it away: *yaq***ū***lu* has {{و}}, *yab***ī***ʿu* has {{ي}}. Always learn a hollow verb with its present, and you have its root as well.
 :::
 
 The jussive cuts the vowel at the end, which again closes the syllable, so the long vowel shortens: {{يَقُولُ}} becomes {{لَمْ يَقُلْ}}, "he did not say". The command is {{قُلْ}}, "say!", a word that opens several surahs of the Qurʾān.
