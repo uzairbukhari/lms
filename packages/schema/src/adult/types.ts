@@ -1,7 +1,14 @@
 /** Adult course engine: what a course is once parsed. See docs/ADULT_COURSES.md for the authoring format. */
 
+import type { Who } from "./voice";
+
 /** A piece of Arabic with its generated transliteration (absent for deliberately unvowelled text). */
-export type Arabic = { ar: string; tr?: string };
+/** `who` is the speaker in a conversation; `silent` marks text that is never voiced or drilled (scripture). */
+export type Arabic = { ar: string; tr?: string; who?: Who; silent?: boolean };
+
+export type Skill = "reading" | "listening" | "speaking" | "vocabulary" | "grammar" | "concepts" | "applied";
+/** A mini quiz inside a lesson: it comes after the block with this index. */
+export type Stop = { after: number; questions: string[] };
 
 export type Block =
   | { type: "heading"; level: 2 | 3; text: string }
@@ -10,14 +17,14 @@ export type Block =
   | { type: "table"; head: string[]; rows: string[][] }
   | { type: "code"; lang: string; code: string }
   | { type: "callout"; kind: "note" | "pitfall" | "anchor" | "key" | "beyond"; title?: string; blocks: Block[] }
-  | { type: "examples"; title?: string; items: { arabic: Arabic; meaning: string; literal?: string }[] }
+  | { type: "examples"; title?: string; /** Who opens the conversation this is part of. */ first?: Who; items: { arabic: Arabic; meaning: string; literal?: string }[] }
   | { type: "words"; title?: string; items: { arabic: Arabic; meaning: string; root?: string; note?: string }[] }
   | { type: "letters"; title?: string; items: { letter: string; name: Arabic; sound: string; tip: string }[] }
   | { type: "breakdown"; arabic: Arabic; meaning: string; words: { arabic: Arabic; gloss: string; analysis?: string }[] }
   | { type: "conj"; title?: string; rows: { label: string; arabic: Arabic; meaning: string }[] }
   | { type: "reveal"; prompt: string; blocks: Block[] };
 
-export type QuestionType = "single" | "multi" | "type" | "match" | "order";
+export type QuestionType = "single" | "multi" | "type" | "match" | "order" | "speak";
 
 export type Question = {
   id: string;
@@ -33,6 +40,13 @@ export type Question = {
   words?: string[];
   extra?: string[];
   explanation?: string;
+  skill?: Skill;
+  /** The recording to play, by key. */
+  audio?: string;
+  /** Arabic shown large above the answers. */
+  show?: string;
+  /** The Arabic being practised, shown (and voiced) with the result. For "speak" it is what to say. */
+  item?: Arabic;
 };
 
 export type Card = { front: string; back: string };
@@ -48,6 +62,9 @@ export type Lesson = {
   objectives: string[];
   blocks: Block[];
   questions: Question[];
+  /** Mini quizzes, and every question they can draw on. */
+  stops: Stop[];
+  drills: Question[];
   cards: Card[];
 };
 

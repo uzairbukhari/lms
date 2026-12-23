@@ -29,13 +29,13 @@ Arabic greetings come in pairs. The answer usually **returns more** than it rece
 ## Dialogue 1: at a conference
 
 :::ex Two professionals meet
-السَّلَامُ عَلَيْكُمْ. اِسْمِي سَارَةُ، وَأَنَا مُهَنْدِسَةٌ مِنْ لَنْدَنَ. | Peace be upon you. My name is Sara, and I am an engineer from London.
-وَعَلَيْكُمُ السَّلَامُ. تَشَرَّفْنَا. أَنَا يُوسُفُ، مُحَاسِبٌ فِي شَرِكَةٍ صَغِيرَةٍ. | And upon you be peace. Pleased to meet you. I am Yusuf, an accountant in a small company.
-تَشَرَّفْنَا بِكَ. مِنْ أَيْنَ حَضْرَتُكَ؟ | Pleased to meet you. Where are you from, sir?
-أَصْلِي مِنْ حَلَبَ، لَٰكِنَّنِي أَسْكُنُ فِي دُبَيَّ مُنْذُ عَشْرِ سَنَوَاتٍ. | I am originally from Aleppo, but I have lived in Dubai for ten years.
-وَهَلْ تُعْجِبُكَ الْحَيَاةُ هُنَاكَ؟ | And do you like life there?
-نَعَمْ، كَثِيرًا. هَلْ هَٰذِهِ زِيَارَتُكِ الْأُولَى؟ | Yes, very much. Is this your first visit?
-لَا، زُرْتُ دُبَيَّ مَرَّتَيْنِ مِنْ قَبْلُ. | No, I have visited Dubai twice before.
+f: السَّلَامُ عَلَيْكُمْ. اِسْمِي سَارَةُ، وَأَنَا مُهَنْدِسَةٌ مِنْ لَنْدَنَ. | Peace be upon you. My name is Sara, and I am an engineer from London.
+m: وَعَلَيْكُمُ السَّلَامُ. تَشَرَّفْنَا. أَنَا يُوسُفُ، مُحَاسِبٌ فِي شَرِكَةٍ صَغِيرَةٍ. | And upon you be peace. Pleased to meet you. I am Yusuf, an accountant in a small company.
+f: تَشَرَّفْنَا بِكَ. مِنْ أَيْنَ حَضْرَتُكَ؟ | Pleased to meet you. Where are you from, sir?
+m: أَصْلِي مِنْ حَلَبَ، لَٰكِنَّنِي أَسْكُنُ فِي دُبَيَّ مُنْذُ عَشْرِ سَنَوَاتٍ. | I am originally from Aleppo, but I have lived in Dubai for ten years.
+f: وَهَلْ تُعْجِبُكَ الْحَيَاةُ هُنَاكَ؟ | And do you like life there?
+m: نَعَمْ، كَثِيرًا. هَلْ هَٰذِهِ زِيَارَتُكِ الْأُولَى؟ | Yes, very much. Is this your first visit?
+f: لَا، زُرْتُ دُبَيَّ مَرَّتَيْنِ مِنْ قَبْلُ. | No, I have visited Dubai twice before.
 :::
 
 ### What is going on
@@ -70,11 +70,11 @@ Titles go with {{يَا}} when you call someone: {{يَا أُسْتَاذُ}} "
 ## Dialogue 2: talking about family
 
 :::ex Over tea
-هَلْ عِنْدَكِ أَوْلَادٌ؟ | Do you have children?
-نَعَمْ، عِنْدِي بِنْتَانِ. الْكَبِيرَةُ فِي الْعَاشِرَةِ وَالصَّغِيرَةُ فِي السَّابِعَةِ. | Yes, I have two daughters. The elder is ten and the younger is seven.
-مَا شَاءَ اللّٰهُ! وَمَاذَا يَعْمَلُ زَوْجُكِ؟ | How wonderful! And what does your husband do?
-هُوَ مُدَرِّسٌ. وَأَنْتَ، هَلْ أَنْتَ مُتَزَوِّجٌ؟ | He is a teacher. And you, are you married?
-نَعَمْ، وَلِي ثَلَاثَةُ إِخْوَةٍ وَأُخْتٌ وَاحِدَةٌ. | Yes, and I have three brothers and one sister.
+m: هَلْ عِنْدَكِ أَوْلَادٌ؟ | Do you have children?
+f: نَعَمْ، عِنْدِي بِنْتَانِ. الْكَبِيرَةُ فِي الْعَاشِرَةِ وَالصَّغِيرَةُ فِي السَّابِعَةِ. | Yes, I have two daughters. The elder is ten and the younger is seven.
+m: مَا شَاءَ اللّٰهُ! وَمَاذَا يَعْمَلُ زَوْجُكِ؟ | How wonderful! And what does your husband do?
+f: هُوَ مُدَرِّسٌ. وَأَنْتَ، هَلْ أَنْتَ مُتَزَوِّجٌ؟ | He is a teacher. And you, are you married?
+m: نَعَمْ، وَلِي ثَلَاثَةُ إِخْوَةٍ وَأُخْتٌ وَاحِدَةٌ. | Yes, and I have three brothers and one sister.
 :::
 
 {{مَا شَاءَ اللّٰهُ}}, "what God has willed", is said on hearing good news about family or possessions. It shows that you admire without envy, and many people would miss it if you left it out.

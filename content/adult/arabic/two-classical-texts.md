@@ -1,6 +1,7 @@
 ---
 title: Two classical texts
 kind: lesson
+scripture: yes
 summary: Al-Fātiḥa and al-Ikhlāṣ, read word by word with the grammar you have learned. Fourteen centuries, and you can parse them.
 minutes: 40
 ---

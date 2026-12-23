@@ -26,6 +26,15 @@ From the point of view of the customer's security team, you are an external pers
 Do not use it. "Thank you, but I would rather have an account of my own with read access to these four tables. That way you can always see what I did." Then ask for the password to be changed, since it has now been sent in a message. Friendly, without a lecture.
 :::
 
+:::check
+? multi: Which requests will please the security team?
+- [x] Access until 30 June
+- [x] An account in your own name
+- [ ] Read access to every table, to save further requests
+- [x] A separate account for the nightly job
+> Least privilege, named, separate, and with an end.
+:::
+
 ## Secrets
 
 Passwords and keys belong in the customer's **secret store**, never in code, configuration files in the repository, tickets or chat. If one slips through, it is not enough to delete the line, because it remains in the history. **Rotate first**, then clean up, then report.
@@ -60,6 +69,15 @@ The second is the most frequent mistake in internal assistants. The service acco
 
 :::key The dangerous combination
 A system becomes critical when three things come together: access to **private data**, contact with **untrusted content**, and a way of **sending something out**. Remove one of the three, and most attacks lose their effect.
+:::
+
+:::check
+? match: Match the example to the risk
+- An email contains orders to the model => prompt injection
+- The answer quotes a file the user may not open => over-broad retrieval
+- The agent can delete records => too much agency
+- Prompts with personal data go abroad => data leaving the premises
+> Over-broad retrieval is the most frequent mistake in internal assistants.
 :::
 
 ## Passing the review

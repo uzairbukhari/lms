@@ -27,6 +27,14 @@ Question 4 is the filter. If the honest answer is "the same", better information
 A plausible conversation: *When did it last hurt?* "Three weeks ago a shipping line disputed an invoice, and it took us nine days to answer." *Who decided?* "Credit control. They needed the gate log, the crane log and the contract." *What did it cost?* "We waived the charge, 41,000 pounds, because we could not prove it." So the decision is *accept or reject a dispute*, the user is credit control, and the need is evidence for one container within an hour. A "single view of the customer" would have taken a year and might not even have contained the crane log.
 :::
 
+:::check
+? single: "We need a dashboard." What do you ask first?
+- [ ] Which tool do you use for dashboards today?
+- [x] When did this last hurt?
+- [ ] Which charts would you like to see on it?
+> One concrete case with a date tells you more than any description of the solution.
+:::
+
 ## Three axes
 
 Score candidates from 1 to 5 on three questions:
@@ -45,6 +53,21 @@ Multiply, do not add. A brilliant idea with no owner scores 5 × 5 × 1 = 25 and
 | Chatbot for lorry drivers | 2 | 4 | 2 | 16 |
 
 A common strategy is to take **one quick win** (disputes, a few weeks) and **one that matters** (yard moves). The first buys trust for the second.
+
+:::check
+? single: Value 5, feasibility 5, pull 1. Is this a good first project?
+- [ ] Yes, the average is high
+- [x] No, nobody will change how they work
+- [ ] Yes, enthusiasm will grow once they see the results
+> Multiply the scores, do not add them. One very low axis sinks the project.
+
+? multi: Which are signs of a good first problem?
+- [x] It occurs every day or week
+- [x] The users are few and reachable
+- [x] Mistakes can be seen and undone
+- [ ] It touches as many departments as possible
+> Frequent, reversible and close to a few users: that is how you learn quickly.
+:::
 
 ## Value you can defend
 

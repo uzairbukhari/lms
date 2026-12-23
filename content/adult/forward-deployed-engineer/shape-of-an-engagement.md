@@ -23,6 +23,15 @@ Plans fail when phases are defined by activities ("four weeks of data engineerin
 
 OpenAI has described its own work in much the same way: a short period of early scoping, often on site and with synthetic data while access is being arranged, then validation with evaluations built together with users, then delivery of the smallest unit that works from end to end.
 
+:::check
+? match: Which question does each phase answer?
+- Scoping => Is it worth solving, and can we reach the data?
+- Validation => Does it work on their cases, for their users?
+- Delivery => Does it work daily without us?
+- Exit => Who owns it now?
+> A phase ends when its question is answered, not when its activities are finished.
+:::
+
 ## Smallest end-to-end slice
 
 Meridian's planners decide each afternoon which containers to move to which stack, so that lorries arriving the next morning do not have to wait. A plan by layers would be:
@@ -47,6 +56,20 @@ The second plan produces less code in the first month and far more knowledge. It
 
 :::key Order work by risk, not by dependency
 Ask: what single fact, if false, makes the rest worthless? Test this first, even if it means faking everything around it.
+:::
+
+:::check
+? single: You fear that planners will ignore suggestions. What comes first in the plan?
+- [x] A rough suggestion shown to one planner
+- [ ] The complete data platform, since everything else depends on it
+- [ ] A polished screen design
+> Order the work by risk. The greatest doubt is tested first and cheaply.
+
+? single: When are kill criteria written?
+- [x] At the start, while everyone is optimistic
+- [ ] In the final report
+- [ ] When the pilot begins to disappoint the sponsor
+> Later, nobody can agree on them without losing face.
 :::
 
 ## The one-page brief

@@ -23,6 +23,15 @@ Not whether the processor is at 40 %. You want to know: **can the planners work 
 
 The second row is often missing. A tool that runs perfectly and is used by nobody has failed, and no technical dashboard shows it. If Block D stops deciding suggestions on Tuesday, someone should be there on Wednesday.
 
+:::check
+? match: Which question belongs to which level?
+- Outcome => Does it help?
+- Use => Do they use it?
+- Data => Is it right?
+- Service => Is it running?
+> A service can run perfectly while nobody uses it.
+:::
+
 ## Alerts worth waking for
 
 Each alert must pass three questions: **Is someone harmed if it waits until morning? Can the person who is called do something? Does the message say what?**
@@ -79,6 +88,20 @@ What they need: repository and pipeline in their own house; decisions with reaso
 
 :::pitfall The missing owner
 If no one has been named by the middle of the project, do not solve it with better documentation. It is a warning sign about the customer's priorities, and it belongs in the weekly note to the sponsor: "Without a named owner by 1 May I recommend that we do not go live."
+:::
+
+:::check
+? single: Four weeks before the end, who does the work?
+- [ ] Both sides in turn, so that nobody is overloaded
+- [x] They, while you help
+- [ ] You, while they watch
+> At four weeks the direction reverses.
+
+? single: How do you test a runbook?
+- [x] A stranger follows it
+- [ ] The sponsor signs it
+- [ ] The author reads it once more, slowly
+> It is written for a tired person who has never seen the system.
 :::
 
 ## Leaving well

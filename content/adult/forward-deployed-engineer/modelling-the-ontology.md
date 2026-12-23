@@ -51,6 +51,15 @@ actions:
 
 `usual_earliness_min` is Bilal's notebook, now a property of the haulier. The pocket has become part of the company.
 
+:::check
+? match: "The planner re-stacks containers whose booking is early." What becomes what?
+- Container => object
+- Re-stack => action
+- Early => property
+- Booking belongs to container => link
+> Nouns, verbs and conditions of a decision give you the model.
+:::
+
 ## When departments disagree
 
 Ask three departments how many containers left yesterday:
@@ -78,6 +87,20 @@ It is tempting to model the whole company before you build anything. Six months 
 Decide for each property whether you need the current value or the **course over time**. "Where is the container?" is a state. "How often was it moved?" needs events. If in doubt, store events, since the state can be calculated from events but never the reverse.
 
 A frequent consequence: evaluation must only use what was known **at the time**. If you test your yard suggestions with today's version of the bookings, you include changes made after the decision. The result looks brilliant and fails in practice. This is called leakage.
+
+:::check
+? single: Gate, yard and finance count different numbers of departures. What do you do?
+- [ ] Pick the highest figure
+- [ ] Ask management which of the three departments is right
+- [x] Give each event its own name
+> All three are right about different events. One name, one meaning, one owner.
+
+? single: You test a suggestion against last March. Which data may it use?
+- [x] Only what was known at that moment
+- [ ] The most complete data that you have today
+- [ ] The average of the year
+> Otherwise the test looks into the future and flatters the result.
+:::
 
 ## The model changes
 

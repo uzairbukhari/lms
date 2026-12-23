@@ -4,6 +4,7 @@ import type { Rating } from "@lms/schema/adult";
 import { api } from "../api";
 import { useKeys, useLoad, useSession } from "./context";
 import { Display, Shortcuts } from "./Reader";
+import { SkillBars } from "./Practice";
 import { Rich } from "./Text";
 import type { CourseView, Dashboard, Named } from "./types";
 import { Btn, BtnLink, Icon, Kbd, PageState, Track, lessonPath, plural } from "./ui";
@@ -36,8 +37,11 @@ export function Today() {
         </section>
       )}
 
-      <section className="sx-stats" aria-label="Your study">
+      {current && active.length > 0 && <section><div className="sx-h"><h2>{current.title}: your skills</h2><span className="sx-row"><BtnLink kind="primary" to={`/adult/courses/${current.slug}/practice`}>Practise ten</BtnLink><BtnLink to={`/adult/courses/${current.slug}/progress`}>Progress</BtnLink></span></div><SkillBars course={current.slug} skills={current.skills} /></section>}
+
+      <section className="sx-stats four" aria-label="Your study">
         <div><strong>{d.streak}</strong><span>day streak</span><div className="week" aria-hidden="true">{d.week.map((w) => <i key={w.day} className={w.active ? "on" : ""} title={w.day} />)}</div></div>
+        <div><strong>{d.answeredToday}</strong><span>{d.answeredToday === 1 ? "answer" : "answers"} today</span></div>
         <Link to="/adult/review"><strong>{d.due}</strong><span>{d.due === 1 ? "card" : "cards"} to review</span></Link>
         <div><strong>{d.accuracy === null ? "–" : `${d.accuracy}%`}</strong><span>{d.answered ? `accuracy over ${plural(d.answered, "answer")}` : "quiz accuracy"}</span></div>
       </section>
@@ -88,7 +92,7 @@ export function CoursePage() {
         <p className="sub">{v.course.subtitle}</p>
         <p>{v.course.description}</p>
         <Track label={`${v.done} of ${v.total} lessons done`} parts={v.stages.map((s) => ({ fill: s.lessons.filter((l) => l.status === "done").length / s.lessons.length, open: s.open, title: s.title }))} />
-        <div className="sx-row">{v.next && <BtnLink kind="primary" to={lessonPath(course, v.next.id)}>{v.done || v.next.status ? "Continue" : "Start"}: {v.next.title}</BtnLink>}<span className="soft">{v.done} of {v.total} lessons, about {Math.round(v.stages.flatMap((s) => s.lessons).reduce((n, l) => n + l.minutes, 0) / 60)} hours in all</span></div>
+        <div className="sx-row">{v.done + (v.next?.status ? 1 : 0) > 0 && <><BtnLink to={`/adult/courses/${course}/practice`}>Practise</BtnLink><BtnLink to={`/adult/courses/${course}/progress`}>Progress and grades</BtnLink></>}{v.next && <BtnLink kind="primary" to={lessonPath(course, v.next.id)}>{v.done || v.next.status ? "Continue" : "Start"}: {v.next.title}</BtnLink>}<span className="soft">{v.done} of {v.total} lessons, about {Math.round(v.stages.flatMap((s) => s.lessons).reduce((n, l) => n + l.minutes, 0) / 60)} hours in all</span></div>
       </header>
       {v.stages.map((s, i) => (
         <section key={s.id} className={"sx-stage" + (s.open ? "" : " locked")}>

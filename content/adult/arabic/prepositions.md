@@ -92,11 +92,11 @@ English says "I **have lived** for five years" and Arabic "I **live** since five
 ### A short dialogue
 
 :::ex Where is it?
-أَيْنَ الْمِصْعَدُ مِنْ فَضْلِكَ؟ | Where is the lift, please?
-أَمَامَكَ، بَيْنَ الْبَابِ وَالْمَكْتَبِ. | In front of you, between the door and the office.
-وَهَلْ مَكْتَبُ الْمُدِيرَةِ فَوْقُ؟ | And is the director's office upstairs?
-نَعَمْ، فِي الطَّابِقِ الثَّالِثِ. | Yes, on the third floor.
-شُكْرًا جَزِيلًا. | Thank you very much.
+m: أَيْنَ الْمِصْعَدُ مِنْ فَضْلِكَ؟ | Where is the lift, please?
+n: أَمَامَكَ، بَيْنَ الْبَابِ وَالْمَكْتَبِ. | In front of you, between the door and the office.
+m: وَهَلْ مَكْتَبُ الْمُدِيرَةِ فَوْقُ؟ | And is the director's office upstairs?
+n: نَعَمْ، فِي الطَّابِقِ الثَّالِثِ. | Yes, on the third floor.
+m: شُكْرًا جَزِيلًا. | Thank you very much.
 :::
 
 In line three {{فَوْقُ}} stands alone, "upstairs". Without a following noun these words end in a fixed *-u*.

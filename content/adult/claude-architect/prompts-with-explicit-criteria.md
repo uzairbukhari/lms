@@ -43,6 +43,14 @@ Severity
 
 If one category, say "possible performance problem", is wrong in 60 % of cases, developers will soon ignore **all** findings, even the correct security ones. A strong measure is to **switch off** this category for now, improve its prompt separately, and bring it back when it is reliable.
 
+:::check
+? single: Which instruction really changes the reports of a review bot?
+- [x] "Report bugs. Skip style."
+- [ ] "Only report findings when you are highly confident."
+- [ ] "Be more conservative."
+> Name categories. Adjectives do not make a decision.
+:::
+
 ## Examples for the grey area
 
 When instructions are clear and results still vary, few-shot examples are the most effective tool. They show **judgement**, not only format.
@@ -82,6 +90,20 @@ Give **reasons**. "Never use abbreviations" is followed. "Never use abbreviation
 
 :::pitfall Shouting
 `CRITICAL: YOU MUST ALWAYS …` comes from a time when models overlooked instructions. Current models follow them closely, and shouting leads to exaggeration: the rule is then applied where it does not fit. If everything is "critical", the word means nothing. State normally what applies and when.
+:::
+
+:::check
+? single: Which cases make the best examples?
+- [x] The ambiguous ones, with the reasoning
+- [ ] Those with the longest texts
+- [ ] The most typical ones, as many as possible
+> The easy cases already work. Two to four good examples are often enough.
+
+? single: Where does the material that changes with each request go?
+- [ ] At the very start
+- [ ] Between the role and the rules, so that it is noticed
+- [x] At the end
+> Stable parts first. This also helps prompt caching.
 :::
 
 ## Improving like an engineer

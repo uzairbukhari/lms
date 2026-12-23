@@ -7,7 +7,7 @@ const TABLES = [
   "users", "subjects", "classes", "class_members", "courses", "course_lessons", "terms", "course_assignments", "lesson_unlocks",
   "lessons", "quizzes", "questions", "assets", "lesson_progress", "quiz_attempts", "attempt_answers", "ai_events",
   "adult_users", "adult_lesson_progress", "adult_attempts", "adult_missed", "adult_reviews", "adult_notes", "adult_bookmarks", "adult_activity",
-  "adult_courses", "adult_course_files",
+  "adult_courses", "adult_course_files", "adult_answers",
 ] as const;
 
 export const KEEP_BACKUPS = 8;

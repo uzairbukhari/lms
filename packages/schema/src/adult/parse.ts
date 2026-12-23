@@ -1,7 +1,9 @@
 // The course file format: Markdown with a few directives. One parser is used by the Worker, the importer and the tests.
 import { z } from "zod";
 import { ARABIC_RANGE, stripHarakat, transliterate, unvowelledWords } from "./translit";
-import type { Arabic, Block, Card, Course, Lesson, LessonKind, Manifest, Question, QuestionType } from "./types";
+import { drillsFor, skillOf } from "./drills";
+import type { Who } from "./voice";
+import type { Arabic, Block, Card, Course, Lesson, LessonKind, Manifest, Question, QuestionType, Stop } from "./types";
 
 export type Problem = { file: string; line: number; message: string };
 
@@ -20,7 +22,7 @@ export const manifestSchema = z.object({
     .min(1),
 });
 
-type Ctx = { file: string; arabicCourse: boolean; problems: Problem[] };
+type Ctx = { file: string; arabicCourse: boolean; problems: Problem[]; silent?: boolean; checks: Question[]; stops: Stop[] };
 
 /** A line of Arabic in a directive. A leading ~ marks text that is deliberately unvowelled (reading practice). */
 function arabic(ctx: Ctx, line: number, raw: string): Arabic {
@@ -80,6 +82,14 @@ function parseBlocks(ctx: Ctx, lines: Line[]): Block[] {
       }
       if (depth !== 0) ctx.problems.push({ file: ctx.file, line: n, message: `:::${name} is not closed` });
       i++;
+      if (name === "check") {
+        // A mini quiz written by the author. It belongs to what stands above it.
+        const qs = parseQuiz(ctx, inner).map((q, k) => ({ ...q, id: `c${ctx.checks.length + k + 1}` }));
+        ctx.checks.push(...qs);
+        if (!out.length) ctx.problems.push({ file: ctx.file, line: n, message: ":::check needs something before it to ask about" });
+        else if (qs.length) ctx.stops.push({ after: out.length - 1, questions: qs.map((q) => q.id) });
+        continue;
+      }
       const block = parseDirective(ctx, n, name, title, inner);
       if (block) out.push(block);
       continue;
@@ -138,7 +148,8 @@ function parseDirective(ctx: Ctx, n: number, name: string, title: string | undef
     case "reveal":
       return { type: "reveal", prompt: title ?? "Show the answer", blocks: parseBlocks(ctx, inner) };
     case "ex":
-      return { type: "examples", ...(title ? { title } : {}), items: rows.map((r) => { const [a = "", m = "", lit] = need(r, 2); return { arabic: arabic(ctx, r.n, a), meaning: m, ...(lit ? { literal: lit } : {}) }; }) };
+      // In a conversation each line starts with its speaker: "m:" a man, "f:" a woman, "n:" a second man.
+      return { type: "examples", ...(title ? { title } : {}), items: rows.map((r) => { const [line = "", m = "", lit] = need(r, 2); const who = /^([mfn]):\s+/.exec(line); return { arabic: { ...arabic(ctx, r.n, who ? line.slice(who[0].length) : line), ...(who ? { who: who[1] as Who } : {}) }, meaning: m, ...(lit ? { literal: lit } : {}) }; }) };
     case "words":
       return { type: "words", ...(title ? { title } : {}), items: rows.map((r) => { const [a = "", m = "", root, note] = need(r, 2); return { arabic: arabic(ctx, r.n, a), meaning: m, ...(root ? { root } : {}), ...(note ? { note } : {}) }; }) };
     case "letters":
@@ -149,7 +160,8 @@ function parseDirective(ctx: Ctx, n: number, name: string, title: string | undef
       const [first, ...rest] = rows;
       if (!first) { ctx.problems.push({ file: ctx.file, line: n, message: ":::breakdown is empty" }); return null; }
       const [a = "", m = ""] = need(first, 2);
-      return { type: "breakdown", arabic: arabic(ctx, first.n, a), meaning: m, words: rest.map((r) => { const [w = "", g = "", an] = need(r, 2); return { arabic: arabic(ctx, r.n, w), gloss: g, ...(an ? { analysis: an } : {}) }; }) };
+      const quiet = ctx.silent ? { silent: true } : {};
+      return { type: "breakdown", arabic: { ...arabic(ctx, first.n, a), ...quiet }, meaning: m, words: rest.map((r) => { const [w = "", g = "", an] = need(r, 2); return { arabic: { ...arabic(ctx, r.n, w), ...quiet }, gloss: g, ...(an ? { analysis: an } : {}) }; }) };
     }
     default:
       ctx.problems.push({ file: ctx.file, line: n, message: `Unknown directive :::${name}` });
@@ -229,7 +241,7 @@ function cardsFrom(blocks: Block[], written: Card[]): Card[] {
 }
 
 export function parseLesson(file: string, id: string, source: string, arabicCourse: boolean): { lesson: Lesson; problems: Problem[] } {
-  const ctx: Ctx = { file, arabicCourse, problems: [] };
+  const ctx: Ctx = { file, arabicCourse, problems: [], checks: [], stops: [] };
   const all: Line[] = source.replace(/\r\n?/g, "\n").split("\n").map((s, i) => ({ n: i + 1, s }));
   const meta: Record<string, string> = {};
   let i = 0;
@@ -256,8 +268,13 @@ export function parseLesson(file: string, id: string, source: string, arabicCour
   if (!meta.title) fail("Front matter needs a title");
   const kind = (meta.kind ?? "lesson") as LessonKind;
   if (!["lesson", "checkpoint", "capstone"].includes(kind)) fail(`Unknown kind "${meta.kind}"`);
+  // Verses are recited by people, not by a synthetic voice.
+  ctx.silent = meta.scripture === "yes";
   const blocks = parseBlocks(ctx, sections.body);
-  const questions = parseQuiz(ctx, sections.quiz);
+  const questions = parseQuiz(ctx, sections.quiz).map((q) => ({ ...q, skill: skillOf(q, arabicCourse) }));
+  const made = arabicCourse && kind === "lesson" ? drillsFor({ id, blocks }, blocks.some((b) => b.type === "letters")) : { stops: [], pool: [] };
+  const drills = [...ctx.checks.map((q) => ({ ...q, skill: skillOf(q, arabicCourse) })), ...made.pool];
+  const stops = [...ctx.stops, ...made.stops].sort((a, b) => a.after - b.after);
   const objectives = sections.objectives.map((l) => l.s.trim().replace(/^-\s*/, "")).filter(Boolean);
   objectives.forEach((o) => checkInline(ctx, 1, o));
   const written = sections.cards.filter((l) => l.s.trim()).map((l) => {
@@ -269,7 +286,7 @@ export function parseLesson(file: string, id: string, source: string, arabicCour
   if (!questions.length) fail("Add a @quiz section with at least one question");
   if (kind === "lesson" && !blocks.length) fail("The lesson has no content");
   return {
-    lesson: { id, kind, title: meta.title ?? id, summary: meta.summary ?? "", minutes: Number(meta.minutes) || 20, objectives, blocks, questions, cards: cardsFrom(blocks, written) },
+    lesson: { id, kind, title: meta.title ?? id, summary: meta.summary ?? "", minutes: Number(meta.minutes) || 20, objectives, blocks, questions, stops, drills, cards: cardsFrom(blocks, written) },
     problems: ctx.problems,
   };
 }

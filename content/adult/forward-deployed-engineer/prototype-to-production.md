@@ -39,6 +39,14 @@ The most dangerous failures are **expensive and silent**. An outage reports itse
 Decide what the software does when an input is missing. For Meridian: if bookings are older than 60 minutes, show the suggestions with a red banner and the time. If older than four hours, show none, but the plain list the planners used before. A tool that says "I don't know today" keeps its credibility. One that is confidently wrong loses it once and for all.
 :::
 
+:::check
+? single: Which failure do you deal with first?
+- [ ] The page takes six seconds
+- [ ] The page cannot be reached, and planners go back to paper
+- [x] Stale data gives wrong moves unnoticed
+> Expensive and silent failures come first.
+:::
+
 ## Four steps to going live
 
 1. **Replay.** Run the new version against past days, using only what was known then. Compare with what people did.
@@ -56,6 +64,15 @@ decide:  Thursday 14:00, with Head of Yard Operations
 ```
 
 The last line but one matters most: **the way back is agreed and practised before you go forward**. The old list keeps being printed for some weeks. It costs a little paper and buys a lot of calm.
+
+:::check
+? match: What happens in each step?
+- Replay => it runs against past days
+- Shadow mode => it runs live, but nobody acts on it
+- Limited release => one block, two planners, one shift
+- Expansion => block by block, with the same limits
+> The way back is agreed and practised before each step forward.
+:::
 
 ## Measuring whether it helps
 

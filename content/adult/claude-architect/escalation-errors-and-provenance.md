@@ -31,6 +31,15 @@ If the customer is annoyed but does **not** ask for a person: acknowledge it, of
 
 **Ambiguous customer?** `get_customer` finds three people called Khan. Do not take the most recently active. Ask for a further detail, such as postcode or order number.
 
+:::check
+? multi: When does the agent hand over to a person?
+- [ ] The model reports low confidence
+- [ ] The customer sounds angry
+- [x] The customer asks for one
+- [x] The policy says nothing about the case
+> Mood and self-assessed confidence say little about how hard the case is.
+:::
+
 ## Human review where it counts
 
 97 % accuracy overall. May the checks stop? First look at the table: invoices 99 %, delivery notes 98 %, **handwritten amendments 71 %**. The average is made up of many easy cases.
@@ -75,6 +84,14 @@ Right:
 
 :::pitfall Everything in the same form
 Convert everything into prose and figures lose their comparability. Convert everything into bullet points and arguments lose their connection. Financial data as a **table**, developments as **text**, technical findings as a **structured list**.
+:::
+
+:::check
+? single: Two good sources give different figures. What goes into the report?
+- [ ] The average
+- [x] Both, with source and date
+- [ ] The newer figure, since it replaces the older one
+> The dates may explain the difference. The reader must be able to see it.
 :::
 
 ## Gaps are part of the result

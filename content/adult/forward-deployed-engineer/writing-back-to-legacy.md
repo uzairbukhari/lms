@@ -30,6 +30,14 @@ Choose the highest rung the customer has:
 A direct `INSERT` into the tables of another system looks like the shortest way. It bypasses checks, triggers that depend on session variables, caches and the vendor's support contract. The row is there, the screen shows it, and three weeks later the month-end closing fails. If there is truly no alternative, get the written agreement of the system owner and vendor, and test the complete business cycle, including month-end.
 :::
 
+:::check
+? single: Which way of writing back is the last resort?
+- [ ] The stored procedure that the application itself calls
+- [ ] A supported import file
+- [x] A direct INSERT into the tables
+> It skips every rule that the application enforces.
+:::
+
 ## Exactly once does not exist. Effectively once does.
 
 Your service sends a work order. The network fails before the answer arrives. Did TOPS create it? You cannot know. If you repeat, there may be two. If you do not, perhaps none.
@@ -65,6 +73,20 @@ COMMIT;
 Either both exist or neither. The worker may try as often as it likes, because the key makes repetition harmless.
 
 And show the user the truth: *accepted, being sent* → *confirmed in TOPS, order 88213* or *failed: container is blocked by customs*. Three states, not one green tick.
+
+:::check
+? single: The connection breaks after sending a work order. How do you avoid a duplicate?
+- [x] Send again with the same key
+- [ ] Never send anything a second time
+- [ ] Wait for an hour, and then create a new work order
+> The receiver recognises the key. Exactly once does not exist, effectively once does.
+
+? single: What does the outbox guarantee?
+- [x] Decision and send task are saved together
+- [ ] That the old system accepts the order
+- [ ] That messages arrive within a few seconds of the decision
+> Both exist or neither does. A separate worker then delivers.
+:::
 
 ## People in the loop, by risk
 

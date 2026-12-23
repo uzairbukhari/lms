@@ -1,7 +1,8 @@
 import { Fragment, useSyncExternalStore, type ReactNode } from "react";
-import { stripHarakat, transliterate } from "@lms/schema/adult";
+import { stripHarakat, transliterate, type Who } from "@lms/schema/adult";
 import { useSession } from "./context";
-import { canSpeak, onVoices, speak } from "./speech";
+import { canHear, keyOf, nowPlaying, onPlaying, say, stop } from "./audio";
+import { onVoices } from "./speech";
 
 const RUN = /[\u0621-\u0671\u0640][\u0621-\u0671\u0640\s،؟؛!.…0-9٠-٩«»:-]*[\u0621-\u0671\u0640؟!]|[\u0621-\u0671\u0640]/g;
 export const hasArabic = (s: string) => /[\u0621-\u0671]/.test(s);
@@ -39,11 +40,12 @@ export function Ar({ children, size, root, keep, block, speakable }: { children:
   );
 }
 
-export function Speak({ text }: { text: string }) {
-  const ok = useSyncExternalStore(onVoices, canSpeak, () => false);
+export function Speak({ text, who }: { text: string; who?: Who }) {
+  const ok = useSyncExternalStore(onVoices, () => canHear(text, who), () => false);
+  const on = useSyncExternalStore(onPlaying, nowPlaying, () => "") === keyOf(text, who);
   if (!ok) return null;
   return (
-    <button type="button" className="sx-speak" aria-label="Listen" title="Listen" onClick={(e) => { e.stopPropagation(); speak(text); }}>
+    <button type="button" className={"sx-speak" + (on ? " on" : "")} aria-label={on ? "Stop" : "Listen"} title="Listen" onClick={(e) => { e.stopPropagation(); if (on) stop(); else void say(text, who); }}>
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 6h2.5L9 3v10L5.5 10H3zM11 5.5a3.5 3.5 0 0 1 0 5M12.7 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" /></svg>
     </button>
   );
@@ -54,13 +56,16 @@ export function Tr({ children }: { children?: string }) {
   return children && user.settings.translit ? <span className="sx-tr" dir="ltr">{children}</span> : null;
 }
 
-const TOKEN = /(\{\{[^}]*\}\}|\*\*[^*]+\*\*|`[^`]+`|\*(?!\s)(?:[^*]|\*\*[^*]+\*\*)+\*|\[[^\]]+\]\([^)\s]+\))/g;
+/** Letters written one after another, such as a root. They are one piece of Arabic, or they would stand in English order and read backwards. */
+const LETTERS = /^\{\{~?[\u0621-\u064A][\u064B-\u0652]*\}\}(?: \{\{~?[\u0621-\u064A][\u064B-\u0652]*\}\})+$/;
+const TOKEN = /(\{\{~?[\u0621-\u064A][\u064B-\u0652]*\}\}(?: \{\{~?[\u0621-\u064A][\u064B-\u0652]*\}\})+|\{\{[^}]*\}\}|\*\*[^*]+\*\*|`[^`]+`|\*(?!\s)(?:[^*]|\*\*[^*]+\*\*)+\*|\[[^\]]+\]\([^)\s]+\))/g;
 
 /** Inline text: bold, italic, code, links and Arabic. With `tr`, {{...}} is followed by its transliteration. */
 export function Rich({ text, tr = false }: { text: string; tr?: boolean }): ReactNode {
   const { user } = useSession();
   return text.split(TOKEN).map((part, i) => {
     if (!part) return null;
+    if (LETTERS.test(part)) return <Ar key={i}>{part.replace(/[{}~]/g, "")}</Ar>;
     if (part.startsWith("{{")) {
       const raw = part.slice(2, -2).trim();
       const plain = raw.startsWith("~");

@@ -47,6 +47,14 @@ A good description answers five questions:
 When a tool is chosen wrongly, first improve the description. It costs minutes and treats the cause. Examples in the prompt, routing layers and merged tools come later, if at all.
 :::
 
+:::check
+? single: The agent keeps choosing the wrong one of two tools. What do you repair first?
+- [x] The descriptions
+- [ ] The model, by moving to the most capable one
+- [ ] The number of retries
+> It is the cheapest repair, and nearest to the cause.
+:::
+
 ## Overlap
 
 `analyze_content` and `analyze_document` do almost the same. No description saves names like these. Three repairs:
@@ -80,6 +88,20 @@ A lookup returns 40 fields. Five matter. After ten calls, 350 useless values sta
 
 :::pitfall One tool for each endpoint
 Turning an existing API one to one into tools gives 60 tools in the language of programmers. A model works in the language of **tasks**. Ask: which five things does an employee do with this system? Build those.
+:::
+
+:::check
+? single: Which tool is the better design?
+- [x] `load_document(url)`
+- [ ] `do_everything(action, target, options, format, mode)`
+- [ ] `fetch_url(url)`
+> Restrict instead of generalising. It only accepts addresses of documents.
+
+? single: A lookup returns 40 fields and the agent needs five. What do you do?
+- [x] Return the five
+- [ ] Ask the model to ignore the rest
+- [ ] Choose a model with a larger context window
+> Results stay in the context and are paid for on every turn.
 :::
 
 ## Work it out

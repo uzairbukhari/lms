@@ -10,7 +10,7 @@ import { generatePassword } from "../lib/words";
 
 export const adminAdultRoutes = new Hono<AppEnv>();
 
-const TABLES = ["adult_lesson_progress", "adult_attempts", "adult_missed", "adult_reviews", "adult_notes", "adult_bookmarks", "adult_activity"];
+const TABLES = ["adult_answers", "adult_lesson_progress", "adult_attempts", "adult_missed", "adult_reviews", "adult_notes", "adult_bookmarks", "adult_activity"];
 
 adminAdultRoutes.get("/adults", async (c) => {
   const { results } = await c.env.DB

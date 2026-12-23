@@ -39,6 +39,14 @@ The model's task becomes small and testable: from the email, extract a structure
 
 Fields can be empty, and `missing` is an explicit, respectable answer. A schema which requires every field invites the model to invent one.
 
+:::check
+? single: Which part of handling an email is a job for the model?
+- [x] Extracting the request from the text
+- [ ] Checking whether the slot is free
+- [ ] Deciding whether this haulier may change the booking
+> Models for language, code for rules.
+:::
+
 ## The evaluation set is the product
 
 With ordinary software, you know when it is correct. With a model, "correct" must first be **agreed**. That agreement, written down as examples, is often the most valuable thing you leave behind.
@@ -72,6 +80,20 @@ So you want a system that **prefers to pass on** rather than guess. Two question
 
 :::pitfall "How sure are you, from 1 to 10?"
 A model's stated confidence sounds useful and is often poorly related to whether it is right. Use verifiable signals instead: is the container number valid (it contains a check digit)? Does the booking exist? Does the requested time lie in the future? Do two independent runs agree? Code can check all of these.
+:::
+
+:::check
+? single: Overall accuracy is 92 %. What do you still need to know?
+- [x] The accuracy for each category
+- [ ] Whether a newer model would reach 93 %
+- [ ] The average length of the emails
+> The average hid that complaints fail almost every other time.
+
+? single: A request is unclear. What should the system prefer?
+- [ ] The most probable interpretation
+- [x] Passing it to a clerk
+- [ ] An automatic reply that asks the haulier to write again
+> That costs two minutes. A wrong booking costs a lorry four hours.
 :::
 
 ## Design for being wrong

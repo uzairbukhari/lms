@@ -63,7 +63,7 @@ describe("the adult portal is separate from the children's LMS", () => {
 
   it("has no foreign key between adult and children's tables", async () => {
     const { results } = await env.DB.prepare("SELECT name, sql FROM sqlite_master WHERE type = 'table' AND sql IS NOT NULL").all<{ name: string; sql: string }>();
-    expect(results.filter((t) => t.name.startsWith("adult_")).length).toBe(10);
+    expect(results.filter((t) => t.name.startsWith("adult_")).length).toBe(11);
     for (const t of results) for (const [, ref] of t.sql.matchAll(/REFERENCES\s+"?(\w+)/gi)) expect(ref!.startsWith("adult_"), `${t.name} -> ${ref}`).toBe(t.name.startsWith("adult_"));
   });
 

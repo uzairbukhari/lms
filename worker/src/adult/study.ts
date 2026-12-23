@@ -1,10 +1,11 @@
 // The learner's side: dashboard, roadmap, lessons, quizzes, flashcard review, notes and bookmarks.
 import { Hono } from "hono";
 import { z } from "zod";
-import { NEW_CARD, PASS_PERCENT, isCorrect, publicQuestion, schedule, solution, type Course, type Lesson, type Stage } from "@lms/schema/adult";
+import { NEW_CARD, PASS_PERCENT, isCorrect, lessonGrade, publicQuestion, schedule, solution, type Course, type Lesson, type Stage } from "@lms/schema/adult";
 import { fail, parseBody } from "../lib/http";
 import { todayIn } from "../lib/visibility";
 import { requireAdult, type AdultEnv, type AdultUser } from "./auth";
+import { answersIn, latest, practiceMark, recordAnswer, skillLevels } from "./practice";
 import { getCourse, listCourses } from "./store";
 
 export const studyRoutes = new Hono<AdultEnv>();
@@ -14,7 +15,7 @@ const now = () => new Date().toISOString();
 
 type Progress = { lesson: string; status: "started" | "done"; best: number | null; updatedAt: string; completedAt: string | null };
 
-async function progressFor(db: D1Database, userId: string, course: string): Promise<Map<string, Progress>> {
+export async function progressFor(db: D1Database, userId: string, course: string): Promise<Map<string, Progress>> {
   const { results } = await db
     .prepare("SELECT lesson, status, best_percent AS best, updated_at AS updatedAt, completed_at AS completedAt FROM adult_lesson_progress WHERE user_id = ? AND course = ?")
     .bind(userId, course)
@@ -38,7 +39,7 @@ export function openStages(course: Course, done: Set<string>, unlockAll: boolean
   });
 }
 
-function outline(course: Course, progress: Map<string, Progress>, user: AdultUser) {
+export function outline(course: Course, progress: Map<string, Progress>, user: AdultUser) {
   const done = new Set([...progress.values()].filter((p) => p.status === "done").map((p) => p.lesson));
   const open = openStages(course, done, user.settings.unlockAll);
   return course.stages.map((s: Stage, i) => ({
@@ -70,7 +71,7 @@ function nextLesson(stages: ReturnType<typeof outline>, progress: Map<string, Pr
   return started[0] ?? all.find((l, i) => i > furthest && l.open && l.status !== "done") ?? all.find((l) => l.open && l.status !== "done") ?? null;
 }
 
-async function touch(db: D1Database, userId: string, day: string) {
+export async function touch(db: D1Database, userId: string, day: string) {
   await db.prepare("INSERT INTO adult_activity (user_id, day, actions) VALUES (?, ?, 1) ON CONFLICT (user_id, day) DO UPDATE SET actions = actions + 1").bind(userId, day).run();
 }
 
@@ -88,13 +89,14 @@ studyRoutes.get("/dashboard", async (c) => {
   const user = c.get("adult");
   const db = c.env.DB;
   const today = todayIn(c.env.TIMEZONE);
-  const [courses, days, due, attempts, missed, marks] = await Promise.all([
+  const [courses, days, due, attempts, missed, marks, done] = await Promise.all([
     listCourses(db),
     db.prepare("SELECT day FROM adult_activity WHERE user_id = ? ORDER BY day DESC LIMIT 400").bind(user.id).all<{ day: string }>(),
     db.prepare("SELECT COUNT(*) AS n FROM adult_reviews WHERE user_id = ? AND due_on <= ?").bind(user.id, today).first<{ n: number }>(),
     db.prepare("SELECT course, lesson, mode, correct, total, created_at AS at FROM adult_attempts WHERE user_id = ? ORDER BY created_at DESC LIMIT 200").bind(user.id).all<{ course: string; lesson: string; mode: string; correct: number; total: number; at: string }>(),
     db.prepare("SELECT course, lesson, COUNT(*) AS n FROM adult_missed WHERE user_id = ? GROUP BY course, lesson").bind(user.id).all<{ course: string; lesson: string; n: number }>(),
     db.prepare("SELECT course, lesson FROM adult_bookmarks WHERE user_id = ? ORDER BY created_at DESC LIMIT 8").bind(user.id).all<{ course: string; lesson: string }>(),
+    db.prepare("SELECT COUNT(*) AS n FROM adult_answers WHERE user_id = ? AND day = ?").bind(user.id, today).first<{ n: number }>(),
   ]);
   const title = (course: string, lesson: string) => {
     const x = courses.find((k) => k.course.slug === course)?.course;
@@ -116,6 +118,7 @@ studyRoutes.get("/dashboard", async (c) => {
       stages: stages.map((s) => ({ title: s.title, total: s.lessons.length, done: s.lessons.filter((l) => l.status === "done").length, open: s.open })),
       next: nextLesson(stages, progress),
       lastActivity: last,
+      skills: skillLevels(course, await answersIn(db, user.id, course.slug)),
     });
   }
   const asked = attempts.results.reduce((n, a) => n + a.total, 0);
@@ -128,6 +131,7 @@ studyRoutes.get("/dashboard", async (c) => {
       return { day: d, active: active.has(d) };
     }),
     due: due?.n ?? 0,
+    answeredToday: done?.n ?? 0,
     accuracy: asked ? Math.round((100 * attempts.results.reduce((n, a) => n + a.correct, 0)) / asked) : null,
     answered: asked,
     courses: cards,
@@ -168,7 +172,7 @@ studyRoutes.get("/courses/:course", async (c) => {
 });
 
 /** The course and lesson named in the URL, only if this learner may open it. */
-async function find(db: D1Database, user: AdultUser, slug: string, lessonId: string) {
+export async function find(db: D1Database, user: AdultUser, slug: string, lessonId: string) {
   const course = await getCourse(db, slug);
   const lesson: Lesson | undefined = course?.lessons[lessonId];
   if (!course || !lesson) return { error: "not_found" as const };
@@ -179,7 +183,7 @@ async function find(db: D1Database, user: AdultUser, slug: string, lessonId: str
   return { course, lesson, stages, progress };
 }
 
-const refuse = (c: Parameters<typeof fail>[0], error: "not_found" | "locked") =>
+export const refuse = (c: Parameters<typeof fail>[0], error: "not_found" | "locked") =>
   error === "locked" ? fail(c, 403, "locked", "Pass the previous stage's checkpoint first, or switch on \"Open everything\" in Settings.") : fail(c, 404, "not_found");
 
 studyRoutes.get("/courses/:course/lessons/:lesson", async (c) => {
@@ -189,19 +193,24 @@ studyRoutes.get("/courses/:course/lessons/:lesson", async (c) => {
   const { course, lesson, stages, progress } = r;
   const flat = stages.flatMap((s) => s.lessons.map((l) => ({ ...l, stage: s.title })));
   const i = flat.findIndex((l) => l.id === lesson.id);
-  const [note, mark, missed] = await Promise.all([
+  const [note, mark, missed, answers] = await Promise.all([
     c.env.DB.prepare("SELECT body FROM adult_notes WHERE user_id = ? AND course = ? AND lesson = ?").bind(user.id, course.slug, lesson.id).first<{ body: string }>(),
     c.env.DB.prepare("SELECT 1 FROM adult_bookmarks WHERE user_id = ? AND course = ? AND lesson = ?").bind(user.id, course.slug, lesson.id).first(),
     c.env.DB.prepare("SELECT question FROM adult_missed WHERE user_id = ? AND course = ? AND lesson = ?").bind(user.id, course.slug, lesson.id).all<{ question: string }>(),
+    answersIn(c.env.DB, user.id, course.slug),
   ]);
+  const last = latest(answers.filter((a) => a.lesson === lesson.id));
+  const practice = practiceMark(lesson, last);
   const ref = (x: (typeof flat)[number] | undefined) => (x ? { id: x.id, title: x.title, open: x.open } : null);
-  const { questions, ...rest } = lesson;
+  const { questions, drills, stops, ...rest } = lesson;
   const p = progress.get(lesson.id);
   return c.json({
     course: { slug: course.slug, title: course.title, language: course.language ?? null, accent: course.accent ?? null },
     stage: flat[i]!.stage,
     lesson: rest,
     questions: questions.map((q) => publicQuestion(q)),
+    stops: stops.map((s) => ({ after: s.after, questions: s.questions.map((id) => ({ ...publicQuestion(drills.find((q) => q.id === id)!), last: last.get(id) ?? null })) })),
+    practice, grade: lessonGrade(p?.best ?? null, practice),
     missed: missed.results.map((m) => m.question).filter((id) => questions.some((q) => q.id === id)),
     note: note?.body ?? "",
     bookmarked: !!mark,
@@ -251,9 +260,9 @@ studyRoutes.post("/courses/:course/lessons/:lesson/open", async (c) => {
   return c.json({ ok: true });
 });
 
-const answerSchema = z.union([z.string().max(2000), z.array(z.string().max(500)).max(60)]);
+export const answerSchema = z.union([z.string().max(2000), z.array(z.string().max(500)).max(60)]);
 
-/** Instant feedback on one question. Nothing is recorded until the quiz is handed in. */
+/** Instant feedback on one question of the lesson quiz. Nothing is recorded until the quiz is handed in. */
 studyRoutes.post("/courses/:course/lessons/:lesson/check", async (c) => {
   const { id, answer } = await parseBody(c, z.object({ id: z.string().max(10), answer: answerSchema }));
   const r = await find(c.env.DB, c.get("adult"), c.req.param("course"), c.req.param("lesson"));
@@ -265,11 +274,12 @@ studyRoutes.post("/courses/:course/lessons/:lesson/check", async (c) => {
 const answersSchema = z.object({
   mode: z.enum(["full", "missed"]).default("full"),
   answers: z.record(z.string(), answerSchema),
+  seconds: z.number().min(0).max(1e6).default(0),
 });
 
 studyRoutes.post("/courses/:course/lessons/:lesson/quiz", async (c) => {
   const user = c.get("adult");
-  const { mode, answers } = await parseBody(c, answersSchema);
+  const { mode, answers, seconds } = await parseBody(c, answersSchema);
   const r = await find(c.env.DB, user, c.req.param("course"), c.req.param("lesson"));
   if ("error" in r) return refuse(c, r.error!);
   const { course, lesson } = r;
@@ -297,13 +307,15 @@ studyRoutes.post("/courses/:course/lessons/:lesson/quiz", async (c) => {
         ? db.prepare("DELETE FROM adult_missed WHERE user_id = ? AND course = ? AND lesson = ? AND question = ?").bind(user.id, course.slug, lesson.id, x.id)
         : db.prepare("INSERT OR IGNORE INTO adult_missed (user_id, course, lesson, question) VALUES (?, ?, ?, ?)").bind(user.id, course.slug, lesson.id, x.id),
     ),
+    ...questions.map((q, i) => recordAnswer(db, { userId: user.id, course: course.slug, lesson: lesson.id, q, source: "quiz", correct: results[i]!.correct, seconds: Math.min(60, seconds / total), day: today })),
   ]);
   // Only a full quiz can pass a lesson: retrying the misses is practice.
   const passed = mode === "full" && percent >= PASS_PERCENT;
   await saveProgress(db, user.id, course.slug, lesson.id, passed, mode === "full" ? percent : null);
   if (mode === "full") await queueCards(db, user.id, course.slug, lesson, today);
   await touch(db, user.id, today);
-  return c.json({ results, correct, total, percent, passed, passPercent: PASS_PERCENT });
+  const practice = practiceMark(lesson, latest((await answersIn(db, user.id, course.slug)).filter((a) => a.lesson === lesson.id)));
+  return c.json({ results, correct, total, percent, passed, passPercent: PASS_PERCENT, practice, grade: lessonGrade(percent, practice) });
 });
 
 // --- Flashcard review -------------------------------------------------------------------------------

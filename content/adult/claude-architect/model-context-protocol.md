@@ -32,6 +32,14 @@ Ten applications with AI and twenty systems would need up to 200 integrations. W
 The tools of all connected servers are available to the agent at the same time, and are discovered when connecting. Five servers with 15 tools each are 75 descriptions competing for attention. Connect what the project needs, not what is available.
 :::
 
+:::check
+? match: Who controls it?
+- Tools => the model
+- Resources => the application
+- Prompts => the user
+> Resources save exploratory calls, because the overview is already there.
+:::
+
 ## Configuration in Claude Code
 
 | Scope | File | For |
@@ -60,6 +68,14 @@ The tools of all connected servers are available to the agent at the same time, 
 
 :::reveal A new colleague clones the repository, but the ticket tools are missing. You have them. What do you check?
 Presumably you configured the server in your own `~/.claude.json`, which nobody else sees. Move it to `.mcp.json`. If it is there already: does the colleague have the environment variable `TICKETS_TOKEN`, and have they approved the project's server?
+:::
+
+:::check
+? single: The whole team should use the same server. Where is it configured?
+- [x] `.mcp.json` in the repository
+- [ ] `~/.claude.json` on every computer
+- [ ] In the system prompt
+> The token stays out of the file. It comes from an environment variable.
 :::
 
 ## Use one or build one?

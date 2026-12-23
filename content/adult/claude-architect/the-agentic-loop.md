@@ -58,6 +58,14 @@ def run(task, max_turns=40):
 3. **Assuming that text means the end.** An answer may contain text **and** a tool call: "I am looking for the order." The `stop_reason` decides.
 :::
 
+:::check
+? match: What do you do next?
+- `tool_use` => run the tools and send the results
+- `end_turn` => finish
+- `max_tokens` => treat the output as cut off
+> The loop follows `stop_reason`, not words in the text.
+:::
+
 ## The history is the memory
 
 The model has no memory between requests. Whatever is not in `messages` did not happen. Consequences:
@@ -80,6 +88,20 @@ A frequent mistake in architecture is the decision tree in code *around* an agen
 
 :::pitfall Silence about the limit
 If the safety net `max_turns` applies, do not return the last text as if it were the result. Report that the task was not completed, with the state reached. Otherwise a half-finished investigation looks like a finished one.
+:::
+
+:::check
+? single: Every document passes through the same four steps. What do you build?
+- [x] A fixed workflow
+- [ ] An agent with four tools
+- [ ] Four agents with a coordinator, so that they can work in parallel
+> The steps are known in advance, so predictability wins.
+
+? single: The answer contains two `tool_use` blocks. How many `tool_result` blocks go back?
+- [ ] None, if one of the two tools failed
+- [ ] One, with both results
+- [x] Two
+> Each call needs its own result with the matching id, even after an error.
 :::
 
 ## Who writes the loop?

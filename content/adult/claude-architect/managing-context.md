@@ -22,6 +22,14 @@ A large context window solves the question of whether everything **fits**. It do
 Ask of every piece: does it help with the **next decision**? If not, it does harm, even though it fits.
 :::
 
+:::check
+? single: A key fact stands in the middle of 200 pages. What is the risk?
+- [ ] It is cut off
+- [ ] It is billed at a higher rate than the beginning and end
+- [x] It gets too little weight
+> Lost in the middle. Put key findings first and the question last.
+:::
+
 ## 1. Hold facts outside the summary
 
 When a conversation is summarised, numbers, dates, order numbers and promises are the first to suffer. So keep them in a **block of their own** that goes with every request unchanged:
@@ -71,6 +79,20 @@ Request **structured findings** from upstream agents and not their reasoning: cl
 ```json
 { "run": "audit-2026-03", "done": ["billing", "auth"], "in_progress": {"search": "agents/search/state.json"}, "pending": ["export"] }
 ```
+
+:::check
+? single: A long conversation is to be summarised. What do you keep outside the summary?
+- [ ] Nothing, since the summary contains everything
+- [ ] The greeting and the tone of the customer
+- [x] Amounts, dates and promises
+> Exact facts are the first to suffer in a summary.
+
+? single: A run of many hours may crash. What do you prepare?
+- [ ] A prompt that asks the agents to work more quickly
+- [ ] A larger context window
+- [x] A saved state for each agent
+> A manifest lets the work continue instead of starting again.
+:::
 
 ## 5. Condense and forget
 
