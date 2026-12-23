@@ -110,11 +110,11 @@ export const topics = [topic({
     mis: [["Children may add a zero when multiplying by 10", ["q1", "q22"]], ["Children may think multiplying always makes numbers bigger", ["q23", "q26"]], ["Children may confuse multiplying and dividing when converting", ["q14", "q27"]]] },
   clip: { title: "Hana fixes the recipe", caption: "Hana uses decimals to bake.", backdrop: "kitchen", scenes: [
     ["Cake day.", "Hana wants to bake a cake with her Dada.", [["👧", 30, 55, "Hana"], ["👴", 65, 55, "Dada"]]],
-    ["Big batch.", "She needs 2 lots of 1.5 cups of flour.", [["🥣", 45, 55, "1.5"]]],
-    ["Times two.", "Two lots of 1.5 is 3 cups.", [["🥣", 35, 55], ["🥣", 60, 55], ["✅", 78, 45, "3"]]],
-    ["Ribbon.", "Her ribbon is 0.75 metres long.", [["🎀", 45, 55, "0.75 m"]]],
+    ["Big batch.", "She needs two lots of one and a half cups.", [["🥣", 45, 55, "1.5"]]],
+    ["Times two.", "Two lots of one and a half is three cups.", [["🥣", 35, 55], ["🥣", 60, 55], ["✅", 78, 45, "3"]]],
+    ["Ribbon.", "Her ribbon is three quarters of a metre.", [["🎀", 45, 55, "0.75 m"]]],
     ["Change units.", "That is 75 centimetres.", [["📏", 55, 55, "75 cm"]]],
-    ["Share.", "They cut 2.4 litres of juice for four cups.", [["🧃", 40, 55, "2.4"], ["🥤", 70, 55, "0.6"]]],
+    ["Share.", "They share juice equally between four cups.", [["🧃", 40, 55, "2.4"], ["🥤", 70, 55, "0.6"]]],
     ["Ta-da.", "The cake and ribbon look lovely.", [["🎂", 45, 55], ["👧", 70, 55]]],
   ] },
   quiz: [

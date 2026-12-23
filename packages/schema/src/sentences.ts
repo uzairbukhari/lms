@@ -3,5 +3,6 @@
  * and the clip pipeline all use this one function, so they always ask for the same cached audio.
  */
 export function sentences(text: string): string[] {
-  return text.match(/[^.!?]+[.!?]*/g)?.map((s) => s.trim()).filter(Boolean) ?? [];
+  // A full stop between two digits is a decimal point (1.5), not the end of a sentence.
+  return text.match(/(?:[^.!?]|(?<=\d)\.(?=\d))+[.!?]*/g)?.map((s) => s.trim()).filter(Boolean) ?? [];
 }
