@@ -89,8 +89,8 @@ export async function studentDigest(db: D1Database, s: StudentRef, now: string):
     db.prepare("SELECT COUNT(*) AS n FROM sub_lesson_progress WHERE user_id = ? AND viewed = 1 AND updated_at >= ?").bind(s.id, since7).first<{ n: number }>(),
     db.prepare("SELECT COUNT(*) AS n, AVG(percent) AS avg FROM quiz_attempts WHERE user_id = ? AND status = 'submitted' AND submitted_at >= ?").bind(s.id, since7).first<{ n: number; avg: number | null }>(),
     db
-      .prepare("SELECT MAX(t) AS at FROM (SELECT MAX(updated_at) AS t FROM sub_lesson_progress WHERE user_id = ? UNION ALL SELECT MAX(submitted_at) FROM quiz_attempts WHERE user_id = ? AND status = 'submitted')")
-      .bind(s.id, s.id)
+      .prepare("SELECT MAX(t) AS at FROM (SELECT MAX(updated_at) AS t FROM sub_lesson_progress WHERE user_id = ? UNION ALL SELECT MAX(submitted_at) FROM quiz_attempts WHERE user_id = ? AND status = 'submitted' UNION ALL SELECT MAX(started_at) FROM quiz_attempts WHERE user_id = ? UNION ALL SELECT MAX(played_at) FROM game_plays WHERE user_id = ? UNION ALL SELECT MAX(created_at) FROM stuck_flags WHERE user_id = ?)")
+      .bind(s.id, s.id, s.id, s.id, s.id)
       .first<{ at: string | null }>(),
   ]);
   const skills = await skillsFor(db, s.id, now);

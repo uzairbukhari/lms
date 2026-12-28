@@ -19,9 +19,13 @@ adminCardRoutes.get("/stuck", async (c) => {
 });
 
 adminCardRoutes.post("/stuck/:id/done", async (c) => {
-  const { done } = await parseBody(c, z.object({ done: z.boolean() }));
-  const res = await c.env.DB.prepare("UPDATE stuck_flags SET status = ? WHERE id = ?").bind(done ? "done" : "open", c.req.param("id")).run();
-  return res.meta.changes ? c.json({ ok: true }) : fail(c, 404, "not_found");
+  const { done, all } = await parseBody(c, z.object({ done: z.boolean(), all: z.boolean().optional() }));
+  const status = done ? "done" : "open";
+  const res = await c.env.DB.prepare("UPDATE stuck_flags SET status = ? WHERE id = ?").bind(status, c.req.param("id")).run();
+  if (!res.meta.changes) return fail(c, 404, "not_found");
+  // "Mark done" on a grouped card closes every open press by that child in that lesson.
+  if (all) await c.env.DB.prepare("UPDATE stuck_flags SET status = ? WHERE status != ? AND (user_id, lesson_id) = (SELECT user_id, lesson_id FROM stuck_flags WHERE id = ?)").bind(status, status, c.req.param("id")).run();
+  return c.json({ ok: true });
 });
 
 const deckSchema = z.object({

@@ -163,6 +163,16 @@ describe("flashcards, boost round, word book, revision and stuck", () => {
     expect((await json(await call("/api/admin/overview"))).attention.some((a: { kind: string }) => a.kind === "stuck")).toBe(false);
   });
 
+  it("shows several stuck presses in one lesson as one inbox card, and Mark done closes them all", async () => {
+    await call("/api/stuck", { body: { lessonId, slide: 1 }, cookie });
+    await call("/api/stuck", { body: { lessonId, slide: 4 }, cookie });
+    const stuck = (await json(await call("/api/admin/inbox"))).items.filter((i: { kind: string }) => i.kind === "stuck");
+    expect(stuck).toHaveLength(1);
+    expect(stuck[0].body).toContain("2 times");
+    await call(stuck[0].actions[1].post.url, { body: stuck[0].actions[1].post.body });
+    expect((await json(await call("/api/admin/inbox"))).items.filter((i: { kind: string }) => i.kind === "stuck")).toHaveLength(0);
+  });
+
   it("gives the child a deck the parent made, and removes it again", async () => {
     expect((await call("/api/admin/decks", { body: { title: "Empty", pairs: "nothing here" } })).status).toBe(400);
     const made = await json(await call("/api/admin/decks", { body: { title: "Times tables", subjectId: "maths", pairs: "7 x 8 | 56\n6 x 9 | 54\n3 x 4 | 12", classIds: [classId] } }));

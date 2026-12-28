@@ -16,9 +16,9 @@ export async function buildInbox(env: Pick<Bindings, "DB" | "ASSETS_BUCKET">, no
 
   const [stuck, rewrites, projects, students, budget, alertAt, backups] = await Promise.all([
     db.prepare(
-      `SELECT f.id, f.created_at AS at, u.id AS childId, u.display_name AS child, l.title AS lesson
+      `SELECT f.id, f.created_at AS at, u.id AS childId, u.display_name AS child, l.id AS lessonId, l.title AS lesson
          FROM stuck_flags f JOIN users u ON u.id = f.user_id JOIN lessons l ON l.id = f.lesson_id
-        WHERE f.status = 'open' AND u.is_test = 0 ORDER BY f.created_at DESC LIMIT 10`).all<{ id: string; at: string; childId: string; child: string; lesson: string }>(),
+        WHERE f.status = 'open' AND u.is_test = 0 ORDER BY f.created_at DESC LIMIT 100`).all<{ id: string; at: string; childId: string; child: string; lessonId: string; lesson: string }>(),
     db.prepare("SELECT COUNT(*) AS n, MAX(created_at) AS at FROM question_rewrites WHERE status = 'pending'").first<{ n: number; at: string | null }>(),
     db.prepare(
       `SELECT p.id, p.title, p.created_at AS at, p.photo_key IS NOT NULL AS hasPhoto, u.display_name AS child
@@ -29,9 +29,15 @@ export async function buildInbox(env: Pick<Bindings, "DB" | "ASSETS_BUCKET">, no
     listBackups(env).catch(() => []),
   ]);
 
+  // One card per child and lesson: pressing "I'm stuck" three times in one lesson is one thing to look at, not three.
+  const groups = new Map<string, { first: (typeof stuck.results)[number]; n: number }>();
   for (const f of stuck.results) {
-    items.push({ key: `stuck:${f.id}`, kind: "stuck", title: `${f.child.split(" ")[0]} is stuck`, body: `Pressed “I'm stuck” in ${f.lesson}.`, at: f.at, href: `/admin/stuck`,
-      actions: [{ label: "See spots", href: "/admin/stuck", primary: true }, { label: "Mark done", post: { url: `/api/admin/stuck/${f.id}/done`, body: { done: true } } }] });
+    const g = groups.get(`${f.childId}:${f.lessonId}`);
+    if (g) g.n++; else groups.set(`${f.childId}:${f.lessonId}`, { first: f, n: 1 });
+  }
+  for (const { first: f, n } of groups.values()) {
+    items.push({ key: `stuck:${f.childId}:${f.lessonId}`, kind: "stuck", title: `${f.child.split(" ")[0]} is stuck`, body: `Pressed “I'm stuck” ${n === 1 ? "" : `${n} times `}in ${f.lesson}.`, at: f.at, href: `/admin/stuck`,
+      actions: [{ label: "See spots", href: "/admin/stuck", primary: true }, { label: "Mark done", post: { url: `/api/admin/stuck/${f.id}/done`, body: { done: true, all: true } } }] });
   }
   if (rewrites && rewrites.n > 0) {
     items.push({ key: "rewrites", kind: "rewrites", title: `${rewrites.n} question rewrite${rewrites.n === 1 ? "" : "s"} to approve`, body: "A clearer wording is waiting for your yes or no.", at: rewrites.at, href: "/admin/insights", actions: [{ label: "Review", href: "/admin/insights", primary: true }] });
