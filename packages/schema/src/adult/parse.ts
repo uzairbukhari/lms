@@ -1,9 +1,9 @@
 // The course file format: Markdown with a few directives. One parser is used by the Worker, the importer and the tests.
 import { z } from "zod";
 import { ARABIC_RANGE, stripHarakat, transliterate, unvowelledWords } from "./translit";
-import { drillsFor, skillOf } from "./drills";
+import { drillsFor, skillOf, talkDrills } from "./drills";
 import type { Who } from "./voice";
-import type { Arabic, Block, Card, Course, Lesson, LessonKind, Manifest, Question, QuestionType, Stop } from "./types";
+import type { Arabic, Block, Card, Course, Lesson, LessonKind, Line as Spoken, Manifest, Question, QuestionType, Stop, Talk, Turn } from "./types";
 
 export type Problem = { file: string; line: number; message: string };
 
@@ -20,6 +20,7 @@ export const manifestSchema = z.object({
   stages: z
     .array(z.object({ id: z.string().regex(ID), title: z.string().min(1), summary: z.string().default(""), lessons: z.array(z.string().regex(ID)).min(1) }))
     .min(1),
+  library: z.array(z.string().regex(ID)).optional(),
 });
 
 type Ctx = { file: string; arabicCourse: boolean; problems: Problem[]; silent?: boolean; checks: Question[]; stops: Stop[] };
@@ -240,22 +241,74 @@ function cardsFrom(blocks: Block[], written: Card[]): Card[] {
   return [...out, ...written];
 }
 
-export function parseLesson(file: string, id: string, source: string, arabicCourse: boolean): { lesson: Lesson; problems: Problem[] } {
-  const ctx: Ctx = { file, arabicCourse, problems: [], checks: [], stops: [] };
+function frontMatter(source: string): { meta: Record<string, string>; lines: Line[] } {
   const all: Line[] = source.replace(/\r\n?/g, "\n").split("\n").map((s, i) => ({ n: i + 1, s }));
   const meta: Record<string, string> = {};
-  let i = 0;
-  if (all[0]?.s.trim() === "---") {
-    for (i = 1; i < all.length && all[i]!.s.trim() !== "---"; i++) {
-      const m = /^(\w+):\s*(.*)$/.exec(all[i]!.s);
-      if (m) meta[m[1]!] = m[2]!.trim();
-    }
-    i++;
+  if (all[0]?.s.trim() !== "---") return { meta, lines: all };
+  let i = 1;
+  for (; i < all.length && all[i]!.s.trim() !== "---"; i++) {
+    const m = /^(\w+):\s*(.*)$/.exec(all[i]!.s);
+    if (m) meta[m[1]!] = m[2]!.trim();
   }
+  return { meta, lines: all.slice(i + 1) };
+}
+
+const voice = (s: string | undefined, other: Who): Who => (s === "m" || s === "f" || s === "n" ? s : other);
+
+/** A listening story (a conversation and questions about it) or a speaking scene (turns with the replies that fit). */
+export function parseTalk(file: string, id: string, source: string, stages: string[]): { talk: Talk; problems: Problem[] } {
+  const ctx: Ctx = { file, arabicCourse: true, problems: [], checks: [], stops: [] };
+  const { meta, lines } = frontMatter(source);
+  const fail = (message: string, line = 1) => ctx.problems.push({ file, line, message });
+  if (!meta.title) fail("Front matter needs a title");
+  if (!stages.includes(meta.stage ?? "")) fail(`"stage" must name a stage of the course`);
+  const talk: Talk = { id, kind: meta.kind === "scene" ? "scene" : "story", stage: meta.stage ?? "", title: meta.title ?? id, summary: meta.summary ?? "", lines: [], turns: [], questions: [], drills: [] };
+  if (meta.kind !== "story" && meta.kind !== "scene") fail(`Unknown kind "${meta.kind}"`);
+  if (talk.kind === "story") {
+    const at = lines.findIndex((l) => l.s.trim() === "@quiz");
+    talk.lines = parseBlocks(ctx, at < 0 ? lines : lines.slice(0, at)).flatMap((b) => (b.type === "examples" ? b.items.map((x) => ({ arabic: x.arabic, meaning: x.meaning })) : []));
+    talk.questions = at < 0 ? [] : parseQuiz(ctx, lines.slice(at + 1)).map((q) => ({ ...q, skill: "listening" as const }));
+    if (talk.lines.length < 3) fail("A story needs at least three lines in :::ex");
+    if (!talk.questions.length) fail("A story needs a @quiz");
+    return { talk, problems: ctx.problems };
+  }
+  const me = voice(meta.me, "m"), them = voice(meta.them, "f");
+  const spoken = (n: number, s: string, who: Who): Spoken => {
+    const [ar = "", meaning = ""] = cells(s);
+    if (!meaning) fail("Write the Arabic, then | and its meaning", n);
+    return { arabic: { ...arabic(ctx, n, ar), who }, meaning };
+  };
+  let turn: Turn | null = null;
+  for (const { n, s } of lines) {
+    const t = s.trim();
+    const head = /^##\s+(\S+)$/.exec(t);
+    if (head) { turn = { id: head[1]!, line: { arabic: { ar: "" }, meaning: "" }, replies: [] }; talk.turns.push(turn); continue; }
+    if (!t) continue;
+    if (!turn) { fail("A scene begins with a turn: ## start", n); continue; }
+    const reply = /^-\s+(.+?)\s*=>\s*(\S+)$/.exec(t);
+    if (reply) turn.replies.push({ ...spoken(n, reply[1]!, me), to: reply[2]! });
+    else turn.line = spoken(n, t, them);
+  }
+  const ids = new Set(talk.turns.map((x) => x.id));
+  if (talk.turns.length < 2) fail("A scene needs at least two turns");
+  for (const x of talk.turns) {
+    if (!x.line.arabic.ar) fail(`Turn "${x.id}" says nothing`);
+    if (!x.replies.length) fail(`Turn "${x.id}" has no reply`);
+    for (const r of x.replies) if (r.to !== "end" && !ids.has(r.to)) fail(`Turn "${x.id}" leads to "${r.to}", which does not exist`);
+  }
+  return { talk, problems: ctx.problems };
+}
+
+/** What a scene asks the learner to say, as an English sentence. */
+export const intent = (meaning: string) => meaning.replace(/^Say:\s*/, "");
+
+export function parseLesson(file: string, id: string, source: string, arabicCourse: boolean): { lesson: Lesson; problems: Problem[] } {
+  const ctx: Ctx = { file, arabicCourse, problems: [], checks: [], stops: [] };
+  const { meta, lines } = frontMatter(source);
   const sections: Record<"body" | "objectives" | "quiz" | "cards", Line[]> = { body: [], objectives: [], quiz: [], cards: [] };
   let cur: keyof typeof sections = "body";
   let inFence = false;
-  for (const line of all.slice(i)) {
+  for (const line of lines) {
     const t = line.s.trim();
     if (t.startsWith("```")) inFence = !inFence;
     const m = !inFence && /^@(objectives|body|quiz|cards)$/.exec(t);
@@ -308,8 +361,28 @@ export function parseCourse(manifestJson: unknown, files: Record<string, string>
       problems.push(...r.problems);
     }
   }
-  for (const id of Object.keys(files)) if (!lessons[id]) problems.push({ file: `${id}.md`, line: 1, message: "This file is not listed in any stage" });
-  return { course: { ...manifest, lessons }, problems };
+  const talks: Record<string, Talk> = {};
+  for (const id of manifest.library ?? []) {
+    const src = files[id];
+    if (src === undefined) { problems.push({ file: "course.json", line: 1, message: `"${id}" in the library has no file ${id}.md` }); continue; }
+    const r = parseTalk(`${id}.md`, id, src, manifest.stages.map((s) => s.id));
+    talks[id] = r.talk;
+    problems.push(...r.problems);
+  }
+  // The conversations inside lessons can be listened to and shadowed like any story.
+  if (manifest.language === "ar") for (const stage of manifest.stages) for (const id of stage.lessons) lessons[id]?.blocks.forEach((b, i) => {
+    if (b.type !== "examples" || b.items.length < 4 || !b.items.every((x) => x.arabic.who && x.arabic.tr)) return;
+    talks[`${id}.${i}`] = { id: `${id}.${i}`, kind: "story", stage: stage.id, title: (b.title ?? lessons[id]!.title).replace(/^Dialogue(: *)?/, "").replace(/^\w/, (x) => x.toUpperCase()) || lessons[id]!.title, summary: `From the lesson "${lessons[id]!.title}".`, lesson: id, lines: b.items.map((x) => ({ arabic: x.arabic, meaning: x.meaning })), turns: [], questions: [], drills: [] };
+  });
+  const said = (t: Talk): Spoken[] => (t.kind === "story" ? t.lines : t.turns.flatMap((x) => x.replies.filter((r) => /^Say:/.test(r.meaning)).map((r) => ({ arabic: r.arabic, meaning: intent(r.meaning) }))));
+  const everything = Object.values(talks).flatMap((t) => t.lines);
+  for (const t of Object.values(talks)) {
+    t.drills = talkDrills(said(t), t.kind === "story" ? everything : [...everything, ...said(t)]);
+    // A conversation from a lesson has no questions of its own: ask what was said instead.
+    if (t.kind === "story" && !t.questions.length) t.questions = t.drills.filter((q) => q.id.startsWith("lm-")).slice(0, 4);
+  }
+  for (const id of Object.keys(files)) if (!lessons[id] && !talks[id]) problems.push({ file: `${id}.md`, line: 1, message: "This file is not listed in any stage or in the library" });
+  return { course: { ...manifest, lessons, talks }, problems };
 }
 
 export { stripHarakat };

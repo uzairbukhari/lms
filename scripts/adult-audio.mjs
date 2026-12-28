@@ -25,7 +25,7 @@ const limit = args.includes("--limit") ? Number(args[args.indexOf("--limit") + 1
 const tmp = mkdtempSync(path.join(tmpdir(), "adult-audio-"));
 process.on("exit", () => rmSync(tmp, { recursive: true, force: true }));
 buildSync({ entryPoints: [path.join(root, "packages/schema/src/adult/index.ts")], bundle: true, platform: "node", format: "esm", outfile: path.join(tmp, "schema.mjs"), logLevel: "error" });
-const { audioKey, letterCalled, parseCourse } = await import(pathToFileURL(path.join(tmp, "schema.mjs")).href);
+const { SOUNDS, audioKey, letterCalled, parseCourse } = await import(pathToFileURL(path.join(tmp, "schema.mjs")).href);
 
 const dir = path.join(root, "content/adult/arabic");
 const files = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => [f.slice(0, -3), readFileSync(path.join(dir, f), "utf8")]));
@@ -43,6 +43,11 @@ const walk = (blocks) => {
   }
 };
 for (const l of Object.values(course.lessons)) walk(l.blocks);
+const talks = Object.values(course.talks);
+for (const t of talks) { t.lines.forEach((l) => add(l.arabic)); t.turns.forEach((x) => add(x.line.arabic)); }
+// Ear training needs both voices: a sound is learned from more than one speaker.
+for (const s of SOUNDS) for (const p of s.pairs) for (const ar of [p[0], p[2]]) for (const who of ["m", "f"]) add({ ar, tr: "x", who });
+for (const t of talks) for (const x of t.turns) x.replies.forEach((r) => add(r.arabic));
 
 const have = new Set(JSON.parse(readFileSync(indexFile, "utf8")));
 const missing = [...wanted].filter(([key]) => !have.has(key));

@@ -1,7 +1,7 @@
 // Mini quizzes made from a lesson's own words, sentences, tables and letters. Pure and repeatable: the same lesson
 // always gives the same exercises under the same ids, so an answer recorded today still counts tomorrow.
 import { stripHarakat } from "./translit";
-import type { Arabic, Block, Lesson, Question, Skill, Stop } from "./types";
+import type { Arabic, Block, Lesson, Line, Question, Skill, Stop } from "./types";
 import { hash, recordingOf } from "./voice";
 
 type Item = { a: Arabic; meaning: string; root?: string };
@@ -120,6 +120,9 @@ const make = {
   say(x: Item): Question | null {
     return wordCount(x.a.ar) <= 9 && x.a.tr ? { id: `sp-${hash(x.a.ar)}`, type: "speak", skill: "speaking", prompt: "Say it aloud.", item: x.a, explanation: x.meaning } : null;
   },
+  sayFrom(x: Item): Question | null {
+    return wordCount(x.a.ar) <= 7 && x.a.tr && brief(x) ? { id: `sr-${hash(x.a.ar)}`, type: "speak", skill: "speaking", prompt: `How do you say **${x.meaning.replace(/\*/g, "").replace(/[.!]$/, "")}**?`, recall: true, item: x.a, explanation: x.meaning } : null;
+  },
   letterHear(x: Letter, pool: Letter[]): Question | null {
     const audio = recordingOf(x.name.ar), id = `ll-${hash(x.letter)}`;
     const wrong = audio && others(pool, x, id, [(y) => y.letter], () => 0);
@@ -193,8 +196,8 @@ export function drillsFor(lesson: Pick<Lesson, "id" | "blocks">, script: boolean
   const whole: Material = { ...all, words, lines };
   const pool = new Map<string, Question>();
   const keep = (q: Question | null) => { if (q && !pool.has(q.id)) pool.set(q.id, q); };
-  for (const x of words) { keep(make.hearWord(x, words)); keep(make.hearMeaning(x, words)); keep(make.hearType(x)); keep(make.read(x)); keep(make.recall(x, words)); keep(make.understand(x, words)); keep(make.root(x, words)); keep(make.say(x)); }
-  for (const x of lines) { keep(make.hearMeaning(x, lines)); keep(make.build(x)); keep(make.understand(x, lines)); keep(make.say(x)); }
+  for (const x of words) { keep(make.hearWord(x, words)); keep(make.hearMeaning(x, words)); keep(make.hearType(x)); keep(make.read(x)); keep(make.recall(x, words)); keep(make.understand(x, words)); keep(make.root(x, words)); keep(make.say(x)); keep(make.sayFrom(x)); }
+  for (const x of lines) { keep(make.hearMeaning(x, lines)); keep(make.build(x)); keep(make.understand(x, lines)); keep(make.say(x)); keep(make.sayFrom(x)); }
   for (const t of all.forms) for (const x of t) keep(make.form(x, t));
   for (const x of all.letters) { keep(make.letterHear(x, all.letters)); keep(make.letterRead(x, all.letters)); }
 
@@ -212,6 +215,13 @@ export function drillsFor(lesson: Pick<Lesson, "id" | "blocks">, script: boolean
   lesson.blocks.forEach((b, i) => { if (i > 0 && b.type === "heading" && b.level === 2) close(i); });
   close(lesson.blocks.length);
   return { stops, pool: [...pool.values()] };
+}
+
+/** Exercises on the lines of a story or scene. Wrong meanings come from every line there is, so short stories work too. */
+export function talkDrills(lines: Line[], all: Line[]): Question[] {
+  const item = (l: Line): Item => ({ a: l.arabic, meaning: l.meaning });
+  const pool = uniq(all.map(item), (x) => x.a.ar), mine = uniq(lines.map(item), (x) => x.a.ar);
+  return some(mine.flatMap((x) => [make.hearMeaning(x, pool), make.build(x), make.say(x), make.sayFrom(x)]));
 }
 
 const guess = (q: Question): Skill => {

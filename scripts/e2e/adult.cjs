@@ -289,7 +289,10 @@ async function turnTo(page, sel) {
     await one.goto(lessonUrl); const total = await ready(one);
     await one.keyboard.press("Home");
     for (let i = 0; i < total; i++) { await measure(); await one.keyboard.press("ArrowRight"); await one.waitForTimeout(40); }
-    for (const p of ["/adult", "/adult/courses/arabic/progress", "/adult/courses/arabic/practice"]) { await one.goto(B + p); await one.waitForSelector(p === "/adult" ? ".sx-skills" : p.endsWith("progress") ? ".sx-matrix" : ".sx-drill"); await measure(); }
+const pages = { "/adult": ".sx-hero", "/adult/courses/arabic": ".sx-stage", "/adult/listen": ".sx-talk", "/adult/speak": ".sx-talk", "/adult/sounds/ha": ".sx-versus", "/adult/progress": ".sx-matrix", "/adult/session?course=arabic": ".sx-drill", "/adult/listen/story-the-key": ".sx-disc", "/adult/speak/scene-cafe": ".rules", "/adult/settings": ".sx-seg" };
+    for (const [p, sel] of Object.entries(pages)) { await one.goto(B + p); await one.waitForSelector(sel); await measure(); }
+    await one.goto(`${B}/adult/courses/forward-deployed-engineer`); await one.waitForSelector(".sx-stage"); await one.waitForTimeout(300); await measure();
+    await one.goto(`${B}/adult/courses/arabic`); await one.waitForSelector(".sx-stage"); await one.waitForTimeout(300);
     ok(`${theme} theme: all text has a contrast of at least 4.5`, Object.keys(low).length === 0, low);
   }
 
@@ -319,9 +322,85 @@ async function turnTo(page, sel) {
   const p1 = await progress(one);
   ok("each answer is recorded once, for learner one only", p1.answers === before + given && (await progress(two)).answers === other, [before, given, p1.answers]);
   ok("the answers fill the mastery grid", p1.stages[0].lessons.find((l) => l.id === mini.id).cells.some((x) => x?.answers > 0) && p1.stages[0].lessons.find((l) => l.id === mini.id).practice.tried === given);
-  await one.goto(`${B}/adult/courses/arabic/practice`);
+
+  /** Does the exercise on the screen, whatever kind it is. */
+  const doDrill = async () => {
+    if (await one.locator(".sx-say").count()) {
+      await one.click(".sx-mic"); await one.waitForSelector(".sx-mic.on"); await one.waitForTimeout(500); await one.click(".sx-mic");
+      await one.locator(".sx-btn", { hasText: "I said it well" }).click();
+    } else if (await one.locator(".sx-drill .sx-options").count()) await one.keyboard.press("1");
+    else if (await one.locator(".sx-drill .sx-input").count()) { await one.fill(".sx-drill .sx-input", "ا"); await one.keyboard.press("Enter"); }
+    else { for (const w of await one.locator(".sx-drill .bank button").all()) await w.click(); await one.locator(".sx-verdict .sx-btn").click(); }
+    await one.waitForSelector(".sx-verdict.right, .sx-verdict.wrong");
+    await one.locator(".sx-verdict .sx-btn").click();
+    await one.waitForTimeout(60);
+  };
+
+  // The daily session
+  await one.goto(`${B}/adult`);
+  await one.locator(".sx-hero .sx-btn.primary").click();
   await one.waitForSelector(".sx-drill");
-  ok("a practice session has ten exercises", (await one.locator(".sx-dots i").count()) === 10);
+  const planned = await one.locator(".sx-line i").count(), begun = (await progress(one)).answers;
+  ok("the session takes the whole screen", (await one.locator(".sx-nav").count()) === 0 && planned >= 8, planned);
+  let steps = 0;
+  for (; await one.locator(".sx-drill").count(); steps++) await doDrill();
+  await one.waitForSelector(".sx-done");
+  ok("the session ends with a tally, and every answer is recorded", steps === planned && (await progress(one)).answers === begun + planned, [steps, planned, begun, (await progress(one)).answers]);
+  await one.keyboard.press("Enter");
+  await one.waitForSelector(".sx-hero.done");
+  ok("and today's page shows it as done", true);
+  ok("which learner two does not see", (await json(two, "/api/adult/courses/arabic/today")).body.done === 0);
+
+  // One pair of sounds
+  await one.goto(`${B}/adult/sounds/ayn`); await one.waitForSelector(".sx-versus");
+  await one.locator(".sx-btn", { hasText: "Test my ear" }).click();
+  await one.waitForSelector(".sx-drill");
+  for (let i = 0; i < 5; i++) await doDrill();
+  const ayn = (await json(one, "/api/adult/courses/arabic/weak")).body.sounds.find((x) => x.id === "ayn");
+  ok("ear training is counted for its sound", ayn.hear.total + ayn.say.total >= 5, ayn);
+
+  // A story: listen, understand, read along, shadow
+  const story = arabic.talks["story-the-key"];
+  await one.goto(`${B}/adult/listen/${story.id}`); await one.waitForSelector(".sx-disc");
+  ok("a story hides its text at first", (await one.locator(".sx-focus .sx-ar").count()) === 0);
+  await one.click(".sx-disc"); await one.waitForSelector(".sx-disc.on"); await one.click(".sx-disc");
+  await one.locator(".sx-ears .sx-btn", { hasText: "questions" }).click();
+  await one.waitForSelector(".sx-drill");
+  for (let i = 0; i < story.questions.length; i++) await doDrill();
+  await one.waitForSelector(".sx-read4");
+  ok("its questions lead to the text", (await one.locator(".sx-chat li").count()) === story.lines.length);
+  await one.locator(".sx-read4 .foot .primary").click();
+  await one.waitForSelector(".sx-shadow");
+  await one.waitForTimeout(300);
+  for (let i = 0; i < story.lines.length; i++) await one.keyboard.press("ArrowRight");
+  await one.waitForSelector(".sx-talk");
+  ok("shadowing ends on the Speak page, and the story is done", (await json(one, `/api/adult/courses/arabic/talks/${story.id}`)).body.status === "done");
+
+  // A conversation, from the first turn to the last
+  await one.goto(`${B}/adult/speak/scene-cafe`); await one.waitForSelector(".rules");
+  await one.locator(".sx-btn", { hasText: "Begin" }).click();
+  let turns = 0;
+  for (; !(await one.locator(".sx-done").count()) && turns < 20; turns++) {
+    const mic = one.locator(".sx-mic");
+    if (turns === 0) { await mic.click(); await one.waitForSelector(".sx-mic.on"); await one.waitForTimeout(500); await mic.click(); await one.waitForFunction(() => !document.querySelector(".sx-mic.working, .sx-mic.on")); }
+    await one.locator(".ways > li > button").first().click();
+    await one.locator(".ways .sx-btn.primary").click();
+    await one.waitForTimeout(80);
+  }
+  ok("a conversation can be held to its end", turns >= 4 && (await json(one, "/api/adult/courses/arabic/talks/scene-cafe")).body.status === "done", turns);
+
+  // Nothing is wider than the screen
+  const overflow = [];
+  for (const [w, h] of [[1440, 960], [1368, 912], [1180, 820], [820, 1180], [390, 844]]) {
+    await one.setViewportSize({ width: w, height: h });
+    for (const p of ["/adult", "/adult/courses/arabic", "/adult/listen", "/adult/speak", "/adult/sounds/long", "/adult/progress", "/adult/session?course=arabic", "/adult/listen/story-the-key", "/adult/speak/scene-cafe", "/adult/settings", "/adult/review"]) {
+      await one.goto(B + p); await one.waitForLoadState("networkidle");
+      const by = await one.evaluate(() => Math.max(document.documentElement.scrollWidth - innerWidth, ...[...document.querySelectorAll(".sx-focus > main")].map((e) => e.scrollWidth - e.clientWidth)));
+      if (by > 0) overflow.push([p, w, by]);
+    }
+  }
+  ok("every page fits five screen widths", overflow.length === 0, overflow);
+  await one.setViewportSize({ width: 1440, height: 960 });
 
   // Review queue
   const cards = (await json(one, "/api/adult/review")).body;

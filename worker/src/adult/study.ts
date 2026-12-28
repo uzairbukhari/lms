@@ -5,7 +5,7 @@ import { NEW_CARD, PASS_PERCENT, isCorrect, lessonGrade, publicQuestion, schedul
 import { fail, parseBody } from "../lib/http";
 import { todayIn } from "../lib/visibility";
 import { requireAdult, type AdultEnv, type AdultUser } from "./auth";
-import { answersIn, latest, practiceMark, recordAnswer, skillLevels } from "./practice";
+import { answersIn, latest, practiceMark, recordAnswers, skillLevels } from "./practice";
 import { getCourse, listCourses } from "./store";
 
 export const studyRoutes = new Hono<AdultEnv>();
@@ -146,7 +146,7 @@ studyRoutes.get("/courses", async (c) => {
   const out = [];
   for (const { course, source } of await listCourses(c.env.DB)) {
     const stages = outline(course, await progressFor(c.env.DB, user.id, course.slug), user);
-    out.push({ slug: course.slug, title: course.title, subtitle: course.subtitle, description: course.description, accent: course.accent ?? null, language: course.language ?? null, source, ...totals(stages) });
+    out.push({ slug: course.slug, title: course.title, short: course.title.split(/:| for | \(/)[0]!, subtitle: course.subtitle, description: course.description, accent: course.accent ?? null, language: course.language ?? null, source, ...totals(stages) });
   }
   return c.json({ courses: out });
 });
@@ -222,7 +222,7 @@ studyRoutes.get("/courses/:course/lessons/:lesson", async (c) => {
   });
 });
 
-async function saveProgress(db: D1Database, userId: string, course: string, lesson: string, done: boolean, percent: number | null) {
+export async function saveProgress(db: D1Database, userId: string, course: string, lesson: string, done: boolean, percent: number | null) {
   const at = now();
   await db
     .prepare(
@@ -307,7 +307,7 @@ studyRoutes.post("/courses/:course/lessons/:lesson/quiz", async (c) => {
         ? db.prepare("DELETE FROM adult_missed WHERE user_id = ? AND course = ? AND lesson = ? AND question = ?").bind(user.id, course.slug, lesson.id, x.id)
         : db.prepare("INSERT OR IGNORE INTO adult_missed (user_id, course, lesson, question) VALUES (?, ?, ?, ?)").bind(user.id, course.slug, lesson.id, x.id),
     ),
-    ...questions.map((q, i) => recordAnswer(db, { userId: user.id, course: course.slug, lesson: lesson.id, q, source: "quiz", correct: results[i]!.correct, seconds: Math.min(60, seconds / total), day: today })),
+    ...(await recordAnswers(db, user.id, course.slug, today, questions.map((q, i) => ({ owner: lesson.id, q, source: "quiz" as const, correct: results[i]!.correct, answer: answers[q.id], seconds: Math.min(60, seconds / total) })))),
   ]);
   // Only a full quiz can pass a lesson: retrying the misses is practice.
   const passed = mode === "full" && percent >= PASS_PERCENT;

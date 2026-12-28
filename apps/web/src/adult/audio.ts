@@ -20,12 +20,12 @@ export function stop() {
 }
 
 /** Resolves true when the sound has ended, false if it was stopped, replaced or could not start. */
-export function play(key: string, slow = false): Promise<boolean> {
+export function play(key: string, rate: number | boolean = 1): Promise<boolean> {
   stop();
   const a = (player ??= new Audio());
   a.src = url(key);
   a.preservesPitch = true;
-  a.playbackRate = slow ? 0.7 : 1;
+  a.playbackRate = rate === true ? 0.7 : Number(rate) || 1;
   set(key);
   return new Promise((done) => {
     const end = (ok: boolean) => { a.onended = a.onerror = a.onpause = null; if (playing === key) set(""); done(ok); };
@@ -37,10 +37,10 @@ export function play(key: string, slow = false): Promise<boolean> {
   });
 }
 
-export async function say(ar: string, who?: Who, slow = false): Promise<boolean> {
+export async function say(ar: string, who?: Who, rate: number | boolean = 1): Promise<boolean> {
   const key = recordingOf(ar, who);
-  if (key) return play(key, slow);
+  if (key) return play(key, rate);
   stop();
-  speak(ar, slow ? 0.55 : 0.8);
+  speak(ar, rate === true ? 0.55 : 0.8 * (Number(rate) || 1));
   return true;
 }

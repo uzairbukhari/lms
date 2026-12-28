@@ -45,6 +45,8 @@ export type Question = {
   audio?: string;
   /** Arabic shown large above the answers. */
   show?: string;
+  /** speak: the Arabic is hidden until it has been said, so it has to come from memory. */
+  recall?: boolean;
   /** The Arabic being practised, shown (and voiced) with the result. For "speak" it is what to say. */
   item?: Arabic;
 };
@@ -81,8 +83,29 @@ export type Manifest = {
   gating: "sequential" | "open";
   accent?: string;
   stages: Stage[];
+  /** Listening stories and speaking scenes, each a file of its own that belongs to a stage. */
+  library?: string[];
 };
 
-export type Course = Manifest & { lessons: Record<string, Lesson> };
+export type Line = { arabic: Arabic; meaning: string };
+/** One turn of a conversation: what the other person says, and what the learner may answer. */
+export type Turn = { id: string; line: Line; replies: (Line & { to: string })[] };
+/** Something to listen to or to act out. Conversations inside lessons are offered as stories too. */
+export type Talk = {
+  id: string;
+  kind: "story" | "scene";
+  stage: string;
+  title: string;
+  summary: string;
+  /** The lesson it comes from, when it is part of one. */
+  lesson?: string;
+  lines: Line[];
+  turns: Turn[];
+  questions: Question[];
+  /** Exercises made from its lines. */
+  drills: Question[];
+};
+
+export type Course = Manifest & { lessons: Record<string, Lesson>; talks: Record<string, Talk> };
 
 export const PASS_PERCENT = 70;

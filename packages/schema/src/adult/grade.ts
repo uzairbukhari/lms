@@ -53,6 +53,7 @@ export function publicQuestion(q: Question, pick: () => number = Math.random) {
     ...(q.audio ? { audio: q.audio } : {}),
     ...(q.show ? { show: q.show } : {}),
     ...(q.type === "speak" ? { item: q.item, explanation: q.explanation } : {}),
+    ...(q.recall ? { recall: true } : {}),
     // Shows the on-screen Arabic keyboard.
     ...(q.answers && ARABIC_RANGE.test(q.answers[0]!) ? { arabic: true } : {}),
     ...(q.options ? { options: shuffle(q.options.map((o) => o.text)) } : {}),

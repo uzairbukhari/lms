@@ -7,6 +7,7 @@ import { sectionOf, slideAt, type Piece, type Place } from "./deck";
 import { MiniQuiz } from "./Drill";
 import { Quiz } from "./Quiz";
 import { Rich } from "./Text";
+import { useStudyTime } from "./time";
 import type { LessonView } from "./types";
 import { Btn, BtnLink, Dialog, Icon, Kbd, PageState, lessonPath } from "./ui";
 
@@ -26,6 +27,7 @@ function LessonPage({ view, reload }: { view: LessonView; reload: () => void }) 
   const { user, update } = useSession();
   const s = user.settings;
   const go = useNavigate();
+  useStudyTime(view.course.slug, "other");
   const arabic = view.course.language === "ar";
   const base = `/api/adult/courses/${view.course.slug}/lessons/${view.lesson.id}`;
   const [blocks] = useState(view.lesson.blocks);
