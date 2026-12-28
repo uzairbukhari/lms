@@ -25,6 +25,9 @@ export const settingsSchema = z.object({
   translit: z.boolean().default(true),
   unlockAll: z.boolean().default(false),
   fullText: z.boolean().default(false),
+  /** The course the portal is showing, and the minutes of study to aim for each day. */
+  course: z.string().max(60).default("arabic"),
+  goal: z.number().int().min(5).max(120).default(15),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 

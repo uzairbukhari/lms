@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { SKILL_NAMES, recordingOf, type Answer } from "@lms/schema/adult";
-import { api, ApiError } from "../api";
-import { play, say, stop, url } from "./audio";
+import { SKILL_NAMES, recordingOf, type Answer, type Arabic } from "@lms/schema/adult";
+import { api } from "../api";
+import { play, say, stop } from "./audio";
 import { useKeys } from "./context";
 import { QuestionView, filled } from "./Quiz";
-import { canRecord, record, type Recording } from "./recorder";
+import { MicButton, Waves, checkSpeech, useMic } from "./mic";
+import { canRecord } from "./recorder";
 import { Ar, Rich, Speak, Tr } from "./Text";
 import type { Checked, PublicQuestion } from "./types";
 import { Btn, Icon, Kbd } from "./ui";
@@ -13,7 +14,7 @@ export type Source = "mini" | "practice";
 type Said = Omit<Checked, "words"> & { score?: number; heard?: string; words?: { text: string; ok: boolean }[] };
 
 /** One exercise, start to finish: ask, mark, explain, go on. A single choice is marked as soon as it is tapped. */
-export function Drill({ q, base, source, last, onResult, onNext }: { q: PublicQuestion; base: string; source: Source; last: boolean; onResult: (r: { correct: boolean }) => void; onNext: () => void }) {
+export function Drill({ q, base, source, last, onResult, onNext }: { q: PublicQuestion; base: string; source: Source; last: boolean; onResult: (r: { correct: boolean; item?: Arabic; explanation?: string }) => void; onNext: () => void }) {
   const [answer, setAnswer] = useState<Answer>();
   const [result, setResult] = useState<Said>();
   const [busy, setBusy] = useState(false);
@@ -64,66 +65,42 @@ export function Drill({ q, base, source, last, onResult, onNext }: { q: PublicQu
 const PRAISE = ["Correct", "That's it", "Well done", "Exactly", "Good ear"];
 const praise = (id: string) => PRAISE[id.charCodeAt(id.length - 1) % (id.startsWith("l") ? 5 : 4)]!;
 
-/** Hear the sentence, say it, and see which words came through. */
+/** Say a sentence, and see which words came through. `recall` hides the Arabic, so it has to come from memory. */
 function SayIt({ q, base, source, result, onDone, onSelf }: { q: PublicQuestion; base: string; source: Source; result?: Said; onDone: (r: Said) => void; onSelf: (ok: boolean) => void }) {
-  const [state, setState] = useState<"idle" | "on" | "working" | "self">("idle");
-  const [note, setNote] = useState("");
-  const [mine, setMine] = useState("");
   const [again, setAgain] = useState<Said>();
-  const [level, setLevel] = useState(0);
-  const rec = useRef<Recording | null>(null);
-  const gone = useRef(false);
+  const [hint, setHint] = useState(false);
   const item = q.item!;
-  useEffect(() => { gone.current = false; return () => { gone.current = true; rec.current?.stop(); }; }, []);
-  useEffect(() => () => { if (mine) URL.revokeObjectURL(mine); }, [mine]);
-  useEffect(() => {
-    if (state !== "on") return;
-    const t = setInterval(() => setLevel(rec.current?.level() ?? 0), 60);
-    return () => clearInterval(t);
-  }, [state]);
-
-  async function toggle() {
-    if (state === "on") { rec.current?.stop(); return; }
-    if (state === "working") return;
-    stop(); setNote(""); setAgain(undefined);
-    try { rec.current = await record(12); } catch { setNote("The microphone is blocked. Allow it in the browser's address bar, or listen, say it aloud and mark yourself."); setState("self"); return; }
-    if (gone.current) { rec.current.stop(); return; }
-    setState("on");
-    try {
-      const wav = await rec.current.done;
-      if (gone.current) return;
-      setMine(URL.createObjectURL(new Blob([wav], { type: "audio/wav" })));
-      setState("working");
-      const res = await fetch(`${base}/say/${q.id}?source=${source}`, { method: "POST", body: wav, credentials: "same-origin", headers: { "Content-Type": "application/octet-stream" } });
-      const data = (await res.json().catch(() => ({}))) as Said & { error?: string; message?: string };
-      if (gone.current) return;
-      if (!res.ok) { setNote(data.message ?? "That could not be checked. Try again."); setState(data.error === "listen_off" ? "self" : "idle"); return; }
-      setState("idle");
-      if (data.correct) onDone(data); else setAgain(data);
-    } catch (e) { if (!gone.current) { setNote(e instanceof ApiError ? e.message : "The recording could not be read. Try again."); setState("idle"); } }
-  }
-  useKeys({ " ": () => void toggle() }, !result && canRecord());
+  const mic = useMic(async (wav) => {
+    setAgain(undefined);
+    const data = await checkSpeech<Said>(`${base}/say/${q.id}?source=${source}`, wav);
+    if (data.correct) onDone(data); else setAgain(data);
+  });
+  useKeys({ " ": () => void mic.toggle() }, !result && canRecord());
 
   const shown = result ?? again;
+  const hidden = !!q.recall && !hint && !shown && mic.state !== "self";
+  const near = (result?.score ?? again?.score);
   return (
     <div className="sx-say">
-      <h3 className="prompt">{q.prompt}</h3>
-      <p className="line" lang="ar" dir="rtl">{shown?.words ? shown.words.map((w, i) => <span key={i} className={w.ok ? "ok" : "miss"}><Ar>{w.text}</Ar> </span>) : <Ar>{item.ar}</Ar>}</p>
-      <Tr>{item.tr}</Tr>
-      {q.explanation && <p className="soft"><Rich text={q.explanation} /></p>}
-      <div className="sx-row acts">
-        <Btn icon="listening" onClick={() => void say(item.ar, item.who)}>Listen</Btn>
-        <Btn onClick={() => void say(item.ar, item.who, true)}>Slowly</Btn>
-        {mine && <Btn icon="speaking" onClick={() => { stop(); void new Audio(mine).play(); }}>My voice</Btn>}
-      </div>
-      {!result && canRecord() && <button type="button" className={"sx-mic " + state} style={{ "--level": level } as React.CSSProperties} disabled={state === "working"} aria-label={state === "on" ? "Stop recording" : "Record"} onClick={() => void toggle()}><Icon name={state === "on" ? "stop" : "speaking"} size={30} /></button>}
-      <p className="hint" role="status">{note || (result?.score !== undefined ? `Match: ${result.score}%` : again ? `Match: ${again.score}%. The marked words were not clear. Listen once more and try again.` : state === "on" ? "Speak now, then tap to stop." : state === "working" ? "Listening to your recording…" : result ? "" : canRecord() ? "Tap the microphone and say it." : "Listen, say it aloud, then mark yourself.")}</p>
-      {!result && (state === "self" || !canRecord()) && <div className="sx-row acts"><Btn onClick={() => onSelf(false)}>Not yet</Btn><Btn kind="primary" onClick={() => onSelf(true)}>I said it well</Btn></div>}
+      <h3 className="prompt"><Rich text={q.prompt} /></h3>
+      {hidden ? <p className="line hush"><Btn kind="quiet" icon="hint" onClick={() => setHint(true)}>Show me the Arabic</Btn></p> : <>
+        <p className="line" lang="ar" dir="rtl">{shown?.words ? shown.words.map((w, i) => <span key={i} className={w.ok ? "ok" : "miss"}><Ar>{w.text}</Ar> </span>) : <Ar>{item.ar}</Ar>}</p>
+        <Tr>{item.tr}</Tr>
+        {!q.recall && q.explanation && <p className="soft"><Rich text={q.explanation} /></p>}
+        <div className="sx-row acts">
+          <Btn icon="listening" onClick={() => void say(item.ar, item.who)}>Listen</Btn>
+          <Btn onClick={() => void say(item.ar, item.who, true)}>Slowly</Btn>
+          {mic.mine && <Btn icon="speaking" onClick={() => { stop(); void new Audio(mic.mine).play(); }}>My voice</Btn>}
+        </div>
+      </>}
+      {mic.mine && !hidden && mic.state !== "on" && <Waves model={recordingOf(item.ar, item.who)} mine={mic.mine} />}
+      {!result && <MicButton mic={mic} />}
+      <p className="hint" role="status">{mic.note || (mic.state === "on" ? "Speak now, then tap to stop." : mic.state === "working" ? "Listening to your recording…" : near !== undefined ? `Match: ${near}%.${result ? "" : " The marked words were not clear. Listen once more and try again."}` : result ? "" : canRecord() ? "Tap the microphone and say it." : "Listen, say it aloud, then mark yourself.")}</p>
+      {!result && mic.state === "self" && <div className="sx-row acts"><Btn onClick={() => onSelf(false)}>Not yet</Btn><Btn kind="primary" onClick={() => onSelf(true)}>I said it well</Btn></div>}
       {!result && again && <div className="sx-row acts"><Btn kind="quiet" onClick={() => onDone(again)}>Move on</Btn></div>}
     </div>
   );
 }
-export { url };
 
 /** The dots above a set of questions: which one this is and how the others went. */
 export function Dots({ marks, at }: { marks: (boolean | null)[]; at: number }) {

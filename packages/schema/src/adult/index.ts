@@ -6,4 +6,6 @@ export * from "./voice";
 export * from "./drills";
 export * from "./mastery";
 export * from "./say";
+export * from "./sounds";
+export * from "./memory";
 export { transliterate, unvowelledWords, ARABIC_RANGE } from "./translit";

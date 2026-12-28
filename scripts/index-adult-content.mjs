@@ -14,7 +14,7 @@ export function render() {
     const m = `m${n++}`;
     imports.push(`import ${m} from "../../../content/adult/${slug}/course.json";`);
     const files = [];
-    for (const id of manifest.stages.flatMap((s) => s.lessons)) {
+    for (const id of [...manifest.stages.flatMap((s) => s.lessons), ...(manifest.library ?? [])]) {
       const v = `f${n++}`;
       imports.push(`import ${v} from "../../../content/adult/${slug}/${id}.md";`);
       files.push(`"${id}": ${v}`);

@@ -4,7 +4,7 @@ import type { Bindings } from "../env";
 import { createTestEnv } from "../../test/db";
 
 type Question = { id: string; lesson: string; type: string; skill: string; item?: { ar: string }; options?: string[] };
-type Progress = { answers: number; right: number; grade: number | null; letter: string | null; skills: { skill: string; level: number; answers: number }[]; weak: { item: string }[]; days: { right: number; wrong: number }[]; stages: { lessons: { id: string; practice: { right: number; tried: number; total: number }; grade: number | null; cells: unknown[] }[] }[] };
+type Progress = { answers: number; right: number; grade: number | null; letter: string | null; skills: { skill: string; level: number; answers: number }[]; days: { right: number; wrong: number }[]; stages: { lessons: { id: string; practice: { right: number; tried: number; total: number }; grade: number | null; cells: unknown[] }[] }[] };
 
 let env: Bindings, dispose: () => Promise<void>, cookie = "", other = "";
 const call = (path: string, body?: unknown, ck = cookie) =>
@@ -30,7 +30,7 @@ afterAll(async () => dispose());
 
 describe("practice", () => {
   it("is closed without signing in", async () => {
-    for (const p of ["/courses/arabic/practice", "/courses/arabic/progress"]) expect((await call(p, undefined, "")).status).toBe(401);
+    for (const p of ["/courses/arabic/session", "/courses/arabic/weak", "/courses/arabic/today", "/courses/arabic/talks", "/courses/arabic/progress"]) expect((await call(p, undefined, "")).status).toBe(401);
     expect((await call(`${L}/answer`, { id: "q1", source: "mini" }, "")).status).toBe(401);
     expect((await say("x", 40_000, "")).status).toBe(401);
   });
@@ -70,18 +70,6 @@ describe("practice", () => {
     const r = await say(q.id);
     expect(r.status).toBe(503);
     expect(await json(call(`${L}/answer`, { id: q.id, self: true, source: "mini" }))).toMatchObject({ correct: true });
-  });
-  it("makes a session of ten different exercises, or of one skill, without answers", async () => {
-    await call(`${L}/open`, {});
-    const r = await (await call("/courses/arabic/practice")).text();
-    expect(r).not.toContain('"correct"');
-    const { questions } = JSON.parse(r) as { questions: Question[] };
-    expect(questions).toHaveLength(10);
-    expect(new Set(questions.map((q) => q.id)).size).toBe(10);
-    expect(new Set(questions.map((q) => q.skill)).size).toBeGreaterThanOrEqual(3);
-    const speaking = (await json<{ questions: Question[] }>(call("/courses/arabic/practice?skill=speaking"))).questions;
-    expect(speaking.length).toBeGreaterThan(0);
-    expect(speaking.every((q) => q.skill === "speaking")).toBe(true);
   });
   it("grades a lesson once its quiz is taken, and fills the grid", async () => {
     const lessonIn = (p: Progress) => p.stages.flatMap((s) => s.lessons).find((l) => l.id === "past-tense-one")!;

@@ -32,6 +32,12 @@ const PATHS: Record<string, string> = {
   concepts: "M7.500 14.500h5M8.500 17h3M10 3a5 5 0 0 0-3 9l.5 2.500h5L13 12a5 5 0 0 0-3-9z",
   applied: "M4 16l1-4 8-8 3 3-8 8zM11.500 5.500l3 3",
   flag: "M5 17V3h9l-2 3.5L14 10H5",
+  loop: "M5 8a5 5 0 0 1 9-2l1.500 2M15.500 4v4h-4M15 12a5 5 0 0 1-9 2l-1.500-2M4.500 16v-4h4",
+  pause: "M7 5v10M13 5v10",
+  hint: "M7.500 14.500h5M8.500 17h3M10 3a5 5 0 0 0-3 9l.5 2.500h5L13 12a5 5 0 0 0-3-9z",
+  spot: "M10 17s-5.500-4.600-5.500-9a5.500 5.500 0 0 1 11 0c0 4.400-5.500 9-5.500 9zM10 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  more: "M5 8l5 5 5-5",
+  cards: "M4 6h9v11H4zM7 6V3h9v11h-3",
 };
 
 export function Icon({ name, size = 18 }: { name: string; size?: number }) {
